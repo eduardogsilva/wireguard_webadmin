@@ -4,7 +4,7 @@
 {% block content %}
 
 
-<div class="card card-primary card-outline">
+<div class="card">
     <div class="card-header">
       <div class="card-title">
         <div class='row'>
@@ -17,25 +17,10 @@
                 <a href='?command=freem' class='btn btn-outline-primary'>free -m</a>
                 <a href='?command=top' class='btn btn-outline-primary'>top</a>
                 <a href='?command=route' class='btn btn-outline-primary'>route -n</a>
-                <a href='javascript:void(0)' class='btn btn-outline-primary' data-command='traceroute' onclick='openCommandDialog(this)'>traceroute</a>
-                <a href='javascript:void(0)' class='btn btn-outline-primary' data-command='ping' onclick='openCommandDialog(this)'>ping</a>
+                <button type='button' class='btn btn-outline-primary' data-command='traceroute' data-bs-toggle='modal' data-bs-target='#commandDialog'>traceroute</button>
+                <button type='button' class='btn btn-outline-primary' data-command='ping' data-bs-toggle='modal' data-bs-target='#commandDialog'>ping</button>
                 <a href='?command=testdns' class='btn btn-outline-primary'>dns test</a>
                 <a href='?command=flush_cache' class='btn btn-outline-primary'>flush cache</a>
-        
-                <script>
-                function openCommandDialog(element) {
-                    var command = element.getAttribute('data-command');
-                    var destination = prompt("{% trans 'Destination Hostname or IP Address' %}");
-                    if (destination) {
-                        var url = "?command=" + command + "&target=" + encodeURIComponent(destination);
-                        window.location.href = url;
-                    }
-                }
-                </script>
-        
-                
-        
-                
             </div>
         </div>
     </div>
@@ -53,7 +38,5 @@
 
 
 {%comment%}<div style='white-space: pre-wrap;'>{{command_output}}</div>{%endcomment%}
-
-
-
+    {% include 'template_parts/command_dialog.html' with console=True only %}
 {% endblock %}

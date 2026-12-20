@@ -100,7 +100,7 @@ class ScheduleSlotForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-12 d-flex justify-content-end gap-2 mt-3'
                 ),
                 css_class='row'

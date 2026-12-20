@@ -38,13 +38,7 @@
             // If counters have been reset (current value < previous), show a toast (only once per cycle)
             if (downloadDiff < 0 || uploadDiff < 0) {
                 if (!toastShownThisCycle) {
-                    $(document).Toasts('create', {
-                        class: 'bg-info',
-                        title: 'info',
-                        body: 'Throughput discarded due to counter reset',
-                        delay: 10000,
-                        autohide: true
-                    });
+                    showNotification('{% trans "Throughput discarded due to counter reset"|escapejs %}', 'info');
                     toastShownThisCycle = true;
                 }
                 downloadDiff = 0;
@@ -97,7 +91,7 @@
                 uploadDisplay = `<strong>${uploadDisplay}</strong>`;
             }
 
-            formattedThroughput = `<i class="fas fa-arrow-down"></i> ${downloadDisplay}, <i class="fas fa-arrow-up"></i> ${uploadDisplay}`;
+            formattedThroughput = `<i class="ti ti-arrow-down"></i> ${downloadDisplay}, <i class="ti ti-arrow-up"></i> ${uploadDisplay}`;
             throughputElement.innerHTML = formattedThroughput;
 
             // Update Chart.js graphs with raw Mbps values (always using Mbps for consistency)
@@ -115,7 +109,7 @@
             }
         } else {
             // First cycle: no previous measurement available.
-            formattedThroughput = `<i class="fas fa-arrow-down"></i> -.-- Kbps, <i class="fas fa-arrow-up"></i> -.-- Kbps`;
+            formattedThroughput = `<i class="ti ti-arrow-down"></i> -.-- Kbps, <i class="ti ti-arrow-up"></i> -.-- Kbps`;
             throughputElement.innerHTML = formattedThroughput;
         }
 
@@ -205,7 +199,7 @@
                 const peerDiv = document.getElementById(`peer-${peerId}`);
                 if (peerDiv) {
                     updatePeerInfo(peerDiv, peerId, peerInfo);
-                    updateCalloutClass(peerDiv, peerInfo['latest-handshakes']);
+                    updatePeerStatus(peerDiv, peerInfo['latest-handshakes']);
                     // Calculate throughput and update the card
                     const throughputHTML = updateThroughput(peerId, peerInfo, snapshotTs);
 
@@ -276,31 +270,30 @@
         if (allowedIpsIssue) {
             const peerId = allowedIpsElement.id.replace('peer-allowed-ips-', '');
             const h5Element = document.getElementById('peer-name-' + peerId);
-            if (h5Element && !h5Element.querySelector('.fa-exclamation-triangle')) {
+            if (h5Element && !h5Element.querySelector('.ti-alert-triangle')) {
                 const icon = document.createElement('i');
-                icon.className = 'fas fa-exclamation-triangle text-danger blink';
+                icon.className = 'ti ti-alert-triangle text-danger blink';
                 icon.title = '{% trans 'At least one address does not appear in the wg show command output, which may indicate that another peer is using an overlapping IP or that the configuration file is outdated.'|escapejs %}';
                 h5Element.appendChild(icon);
             }
         }
     };
 
-    const updateCalloutClass = (peerDiv, latestHandshake) => {
-        const calloutDiv = peerDiv.querySelector('.callout');
-        calloutDiv.classList.remove('callout-success', 'callout-info', 'callout-warning', 'callout-danger');
+    const updatePeerStatus = (peerDiv, latestHandshake) => {
+        const peerCard = peerDiv.querySelector('.peer-card');
+        peerCard.classList.remove('status-success', 'status-info', 'status-warning', 'status-danger');
         const handshakeAge = Date.now() / 1000 - parseInt(latestHandshake);
 
         if (latestHandshake === '0') {
             // never connected — neutral, no class
         } else if (handshakeAge < 600) {
-            calloutDiv.classList.add('callout-success');
+            peerCard.classList.add('status-success');
         } else if (handshakeAge < 1800) {
-            calloutDiv.classList.add('callout-info');
+            peerCard.classList.add('status-info');
         } else if (handshakeAge < 21600) {
-            calloutDiv.classList.add('callout-warning');
+            peerCard.classList.add('status-warning');
         } else {
-            calloutDiv.classList.add('callout-danger');
+            peerCard.classList.add('status-danger');
         }
-        calloutDiv.style.transition = 'all 5s';
     };
 </script>

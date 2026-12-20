@@ -248,7 +248,7 @@ class PeerSuspensionForm(forms.ModelForm):
                         )
                     ),
                     HTML(
-                        '<a class="btn btn-secondary" href="{}?peer={}">{}</a>'.format(
+                        '<a class="btn btn-outline-secondary" href="{}?peer={}">{}</a>'.format(
                             reverse_lazy('wireguard_peer_manage'),
                             self.peer.uuid,
                             _("Back")
@@ -302,7 +302,7 @@ class PeerScheduleProfileForm(forms.ModelForm):
                     FormActions(
                         Submit('save', _('Save'), css_class='btn-primary'),
                         HTML(
-                            '<a class="btn btn-secondary" href="{}?peer={}">{}</a>'.format(
+                            '<a class="btn btn-outline-secondary" href="{}?peer={}">{}</a>'.format(
                                 reverse_lazy('wireguard_peer_manage'),
                                 self.peer.uuid,
                                 _("Back")

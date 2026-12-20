@@ -8,9 +8,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="dnsDelegationModalLabel">{% trans 'CNAME record required' %}</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="{% trans 'Close' %}">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
             </div>
             <div class="modal-body">
                 <p>{% blocktrans trimmed %}
@@ -20,7 +18,7 @@
                 <div class="dns-delegation-record"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">{% trans 'Back' %}</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans 'Back' %}</button>
                 <button type="button" class="btn btn-primary" id="dnsDelegationConfirm">{% trans 'I created the record, save' %}</button>
             </div>
         </div>
@@ -61,13 +59,13 @@
 
         function recordField(label, value) {
             var $group = $('<div class="input-group input-group-sm mb-2"></div>');
-            $group.append($('<div class="input-group-prepend"></div>').append(
+            $group.append($('<div class="d-flex"></div>').append(
                 $('<span class="input-group-text" style="min-width: 5em"></span>').text(label)
             ));
-            var $input = $('<input type="text" class="form-control text-monospace" readonly>').val(value);
+            var $input = $('<input type="text" class="form-control font-monospace" readonly>').val(value);
             $group.append($input);
             var $button = $('<button type="button" class="btn btn-outline-secondary"></button>')
-                .attr('title', labels.copy).html('<i class="far fa-copy"></i>');
+                .attr('title', labels.copy).html('<i class="ti ti-copy"></i>');
             $button.on('click', function () {
                 $input.trigger('select');
                 if (navigator.clipboard && window.isSecureContext) {
@@ -76,7 +74,7 @@
                     document.execCommand('copy');
                 }
             });
-            $group.append($('<div class="input-group-append"></div>').append($button));
+            $group.append($('<div class="d-flex"></div>').append($button));
             return $group;
         }
 
@@ -109,12 +107,12 @@
             }
             event.preventDefault();
             renderRecord(record);
-            $('#dnsDelegationModal').modal('show');
+            bootstrap.Modal.getOrCreateInstance('#dnsDelegationModal').show();
         });
 
         $('#dnsDelegationConfirm').on('click', function () {
             confirmed = true;
-            $('#dnsDelegationModal').modal('hide');
+            bootstrap.Modal.getOrCreateInstance('#dnsDelegationModal').hide();
             // The submit button is named "submit", which hides the form.submit() method
             var form = $form[0];
             if (form.requestSubmit) {

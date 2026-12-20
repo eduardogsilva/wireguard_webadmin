@@ -2,12 +2,12 @@
 {% load i18n %}
 
 {% block content %}
-    <div class="card card-primary card-outline">
+    <div class="card">
         <div class="card-header">
             <h3 class="card-title">{% trans 'WireGuard Instances' %}</h3>
-            <div class="card-tools">
+            <div class="ms-auto">
                 <a href="{% url 'wireguard_manage_instance' %}?action=create" class="btn btn-primary btn-sm">
-                    <i class="fas fa-plus"></i> {% trans 'Create Instance' %}
+                    <i class="ti ti-plus"></i> {% trans 'Create Instance' %}
                 </a>
             </div>
         </div>
@@ -46,12 +46,12 @@
                         <td class="min-width">
                             <a class="btn btn-outline-primary btn-sm"
                                href="{% url 'wireguard_server_detail' %}?uuid={{ instance.uuid }}">
-                                <i class="fas fa-folder"></i>
+                                <i class="ti ti-folder"></i>
 
                             </a>
                             <a class="btn btn-outline-info btn-sm"
                                href="{% url 'wireguard_manage_instance' %}?uuid={{ instance.uuid }}">
-                                <i class="fas fa-pencil-alt"></i>
+                                <i class="ti ti-pencil"></i>
                             </a>
                         </td>
                     </tr>

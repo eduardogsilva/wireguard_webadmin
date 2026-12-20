@@ -1,33 +1,25 @@
 {% load i18n %}
 {% for peer in peer_list %}
     <div class="col-xl-6" id="peer-{{ peer.public_key }}" data-uuid="{{ peer.uuid }}">
-        <div class="callout position-relative">
+        <div class="peer-card position-relative">
             <div class="position-absolute p-3 div-peer-text-information">
                 <div class="d-flex justify-content-between align-items-start">
                     <h5 id="peer-name-{{ peer.public_key }}">
-                        <a href="#" onclick="openPeerModal('{{ peer.uuid }}');" style="text-decoration: none">
+                        <a href="#" onclick="openPeerModal('{{ peer.uuid }}'); return false;" style="text-decoration: none">
                             {{ peer }}
                         </a>
                     </h5>
                     <span>
                         <div class="d-inline-flex flex-column align-items-end">
                         {% if user_acl.user_level >= 30 %}
-                            <div class="d-inline-flex flex-column">
-                                <a href="/peer/sort/?peer={{ peer.uuid }}&direction=up"
-                                   style="line-height:0px">
-                                    <i class="fas fa-sort-up"></i>
-                                </a>
-                                <div style="overflow:hidden;margin-top: -9px">
-                                    <a href="/peer/sort/?peer={{ peer.uuid }}&direction=down"
-                                       style="position:relative;top:-11px">
-                                        <i class="fas fa-sort-down"></i>
-                                    </a>
-                                </div>
+                            <div class="peer-order">
+                                <a href="/peer/sort/?peer={{ peer.uuid }}&direction=up" aria-label="{% trans 'Move up' %}"><i class="ti ti-chevron-up"></i></a>
+                                <a href="/peer/sort/?peer={{ peer.uuid }}&direction=down" aria-label="{% trans 'Move down' %}"><i class="ti ti-chevron-down"></i></a>
                             </div>
                         {% endif %}
 
                         {% if peer.is_route_policy_restricted %}
-                            <i class="fas fa-lock peer-lock-icon" title="{% trans 'Route policy enforced' %}"></i>
+                            <i class="ti ti-lock peer-lock-icon" title="{% trans 'Route policy enforced' %}"></i>
                         {% endif %}
 
                         </div>
@@ -80,7 +72,7 @@
 
             </div>
 
-            <canvas id="chart-{{ peer.public_key }}" width="800" height="130" style="min-height: 85px"></canvas>
+            <canvas id="chart-{{ peer.public_key }}" width="800" height="130"></canvas>
 
         </div>
     </div>

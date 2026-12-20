@@ -28,15 +28,16 @@
 
 {% block content %}
 
-    <div class="card card-primary card-outline">
+    <div class="card">
         <div class="card-body">
             {% include "firewall/firewall_nav_tabs.html" %}
             <div class="tab-content" id="custom-content-below-tabContent">
                 <div class="tab-pane fade show active" id="custom-content-below-home" role="tabpanel" aria-labelledby="custom-content-below-home-tab">
+                    <div class="table-responsive mb-3">
                     <table class="table table-striped table-hover">
                         <thead>
                         <th>#</th>
-                        <th><i class="fas fa-info-circle"></i></th>
+                        <th><i class="ti ti-info-circle"></i></th>
                         <th>{% trans 'In' %}</th>
                         <th>{% trans 'Out' %}</th>
                         <th>{% trans 'Source' %}</th>
@@ -45,12 +46,12 @@
                         <th>{% trans 'Port' %}</th>
                         <th>{% trans 'State' %}</th>
                         <th>{% trans 'Action' %}</th>
-                        <th><i class="far fa-edit"></i></th>
+                        <th><i class="ti ti-edit"></i></th>
                         </thead>
                         <tbody>
                         <tr class="fw_automatic_rule">
                             <td>-</td>
-                            <td><i class="fas fa-info-circle" title="{% trans 'Automatic rule: Allow established/related traffic' %}"></i></td>
+                            <td><i class="ti ti-info-circle" title="{% trans 'Automatic rule: Allow established/related traffic' %}"></i></td>
                             <td></td>
                             <td></td>
                             <td></td>
@@ -66,7 +67,7 @@
 
                         <tr class="fw_automatic_rule">
                             <td>-</td>
-                            <td><i class="fas fa-info-circle" title="{% trans 'Automatic rule: Route Policy' %}"></i></td>
+                            <td><i class="ti ti-info-circle" title="{% trans 'Automatic rule: Route Policy' %}"></i></td>
                             <td>wg+</td>
                             <td></td>
                             <td></td>
@@ -82,7 +83,7 @@
                             {% if rule.add_forward_rule and current_chain == 'forward' %}
                                 <tr class="fw_automatic_rule">
                                     <td>-</td>
-                                    <td><i class="fas fa-info-circle" title="{% trans 'Automatic Rule: Port forward.' %} {{ rule.description|default_if_none:'' }}"></i></td>
+                                    <td><i class="ti ti-info-circle" title="{% trans 'Automatic Rule: Port forward.' %} {{ rule.description|default_if_none:'' }}"></i></td>
                                     <td>{{ firewall_settings.wan_interface }}</td>
                                     <td>wg{{ rule.wireguard_instance.instance_id }}</td>
                                     <td></td>
@@ -108,7 +109,7 @@
                             {% elif rule.masquerade_source and current_chain == 'postrouting' %}
                                 <tr class="fw_automatic_rule">
                                     <td>-</td>
-                                    <td><i class="fas fa-info-circle" title="{% trans 'Automatic Rule: Port forward.' %} {{ rule.description|default_if_none:'' }}"></i></td>
+                                    <td><i class="ti ti-info-circle" title="{% trans 'Automatic Rule: Port forward.' %} {{ rule.description|default_if_none:'' }}"></i></td>
                                     <td></td>
                                     <td>wg{{ rule.wireguard_instance.instance_id }}</td>
                                     <td></td>
@@ -137,7 +138,7 @@
                         {% for rule in firewall_rule_list %}
                             <tr>
                                 <td style="width: 1%; white-space: nowrap;">{{ rule.sort_order }}</td>
-                                <td style="width: 1%; white-space: nowrap;">{% if rule.description %}<i class="fas fa-info-circle" title="{{ rule.description }}"></i>{% endif %}</td>
+                                <td style="width: 1%; white-space: nowrap;">{% if rule.description %}<i class="ti ti-info-circle" title="{{ rule.description }}"></i>{% endif %}</td>
                                 <td>{{ rule.in_interface|default_if_none:'' }}</td>
                                 <td>{{ rule.out_interface|default_if_none:'' }}</td>
                                 <td>
@@ -160,7 +161,7 @@
                                 </td>
                                 <td>{{ rule.get_rule_action_display }}</td>
                                 <td style="width: 1%; white-space: nowrap;">
-                                    <a href="/firewall/manage_firewall_rule/?uuid={{ rule.uuid }}" ><i class="far fa-edit"></i></a>
+                                    <a href="/firewall/manage_firewall_rule/?uuid={{ rule.uuid }}" ><i class="ti ti-edit"></i></a>
                                 </td>
                             </tr>
                         {% endfor %}
@@ -169,7 +170,7 @@
                             {% for wireguard_instance in wireguard_instances %}
                                 <tr class="fw_automatic_rule">
                                     <td>-</td>
-                                    <td><i class="fas fa-info-circle" title="{% trans 'Automatic Rule: Firewall Settings Peer to Peer traffic' %}"></i></td>
+                                    <td><i class="ti ti-info-circle" title="{% trans 'Automatic Rule: Firewall Settings Peer to Peer traffic' %}"></i></td>
                                     <td>wg{{ wireguard_instance.instance_id }}</td>
                                     <td>wg{{ wireguard_instance.instance_id }}</td>
                                     <td></td>
@@ -190,7 +191,7 @@
 
                             <tr class="fw_automatic_rule">
                                 <td>-</td>
-                                <td><i class="fas fa-info-circle" title="{% trans 'Automatic Rule: Firewall Settings Instance to Instance' %}"></i></td>
+                                <td><i class="ti ti-info-circle" title="{% trans 'Automatic Rule: Firewall Settings Instance to Instance' %}"></i></td>
                                 <td>wg+</td>
                                 <td>wg+</td>
                                 <td></td>
@@ -204,6 +205,7 @@
                         {% endif %}
                         </tbody>
                     </table>
+                    </div>
 
                     <a href="/firewall/manage_firewall_rule/?chain={{ current_chain }}" class='btn btn-primary'>{% trans 'Create Firewall Rule' %}</a>
                     <a href="/firewall/firewall_settings/?chain={{ current_chain }}" class='btn btn-outline-primary'>{% trans 'Firewall Settings' %}</a>

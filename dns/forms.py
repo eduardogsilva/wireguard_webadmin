@@ -2,7 +2,7 @@ import re
 
 from crispy_forms.bootstrap import FormActions
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Div, Field, Fieldset, HTML, Layout, Submit
+from crispy_forms.layout import Field, HTML, Layout, Submit
 from django import forms
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
@@ -25,17 +25,11 @@ class DNSSettingsForm(forms.ModelForm):
         back_label = _('Back')
         self.helper.form_method = 'post'
         self.helper.layout = Layout(
-            Fieldset(
-                _('Resolver Settings'),
-                Div(
-                    Field('dns_primary', css_class='form-control'),
-                    Field('dns_secondary', css_class='form-control'),
-                    css_class='col-md-6'
-                ),
-            ),
+            Field('dns_primary'),
+            Field('dns_secondary'),
             FormActions(
                 Submit('save', _('Save'), css_class='btn btn-primary'),
-                HTML(f'<a class="btn btn-outline-primary" href="/dns/">{back_label}</a>'),
+                HTML(f'<a class="btn btn-outline-secondary" href="/dns/">{back_label}</a>'),
             )
         )
 
@@ -68,21 +62,15 @@ class StaticHostForm(forms.ModelForm):
         back_label = _('Back')
         delete_label = _('Delete')
         if self.instance.pk:
-            delete_html = f"<a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete' onclick='openCommandDialog(this)'>{delete_label}</a>"
+            delete_html = f"<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#commandDialog'>{delete_label}</button>"
         else:
             delete_html = ''
         self.helper.layout = Layout(
-            Fieldset(
-                _('Static DNS'),
-                Div(
-                    Field('hostname', css_class='form-control'),
-                    Field('ip_address', css_class='form-control'),
-                    css_class='col-md-12'
-                ),
-            ),
+            Field('hostname'),
+            Field('ip_address'),
             FormActions(
                 Submit('save', _('Save'), css_class='btn btn-primary'),
-                HTML(f'<a class="btn btn-outline-primary" href="/dns/">{back_label}</a> '),
+                HTML(f'<a class="btn btn-outline-secondary" href="/dns/">{back_label}</a> '),
                 HTML(delete_html),
             )
         )
@@ -133,25 +121,19 @@ class DNSFilterListForm(forms.ModelForm):
 
         if self.instance.pk:
             delete_html = (
-                "<a href='javascript:void(0)' class='btn btn-outline-danger' "
-                f"data-command='delete' onclick='openCommandDialog(this)'>{delete_label}</a>"
+                "<button type='button' class='btn btn-outline-danger' "
+                f"data-bs-toggle='modal' data-bs-target='#commandDialog'>{delete_label}</button>"
             )
             self.fields['name'].widget.attrs['readonly'] = True
         else:
             delete_html = ''
         self.helper.layout = Layout(
-            Fieldset(
-                _('DNS Filter List Details'),
-                Div(
-                    Div(Field('name', css_class='form-control'), css_class='col-md-12'),
-                    Div(Field('description', css_class='form-control'), css_class='col-md-12'),
-                    Div(Field('list_url', css_class='form-control'), css_class='col-md-12'),
-                    css_class='row'
-                ),
-            ),
+            Field('name'),
+            Field('description'),
+            Field('list_url'),
             FormActions(
                 Submit('save', _('Save'), css_class='btn btn-primary'),
-                HTML(f'<a class="btn btn-outline-primary" href="/dns/">{back_label}</a>'),
+                HTML(f'<a class="btn btn-outline-secondary" href="/dns/">{back_label}</a>'),
                 HTML(delete_html),
             )
         )

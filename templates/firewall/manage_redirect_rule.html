@@ -2,91 +2,85 @@
 {% load i18n %}
 
 {% block content %}
+    <div class="row g-4 form-layout">
+        <div class="col-lg-6">
+            <form class="card card-body form-panel" method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label" for="id_description">{% trans 'Description' %}</label>
+                    <input type="text" class="form-control" id="id_description" name="description" placeholder="{% trans 'Description' %}" value="{{ form.description.value|default_if_none:'' }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="id_protocol">{% trans 'Protocol' %} *</label>
+                    <select class="form-select" id="id_protocol" name="protocol">
+                        <option value="tcp" {% if form.protocol.value == "tcp" %}selected{% endif %}>TCP</option>
+                        <option value="udp" {% if form.protocol.value == "udp" %}selected{% endif %}>UDP</option>
+                    </select>
+                </div>
 
-    <div class="container mt-3">
-        <div class="card card-primary card-outline">
-            <div class="card-header">
-                <h3 class="card-title">{{ page_title }}</h3>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-4">
+                <div class="mb-3">
+                    <label class="form-label" for="id_port">{% trans 'Port' %} *</label>
+                    <input type="number" class="form-control" id="id_port" name="port" value="{{ form.port.value|default_if_none:'' }}">
+                </div>
 
-                        <form method="post">
-                            {% csrf_token %}
-                            <div class="form-group">
-                                <label for="id_description">{% trans 'Description' %}</label>
-                                <input type="text" class="form-control" id="id_description" name="description" placeholder="{% trans 'Description' %}" value="{{ form.description.value|default_if_none:'' }}">
-                            </div>
-                            <div class="form-group">
-                                <label for="id_protocol">{% trans 'Protocol' %} *</label>
-                                <select class="form-control" id="id_protocol" name="protocol">
-                                    <option value="tcp" {% if form.protocol.value == "tcp" %}selected{% endif %}>TCP</option>
-                                    <option value="udp" {% if form.protocol.value == "udp" %}selected{% endif %}>UDP</option>
-                                </select>
-                            </div>
+                <div class="mb-3">
+                    <label class="form-label" for="id_port_forward">{% trans 'Destination Port' %}</label>
+                    <input type="number" class="form-control" id="id_port_forward" name="port_forward" value="{{ form.port_forward.value|default_if_none:'' }}">
+                </div>
 
-                            <div class="form-group">
-                                <label for="id_port">{% trans 'Port' %} *</label>
-                                <input type="number" class="form-control" id="id_port" name="port" value="{{ form.port.value|default_if_none:'' }}">
-                            </div>
+                <div class="mb-3">
+                    <label class="form-label" for="destinationType">{% trans 'Destination Type' %} *</label>
+                    <select class="form-select" name="destinationType" id="destinationType">
+                        <option value="peer">{% trans 'Peer' %}</option>
+                        <option value="ipAddress" {% if instance.ip_address %}selected{% endif %}>{% trans 'IP Address' %}</option>
+                    </select>
 
-                            <div class="form-group">
-                                <label for="id_port_forward">{% trans 'Destination Port' %}</label>
-                                <input type="number" class="form-control" id="id_port_forward" name="port_forward" value="{{ form.port_forward.value|default_if_none:'' }}">
-                            </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="id_peer">{% trans 'Peer' %} *</label>
+                    <select class="form-select" id="id_peer" name="peer">
+                        <option value="">---------</option>
+                        {% for peer in form.fields.peer.queryset %}
+                            <option value="{{ peer.pk }}" {% if form.instance.peer_id == peer.pk %}selected{% endif %}>{{ peer }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="id_wireguard_instance">{% trans 'WireGuard Instance' %} *</label>
+                    <select class="form-select" id="id_wireguard_instance" name="wireguard_instance">
+                        {% comment %}<option value="">---------</option>{% endcomment %}
+                        {% for instance in form.fields.wireguard_instance.queryset %}
+                            <option value="{{ instance.pk }}" {% if form.instance.wireguard_instance_id == instance.pk %}selected{% endif %}>{{ instance }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="id_ip_address">{% trans 'IP Address' %} *</label>
+                    <input type="text" class="form-control" id="id_ip_address" name="ip_address" placeholder="{% trans 'IP Address' %}" value="{{ form.ip_address.value|default_if_none:'' }}">
+                </div>
 
-                            <div class="form-group">
-                                <label for="destinationType">{% trans 'Destination Type' %} *</label>
-                                <select class="form-control" name="destinationType" id="destinationType">
-                                    <option value="peer">{% trans 'Peer' %}</option>
-                                    <option value="ipAddress" {% if instance.ip_address %}selected{% endif %}>{% trans 'IP Address' %}</option>
-                                </select>
-
-                            </div>
-                            <div class="form-group">
-                                <label for="id_peer">{% trans 'Peer' %} *</label>
-                                <select class="form-control" id="id_peer" name="peer">
-                                    <option value="">---------</option>
-                                    {% for peer in form.fields.peer.queryset %}
-                                        <option value="{{ peer.pk }}" {% if form.instance.peer_id == peer.pk %}selected{% endif %}>{{ peer }}</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="id_wireguard_instance">{% trans 'WireGuard Instance' %} *</label>
-                                <select class="form-control" id="id_wireguard_instance" name="wireguard_instance">
-                                    {% comment %}<option value="">---------</option>{% endcomment %}
-                                    {% for instance in form.fields.wireguard_instance.queryset %}
-                                        <option value="{{ instance.pk }}" {% if form.instance.wireguard_instance_id == instance.pk %}selected{% endif %}>{{ instance }}</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="id_ip_address">{% trans 'IP Address' %} *</label>
-                                <input type="text" class="form-control" id="id_ip_address" name="ip_address" placeholder="{% trans 'IP Address' %}" value="{{ form.ip_address.value|default_if_none:'' }}">
-                            </div>
-
-                            <div class="form-group">
-                                <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="id_add_forward_rule" name="add_forward_rule" {% if form.add_forward_rule.value %}checked{% endif %}>
-                                    <label class="form-check-label" for="id_add_forward_rule">{% trans 'Add Forward Rule (allow)' %}</label>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="id_masquerade_source" name="masquerade_source" {% if form.masquerade_source.value %}checked{% endif %}>
-                                    <label class="form-check-label" for="id_masquerade_source">{% trans 'Masquerade Source' %}</label>
-                                </div>
-                            </div>
-
-                            <button type="submit" class="btn btn-primary">{% trans 'Save' %}</button>
-                            <a href="/firewall/port_forward/" class="btn btn-outline-secondary">{% trans 'Back' %}</a>
-                            {% if instance %}<a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete' onclick='openCommandDialog(this)'>{% trans 'Delete' %}</a>{% endif %}
-
-                        </form>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="id_add_forward_rule" name="add_forward_rule" {% if form.add_forward_rule.value %}checked{% endif %}>
+                        <label class="form-check-label" for="id_add_forward_rule">{% trans 'Add Forward Rule (allow)' %}</label>
                     </div>
-                    <div class="col-md-8">
+                </div>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="id_masquerade_source" name="masquerade_source" {% if form.masquerade_source.value %}checked{% endif %}>
+                        <label class="form-check-label" for="id_masquerade_source">{% trans 'Masquerade Source' %}</label>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">{% trans 'Save' %}</button>
+                    <a href="/firewall/port_forward/" class="btn btn-outline-secondary">{% trans 'Back' %}</a>
+                    {% if instance %}<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#commandDialog'>{% trans 'Delete' %}</button>{% endif %}
+                </div>
+            </form>
+        </div>
+        <aside class="col-lg-6">
+            <div class="form-guide">
                         {% blocktrans with deployment_url="https://wireguard-webadmin.com/deployment/" %}
                         <h5>Default Ports</h5>
                         <p>The default <code>docker-compose.yml</code> file specifies the <b>TCP</b> port range <b>8080-8089</b>. If you wish to change the port forwarding to a different range, you must manually edit the <code>docker-compose.yml</code> file and rerun the Docker Compose step outlined in the <a href="{{ deployment_url }}" target="_blank" rel="noopener noreferrer">deployment instructions</a>.</p>
@@ -99,21 +93,18 @@
                         <h5>Masquerade Source</h5>
                         <p>This serves as a temporary solution when a peer does not use the VPN as its default gateway. It's important to note that this configuration is not recommended, as it alters the source address of all connections to match the IP address of the WireGuard instance.</p>
                         {% endblocktrans %}
-                    </div>
-                </div>
             </div>
-        </div>
+        </aside>
     </div>
-
 {% endblock %}
 
 {% block custom_page_scripts %}
     <script>
         function adjustVisibilityBasedOnDestinationType() {
             var selectedType = document.getElementById("destinationType").value;
-            var peerField = document.getElementById("id_peer").closest(".form-group");
-            var wireguardInstanceField = document.getElementById("id_wireguard_instance").closest(".form-group");
-            var ipAddressField = document.getElementById("id_ip_address").closest(".form-group");
+            var peerField = document.getElementById("id_peer").closest(".mb-3");
+            var wireguardInstanceField = document.getElementById("id_wireguard_instance").closest(".mb-3");
+            var ipAddressField = document.getElementById("id_ip_address").closest(".mb-3");
 
             if (selectedType === "peer") {
                 peerField.style.display = "";
@@ -135,16 +126,10 @@
         // E também na mudança do campo
         document.getElementById("destinationType").addEventListener("change", adjustVisibilityBasedOnDestinationType);
     </script>
-
-    <script>
-        function openCommandDialog(element) {
-            var command = element.getAttribute('data-command');
-            var confirmation = prompt("{% trans 'To delete this rule, please type:' %} '{{ instance.protocol }}{{ instance.port }}'");
-            if (confirmation) {
-                var url = "?uuid={{ instance.uuid }}&action=delete&confirmation=" + encodeURIComponent(confirmation);
-                window.location.href = url;
-            }
-        }
-    </script>
-
+    {% if instance %}
+        {% with port=instance.port|stringformat:"s" %}
+            {% trans 'To delete this rule, please type:' as message %}
+            {% include 'template_parts/command_dialog.html' with instance=instance message=message expected=instance.protocol|add:port show_value=True only %}
+        {% endwith %}
+    {% endif %}
 {% endblock %}

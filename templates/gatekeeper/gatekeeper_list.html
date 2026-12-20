@@ -3,25 +3,15 @@
 
 {% block page_custom_head %}
 {% if active_tab == 'sessions' and gateway_sessions %}
-    <link rel="stylesheet" href="{% static 'AdminLTE-3.2.0/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css' %}">
-    <link rel="stylesheet" href="{% static 'AdminLTE-3.2.0/plugins/datatables-buttons/css/buttons.bootstrap4.min.css' %}">
-    <style>
-        /* The column menu of DataTables Buttons has no dark mode of its own */
-        .dark-mode div.dt-button-collection {
-            background-color: #343a40;
-            border-color: #6c757d;
-        }
-        .dark-mode div.dt-button-collection .dropdown-item:not(.active):hover {
-            background-color: #495057;
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'vendor/datatables.net-bs5/dataTables.bootstrap5.min.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/datatables.net-buttons-bs5/buttons.bootstrap5.min.css' %}">
 {% endif %}
 {% endblock %}
 
 {% block content %}
 {% include 'app_gateway/caddy_disabled_alert.html' %}
 {% include 'app_gateway/pending_export_alert.html' %}
-<div class="card card-primary card-outline">
+<div class="card">
     <div class="card-body">
         
         <ul class="nav nav-tabs" role="tablist">
@@ -73,7 +63,7 @@
                 {% if active_tab == 'users' %}
                     <div class="mb-3">
                         <a href="{% url 'manage_gatekeeper_user' %}" class="btn btn-outline-primary btn-sm">
-                            <i class="fas fa-plus"></i> {% trans 'Add User' %}
+                            <i class="ti ti-plus"></i> {% trans 'Add User' %}
                         </a>
                     </div>
 
@@ -97,26 +87,26 @@
                                         <td>{{ user.email }}</td>
                                         <td>
                                             {% if user.totp_secret %}
-                                                <span class="badge badge-success"><i class="fas fa-check"></i> {% trans 'Yes' %}</span>
+                                                <span class="badge text-bg-success"><i class="ti ti-check"></i> {% trans 'Yes' %}</span>
                                             {% else %}
-                                                <span class="badge badge-secondary">{% trans 'No' %}</span>
+                                                <span class="badge text-bg-secondary">{% trans 'No' %}</span>
                                             {% endif %}
                                         </td>
                                         <td>
                                             {% for group in user.groups.all %}
-                                                <span class="badge badge-info">{{ group }}</span>
+                                                <span class="badge text-bg-info">{{ group }}</span>
                                             {% empty %}
-                                                <span class="text-muted">—</span>
+                                                <span class="text-body-secondary">—</span>
                                             {% endfor %}
                                         </td>
                                         <td style="width: 15%">
                                             <a href="{% url 'manage_gatekeeper_user' %}?uuid={{ user.uuid }}"
                                                class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="fas fa-edit"></i>
+                                                <i class="ti ti-edit"></i>
                                             </a>
                                             <a href="{% url 'delete_gatekeeper_user' %}?uuid={{ user.uuid }}"
                                                class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="ti ti-trash"></i>
                                             </a>
                                         </td>
                                     </tr>
@@ -133,7 +123,7 @@
             {% elif active_tab == 'groups' %}
                 <div class="mb-3">
                     <a href="{% url 'manage_gatekeeper_group' %}" class="btn btn-outline-primary btn-sm">
-                        <i class="fas fa-plus"></i> {% trans 'Add Group' %}
+                        <i class="ti ti-plus"></i> {% trans 'Add Group' %}
                     </a>
                 </div>
                 
@@ -155,11 +145,11 @@
                                         <td style="width: 15%">
                                             <a href="{% url 'manage_gatekeeper_group' %}?uuid={{ group.uuid }}" 
                                                class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="fas fa-edit"></i>
+                                                <i class="ti ti-edit"></i>
                                             </a>
                                             <a href="{% url 'delete_gatekeeper_group' %}?uuid={{ group.uuid }}" 
                                                class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="ti ti-trash"></i>
                                             </a>
                                         </td>
                                     </tr>
@@ -178,7 +168,7 @@
             {% elif active_tab == 'auth_methods' %}
                 <div class="mb-3">
                     <a href="{% url 'manage_gatekeeper_auth_method' %}" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> {% trans 'Add Auth Method' %}
+                        <i class="ti ti-plus"></i> {% trans 'Add Auth Method' %}
                     </a>
                 </div>
                 
@@ -200,11 +190,11 @@
                                         <td style="width: 15%">
                                             <a href="{% url 'manage_gatekeeper_auth_method' %}?uuid={{ method.uuid }}" 
                                                class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="fas fa-edit"></i>
+                                                <i class="ti ti-edit"></i>
                                             </a>
                                             <a href="{% url 'delete_gatekeeper_auth_method' %}?uuid={{ method.uuid }}" 
                                                class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="ti ti-trash"></i>
                                             </a>
                                         </td>
                                     </tr>
@@ -221,10 +211,10 @@
             {% elif active_tab == 'allowed_identities' %}
                 <div class="mb-3">
                     <a href="{% url 'manage_gatekeeper_email' %}" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> {% trans 'Add Allowed Email' %}
+                        <i class="ti ti-plus"></i> {% trans 'Add Allowed Email' %}
                     </a>
                     <a href="{% url 'manage_gatekeeper_domain' %}" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> {% trans 'Add Allowed Domain' %}
+                        <i class="ti ti-plus"></i> {% trans 'Add Allowed Domain' %}
                     </a>
                 </div>
                 
@@ -242,34 +232,34 @@
                             <tbody>
                                 {% for email in auth_emails %}
                                     <tr>
-                                        <td><span class="badge badge-info">{% trans 'Email' %}</span></td>
+                                        <td><span class="badge text-bg-info">{% trans 'Email' %}</span></td>
                                         <td>{{ email.email }}</td>
                                         <td>{{ email.auth_method }}</td>
                                         <td style="width: 15%">
                                             <a href="{% url 'manage_gatekeeper_email' %}?uuid={{ email.uuid }}" 
                                                class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="fas fa-edit"></i>
+                                                <i class="ti ti-edit"></i>
                                             </a>
                                             <a href="{% url 'delete_gatekeeper_email' %}?uuid={{ email.uuid }}" 
                                                class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="ti ti-trash"></i>
                                             </a>
                                         </td>
                                     </tr>
                                 {% endfor %}
                                 {% for domain in auth_domains %}
                                     <tr>
-                                        <td><span class="badge badge-secondary">{% trans 'Domain' %}</span></td>
+                                        <td><span class="badge text-bg-secondary">{% trans 'Domain' %}</span></td>
                                         <td>{{ domain.domain }}</td>
                                         <td>{{ domain.auth_method }}</td>
                                         <td style="width: 15%">
                                             <a href="{% url 'manage_gatekeeper_domain' %}?uuid={{ domain.uuid }}" 
                                                class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="fas fa-edit"></i>
+                                                <i class="ti ti-edit"></i>
                                             </a>
                                             <a href="{% url 'delete_gatekeeper_domain' %}?uuid={{ domain.uuid }}" 
                                                class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="ti ti-trash"></i>
                                             </a>
                                         </td>
                                     </tr>
@@ -285,7 +275,7 @@
             {% elif active_tab == 'ip_addresses' %}
                 <div class="mb-3">
                     <a href="{% url 'manage_gatekeeper_ip' %}" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> {% trans 'Add IP Address' %}
+                        <i class="ti ti-plus"></i> {% trans 'Add IP Address' %}
                     </a>
                 </div>
                 
@@ -308,20 +298,20 @@
                                         <td>{% if ip.prefix_length %}/{{ ip.prefix_length }}{% endif %}</td>
                                         <td>
                                             {% if ip.action == 'allow' %}
-                                                <span class="badge badge-success">{% trans 'Allow' %}</span>
+                                                <span class="badge text-bg-success">{% trans 'Allow' %}</span>
                                             {% else %}
-                                                <span class="badge badge-danger">{% trans 'Deny' %}</span>
+                                                <span class="badge text-bg-danger">{% trans 'Deny' %}</span>
                                             {% endif %}
                                         </td>
                                         <td>{{ ip.auth_method }}</td>
                                         <td style="width: 15%">
                                             <a href="{% url 'manage_gatekeeper_ip' %}?uuid={{ ip.uuid }}" 
                                                class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="fas fa-edit"></i>
+                                                <i class="ti ti-edit"></i>
                                             </a>
                                             <a href="{% url 'delete_gatekeeper_ip' %}?uuid={{ ip.uuid }}" 
                                                class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="ti ti-trash"></i>
                                             </a>
                                         </td>
                                     </tr>
@@ -336,7 +326,7 @@
                 {% endif %}
 
             {% elif active_tab == 'sessions' %}
-                <p class="text-muted">
+                <p class="text-body-secondary">
                     {% trans 'Sessions opened on the App Gateway login. A session is online when it was used in the last 10 minutes. Sessions of cluster workers are the last ones each worker reported.' %}
                 </p>
                 {% if gateway_sessions %}
@@ -360,16 +350,16 @@
                                 <tr>
                                     <td data-order="{{ session.username|default:session.email|lower }}">
                                         {{ session.username|default:session.email|default:'-' }}
-                                        {% if session.username and session.email %}<br><small class="text-muted">{{ session.email }}</small>{% endif %}
+                                        {% if session.username and session.email %}<br><small class="text-body-secondary">{{ session.email }}</small>{% endif %}
                                     </td>
                                     <td data-order="{{ session.server_name|default:'' }}">
                                         {{ session.server_name|default:_('Primary Server') }}
-                                        {% if session.stale %}<br><span class="badge badge-secondary" title="{% trans 'Last report' %}: {{ session.reported_at|date:'SHORT_DATETIME_FORMAT' }}">{% trans 'Worker offline' %}</span>{% endif %}
+                                        {% if session.stale %}<br><span class="badge text-bg-secondary" title="{% trans 'Last report' %}: {{ session.reported_at|date:'SHORT_DATETIME_FORMAT' }}">{% trans 'Worker offline' %}</span>{% endif %}
                                     </td>
                                     <td>{{ session.host|default:'-' }}</td>
                                     <td data-order="{% if session.online %}9999-12-31{% else %}{{ session.last_seen|default:'' }}{% endif %}">
                                         {% if session.online %}
-                                            <span class="badge badge-success">{% trans 'Online' %}</span>
+                                            <span class="badge text-bg-success">{% trans 'Online' %}</span>
                                         {% else %}
                                             {{ session.last_seen_at|date:'SHORT_DATETIME_FORMAT'|default:'-' }}
                                         {% endif %}
@@ -381,13 +371,13 @@
                                     <td><small title="{{ session.user_agent }}">{{ session.user_agent|truncatechars:60|default:'-' }}</small></td>
                                     <td class="text-nowrap">
                                         {% if session.revoking %}
-                                            <span class="badge badge-warning">{% trans 'Ending' %}</span>
+                                            <span class="badge text-bg-warning">{% trans 'Ending' %}</span>
                                         {% else %}
                                             <form method="post" action="{% url 'revoke_gatekeeper_session' %}" class="d-inline">
                                                 {% csrf_token %}
                                                 <input type="hidden" name="session" value="{{ session.id }}">
                                                 <button type="submit" class="btn btn-sm btn-danger" title="{% trans 'End session' %}">
-                                                    <i class="fas fa-sign-out-alt"></i>
+                                                    <i class="ti ti-logout"></i>
                                                 </button>
                                             </form>
                                         {% endif %}
@@ -411,11 +401,11 @@
 
 {% block custom_page_scripts %}
 {% if active_tab == 'sessions' and gateway_sessions %}
-    <script src="{% static 'AdminLTE-3.2.0/plugins/datatables/jquery.dataTables.min.js' %}"></script>
-    <script src="{% static 'AdminLTE-3.2.0/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js' %}"></script>
-    <script src="{% static 'AdminLTE-3.2.0/plugins/datatables-buttons/js/dataTables.buttons.min.js' %}"></script>
-    <script src="{% static 'AdminLTE-3.2.0/plugins/datatables-buttons/js/buttons.bootstrap4.min.js' %}"></script>
-    <script src="{% static 'AdminLTE-3.2.0/plugins/datatables-buttons/js/buttons.colVis.min.js' %}"></script>
+    <script src="{% static 'vendor/datatables.net/dataTables.min.js' %}"></script>
+    <script src="{% static 'vendor/datatables.net-bs5/dataTables.bootstrap5.min.js' %}"></script>
+    <script src="{% static 'vendor/datatables.net-buttons/dataTables.buttons.min.js' %}"></script>
+    <script src="{% static 'vendor/datatables.net-buttons-bs5/buttons.bootstrap5.min.js' %}"></script>
+    <script src="{% static 'vendor/datatables.net-buttons/buttons.colVis.min.js' %}"></script>
     <script>
         $(function () {
             $('#gateway-sessions-table').DataTable({
@@ -437,7 +427,7 @@
                      "<'row'<'col-sm-12 table-responsive'tr>>" +
                      "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
                 buttons: [
-                    {extend: 'colvis', text: '<i class="fas fa-columns"></i> {% trans "Columns"|escapejs %}', columns: ':not(.no-colvis)'},
+                    {extend: 'colvis', text: '<i class="ti ti-columns"></i> {% trans "Columns"|escapejs %}', columns: ':not(.no-colvis)'},
                 ],
                 language: {
                     search: '{% trans "Search:"|escapejs %}',

@@ -2,10 +2,7 @@
 {% load i18n %}
 
 {% block content %}
-<div class="card card-danger card-outline">
-    <div class="card-header">
-        <h3 class="card-title">{% trans 'Delete Speed Profile' %}</h3>
-    </div>
+<div class="card form-panel">
     <form method="post">
         {% csrf_token %}
         <div class="card-body">
@@ -15,7 +12,7 @@
                     <p class="mb-1"><strong>{% trans 'Peers using this profile' %}</strong></p>
                     <ul>
                         {% for peer in peers %}
-                            <li><a href="/peer/manage/?peer={{ peer.uuid }}">{{ peer }}</a> <small class="text-muted">(wg{{ peer.wireguard_instance.instance_id }})</small></li>
+                            <li><a href="/peer/manage/?peer={{ peer.uuid }}">{{ peer }}</a> <small class="text-body-secondary">(wg{{ peer.wireguard_instance.instance_id }})</small></li>
                         {% endfor %}
                     </ul>
                 {% endif %}
@@ -34,17 +31,17 @@
                 <p>{% blocktrans with name=profile.name %}Are you sure you want to delete the profile "{{ name }}"?{% endblocktrans %}</p>
             {% endif %}
         </div>
-        <div class="card-footer">
+        <div class="card-footer actions">
             {% if peers or default_for_instances %}
                 <button type="submit" name="action" value="unlink_and_delete" class="btn btn-danger">
-                    <i class="fas fa-unlink"></i> {% trans 'Unlink and Delete' %}
+                    <i class="ti ti-unlink"></i> {% trans 'Unlink and Delete' %}
                 </button>
             {% else %}
                 <button type="submit" name="action" value="delete" class="btn btn-danger">
-                    <i class="fas fa-trash"></i> {% trans 'Confirm Delete' %}
+                    <i class="ti ti-trash"></i> {% trans 'Confirm Delete' %}
                 </button>
             {% endif %}
-            <a href="{% url 'speed_profile_list' %}" class="btn btn-secondary">{% trans 'Cancel' %}</a>
+            <a href="{% url 'speed_profile_list' %}" class="btn btn-outline-secondary">{% trans 'Cancel' %}</a>
         </div>
     </form>
 </div>

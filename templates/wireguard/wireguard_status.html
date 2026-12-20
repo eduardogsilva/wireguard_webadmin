@@ -1,12 +1,9 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block content %}
 
-<div class='row'>
-    <div class='col-lg-12'>    
-<div class="card card-primary card-outline">
-    <div class="card-header">
-        <a href='/tools/export_wireguard_config/' class='btn btn-outline-primary'>{% trans 'Update Configuration' %}</a>
+{% block content %}
+    <div class="actions mb-4">
+        <a href='/tools/export_wireguard_config/' class='btn btn-primary'>{% trans 'Update Configuration' %}</a>
         <a
                 {% if user_acl.enable_restart %}
                 href='/tools/restart_wireguard/' class='btn btn-outline-primary'
@@ -23,42 +20,42 @@
                 {% endif %}
         >{% trans 'Reload Wireguard service' %}</a>
 
-        <div class="btn-group float-right" role="group" aria-label="Graph interval">
-            <a href="?period=6h" data-period="6h" class="btn btn-outline-primary">6h</a>
-            <a href="?period=7d" data-period="7d" class="btn btn-outline-primary">7d</a>
-            <a href="?period=30d" data-period="30d" class="btn btn-outline-primary">1m</a>
-            <a href="?period=180d" data-period="180d" class="btn btn-outline-primary">6m</a>
-            <a href="?period=365d" data-period="365d" class="btn btn-outline-primary">1y</a>
+        <div class="btn-group ms-lg-auto" role="group" aria-label="{% trans 'Graph interval' %}">
+            {% with period=request.GET.period|default:"6h" %}
+                <a href="?period=6h" class="btn btn-outline-primary {% if period == '6h' %}active{% endif %}">6h</a>
+                <a href="?period=7d" class="btn btn-outline-primary {% if period == '7d' %}active{% endif %}">7d</a>
+                <a href="?period=30d" class="btn btn-outline-primary {% if period == '30d' %}active{% endif %}">1m</a>
+                <a href="?period=180d" class="btn btn-outline-primary {% if period == '180d' %}active{% endif %}">6m</a>
+                <a href="?period=365d" class="btn btn-outline-primary {% if period == '365d' %}active{% endif %}">1y</a>
+            {% endwith %}
         </div>
-
     </div>
-    <div class="card-body">
-        <div class='row'>
-            <div class='col-md-12'>
-            <div class="row" style="padding-bottom: 20px">
-                {% for wireguard_instance in wireguard_instances %}
-                    <div class="col-md-6">
-                        <h3>wg{{ wireguard_instance.instance_id }} {% if wireguard_instance.name %}({{ wireguard_instance.name }}){% endif %}</h3>
-                        <p><b><i class="fas fa-chart-area nav-icon"></i> {% trans 'Instance Traffic' %}</b></p>
-                        <img id="graphImg" src="/rrd/graph/?instance={{ wireguard_instance.uuid }}{% if request.GET.period %}&period={{ request.GET.period }}{% endif %}{% if request.COOKIES.darkModeActive == '1' %}&dark=1{% endif %}" class="img-fluid" alt="No traffic history, please wait a few minutes" onerror="this.onerror=null; this.style.display='none'; this.insertAdjacentHTML('afterend', this.alt);">
-                        <p>
-                            <b><i class="fas fa-network-wired nav-icon"></i> {% trans 'IP Address' %}: </b>{{ wireguard_instance.address }}/{{ wireguard_instance.netmask }}<br>
-                            <b><i class="fas fa-link nav-icon"></i> {% trans 'Public Address' %}: </b>{{ wireguard_instance.hostname }}<br>
-                            <b><i class="fas fa-door-open nav-icon"></i> {% trans 'Port' %}: </b>{{ wireguard_instance.listen_port }}<br>
-                            <b><i class="fas fa-users-cog nav-icon"></i> {% trans 'Peers' %}: </b>{{ wireguard_instance.peer_set.count }}<br>
-                        </p>
+    <div class="row g-4">
+        {% for wireguard_instance in wireguard_instances %}
+            <div class="col-xl-6">
+                <section class="card">
+                    <div class="card-header">
+                        <i class="ti ti-network fs-4 text-primary"></i>
+                        <h2 class="card-title">wg{{ wireguard_instance.instance_id }} {{ wireguard_instance.name|default:"" }}</h2>
+                        <a class="ms-auto badge rounded-pill bg-primary-subtle text-primary-emphasis p-2"
+                           href="{% url 'wireguard_peer_list' %}?uuid={{ wireguard_instance.uuid }}">
+                            <i class="ti ti-users"></i> {{ wireguard_instance.peer_set.count }} {% trans 'Peers' %}
+                        </a>
                     </div>
-                {% endfor %}
+                    <div class="card-body">
+                        <h3 class="small text-body-secondary"><i class="ti ti-chart-area"></i> {% trans 'Instance Traffic' %}</h3>
+                        <img src="/rrd/graph/?instance={{ wireguard_instance.uuid }}{% if request.GET.period %}&period={{ request.GET.period }}{% endif %}{% if request.COOKIES.darkModeActive == '1' %}&dark=1{% endif %}" class="img-fluid w-100" alt="No traffic history, please wait a few minutes" onerror="this.onerror=null; this.style.display='none'; this.insertAdjacentHTML('afterend', this.alt);">
+                        <dl class="instance-details">
+                            <dt><i class="ti ti-topology-star"></i> {% trans 'IP Address' %}</dt>
+                            <dd>{{ wireguard_instance.address }}/{{ wireguard_instance.netmask }}</dd>
+                            <dt><i class="ti ti-link"></i> {% trans 'Public Address' %}</dt>
+                            <dd>{{ wireguard_instance.hostname }}</dd>
+                            <dt><i class="ti ti-plug"></i> {% trans 'Port' %}</dt>
+                            <dd>{{ wireguard_instance.listen_port }}</dd>
+                        </dl>
+                    </div>
+                </section>
             </div>
-            </div>
-        </div>
-        
+        {% endfor %}
     </div>
-<div class="card-footer">
-</div>
-</div>
-
-</div>
-</div>
-
 {% endblock %}

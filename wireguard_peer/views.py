@@ -192,10 +192,10 @@ def view_wireguard_peer_manage(request):
     if not user_has_access_to_peer(user_acl, current_peer):
         raise Http404
     current_instance = current_peer.wireguard_instance
-    if request.GET.get('action') == 'delete':
+    if request.method == 'POST' and request.POST.get('action') == 'delete':
         if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=30).exists():
             return render(request, 'access_denied.html', {'page_title': 'Access Denied'})
-        if request.GET.get('confirmation') == 'delete':
+        if request.POST.get('confirmation') == 'delete':
             current_peer.delete()
             messages.success(request, _('Peer deleted|Peer deleted successfully.'))
             if not _auto_apply(request, current_instance):
@@ -319,8 +319,8 @@ def view_manage_ip_address(request):
         if not user_has_access_to_peer(user_acl, current_peer):
             raise Http404
 
-        if request.GET.get('action') == 'delete':
-            if request.GET.get('confirmation') == 'delete':
+        if request.method == 'POST' and request.POST.get('action') == 'delete':
+            if request.POST.get('confirmation') == 'delete':
                 is_server_side = current_ip.config_file == 'server'
                 current_ip.delete()
                 messages.success(request, _('IP address deleted|IP address deleted successfully.'))

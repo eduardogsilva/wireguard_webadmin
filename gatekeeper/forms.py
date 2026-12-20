@@ -70,7 +70,7 @@ class GatekeeperUserForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-xl-12'
                 ),
                 css_class='row'
@@ -153,7 +153,7 @@ class GatekeeperGroupForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-xl-12'
                 ),
                 css_class='row'
@@ -240,7 +240,7 @@ class AuthMethodForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-xl-12'
                 ),
                 css_class='row'
@@ -365,7 +365,7 @@ class GatekeeperIPAddressForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-xl-12'
                 ),
                 css_class='row'
@@ -395,7 +395,7 @@ class AuthMethodAllowedDomainForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-xl-12'
                 ),
                 css_class='row'
@@ -426,7 +426,7 @@ class AuthMethodAllowedEmailForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-xl-12'
                 ),
                 css_class='row'

@@ -31,7 +31,7 @@ class WorkerForm(forms.ModelForm):
         self.helper.form_method = 'post'
         
         if self.instance.pk:
-            delete_html = f"<a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete' onclick='openCommandDialog(this)'>{delete_label}</a>"
+            delete_html = f"<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#commandDialog'>{delete_label}</button>"
             back_url = f"/cluster/worker/view/?uuid={self.instance.uuid}"
         else:
             delete_html = ''
@@ -39,39 +39,34 @@ class WorkerForm(forms.ModelForm):
             
         self.helper.layout = Layout(
             Row(
-                Column('name', css_class='form-group col-md-6 mb-0'),
-                Column('hostname', css_class='form-group col-md-6 mb-0'),
-                css_class='form-row'
+                Column('name', css_class='col-md-6 mb-0'),
+                Column('hostname', css_class='col-md-6 mb-0'),
             ),
             Row(
-                Column('country', css_class='form-group col-md-6 mb-0'),
-                Column('city', css_class='form-group col-md-6 mb-0'),
+                Column('country', css_class='col-md-6 mb-0'),
+                Column('city', css_class='col-md-6 mb-0'),
 
             ),
             Row(
 
-                Column('token', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('token', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column(css_class='form-group col-md-6 mb-0'),
-                Column('ip_address', css_class='form-group col-md-6 mb-0'),
-                css_class='form-row'
+                Column(css_class='col-md-6 mb-0'),
+                Column('ip_address', css_class='col-md-6 mb-0'),
             ),
             Row(
 
-                Column('enabled', css_class='form-group col-md-6 mb-0'),
-                Column('ip_lock', css_class='form-group col-md-6 mb-0'),
+                Column('enabled', css_class='col-md-6 mb-0'),
+                Column('ip_lock', css_class='col-md-6 mb-0'),
 
-                css_class='form-row'
             ),
             Row(
                 Column(
-                    Submit('submit', _('Save'), css_class='btn btn-success'),
-                    HTML(f' <a class="btn btn-secondary" href="{back_url}">{back_label}</a> '),
+                    Submit('submit', _('Save')),
+                    HTML(f' <a class="btn btn-outline-secondary" href="{back_url}">{back_label}</a> '),
                     HTML(delete_html),
                     css_class='col-md-12'),
-                css_class='form-row'
             )
         )
 
@@ -108,21 +103,18 @@ class ClusterSettingsForm(forms.ModelForm):
 
         self.helper.layout = Layout(
             Row(
-                Column('enabled', css_class='form-group col-md-6 mb-0'),
-                Column('primary_enable_wireguard', css_class='form-group col-md-6 mb-0'),
-                css_class='form-row'
+                Column('enabled', css_class='col-md-6 mb-0'),
+                Column('primary_enable_wireguard', css_class='col-md-6 mb-0'),
             ),
             Row(
-                Column('cluster_mode', css_class='form-group col-md-6 mb-0'),
-                Column('worker_display', css_class='form-group col-md-6 mb-0'),
-                css_class='form-row'
+                Column('cluster_mode', css_class='col-md-6 mb-0'),
+                Column('worker_display', css_class='col-md-6 mb-0'),
             ),
             Row(
                 Column(
-                    Submit('submit', _('Save'), css_class='btn btn-success'),
-                    HTML(f' <a class="btn btn-secondary" href="/cluster/">{back_label}</a> '),
+                    Submit('submit', _('Save')),
+                    HTML(f' <a class="btn btn-outline-secondary" href="/cluster/">{back_label}</a> '),
                     css_class='col-md-12'),
-                css_class='form-row'
             )
         )
 

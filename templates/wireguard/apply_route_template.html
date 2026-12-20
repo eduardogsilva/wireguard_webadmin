@@ -3,10 +3,7 @@
 
 {% block content %}
 
-<div class="card card-primary card-outline">
-    <div class="card-header">
-        <h3 class="card-title">{% trans 'Apply Route Template' %}</h3>
-    </div>
+<div class="card">
     <div class="card-body">
         <div class="row">
             <div class="col-md-12">
@@ -60,7 +57,7 @@
         </div>
     </div>
     <div class="card-footer">
-        <a href="/peer/manage/?peer={{ current_peer.uuid }}" class="btn btn-default">{% trans 'Back' %}</a>
+        <a href="/peer/manage/?peer={{ current_peer.uuid }}" class="btn btn-outline-secondary">{% trans 'Back' %}</a>
     </div>
 </div>
 

@@ -3,28 +3,28 @@
 
 {% block content %}
 {% include 'app_gateway/pending_export_alert.html' %}
-<div class="card card-primary card-outline">
+<div class="card">
     <div class="card-header">
         <h3 class="card-title">
-            <i class="fas fa-server"></i> {{ application }}
+            <i class="ti ti-server"></i> {{ application }}
         </h3>
-        <div class="card-tools">
+        <div class="ms-auto">
             <a href="{% url 'app_gateway_list' %}" class="btn btn-sm btn-secondary">
-                <i class="fas fa-arrow-left"></i> {% trans 'Back to List' %}
+                <i class="ti ti-arrow-left"></i> {% trans 'Back to List' %}
             </a>
             {% if is_reserved %}
             <a class="btn btn-sm btn-secondary disabled" aria-disabled="true" tabindex="-1" title="{% trans 'This application cannot be modified' %}">
-                <i class="fas fa-edit"></i> {% trans 'Edit Application' %}
+                <i class="ti ti-edit"></i> {% trans 'Edit Application' %}
             </a>
             <a class="btn btn-sm btn-secondary disabled" aria-disabled="true" tabindex="-1" title="{% trans 'This application cannot be deleted' %}">
-                <i class="fas fa-trash"></i> {% trans 'Delete Application' %}
+                <i class="ti ti-trash"></i> {% trans 'Delete Application' %}
             </a>
             {% else %}
             <a href="{% url 'manage_application' %}?uuid={{ application.uuid }}" class="btn btn-sm btn-info">
-                <i class="fas fa-edit"></i> {% trans 'Edit Application' %}
+                <i class="ti ti-edit"></i> {% trans 'Edit Application' %}
             </a>
             <a href="{% url 'delete_application' %}?uuid={{ application.uuid }}" class="btn btn-sm btn-danger">
-                <i class="fas fa-trash"></i> {% trans 'Delete Application' %}
+                <i class="ti ti-trash"></i> {% trans 'Delete Application' %}
             </a>
             {% endif %}
         </div>
@@ -41,13 +41,13 @@
                 {% if application.default_policy_config %}
                 <span>{{ application.default_policy_config.default_policy }}</span>
                 <a href="{% url 'manage_application_policy' %}?uuid={{ application.default_policy_config.uuid }}"
-                    class="btn btn-sm btn-outline-secondary btn-xs"><i class="fas fa-edit"></i></a>
+                    class="btn btn-sm btn-outline-secondary btn-sm"><i class="ti ti-edit"></i></a>
                 <a href="{% url 'delete_application_policy' %}?uuid={{ application.default_policy_config.uuid }}"
-                    class="btn btn-sm btn-outline-danger btn-xs"><i class="fas fa-times"></i></a>
+                    class="btn btn-sm btn-outline-danger btn-sm"><i class="ti ti-x"></i></a>
                 {% else %}
-                <span class="text-muted">{% trans 'Default (Deny)' %}</span>
+                <span class="text-body-secondary">{% trans 'Default (Deny)' %}</span>
                 <a href="{% url 'manage_application_policy' %}?application_uuid={{ application.uuid }}"
-                    class="btn btn-sm btn-outline-primary btn-xs"><i class="fas fa-plus"></i> {% trans 'Set Policy' %}</a>
+                    class="btn btn-sm btn-outline-primary btn-sm"><i class="ti ti-plus"></i> {% trans 'Set Policy' %}</a>
                 {% endif %}
             </div>
         </div>
@@ -58,12 +58,12 @@
         <div class="mb-3">
             {% if is_reserved %}
             <a class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true" tabindex="-1" title="{% trans 'This application cannot be modified' %}">
-                <i class="fas fa-plus"></i> {% trans 'Add Host' %}
+                <i class="ti ti-plus"></i> {% trans 'Add Host' %}
             </a>
             {% else %}
             <a href="{% url 'manage_application_host' %}?application_uuid={{ application.uuid }}"
                 class="btn btn-outline-primary btn-sm">
-                <i class="fas fa-plus"></i> {% trans 'Add Host' %}
+                <i class="ti ti-plus"></i> {% trans 'Add Host' %}
             </a>
             {% endif %}
         </div>
@@ -88,7 +88,7 @@
                         </td>
                         {% if caddy_enabled %}
                         <td class="certificate-status" data-host-uuid="{{ host.uuid }}">
-                            <i class="fas fa-spinner fa-spin text-muted"></i>
+                            <i class="spinner-border spinner-border-sm text-body-secondary"></i>
                         </td>
                         {% endif %}
                         <td class="min-width">
@@ -96,25 +96,25 @@
                                 {% csrf_token %}
                                 <button type="submit" class="btn btn-sm btn-outline-secondary"
                                     title="{% if host.certificate_type == 'self_signed' %}{% trans 'Issue a new self-signed certificate' %}{% else %}{% trans 'Retry certificate' %}{% endif %}">
-                                    <i class="fas fa-sync-alt"></i>
+                                    <i class="ti ti-refresh"></i>
                                 </button>
                             </form>
                             {% if is_reserved %}
                             <a href="{% url 'manage_application_host' %}?uuid={{ host.uuid }}"
                                 class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                <i class="fas fa-edit"></i>
+                                <i class="ti ti-edit"></i>
                             </a>
                             <a class="btn btn-sm btn-secondary disabled" aria-disabled="true" tabindex="-1" title="{% trans 'This application cannot be modified' %}">
-                                <i class="fas fa-trash"></i>
+                                <i class="ti ti-trash"></i>
                             </a>
                             {% else %}
                             <a href="{% url 'manage_application_host' %}?uuid={{ host.uuid }}"
                                 class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                <i class="fas fa-edit"></i>
+                                <i class="ti ti-edit"></i>
                             </a>
                             <a href="{% url 'delete_application_host' %}?uuid={{ host.uuid }}"
                                 class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                <i class="fas fa-trash"></i>
+                                <i class="ti ti-trash"></i>
                             </a>
                             {% endif %}
                         </td>
@@ -135,7 +135,7 @@
         <div class="mb-3">
             <a href="{% url 'manage_application_route' %}?application_uuid={{ application.uuid }}"
                 class="btn btn-outline-primary btn-sm">
-                <i class="fas fa-plus"></i> {% trans 'Add Route' %}
+                <i class="ti ti-plus"></i> {% trans 'Add Route' %}
             </a>
         </div>
 
@@ -161,11 +161,11 @@
                         <td class="min-width">
                             <a href="{% url 'manage_application_route' %}?uuid={{ route.uuid }}"
                                 class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                <i class="fas fa-edit"></i>
+                                <i class="ti ti-edit"></i>
                             </a>
                             <a href="{% url 'delete_application_route' %}?uuid={{ route.uuid }}"
                                 class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                <i class="fas fa-trash"></i>
+                                <i class="ti ti-trash"></i>
                             </a>
                         </td>
                     </tr>
@@ -194,7 +194,7 @@
 {% block custom_page_scripts %}
 <script>
     $(function () {
-        $('[data-toggle="tooltip"]').tooltip();
+        $('[data-bs-toggle="tooltip"]').tooltip();
     });
 </script>
 {% if caddy_enabled and hosts %}
@@ -210,7 +210,7 @@
                 }
 
                 function badge(cssClass, label, title) {
-                    return $('<span class="badge"></span>').addClass('badge-' + cssClass).attr('title', title).text(label);
+                    return $('<span class="badge"></span>').addClass('text-bg-' + cssClass).attr('title', title).text(label);
                 }
 
                 function serverDetail(serverStatus) {
@@ -236,7 +236,7 @@
                 });
             });
         }).fail(function () {
-            $('.certificate-status').html('<span class="text-muted">-</span>');
+            $('.certificate-status').html('<span class="text-body-secondary">-</span>');
         });
     });
 </script>

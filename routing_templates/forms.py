@@ -41,38 +41,33 @@ class RoutingTemplateForm(forms.ModelForm):
 
         if self.instance.pk:
             self.fields['wireguard_instance'].disabled = True
-            delete_html = f"<a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete' onclick='openCommandDialog(this)'>{delete_label}</a>"
+            delete_html = f"<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#commandDialog'>{delete_label}</button>"
         else:
             delete_html = ''
 
         self.helper.layout = Layout(
             Row(
-                Column('name', css_class='form-group col-md-6 mb-0'),
-                Column('wireguard_instance', css_class='form-group col-md-6 mb-0'),
-                css_class='form-row'
+                Column('name', css_class='col-md-6 mb-0'),
+                Column('wireguard_instance', css_class='col-md-6 mb-0'),
             ),
             Row(
-                Column('route_type', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('route_type', css_class='col-md-12 mb-0'),
             ),
              Row(
-                Column('custom_routes', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('custom_routes', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('default_template', css_class='form-group col-md-12 mb-0'),
-                Column('enforce_route_policy', css_class='form-group col-md-12 mb-0'),
-                Column('allow_peer_custom_routes', css_class='form-group col-md-12 mb-0'),
+                Column('default_template', css_class='col-md-12 mb-0'),
+                Column('enforce_route_policy', css_class='col-md-12 mb-0'),
+                Column('allow_peer_custom_routes', css_class='col-md-12 mb-0'),
 
-                css_class='form-row'
             ),
             Row(
                 Column(
-                    Submit('submit', _('Save'), css_class='btn btn-success'),
-                    HTML(f' <a class="btn btn-secondary" href="/routing-templates/list/">{back_label}</a> '),
+                    Submit('submit', _('Save')),
+                    HTML(f' <a class="btn btn-outline-secondary" href="/routing-templates/list/">{back_label}</a> '),
                     HTML(delete_html),
                     css_class='col-md-12'),
-                css_class='form-row'
             )
         )
 

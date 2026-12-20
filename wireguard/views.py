@@ -175,7 +175,10 @@ def view_wireguard_manage_instance(request):
         'instance': current_instance,
         'form': form, 
         'force_cache_refresh': force_cache_refresh,
-        'delete_confirmation_message': 'Please type delete wg' + str(current_instance.instance_id) + ' to remove the configuration.' if current_instance else None
+        'delete_confirmation_value': f'delete wg{current_instance.instance_id}' if current_instance else None,
+        'delete_confirmation_message': _('Please type delete wg%(id)s to remove the configuration.') % {
+            'id': current_instance.instance_id
+        } if current_instance else None,
     }
     return render(request, 'wireguard/wireguard_manage_server.html', context)
 

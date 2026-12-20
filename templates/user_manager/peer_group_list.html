@@ -2,6 +2,7 @@
 {% load i18n %}
 
 {% block content %}
+<div class="table-responsive mb-3">
 <table class="table table-striped">
     <thead>
         <tr>
@@ -32,12 +33,13 @@
                 {% endfor %}
             </td>
             <td style="width: 1%; white-space: nowrap;">
-                <a href="/user/peer-group/manage/?uuid={{ peer_group.uuid }}" title="{% trans 'Edit' %}"><i class="far fa-edit"></i></a>
+                <a href="/user/peer-group/manage/?uuid={{ peer_group.uuid }}" title="{% trans 'Edit' %}"><i class="ti ti-edit"></i></a>
             </td>
         </tr>
         {% endfor %}
     </tbody>
     </table>
+    </div>
 
     {% include "user_manager/list_buttons.html" %}
 

@@ -1,8 +1,10 @@
 import json
 
-from django.test import TestCase
+from django.contrib.auth.models import User
+from django.test import Client, TestCase, override_settings
 
 from api_v2.models import ApiKey
+from user_manager.models import UserAcl
 from wireguard.models import Peer, PeerAllowedIP, WireGuardInstance
 from wireguard_peer.forms import PeerAllowedIPForm
 
@@ -96,3 +98,33 @@ class NetworkInOtherInstanceApiTests(NetworkSetupMixin, TestCase):
         response = self.call('put', {'peer_public_key': self.peer_wg1.public_key, 'announced_networks': ['192.168.75.0/24']})
         self.assertEqual(response.status_code, 200, response.content)
         self.assertTrue(PeerAllowedIP.objects.filter(peer=self.peer_wg1, allowed_ip='192.168.75.0', netmask=24).exists())
+
+
+@override_settings(AUTO_APPLY=False)
+class PeerDeletionTests(NetworkSetupMixin, TestCase):
+    def setUp(self):
+        super().setUp()
+        user = User.objects.create_user(username='peer-admin')
+        UserAcl.objects.create(user=user, user_level=50)
+        self.client = Client(enforce_csrf_checks=True)
+        self.client.force_login(user)
+
+    def check_deletion(self, url, record):
+        response = self.client.get(url + '&action=delete&confirmation=delete')
+        self.assertContains(response, 'id="commandDialog"')
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertNotContains(response, r'\"delete\"')
+        data = {'action': 'delete', 'confirmation': 'delete'}
+        self.assertEqual(self.client.post(url, data).status_code, 403)
+        data['csrfmiddlewaretoken'] = self.client.cookies['csrftoken'].value
+        self.client.post(url, {**data, 'confirmation': 'wrong'})
+        records = type(record).objects.filter(uuid=record.uuid)
+        self.assertTrue(records.exists())
+        self.assertEqual(self.client.post(url, data).status_code, 302)
+        self.assertFalse(records.exists())
+
+    def test_delete_peer(self):
+        self.check_deletion(f'/peer/manage/?peer={self.peer_wg0.uuid}', self.peer_wg0)
+
+    def test_delete_ip(self):
+        self.check_deletion(f'/peer/manage_ip_address/?ip={self.network_wg0.uuid}', self.network_wg0)

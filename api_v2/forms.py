@@ -42,35 +42,30 @@ class ApiKeyForm(forms.ModelForm):
 
         self.helper.layout = Layout(
             Row(
-                Column('name', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('name', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('allowed_instances', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('allowed_instances', css_class='col-md-12 mb-0'),
             ),
             #Row(
-            #    Column('allow_restart', css_class='form-group col-md-4 mb-0'),
-            #    Column('allow_reload', css_class='form-group col-md-4 mb-0'),
-            #    Column('allow_export', css_class='form-group col-md-4 mb-0'),
-            #    css_class='form-row'
+            #    Column('allow_restart', css_class='col-md-4 mb-0'),
+            #    Column('allow_reload', css_class='col-md-4 mb-0'),
+            #    Column('allow_export', css_class='col-md-4 mb-0'),
+            #    css_class='row'
             #),
             Row(
-                Column('manage_cluster', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('manage_cluster', css_class='col-md-12 mb-0'),
             ),
              Row(
-                Column('enabled', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('enabled', css_class='col-md-12 mb-0'),
             ),
             Row(
                 Column(
-                    Submit('submit', _('Save'), css_class='btn btn-success'),
+                    Submit('submit', _('Save')),
                     HTML(f' {regenerate_html} ') if regenerate_html else HTML(''),
-                    HTML(f' <a class="btn btn-secondary" href="/manage_api/v2/list/">{back_label}</a> '),
+                    HTML(f' <a class="btn btn-outline-secondary" href="/manage_api/v2/list/">{back_label}</a> '),
                     HTML(f' {delete_html} '),
                     css_class='col-md-12'
                 ),
-                css_class='form-row'
             )
         )

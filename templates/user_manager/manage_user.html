@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
 <div class="container mt-3">
-    <div class="card card-primary card-outline">
+    <div class="card">
         <div class="card-header">
             <h3 class="card-title">{{ form.instance.pk|yesno:"Edit User,Create New User" }}</h3>
         </div>
@@ -13,23 +14,23 @@
         {% csrf_token %}
 
             <!-- Username -->
-            <div class="form-group">
+            <div class="mb-3">
                 <label for="{{ form.username.id_for_label }}">Username</label>
                 <input type="text" class="form-control" id="{{ form.username.id_for_label }}" name="{{ form.username.html_name }}" placeholder="Enter Username" value="{{ form.username.value|default_if_none:'' }}" {% if form.instance.pk %}readonly{% endif %}>
             </div>
             <!-- Password -->
-            <div class="form-group">
+            <div class="mb-3">
                 <label for="{{ form.password1.id_for_label }}">Password</label>
                 <input type="password" class="form-control" id="{{ form.password1.id_for_label }}" name="{{ form.password1.html_name }}" placeholder="Password">
             </div>
             
             <!-- Retype Password -->
-            <div class="form-group">
+            <div class="mb-3">
                 <label for="{{ form.password2.id_for_label }}">Retype Password</label>
                 <input type="password" class="form-control" id="{{ form.password2.id_for_label }}" name="{{ form.password2.html_name }}" placeholder="Retype Password">
             </div>           
             <!-- User Level -->
-            <div class="form-group">
+            <div class="mb-3">
                 <label for="{{ form.user_level.id_for_label }}">{{ form.user_level.label }}</label>
                 <select class="form-control" id="{{ form.user_level.id_for_label }}" name="{{ form.user_level.html_name }}">
                     {% for value, display in form.user_level.field.choices %}
@@ -41,7 +42,7 @@
             <div>
                 <button type="submit" class="btn btn-primary">Submit</button>
                 <a href="/user/list/" class="btn btn-outline-secondary">Back</a>
-                {% if user_acl %}<a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete' onclick='openCommandDialog(this)'>Delete User</a>{% endif %}
+                {% if user_acl %}<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#commandDialog'>Delete User</button>{% endif %}
     
             </div>
         </form>
@@ -77,16 +78,6 @@
 
 
 {% block custom_page_scripts %}
-
-<script>
-    function openCommandDialog(element) {
-        var command = element.getAttribute('data-command');
-        var confirmation = prompt("Please type '{{ user_acl.user.username }}' to remove this user.");
-        if (confirmation) {
-            var url = "?uuid={{ user_acl.uuid }}&action=delete&confirmation=" + encodeURIComponent(confirmation);
-            window.location.href = url;
-        }
-    }
-</script>
-
+    {% trans 'Please type the username to proceed.' as message %}
+    {% include 'template_parts/command_dialog.html' with instance=user_acl message=message expected=user_acl.user.username only %}
 {% endblock %}

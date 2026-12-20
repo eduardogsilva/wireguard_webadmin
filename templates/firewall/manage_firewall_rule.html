@@ -1,81 +1,74 @@
 {% extends "base.html" %}
 {% load i18n %}
 
+{% block page_custom_head %}
+<style>
+    #firewallRuleAccordion {
+        --bs-accordion-bg: var(--surface);
+        --bs-accordion-border-color: var(--line);
+        --bs-accordion-border-radius: 14px;
+        --bs-accordion-inner-border-radius: 13px;
+        --bs-accordion-active-bg: color-mix(in srgb, var(--accent) 7%, var(--surface));
+        --bs-accordion-active-color: var(--accent);
+    }
+    #firewallRuleAccordion .accordion-button {
+        gap: .7rem;
+        font-size: .95rem;
+        font-weight: 600;
+    }
+    #firewallRuleAccordion .accordion-button:hover { color: var(--accent); }
+    #firewallRuleAccordion .accordion-button i { font-size: 1.22rem; }
+    #firewallRuleAccordion .form-label { margin-bottom: .35rem; }
+    .rule-help {
+        padding: 1rem;
+        background: var(--canvas);
+        color: var(--bs-secondary-color);
+        border-radius: 10px;
+        font-size: .855rem;
+    }
+    .rule-help h5 { font-size: .9rem; font-weight: 600; color: var(--bs-body-color); }
+    .rule-help p { margin: 0; }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="container mt-3">
-    <div class="card card-primary">
-        <div class="card-header">
-            <h3 class="card-title">{{ page_title }}</h3>
-        </div>
-        <form method="post" action="">
-            {% csrf_token %}
-            <div class="accordion" id="firewallRuleAccordion">
-                <!-- General Group -->
-                <div class="card">
-                    <div class="card-header" id="headingGeneral">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse" data-target="#collapseGeneral" aria-expanded="true" aria-controls="collapseGeneral">
-                                <i class="fas fa-cogs"></i> {% trans 'General' %}
-                            </button>
-                        </h2>
-                    </div>
-                    <div id="collapseGeneral" class="collapse show" aria-labelledby="headingGeneral" >
-                        {% comment %}
-                        <div class="card-body">
-                            <div class="form-group">
-                                <label for="description">{{ form.description.label }}</label>
-                                <input type="text" class="form-control" id="description" name="description" value="{{ form.description.value|default_if_none:""}}">
-                            </div>
-                            <div class="form-group">
-                                <label for="wireguard_instance">{{ form.wireguard_instance.label }}</label>
-                                <select class="form-control" id="wireguard_instance" name="wireguard_instance">
-                                    {% for instance in form.wireguard_instance.field.queryset %}
-                                    <option value="{{ instance.pk }}" {% if form.wireguard_instance.value == instance.pk %} selected {% endif %}>{{ instance }}</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="firewall_chain">{{ form.firewall_chain.label }}</label>
-                                <select class="form-control" id="firewall_chain" name="firewall_chain">
-                                    {% for value, display in form.firewall_chain.field.choices %}
-                                    <option value="{{ value }}" {% if form.firewall_chain.value == value %} selected {% endif %}>{{ display }}</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="sort_order">{{ form.sort_order.label }}</label>
-                                <input type="number" class="form-control" id="sort_order" name="sort_order" value="{{ form.sort_order.value }}">
-                            </div>
-                        </div>{% endcomment %}
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-row">
-                                        <div class="form-group col-md-12">
-                                            <label for="description">{{ form.description.label }}</label>
-                                            <input type="text" class="form-control" id="description" name="description" value="{{ form.description.value|default_if_none:'' }}">
-                                        </div>
-                                        
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-group col-md-6">
-                                            <label for="firewall_chain">{{ form.firewall_chain.label }}</label>
-                                            <select class="form-control" id="firewall_chain" name="firewall_chain">
-                                                {% for value, display in form.firewall_chain.field.choices %}
-                                                <option value="{{ value }}" {% if form.firewall_chain.value == value %} selected {% endif %}>{{ display }}</option>
-                                                {% endfor %}
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="sort_order">{{ form.sort_order.label }}</label>
-                                            <input type="number" class="form-control" id="sort_order" name="sort_order" value="{{ form.sort_order.value }}">
-                                        </div>
-                                        
+    <form method="post">
+        {% csrf_token %}
+        <div class="accordion" id="firewallRuleAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingGeneral">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeneral" aria-expanded="true" aria-controls="collapseGeneral">
+                        <i class="ti ti-settings"></i> {% trans 'General' %}
+                    </button>
+                </h2>
+                <div id="collapseGeneral" class="accordion-collapse collapse show" aria-labelledby="headingGeneral">
+                    <div class="accordion-body">
+                        <div class="row gy-3">
+                            <div class="col-lg-7">
+                                <div class="row gy-3 mb-3">
+                                    <div class="col-12">
+                                        <label class="form-label" for="description">{{ form.description.label }}</label>
+                                        <input type="text" class="form-control" id="description" name="description" value="{{ form.description.value|default_if_none:'' }}">
                                     </div>
                                 </div>
-                        
-                                <div class="col-md-6">
-                                    {% blocktrans %}
+                                <div class="row gy-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="firewall_chain">{{ form.firewall_chain.label }}</label>
+                                        <select class="form-select" id="firewall_chain" name="firewall_chain">
+                                            {% for value, display in form.firewall_chain.field.choices %}
+                                            <option value="{{ value }}" {% if form.firewall_chain.value == value %} selected {% endif %}>{{ display }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="sort_order">{{ form.sort_order.label }}</label>
+                                        <input type="number" class="form-control" id="sort_order" name="sort_order" value="{{ form.sort_order.value }}">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="rule-help">
+                                {% blocktrans %}
                                     <h5>Advanced VPN Firewall Configuration</h5>
                                     <p>
                                         This interface serves as a comprehensive tool for managing firewall rules, enabling users to implement advanced traffic policies between VPN peers and networks. It simplifies establishing firewall rules, packet filtering, and NAT configurations, allowing for precise control over network security. Users can define source and destination IP addresses, ports, protocols, and actions to tailor traffic flow, ensuring a secure and efficient networking environment.
@@ -84,98 +77,82 @@
                                 </div>
                             </div>
                         </div>
-                        
-
-
-
                     </div>
                 </div>
-
-                <!-- Interface Group -->
-                <div class="card">
-                    <div class="card-header" id="headingInterface">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseInterface" aria-expanded="false" aria-controls="collapseInterface">
-                                <i class="fas fa-network-wired"></i>  {% trans 'Interface' %}
-                            </button>
-                        </h2>
-                    </div>
-                    <div id="collapseInterface" class="collapse" aria-labelledby="headingInterface" >
-                        <div class="card-body">
-                            <div class="row">
-                                <!-- In Interface -->
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="in_interface">{{ form.in_interface.label }}</label>
-                                        <select class="form-control" id="in_interface" name="in_interface">
-                                            {% for value, display in form.in_interface.field.choices %}
-                                            <option value="{{ value }}" {% if form.in_interface.value == value %} selected {% endif %}>{{ display }}</option>
-                                            {% endfor %}
-                                        </select>
-                                    </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingInterface">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInterface" aria-expanded="false" aria-controls="collapseInterface">
+                        <i class="ti ti-topology-star"></i>  {% trans 'Interface' %}
+                    </button>
+                </h2>
+                <div id="collapseInterface" class="accordion-collapse collapse" aria-labelledby="headingInterface">
+                    <div class="accordion-body">
+                        <div class="row gy-3">
+                            <div class="col-md-6">
+                                <div>
+                                    <label class="form-label" for="in_interface">{{ form.in_interface.label }}</label>
+                                    <select class="form-select" id="in_interface" name="in_interface">
+                                        {% for value, display in form.in_interface.field.choices %}
+                                        <option value="{{ value }}" {% if form.in_interface.value == value %} selected {% endif %}>{{ display }}</option>
+                                        {% endfor %}
+                                    </select>
                                 </div>
-                        
-                                <!-- Out Interface -->
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="out_interface">{{ form.out_interface.label }}</label>
-                                        <select class="form-control" id="out_interface" name="out_interface">
-                                            {% for value, display in form.out_interface.field.choices %}
-                                            <option value="{{ value }}" {% if form.out_interface.value == value %} selected {% endif %}>{{ display }}</option>
-                                            {% endfor %}
-                                        </select>
-                                    </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div>
+                                    <label class="form-label" for="out_interface">{{ form.out_interface.label }}</label>
+                                    <select class="form-select" id="out_interface" name="out_interface">
+                                        {% for value, display in form.out_interface.field.choices %}
+                                        <option value="{{ value }}" {% if form.out_interface.value == value %} selected {% endif %}>{{ display }}</option>
+                                        {% endfor %}
+                                    </select>
                                 </div>
                             </div>
                         </div>
-                        
                     </div>
                 </div>
-
-                <!-- Source Group -->
-                <div class="card">
-                    <div class="card-header" id="headingSource">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseSource" aria-expanded="false" aria-controls="collapseSource">
-                                <i class="fas fa-plane-departure"></i> {% trans 'Source' %}
-                            </button>
-                        </h2>
-                    </div>
-                    <div id="collapseSource" class="collapse" aria-labelledby="headingSource" >
-                        
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-row">
-                                        <div class="form-group col-md-8">
-                                            <label for="source_ip">{{ form.source_ip.label }}</label>
-                                            <input type="text" class="form-control" id="source_ip" name="source_ip" value="{{ form.source_ip.value|default_if_none:'' }}">
-                                        </div>
-                                        <div class="form-group col-md-4">
-                                            <label for="source_netmask">{{ form.source_netmask.label }}</label>
-                                            <input type="number" class="form-control" id="source_netmask" name="source_netmask" value="{{ form.source_netmask.value }}">
-                                        </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingSource">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSource" aria-expanded="false" aria-controls="collapseSource">
+                        <i class="ti ti-plane-departure"></i> {% trans 'Source' %}
+                    </button>
+                </h2>
+                <div id="collapseSource" class="accordion-collapse collapse" aria-labelledby="headingSource">
+                    <div class="accordion-body">
+                        <div class="row gy-3">
+                            <div class="col-lg-7">
+                                <div class="row gy-3 mb-3">
+                                    <div class="col-md-8">
+                                        <label class="form-label" for="source_ip">{{ form.source_ip.label }}</label>
+                                        <input type="text" class="form-control" id="source_ip" name="source_ip" value="{{ form.source_ip.value|default_if_none:'' }}">
                                     </div>
-                                    <div class="form-group">
-                                        <label for="source_peer">{{ form.source_peer.label }}</label>
-                                        <select class="form-control" id="source_peer" name="source_peer" multiple>
-                                            {% for peer in form.source_peer.field.queryset %}
-                                            <option value="{{ peer.pk }}" {% if peer.pk in form.source_peer.value %} selected {% endif %}>{{ peer }}</option>
-                                            {% endfor %}
-                                        </select>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="source_peer_include_networks" name="source_peer_include_networks" {% if form.source_peer_include_networks.value %} checked {% endif %}>
-                                        <label class="form-check-label" for="source_peer_include_networks">{{ form.source_peer_include_networks.label }}</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="not_source" name="not_source" {% if form.not_source.value %} checked {% endif %}>
-                                        <label class="form-check-label" for="not_source">{{ form.not_source.label }}</label>
+                                    <div class="col-md-4">
+                                        <label class="form-label" for="source_netmask">{{ form.source_netmask.label }}</label>
+                                        <input type="number" class="form-control" id="source_netmask" name="source_netmask" value="{{ form.source_netmask.value }}">
                                     </div>
                                 </div>
-                        
-                                <div class="col-md-6">
-                                    {% blocktrans %}
+                                <div class="mb-3">
+                                    <label class="form-label" for="source_peer">{{ form.source_peer.label }}</label>
+                                    <select class="form-select" id="source_peer" name="source_peer" multiple>
+                                        {% for peer in form.source_peer.field.queryset %}
+                                        <option value="{{ peer.pk }}" {% if peer.pk in form.source_peer.value %} selected {% endif %}>{{ peer }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="source_peer_include_networks" name="source_peer_include_networks" {% if form.source_peer_include_networks.value %} checked {% endif %}>
+                                    <label class="form-check-label" for="source_peer_include_networks">{{ form.source_peer_include_networks.label }}</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="not_source" name="not_source" {% if form.not_source.value %} checked {% endif %}>
+                                    <label class="form-check-label" for="not_source">{{ form.not_source.label }}</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="rule-help">
+                                {% blocktrans %}
                                     <h5>Source Selection</h5>
                                     <p>
                                         You have the option to apply this rule to a specific IP address or network and/or to multiple peers.<br><br>
@@ -184,59 +161,52 @@
                                         The "Not Source" option negates the selected source IP, network, or peer(s).
                                     </p>
                                     {% endblocktrans %}
-
                                 </div>
                             </div>
                         </div>
-                        
-
                     </div>
                 </div>
-
-                <!-- Destination Group -->
-                <div class="card">
-                    <div class="card-header" id="headingDestination">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseDestination" aria-expanded="false" aria-controls="collapseDestination">
-                                <i class="fas fa-plane-arrival"></i> {% trans 'Destination' %}
-                            </button>
-                        </h2>
-                    </div>
-                    <div id="collapseDestination" class="collapse" aria-labelledby="headingDestination" >
-                        
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-row">
-                                        <div class="form-group col-md-8">
-                                            <label for="destination_ip">{{ form.destination_ip.label }}</label>
-                                            <input type="text" class="form-control" id="destination_ip" name="destination_ip" value="{{ form.destination_ip.value|default_if_none:'' }}">
-                                        </div>
-                                        <div class="form-group col-md-4">
-                                            <label for="destination_netmask">{{ form.destination_netmask.label }}</label>
-                                            <input type="number" class="form-control" id="destination_netmask" name="destination_netmask" value="{{ form.destination_netmask.value }}">
-                                        </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingDestination">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDestination" aria-expanded="false" aria-controls="collapseDestination">
+                        <i class="ti ti-plane-arrival"></i> {% trans 'Destination' %}
+                    </button>
+                </h2>
+                <div id="collapseDestination" class="accordion-collapse collapse" aria-labelledby="headingDestination">
+                    <div class="accordion-body">
+                        <div class="row gy-3">
+                            <div class="col-lg-7">
+                                <div class="row gy-3 mb-3">
+                                    <div class="col-md-8">
+                                        <label class="form-label" for="destination_ip">{{ form.destination_ip.label }}</label>
+                                        <input type="text" class="form-control" id="destination_ip" name="destination_ip" value="{{ form.destination_ip.value|default_if_none:'' }}">
                                     </div>
-                                    <div class="form-group">
-                                        <label for="destination_peer">{{ form.destination_peer.label }}</label>
-                                        <select class="form-control" id="destination_peer" name="destination_peer" multiple>
-                                            {% for peer in form.destination_peer.field.queryset %}
-                                            <option value="{{ peer.pk }}" {% if peer.pk in form.destination_peer.value %} selected {% endif %}>{{ peer }}</option>
-                                            {% endfor %}
-                                        </select>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="destination_peer_include_networks" name="destination_peer_include_networks" {% if form.destination_peer_include_networks.value %} checked {% endif %}>
-                                        <label class="form-check-label" for="destination_peer_include_networks">{{ form.destination_peer_include_networks.label }}</label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="not_destination" name="not_destination" {% if form.not_destination.value %} checked {% endif %}>
-                                        <label class="form-check-label" for="not_destination">{{ form.not_destination.label }}</label>
+                                    <div class="col-md-4">
+                                        <label class="form-label" for="destination_netmask">{{ form.destination_netmask.label }}</label>
+                                        <input type="number" class="form-control" id="destination_netmask" name="destination_netmask" value="{{ form.destination_netmask.value }}">
                                     </div>
                                 </div>
-                        
-                                <div class="col-md-6">
-                                    {% blocktrans %}
+                                <div class="mb-3">
+                                    <label class="form-label" for="destination_peer">{{ form.destination_peer.label }}</label>
+                                    <select class="form-select" id="destination_peer" name="destination_peer" multiple>
+                                        {% for peer in form.destination_peer.field.queryset %}
+                                        <option value="{{ peer.pk }}" {% if peer.pk in form.destination_peer.value %} selected {% endif %}>{{ peer }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="destination_peer_include_networks" name="destination_peer_include_networks" {% if form.destination_peer_include_networks.value %} checked {% endif %}>
+                                    <label class="form-check-label" for="destination_peer_include_networks">{{ form.destination_peer_include_networks.label }}</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="not_destination" name="not_destination" {% if form.not_destination.value %} checked {% endif %}>
+                                    <label class="form-check-label" for="not_destination">{{ form.not_destination.label }}</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="rule-help">
+                                {% blocktrans %}
                                     <h5>Destination Selection</h5>
                                     <p>
                                         You have the option to apply this rule to a specific IP address or network and/or to multiple peers as the destination.<br><br>
@@ -245,55 +215,44 @@
                                         The "Not Destination" option negates the selected destination IP, network, or peer(s).
                                     </p>
                                     {% endblocktrans %}
-
                                 </div>
                             </div>
                         </div>
-                        
-
                     </div>
                 </div>
-
-                <!-- Protocol Group -->
-                <div class="card">
-                    <div class="card-header" id="headingProtocol">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseProtocol" aria-expanded="false" aria-controls="collapseProtocol">
-                                <i class="fas fa-book"></i> {% trans 'Protocol' %}
-                            </button>
-                        </h2>
-                    </div>
-                    <div id="collapseProtocol" class="collapse" aria-labelledby="headingProtocol" >
-                        
-                        <div class="card-body">
-
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="row">
-                                        <!-- Protocol -->
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="protocol">{{ form.protocol.label }}</label>
-                                                <select class="form-control" id="protocol" name="protocol">
-                                                    {% for value, display in form.protocol.field.choices %}
-                                                    <option value="{{ value }}" {% if form.protocol.value == value %} selected {% endif %}>{{ display }}</option>
-                                                    {% endfor %}
-                                                </select>
-                                            </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingProtocol">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProtocol" aria-expanded="false" aria-controls="collapseProtocol">
+                        <i class="ti ti-book"></i> {% trans 'Protocol' %}
+                    </button>
+                </h2>
+                <div id="collapseProtocol" class="accordion-collapse collapse" aria-labelledby="headingProtocol">
+                    <div class="accordion-body">
+                        <div class="row gy-3">
+                            <div class="col-lg-7">
+                                <div class="row gy-3">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="protocol">{{ form.protocol.label }}</label>
+                                            <select class="form-select" id="protocol" name="protocol">
+                                                {% for value, display in form.protocol.field.choices %}
+                                                <option value="{{ value }}" {% if form.protocol.value == value %} selected {% endif %}>{{ display }}</option>
+                                                {% endfor %}
+                                            </select>
                                         </div>
-                                        
-                                        <!-- Destination Port -->
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="destination_port">{{ form.destination_port.label }}</label>
-                                                <input type="text" class="form-control" id="destination_port" name="destination_port" value="{{ form.destination_port.value|default_if_none:'' }}">
-                                            </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="destination_port">{{ form.destination_port.label }}</label>
+                                            <input type="text" class="form-control" id="destination_port" name="destination_port" value="{{ form.destination_port.value|default_if_none:'' }}">
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="col-md-6">
-                                    {% blocktrans %}
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="rule-help">
+                                {% blocktrans %}
                                     <h5>Protocol and Port</h5>
                                     <p>
                                         Only the most commonly used protocols are listed here. If you require a specific protocol, please open an issue on GitHub.<br><br>
@@ -303,87 +262,73 @@
                                     {% endblocktrans %}
                                 </div>
                             </div>
-                            
-                        </div>
-                        
-
-
-                    </div>
-                </div>
-
-                <!-- Packet State Group -->
-                <div class="card">
-                    <div class="card-header" id="headingPacketState">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapsePacketState" aria-expanded="false" aria-controls="collapsePacketState">
-                                <i class="fas fa-boxes"></i> {% trans 'Packet State' %}
-                            </button>
-                        </h2>
-                    </div>
-                    <div id="collapsePacketState" class="collapse" aria-labelledby="headingPacketState" >
-                        <div class="card-body">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="state_new" name="state_new" {% if form.state_new.value %} checked {% endif %}>
-                                <label class="form-check-label" for="state_new">{{ form.state_new.label }}</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="state_related" name="state_related" {% if form.state_related.value %} checked {% endif %}>
-                                <label class="form-check-label" for="state_related">{{ form.state_related.label }}</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="state_established" name="state_established" {% if form.state_established.value %} checked {% endif %}>
-                                <label class="form-check-label" for="state_established">{{ form.state_established.label }}</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="state_invalid" name="state_invalid" {% if form.state_invalid.value %} checked {% endif %}>
-                                <label class="form-check-label" for="state_invalid">{{ form.state_invalid.label }}</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="state_untracked" name="state_untracked" {% if form.state_untracked.value %} checked {% endif %}>
-                                <label class="form-check-label" for="state_untracked">{{ form.state_untracked.label }}</label>
-                            </div>
-
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="not_state" name="not_state" {% if form.not_state.value %} checked {% endif %}>
-                                <label class="form-check-label" for="not_state">{{ form.not_state.label }}</label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Action Group -->
-                <div class="card">
-                    <div class="card-header" id="headingAction">
-                        <h2 class="mb-0">
-                            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseAction" aria-expanded="false" aria-controls="collapseAction">
-                                <i class="fas fa-directions"></i> {% trans 'Action' %}
-                            </button>
-                        </h2>
-                    </div>
-                    <div id="collapseAction" class="collapse" aria-labelledby="headingAction" >
-                        <div class="card-body">
-                            <div class="form-group">
-                                <label for="rule_action">{{ form.rule_action.label }}</label>
-                                <select class="form-control" id="rule_action" name="rule_action">
-                                    {% for value, display in form.rule_action.field.choices %}
-                                    <option value="{{ value }}" {% if form.rule_action.value == value %} selected {% endif %}>{{ display }}</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="card-footer">
-                <button type="submit" class="btn btn-primary">{% trans 'Save' %}</button>
-                <a class="btn btn-outline-secondary" href="/firewall/rule_list/?chain={{ current_chain }}">{% trans 'Back' %}</a>
-                {% if instance %}
-                <a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete' onclick='openCommandDialog(this)'>{% trans 'Delete' %}</a>
-                {% endif %}
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingPacketState">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePacketState" aria-expanded="false" aria-controls="collapsePacketState">
+                        <i class="ti ti-packages"></i> {% trans 'Packet State' %}
+                    </button>
+                </h2>
+                <div id="collapsePacketState" class="accordion-collapse collapse" aria-labelledby="headingPacketState">
+                    <div class="accordion-body d-flex flex-wrap gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="state_new" name="state_new" {% if form.state_new.value %} checked {% endif %}>
+                            <label class="form-check-label" for="state_new">{{ form.state_new.label }}</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="state_related" name="state_related" {% if form.state_related.value %} checked {% endif %}>
+                            <label class="form-check-label" for="state_related">{{ form.state_related.label }}</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="state_established" name="state_established" {% if form.state_established.value %} checked {% endif %}>
+                            <label class="form-check-label" for="state_established">{{ form.state_established.label }}</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="state_invalid" name="state_invalid" {% if form.state_invalid.value %} checked {% endif %}>
+                            <label class="form-check-label" for="state_invalid">{{ form.state_invalid.label }}</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="state_untracked" name="state_untracked" {% if form.state_untracked.value %} checked {% endif %}>
+                            <label class="form-check-label" for="state_untracked">{{ form.state_untracked.label }}</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="not_state" name="not_state" {% if form.not_state.value %} checked {% endif %}>
+                            <label class="form-check-label" for="not_state">{{ form.not_state.label }}</label>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </form>
-    </div>
-</div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingAction">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAction" aria-expanded="false" aria-controls="collapseAction">
+                        <i class="ti ti-directions"></i> {% trans 'Action' %}
+                    </button>
+                </h2>
+                <div id="collapseAction" class="accordion-collapse collapse" aria-labelledby="headingAction">
+                    <div class="accordion-body">
+                        <div class="col-md-6">
+                            <label class="form-label" for="rule_action">{{ form.rule_action.label }}</label>
+                            <select class="form-select" id="rule_action" name="rule_action">
+                                {% for value, display in form.rule_action.field.choices %}
+                                <option value="{{ value }}" {% if form.rule_action.value == value %} selected {% endif %}>{{ display }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="actions mt-3">
+            <button type="submit" class="btn btn-primary">{% trans 'Save' %}</button>
+            <a class="btn btn-outline-secondary" href="/firewall/rule_list/?chain={{ current_chain }}">{% trans 'Back' %}</a>
+            {% if instance %}
+            <button type='button' class='btn btn-outline-danger ms-auto' data-bs-toggle='modal' data-bs-target='#commandDialog'>{% trans 'Delete' %}</button>
+            {% endif %}
+        </div>
+    </form>
 
     
 {% endblock %}
@@ -396,7 +341,7 @@
     document.addEventListener("DOMContentLoaded", function() {
         var ignoreFields = ['source_netmask', 'destination_netmask'];
     
-        $('.collapse').each(function() {
+        $('#firewallRuleAccordion .accordion-collapse').each(function() {
             var panel = $(this);
             var shouldOpen = false;
     
@@ -426,15 +371,10 @@
                 }
             });    
             if (shouldOpen) {
-                panel.collapse('show');
+                bootstrap.Collapse.getOrCreateInstance(panel[0], {toggle: false}).show();
             }
         });
-    
-        $('.card-header button').on('click', function(e) {
-            e.preventDefault();
-            var target = $(this).attr('data-target');
-            $(target).collapse('toggle');
-        });
+
     });
     
 </script>
@@ -462,19 +402,8 @@
         {% endif %}
     });
 </script>
-
-
-<script>
-    function openCommandDialog(element) {
-        var command = element.getAttribute('data-command');
-        var confirmation = prompt("{% trans "Please type 'delete' to remove this firewall rule." %}");
-        if (confirmation) {
-            var url = "?uuid={{ instance.uuid }}&action=delete&confirmation=" + encodeURIComponent(confirmation);
-            window.location.href = url;
-        }
-    }
-</script>
-
-
-
+    {% if instance %}
+        {% trans "Please type 'delete' to remove this firewall rule." as message %}
+        {% include 'template_parts/command_dialog.html' with instance=instance message=message only %}
+    {% endif %}
 {% endblock %}

@@ -116,6 +116,7 @@ def view_manage_dns_settings(request):
 
 
     context = {
+        'page_title': _('Resolver Settings'),
         'dns_settings': dns_settings,
         'form': form,
         'form_description': {
@@ -157,6 +158,7 @@ def view_manage_static_host(request):
         return redirect('/dns/')
 
     context = {
+        'page_title': _('Static DNS'),
         'dns_settings': dns_settings,
         'form': form,
         'instance': static_dns,
@@ -205,6 +207,7 @@ def view_manage_filter_list(request):
         return redirect('/dns/')
 
     context = {
+        'page_title': _('DNS Filter List Details'),
         'dns_settings': dns_settings,
         'form': form,
         'instance': filter_list,

@@ -50,7 +50,7 @@ class ApplicationForm(forms.ModelForm):
                     'applications until it is enabled again.'
                 )
             cluster_rows = [
-                HTML(f'<hr><h5>{_("Cluster")}</h5><p class="text-muted">{_("Servers that publish this application.")}</p>'),
+                HTML(f'<hr><h5>{_("Cluster")}</h5><p class="text-body-secondary">{_("Servers that publish this application.")}</p>'),
                 Div(
                     Div('serve_on_primary', css_class='col-md-12'),
                     Div('all_workers', css_class='col-md-12'),
@@ -78,7 +78,7 @@ class ApplicationForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-md-12'
                 ),
                 css_class='row'
@@ -204,7 +204,7 @@ class ApplicationHostForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-md-12'
                 ),
                 css_class='row'
@@ -249,7 +249,7 @@ class AccessPolicyForm(forms.ModelForm):
                 Div(
                     Div(
                         Submit('submit', _('Save'), css_class='btn btn-primary'),
-                        HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                        HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                         css_class='col-md-12'
                     ),
                     css_class='row'
@@ -267,7 +267,7 @@ class AccessPolicyForm(forms.ModelForm):
                 Div(
                     Div(
                         Submit('submit', _('Save'), css_class='btn btn-primary'),
-                        HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                        HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                         css_class='col-md-12'
                     ),
                     css_class='row'
@@ -346,7 +346,7 @@ class ApplicationPolicyForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-md-12'
                 ),
                 css_class='row'
@@ -388,7 +388,7 @@ class ApplicationRouteForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-md-12'
                 ),
                 css_class='row'
@@ -478,7 +478,7 @@ class DnsChallengeCredentialForm(forms.ModelForm):
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
-                    HTML(f'<a href="{cancel_url}" class="btn btn-secondary">{_("Cancel")}</a>'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-md-12'
                 ),
                 css_class='row'

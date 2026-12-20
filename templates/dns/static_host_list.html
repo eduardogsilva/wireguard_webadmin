@@ -4,7 +4,7 @@
 {% block content %}
     <div class='row'>
         <div class='col-lg-6'>
-            <div class="card card-primary card-outline">
+            <div class="card">
                 <div class="card-header">
                     <h3 class="card-title">{% trans 'Static Host List' %}</h3>
                 </div>
@@ -26,7 +26,7 @@
                                             <td>{{ static_host.hostname }}</td>
                                             <td>{{ static_host.ip_address }}</td>
                                             <td class="min-width">
-                                                <a href="/dns/manage_static_host/?uuid={{ static_host.uuid }}"><i class="fas fa-edit"></i></a>
+                                                <a href="/dns/manage_static_host/?uuid={{ static_host.uuid }}"><i class="ti ti-edit"></i></a>
                                             </td>
                                         </tr>
                                     {% endfor %}
@@ -54,7 +54,7 @@
 
     <div class="row">
         <div class='col-lg-12'>
-            <div class="card card-primary card-outline">
+            <div class="card">
                 <div class="card-header">
                     <h3 class="card-title">{% trans 'DNS Filter Lists' %}</h3>
                 </div>
@@ -80,7 +80,7 @@
                                     {% for filter_list in filter_lists %}
                                         <tr>
                                             <td>{% if filter_list.recommended %}
-                                                <i class="far fa-star" title="This is a recommended filter list"></i>
+                                                <i class="ti ti-star" title="This is a recommended filter list"></i>
                                             {% endif %}</td>
                                             <td>{{ filter_list.name }}</td>
                                             <td>{{ filter_list.description }}</td>
@@ -88,7 +88,7 @@
                                                 {% if filter_list.list_format == 'unsupported' %}
                                                     <span class="text-danger">{% trans 'Unsupported' %}</span>
                                                 {% elif filter_list.list_format == '' %}
-                                                    <span class="text-muted">{% trans 'Unknown' %}</span>
+                                                    <span class="text-body-secondary">{% trans 'Unknown' %}</span>
                                                 {% else %}
                                                     {{ filter_list.list_format }}
                                                 {% endif %}
@@ -97,17 +97,17 @@
                                             <td>{{ filter_list.last_updated|date:"d/m/y H:i"|default_if_none:"" }}</td>
                                             <td>
                                                 {% if filter_list.enabled %}
-                                                    <a class="text-green"  href="/dns/toggle_dns_list/?uuid={{ filter_list.uuid }}&action=disable"><i class="fas fa-toggle-on"></i></a>
+                                                    <a class="text-success"  href="/dns/toggle_dns_list/?uuid={{ filter_list.uuid }}&action=disable"><i class="ti ti-toggle-right"></i></a>
                                                 {% else %}
-                                                    <a class="text-gray" href="/dns/toggle_dns_list/?uuid={{ filter_list.uuid }}&action=enable"><i class="fas fa-toggle-off"></i></a>
+                                                    <a class="text-body-secondary" href="/dns/toggle_dns_list/?uuid={{ filter_list.uuid }}&action=enable"><i class="ti ti-toggle-left"></i></a>
                                                 {% endif %}
                                             </td>
                                             <td>
-                                                <a href="/dns/update_dns_list/?uuid={{ filter_list.uuid }}"><i class="fas fa-sync"></i></a>
+                                                <a href="/dns/update_dns_list/?uuid={{ filter_list.uuid }}"><i class="ti ti-refresh"></i></a>
                                             </td>
                                             <td class="min-width">
-                                                <a href="/dns/manage_filter_list/?uuid={{ filter_list.uuid }}"><i class="fas fa-edit"></i></a>
-                                                {% comment %}<a class="text-danger" href="/dns/manage_filter_list/?uuid={{ filter_list.uuid }}&action=delete" onclick="return confirm('Proceed removing the dns filter list: {{ filter_list.name }}?')"><i class="fas fa-trash-alt"></i></a>{% endcomment %}
+                                                <a href="/dns/manage_filter_list/?uuid={{ filter_list.uuid }}"><i class="ti ti-edit"></i></a>
+                                                {% comment %}<a class="text-danger" href="/dns/manage_filter_list/?uuid={{ filter_list.uuid }}&action=delete" onclick="return confirm('Proceed removing the dns filter list: {{ filter_list.name }}?')"><i class="ti ti-trash"></i></a>{% endcomment %}
                                             </td>
                                         </tr>
                                     {% endfor %}

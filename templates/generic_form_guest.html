@@ -3,13 +3,12 @@
 {% load i18n %}
 
 {% block content %}
-    <div class="register-box">
-        <div class="register-logo">
-            <a href="/"><b>wireguard-webadmin</b></a>
+    <div class="auth-panel">
+        <div class="auth-title">
+            <a href="/"><i class="ti ti-shield-lock"></i> WireGuard WebAdmin</a>
         </div>
         <div class="card">
-            <div class="card-body register-card-body">
-                {% csrf_token %}
+            <div class="card-body p-4">
                 {% crispy form %}
             </div>
         </div>

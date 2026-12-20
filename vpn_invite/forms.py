@@ -102,97 +102,85 @@ class InviteSettingsForm(forms.ModelForm):
                 Column(
                     HTML("<h3>" + _("General Settings") + "</h3>"),
                     Row(
-                        Column('invite_url', css_class='form-group col-md-12 mb-0'),
+                        Column('invite_url', css_class='col-md-12 mb-0'),
                     ),
                     Row(
-                        Column('required_user_level', css_class='form-group col-md-6 mb-0'),
-                        Column('invite_expiration', css_class='form-group col-md-6 mb-0'),
+                        Column('required_user_level', css_class='col-md-6 mb-0'),
+                        Column('invite_expiration', css_class='col-md-6 mb-0'),
                     ),
                     HTML('<hr>'),
                     Row(
-                        Column(HTML("<h5>User Authentication</h5>"), css_class='form-group col-md-12 mb-0'),
-                        Column('enforce_random_password', css_class='form-group col-md-6 mb-0'),
-                        Column('default_password', css_class='form-group col-md-6 mb-0'),
-                        css_class='form-row'
+                        Column(HTML("<h5>User Authentication</h5>"), css_class='col-md-12 mb-0'),
+                        Column('enforce_random_password', css_class='col-md-6 mb-0'),
+                        Column('default_password', css_class='col-md-6 mb-0'),
                     ),
                     Row(
-                        Column('random_password_length', css_class='form-group col-md-6 mb-0'),
-                        Column('random_password_complexity', css_class='form-group col-md-6 mb-0'),
-                        css_class='form-row'
+                        Column('random_password_length', css_class='col-md-6 mb-0'),
+                        Column('random_password_complexity', css_class='col-md-6 mb-0'),
                     ),
                     HTML("<hr>"),
                     Row(
-                        Column(HTML("<h5>" + _("Download Buttons") + "</h5>"), css_class='form-group col-md-12 mb-0'),
-                        Column('download_1_label', css_class='form-group col-md-3 mb-0'),
-                        Column('download_1_url', css_class='form-group col-md-6 mb-0'),
-                        Column('download_1_enabled', css_class='form-group col-md-3 mb-0'),
-                        css_class='form-row'
+                        Column(HTML("<h5>" + _("Download Buttons") + "</h5>"), css_class='col-md-12 mb-0'),
+                        Column('download_1_label', css_class='col-md-3 mb-0'),
+                        Column('download_1_url', css_class='col-md-6 mb-0'),
+                        Column('download_1_enabled', css_class='col-md-3 mb-0'),
                     ),
                     Row(
-                        Column('download_2_label', css_class='form-group col-md-3 mb-0'),
-                        Column('download_2_url', css_class='form-group col-md-6 mb-0'),
-                        Column('download_2_enabled', css_class='form-group col-md-3 mb-0'),
-                        css_class='form-row'
+                        Column('download_2_label', css_class='col-md-3 mb-0'),
+                        Column('download_2_url', css_class='col-md-6 mb-0'),
+                        Column('download_2_enabled', css_class='col-md-3 mb-0'),
                     ),
                     Row(
-                        Column('download_3_label', css_class='form-group col-md-3 mb-0'),
-                        Column('download_3_url', css_class='form-group col-md-6 mb-0'),
-                        Column('download_3_enabled', css_class='form-group col-md-3 mb-0'),
-                        css_class='form-row'
+                        Column('download_3_label', css_class='col-md-3 mb-0'),
+                        Column('download_3_url', css_class='col-md-6 mb-0'),
+                        Column('download_3_enabled', css_class='col-md-3 mb-0'),
                     ),
                     Row(
-                        Column('download_4_label', css_class='form-group col-md-3 mb-0'),
-                        Column('download_4_url', css_class='form-group col-md-6 mb-0'),
-                        Column('download_4_enabled', css_class='form-group col-md-3 mb-0'),
-                        css_class='form-row'
+                        Column('download_4_label', css_class='col-md-3 mb-0'),
+                        Column('download_4_url', css_class='col-md-6 mb-0'),
+                        Column('download_4_enabled', css_class='col-md-3 mb-0'),
                     ),
                     Row(
-                        Column('download_5_label', css_class='form-group col-md-3 mb-0'),
-                        Column('download_5_url', css_class='form-group col-md-6 mb-0'),
-                        Column('download_5_enabled', css_class='form-group col-md-3 mb-0'),
-                        css_class='form-row'
+                        Column('download_5_label', css_class='col-md-3 mb-0'),
+                        Column('download_5_url', css_class='col-md-6 mb-0'),
+                        Column('download_5_enabled', css_class='col-md-3 mb-0'),
                     ),
 
                     css_class='col-xl-12'),
                 Column(
                     HTML("<h3>" + _('Message templates') + "</h3>"),
                     Row(
-                        Column('download_instructions', css_class='form-group col-md-12 mb-0'),
-                        css_class='form-row'
+                        Column('download_instructions', css_class='col-md-12 mb-0'),
                     ),
                     HTML("<hr>"),
                     Row(
-                        Column(HTML("<h5>" + _("Email Message Template") + "</h5>"), css_class='form-group col-md-12 mb-0'),
-                        Column('invite_email_subject', css_class='form-group col-md-12 mb-0'),
-                        Column('invite_email_body', css_class='form-group col-md-12 mb-0'),
-                        css_class='form-row'
+                        Column(HTML("<h5>" + _("Email Message Template") + "</h5>"), css_class='col-md-12 mb-0'),
+                        Column('invite_email_subject', css_class='col-md-12 mb-0'),
+                        Column('invite_email_body', css_class='col-md-12 mb-0'),
                     ),
                     Row(
-                        Column('invite_email_enabled', css_class='form-group col-md-6 mb-0'),
-                        css_class='form-row'
+                        Column('invite_email_enabled', css_class='col-md-6 mb-0'),
                     ),
                     HTML("<hr>"),
                     Row(
-                        Column(HTML("<h5>" + _("WhatsApp Message Template") + "</h5>"), css_class='form-group col-md-12 mb-0'),
-                        Column('invite_whatsapp_body', css_class='form-group col-md-12 mb-0'),
-                        Column('invite_whatsapp_enabled', css_class='form-group col-md-12 mb-0'),
-                        css_class='form-row'
+                        Column(HTML("<h5>" + _("WhatsApp Message Template") + "</h5>"), css_class='col-md-12 mb-0'),
+                        Column('invite_whatsapp_body', css_class='col-md-12 mb-0'),
+                        Column('invite_whatsapp_enabled', css_class='col-md-12 mb-0'),
                     ),
                     HTML("<hr>"),
                     Row(
-                        Column(HTML("<h5>" + _("Text Message Template") + "</h5>"), css_class='form-group col-md-12 mb-0'),
-                        Column('invite_text_body', css_class='form-group col-md-12 mb-0'),
-                        css_class='form-row'
+                        Column(HTML("<h5>" + _("Text Message Template") + "</h5>"), css_class='col-md-12 mb-0'),
+                        Column('invite_text_body', css_class='col-md-12 mb-0'),
                     ),
                     css_class='col-xl-12'),
-                css_class='row'),
+            ),
             Row(
                 Column(
-                    Submit('submit', _('Save'), css_class='btn btn-success'),
-                    HTML(' <a class="btn btn-secondary" href="/vpn_invite/">' + _('Back') + '</a> '),
+                    Submit('submit', _('Save')),
+                    HTML(' <a class="btn btn-outline-secondary" href="/vpn_invite/">' + _('Back') + '</a> '),
                     css_class='col-md-12'
                 ),
-                css_class='form-row'),
+            ),
         )
 
     def clean(self):
@@ -303,30 +291,25 @@ class EmailSettingsForm(forms.ModelForm):
         self.helper = FormHelper()
         self.helper.form_method = 'post'
         self.helper.layout = Layout(
-            HTML("<h3>SMTP Settings</h3>"),
             Row(
-                Column('smtp_username', css_class='form-group col-md-4 mb-0'),
-                Column('smtp_password', css_class='form-group col-md-4 mb-0'),
-                Column('smtp_from_address', css_class='form-group col-md-4 mb-0'),
-                css_class='form-row'
+                Column('smtp_username', css_class='col-md-4 mb-0'),
+                Column('smtp_password', css_class='col-md-4 mb-0'),
+                Column('smtp_from_address', css_class='col-md-4 mb-0'),
             ),
             Row(
-                Column('smtp_host', css_class='form-group col-md-4 mb-0'),
-                Column('smtp_port', css_class='form-group col-md-4 mb-0'),
-                Column('smtp_encryption', css_class='form-group col-md-4 mb-0'),
-                css_class='form-row'
+                Column('smtp_host', css_class='col-md-4 mb-0'),
+                Column('smtp_port', css_class='col-md-4 mb-0'),
+                Column('smtp_encryption', css_class='col-md-4 mb-0'),
             ),
             Row(
-                Column('enabled', css_class='form-group col-md-4 mb-0'),
-                css_class='form-row'
+                Column('enabled', css_class='col-md-4 mb-0'),
             ),
             Row(
                 Column(
-                    Submit('submit', _('Save'), css_class='btn btn-success'),
-                    HTML(' <a class="btn btn-secondary" href="/vpn_invite/">' + _('Back') + '</a> '),
+                    Submit('submit', _('Save')),
+                    HTML(' <a class="btn btn-outline-secondary" href="/vpn_invite/">' + _('Back') + '</a> '),
                     css_class='col-md-12'
                 ),
-                css_class='form-row'
             )
         )
 

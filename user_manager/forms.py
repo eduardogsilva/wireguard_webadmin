@@ -52,54 +52,44 @@ class UserAclForm(forms.Form):
         self.helper.form_method = 'post'
         
         if self.instance:
-            delete_html = f"<a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete' onclick='openCommandDialog(this)'>{delete_label}</a>"
+            delete_html = f"<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#commandDialog'>{delete_label}</button>"
         else:
             delete_html = ''
             
         self.helper.layout = Layout(
             Row(
-                Column('username', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('username', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('password1', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('password1', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('password2', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('password2', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('user_level', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('user_level', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('peer_groups', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('peer_groups', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('enable_console', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('enable_console', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('enable_reload', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('enable_reload', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('enable_restart', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('enable_restart', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('enable_enhanced_filter', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('enable_enhanced_filter', css_class='col-md-12 mb-0'),
             ),
             Row(
                 Column(
-                    Submit('submit', _('Save'), css_class='btn btn-success'),
-                    HTML(f' <a class="btn btn-secondary" href="/user/list/">{back_label}</a> '),
+                    Submit('submit', _('Save')),
+                    HTML(f' <a class="btn btn-outline-secondary" href="/user/list/">{back_label}</a> '),
                     HTML(delete_html),
                     css_class='col-md-12'),
-                css_class='form-row'
             )
         )
 
@@ -183,30 +173,26 @@ class PeerGroupForm(forms.ModelForm):
         self.helper.form_method = 'post'
         
         if self.instance.pk:
-            delete_html = f"<a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete' onclick='openCommandDialog(this)'>{delete_label}</a>"
+            delete_html = f"<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#commandDialog'>{delete_label}</button>"
         else:
             delete_html = ''
             
         self.helper.layout = Layout(
             Row(
-                Column('name', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('name', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('peer', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('peer', css_class='col-md-12 mb-0'),
             ),
             Row(
-                Column('server_instance', css_class='form-group col-md-12 mb-0'),
-                css_class='form-row'
+                Column('server_instance', css_class='col-md-12 mb-0'),
             ),
             Row(
                 Column(
-                    Submit('submit', _('Save'), css_class='btn btn-success'),
-                    HTML(f' <a class="btn btn-secondary" href="/user/peer-group/list/">{back_label}</a> '),
+                    Submit('submit', _('Save')),
+                    HTML(f' <a class="btn btn-outline-secondary" href="/user/peer-group/list/">{back_label}</a> '),
                     HTML(delete_html),
                     css_class='col-md-12'),
-                css_class='form-row'
             )
         )
 

@@ -2,34 +2,34 @@
 {% load i18n %}
 
 {% block content %}
-<div class="card card-primary card-outline">
+<div class="card">
     <div class="card-header">
         <h3 class="card-title">
-            <i class="fas fa-server"></i> {{ worker.name }}
+            <i class="ti ti-server"></i> {{ worker.name }}
             {% if not worker.enabled %}
-                <span class="badge badge-secondary">{% trans 'Disabled' %}</span>
+                <span class="badge text-bg-secondary">{% trans 'Disabled' %}</span>
             {% elif worker.error_status %}
-                <span class="badge badge-danger">{% trans 'Refused' %}</span>
+                <span class="badge text-bg-danger">{% trans 'Refused' %}</span>
             {% elif worker.is_online %}
-                <span class="badge badge-success">{% trans 'Online' %}</span>
+                <span class="badge text-bg-success">{% trans 'Online' %}</span>
             {% else %}
-                <span class="badge badge-danger">{% trans 'Offline' %}</span>
+                <span class="badge text-bg-danger">{% trans 'Offline' %}</span>
             {% endif %}
         </h3>
-        <div class="card-tools">
-            <a href="{% url 'cluster_main' %}" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left"></i> {% trans 'Back to List' %}</a>
-            <a href="{% url 'worker_manage' %}?uuid={{ worker.uuid }}" class="btn btn-sm btn-info"><i class="fas fa-edit"></i> {% trans 'Edit Worker' %}</a>
+        <div class="ms-auto">
+            <a href="{% url 'cluster_main' %}" class="btn btn-sm btn-secondary"><i class="ti ti-arrow-left"></i> {% trans 'Back to List' %}</a>
+            <a href="{% url 'worker_manage' %}?uuid={{ worker.uuid }}" class="btn btn-sm btn-info"><i class="ti ti-edit"></i> {% trans 'Edit Worker' %}</a>
         </div>
     </div>
     <div class="card-body">
         {% if worker.error_status %}
-        <div class="alert alert-danger"><i class="icon fas fa-ban"></i> {{ worker.get_error_status_display }}</div>
+        <div class="alert alert-danger"><i class="icon ti ti-ban"></i> {{ worker.get_error_status_display }}</div>
         {% endif %}
         {% if worker.enabled and not worker.error_status and not worker.is_online %}
-        <div class="alert alert-warning"><i class="icon fas fa-plug"></i> {% trans 'The worker is offline. The information below is the last state it reported.' %}</div>
+        <div class="alert alert-warning"><i class="icon ti ti-plug"></i> {% trans 'The worker is offline. The information below is the last state it reported.' %}</div>
         {% endif %}
         {% if worker.outdated %}
-        <div class="alert alert-warning"><i class="icon fas fa-cloud-download-alt"></i> {% trans 'The worker is outdated. Please update it to the latest version.' %}</div>
+        <div class="alert alert-warning"><i class="icon ti ti-cloud-download"></i> {% trans 'The worker is outdated. Please update it to the latest version.' %}</div>
         {% endif %}
         <div class="row">
             <div class="col-md-6">
@@ -37,7 +37,7 @@
                     <dt class="col-sm-5">{% trans 'Hostname' %}</dt>
                     <dd class="col-sm-7">{{ worker.hostname|default:'-' }}</dd>
                     <dt class="col-sm-5">{% trans 'IP Address' %}</dt>
-                    <dd class="col-sm-7">{{ worker.ip_address|default:'-' }} {% if worker.ip_lock %}<i class="fas fa-lock text-warning" title="{% trans 'IP Lock Enabled' %}"></i>{% endif %}</dd>
+                    <dd class="col-sm-7">{{ worker.ip_address|default:'-' }} {% if worker.ip_lock %}<i class="ti ti-lock text-warning" title="{% trans 'IP Lock Enabled' %}"></i>{% endif %}</dd>
                     <dt class="col-sm-5">{% trans 'Location' %}</dt>
                     <dd class="col-sm-7">{{ worker.city|default:'' }}{% if worker.city and worker.country %}, {% endif %}{{ worker.country|default:'' }}{% if not worker.city and not worker.country %}-{% endif %}</dd>
                 </dl>
@@ -47,19 +47,19 @@
                     <dt class="col-sm-5">{% trans 'Last Seen' %}</dt>
                     <dd class="col-sm-7">{% if worker.status %}{{ worker.status.last_seen|date:"SHORT_DATETIME_FORMAT" }}{% else %}{% trans 'Never' %}{% endif %}</dd>
                     <dt class="col-sm-5">{% trans 'Version' %}</dt>
-                    <dd class="col-sm-7">{% if worker.status %}v{{ worker.status.worker_version }}{% else %}-{% endif %} <small class="text-muted">({% trans 'current' %}: v{{ current_worker_version }})</small></dd>
+                    <dd class="col-sm-7">{% if worker.status %}v{{ worker.status.worker_version }}{% else %}-{% endif %} <small class="text-body-secondary">({% trans 'current' %}: v{{ current_worker_version }})</small></dd>
                     {% if distributed %}
                     <dt class="col-sm-5">{% trans 'WireGuard instances' %}</dt>
                     <dd class="col-sm-7">
                         {% for instance in worker.hosted_instances %}
-                            <a href="/server/detail/?uuid={{ instance.uuid }}" class="badge badge-info">wg{{ instance.instance_id }}{% if instance.name %} · {{ instance.name }}{% endif %}</a>
+                            <a href="/server/detail/?uuid={{ instance.uuid }}" class="badge text-bg-info">wg{{ instance.instance_id }}{% if instance.name %} · {{ instance.name }}{% endif %}</a>
                         {% empty %}
-                            <span class="text-muted">-</span>
+                            <span class="text-body-secondary">-</span>
                         {% endfor %}
                     </dd>
                     {% endif %}
                     <dt class="col-sm-5">{% trans 'App Gateway' %}</dt>
-                    <dd class="col-sm-7">{% if worker.runs_gateway %}<span class="badge badge-success">{% trans 'Enabled' %}</span>{% else %}<span class="badge badge-secondary">{% trans 'Not installed' %}</span>{% endif %}</dd>
+                    <dd class="col-sm-7">{% if worker.runs_gateway %}<span class="badge text-bg-success">{% trans 'Enabled' %}</span>{% else %}<span class="badge text-bg-secondary">{% trans 'Not installed' %}</span>{% endif %}</dd>
                 </dl>
             </div>
         </div>
@@ -68,8 +68,8 @@
 
 <div class="row">
     <div class="col-lg-7">
-        <div class="card card-outline card-info">
-            <div class="card-header"><h3 class="card-title"><i class="fas fa-sync"></i> {% trans 'Synchronization' %}</h3></div>
+        <div class="card">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-refresh"></i> {% trans 'Synchronization' %}</h3></div>
             <div class="card-body p-0">
                 <table class="table table-sm mb-0">
                     <thead><tr><th>{% trans 'Section' %}</th><th>{% trans 'Status' %}</th><th>{% trans 'Last update' %}</th></tr></thead>
@@ -78,12 +78,12 @@
                         <tr>
                             <td><code>{{ section.name }}</code></td>
                             <td>
-                                {% if section.state == 'synced' and section.warning %}<span class="badge badge-warning">{% trans 'Synchronized with warnings' %}</span>
+                                {% if section.state == 'synced' and section.warning %}<span class="badge text-bg-warning">{% trans 'Synchronized with warnings' %}</span>
                                 <br><small class="text-warning text-break">{{ section.warning|truncatechars:300 }}</small>
-                                {% elif section.state == 'synced' %}<span class="badge badge-success">{% trans 'Synchronized' %}</span>
-                                {% elif section.state == 'error' %}<span class="badge badge-danger">{% trans 'Error' %}</span>
-                                {% else %}<span class="badge badge-secondary">{% trans 'Pending' %}</span>{% endif %}
-                                {% if section.message %}<br><small class="text-muted text-break">{{ section.message|truncatechars:300 }}</small>{% endif %}
+                                {% elif section.state == 'synced' %}<span class="badge text-bg-success">{% trans 'Synchronized' %}</span>
+                                {% elif section.state == 'error' %}<span class="badge text-bg-danger">{% trans 'Error' %}</span>
+                                {% else %}<span class="badge text-bg-secondary">{% trans 'Pending' %}</span>{% endif %}
+                                {% if section.message %}<br><small class="text-body-secondary text-break">{{ section.message|truncatechars:300 }}</small>{% endif %}
                             </td>
                             <td class="text-nowrap"><small>{{ section.updated|date:"SHORT_DATETIME_FORMAT"|default:'-' }}</small></td>
                         </tr>
@@ -94,19 +94,19 @@
         </div>
     </div>
     <div class="col-lg-5">
-        <div class="card card-outline card-info">
-            <div class="card-header"><h3 class="card-title"><i class="fas fa-heartbeat"></i> {% trans 'Services' %}</h3></div>
+        <div class="card">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-activity"></i> {% trans 'Services' %}</h3></div>
             <div class="card-body">
                 {% for service, state in worker.services %}
-                    <span class="badge {% if state == 'running' %}badge-success{% else %}badge-danger{% endif %} mr-1">{{ service }}: {{ state }}</span>
+                    <span class="badge {% if state == 'running' %}text-bg-success{% else %}text-bg-danger{% endif %} me-1">{{ service }}: {{ state }}</span>
                 {% empty %}
-                    <span class="text-muted">{% trans 'No report received yet.' %}</span>
+                    <span class="text-body-secondary">{% trans 'No report received yet.' %}</span>
                 {% endfor %}
             </div>
         </div>
         {% if certificates %}
-        <div class="card card-outline card-info">
-            <div class="card-header"><h3 class="card-title"><i class="fas fa-certificate"></i> {% trans 'Certificates served' %}</h3></div>
+        <div class="card">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-certificate"></i> {% trans 'Certificates served' %}</h3></div>
             <div class="card-body p-0">
                 <table class="table table-sm mb-0">
                     <tbody>
@@ -114,10 +114,10 @@
                         <tr>
                             <td>{{ certificate.hostname }}</td>
                             <td>
-                                {% if certificate.status == 'trusted' %}<span class="badge badge-success">{% trans 'Trusted' %}</span>
-                                {% elif certificate.status == 'untrusted' %}<span class="badge badge-warning">{% trans 'Self-signed' %}</span>
-                                {% else %}<span class="badge badge-danger">{% trans 'Unavailable' %}</span>{% endif %}
-                                <small class="text-muted">{{ certificate.issuer }}{% if certificate.not_after %} · {{ certificate.not_after|date:"SHORT_DATE_FORMAT" }}{% endif %}</small>
+                                {% if certificate.status == 'trusted' %}<span class="badge text-bg-success">{% trans 'Trusted' %}</span>
+                                {% elif certificate.status == 'untrusted' %}<span class="badge text-bg-warning">{% trans 'Self-signed' %}</span>
+                                {% else %}<span class="badge text-bg-danger">{% trans 'Unavailable' %}</span>{% endif %}
+                                <small class="text-body-secondary">{{ certificate.issuer }}{% if certificate.not_after %} · {{ certificate.not_after|date:"SHORT_DATE_FORMAT" }}{% endif %}</small>
                             </td>
                         </tr>
                     {% endfor %}
@@ -129,8 +129,8 @@
     </div>
 </div>
 
-<div class="card card-outline card-secondary">
-    <div class="card-header"><h3 class="card-title"><i class="fas fa-download"></i> {% trans 'Installation' %}</h3></div>
+<div class="card">
+    <div class="card-header"><h3 class="card-title"><i class="ti ti-download"></i> {% trans 'Installation' %}</h3></div>
     <div class="card-body">
         <div class="btn-group btn-group-sm mb-3" role="group">
             <button type="button" class="btn btn-primary worker-mode" data-compose-file="cluster_node.yml">{% trans 'VPN only' %}</button>
@@ -143,27 +143,27 @@
             to an empty directory on the worker:
         {% endblocktrans %}</p>
         <div class="position-relative">
-            <button type="button" class="btn btn-xs btn-outline-secondary position-absolute copy-button" style="top: 6px; right: 6px;" data-target="#worker-download" title="{% trans 'Copy' %}"><i class="far fa-copy"></i></button>
-<pre id="worker-download" class="p-2 pr-5" style="white-space: pre-wrap;">wget -O docker-compose.yml https://raw.githubusercontent.com/eduardogsilva/wireguard_webadmin/main/<span class="worker-compose-file">cluster_node.yml</span></pre>
+            <button type="button" class="btn btn-sm btn-outline-secondary position-absolute copy-button" style="top: 6px; right: 6px;" data-target="#worker-download" title="{% trans 'Copy' %}"><i class="ti ti-copy"></i></button>
+<pre id="worker-download" class="p-2 pe-5" style="white-space: pre-wrap;">wget -O docker-compose.yml https://raw.githubusercontent.com/eduardogsilva/wireguard_webadmin/main/<span class="worker-compose-file">cluster_node.yml</span></pre>
         </div>
 
         <p class="mb-1"><strong>2.</strong> {% blocktrans trimmed %}
             Create a <code>.env</code> file in the same directory:
         {% endblocktrans %}</p>
         <div class="position-relative">
-            <button type="button" class="btn btn-xs btn-outline-secondary position-absolute copy-button" style="top: 6px; right: 6px;" data-target="#worker-env" title="{% trans 'Copy' %}"><i class="far fa-copy"></i></button>
-<pre id="worker-env" class="p-2 pr-5">MASTER_SERVER_ADDRESS={{ primary_address }}
+            <button type="button" class="btn btn-sm btn-outline-secondary position-absolute copy-button" style="top: 6px; right: 6px;" data-target="#worker-env" title="{% trans 'Copy' %}"><i class="ti ti-copy"></i></button>
+<pre id="worker-env" class="p-2 pe-5">MASTER_SERVER_ADDRESS={{ primary_address }}
 TOKEN={{ worker.token }}
 TIMEZONE={{ time_zone }}</pre>
         </div>
 
         <p class="mb-1"><strong>3.</strong> {% trans 'Start the worker:' %}</p>
         <div class="position-relative">
-            <button type="button" class="btn btn-xs btn-outline-secondary position-absolute copy-button" style="top: 6px; right: 6px;" data-target="#worker-up" title="{% trans 'Copy' %}"><i class="far fa-copy"></i></button>
-<pre id="worker-up" class="p-2 pr-5">docker compose up -d</pre>
+            <button type="button" class="btn btn-sm btn-outline-secondary position-absolute copy-button" style="top: 6px; right: 6px;" data-target="#worker-up" title="{% trans 'Copy' %}"><i class="ti ti-copy"></i></button>
+<pre id="worker-up" class="p-2 pe-5">docker compose up -d</pre>
         </div>
 
-        <ul class="text-muted mb-0">
+        <ul class="text-body-secondary mb-0">
             <li>{% trans 'To update, run docker compose pull followed by the same up -d command.' %}</li>
             <li>{% trans 'To switch between VPN only and VPN and App Gateway, download the other compose file to the same directory and start it with up -d --remove-orphans. The worker data is kept.' %}</li>
             <li>{% trans 'Applications published by workers must use DNS validation or self-signed certificates: certificates are issued by this primary server and distributed to the workers.' %}</li>
@@ -185,8 +185,8 @@ TIMEZONE={{ time_zone }}</pre>
         $('.copy-button').click(function () {
             var button = $(this);
             navigator.clipboard.writeText($(button.data('target')).text()).then(function () {
-                button.find('i').removeClass('fa-copy far').addClass('fas fa-check');
-                setTimeout(function () { button.find('i').removeClass('fas fa-check').addClass('far fa-copy'); }, 1500);
+                button.find('i').removeClass('ti-copy ti').addClass('ti ti-check');
+                setTimeout(function () { button.find('i').removeClass('ti ti-check').addClass('ti ti-copy'); }, 1500);
             });
         });
     });

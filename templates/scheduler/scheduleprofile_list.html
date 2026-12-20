@@ -2,7 +2,7 @@
 {% load i18n %}
 
 {% block content %}
-<div class="card card-primary card-outline">
+<div class="card">
     <div class="card-header">
         <h3 class="card-title">{% trans 'Schedule Profiles' %}</h3>
     </div>
@@ -28,7 +28,7 @@
                                 href="#" class="btn btn-sm btn-info disabled"
                             {% endif %}
                             title="{% trans 'Edit' %}">
-                            <i class="far fa-edit"></i>
+                            <i class="ti ti-edit"></i>
                         </a>
                         <a
                             {% if user_acl.user_level >= 30 %}
@@ -37,7 +37,7 @@
                                 href="#" class="btn btn-sm btn-danger disabled"
                             {% endif %}
                             title="{% trans 'Delete' %}">
-                            <i class="fas fa-trash"></i>
+                            <i class="ti ti-trash"></i>
                         </a>
                     </td>
                 </tr>
@@ -57,7 +57,7 @@
                 href="#" class="btn btn-primary disabled"
             {% endif %}
         >
-            <i class="fas fa-plus"></i> {% trans 'Add Profile' %}
+            <i class="ti ti-plus"></i> {% trans 'Add Profile' %}
         </a>
     </div>
 </div>

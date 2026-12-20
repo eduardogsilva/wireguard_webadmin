@@ -1,66 +1,39 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block content %}
-
-<div class='row'>
-    <div class='col-lg-4'>    
-<div class="card card-primary card-outline">
-    <div class="card-header">
-        <h3 class="card-title">Configure Peer Allowed IP</h3>
-    </div>
-    <form method="post">
+    <form method="post" class="card form-panel">
         {% csrf_token %}
-        <div class="card-body row">
-            <div class="col-lg-12">
-                <!-- Allowed IP -->
-                <div class="form-group">
-                    <label for="{{ form.allowed_ip.id_for_label }}">{{ form.allowed_ip.label }}</label>
-                    <input type="text" class="form-control" id="{{ form.allowed_ip.id_for_label }}" name="{{ form.allowed_ip.html_name }}" placeholder="{% trans 'Enter Allowed IP' %}" value="{{ form.allowed_ip.value|default_if_none:'' }}" required>
-                </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label" for="{{ form.allowed_ip.id_for_label }}">{{ form.allowed_ip.label }}</label>
+                <input type="text" class="form-control" id="{{ form.allowed_ip.id_for_label }}" name="{{ form.allowed_ip.html_name }}" placeholder="{% trans 'Enter Allowed IP' %}" value="{{ form.allowed_ip.value|default_if_none:'' }}" required>
+            </div>
 
-                <!-- Netmask -->
-                <div class="form-group">
-                    <label for="{{ form.netmask.id_for_label }}">{{ form.netmask.label }}</label>
-                    <select class="form-control" id="{{ form.netmask.id_for_label }}" name="{{ form.netmask.html_name }}">
-                        {% for value, display in form.netmask.field.choices %}
-                            <option value="{{ value }}" {% if form.netmask.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>{{ display }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
+            <div class="mb-3">
+                <label class="form-label" for="{{ form.netmask.id_for_label }}">{{ form.netmask.label }}</label>
+                <select class="form-select" id="{{ form.netmask.id_for_label }}" name="{{ form.netmask.html_name }}">
+                    {% for value, display in form.netmask.field.choices %}
+                        <option value="{{ value }}" {% if form.netmask.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>{{ display }}</option>
+                    {% endfor %}
+                </select>
+            </div>
 
-                <!-- Priority -->
-                <div class="form-group">
-                    <label for="{{ form.priority.id_for_label }}">{{ form.priority.label }}</label>
-                    <input type="number" class="form-control" id="{{ form.priority.id_for_label }}" name="{{ form.priority.html_name }}" placeholder="{% trans 'Priority' %}" value="{{ form.priority.value|default_if_none:'' }}" required>
-                </div>
-
-
+            <div class="mb-3">
+                <label class="form-label" for="{{ form.priority.id_for_label }}">{{ form.priority.label }}</label>
+                <input type="number" class="form-control" id="{{ form.priority.id_for_label }}" name="{{ form.priority.html_name }}" placeholder="{% trans 'Priority' %}" value="{{ form.priority.value|default_if_none:'' }}" required>
             </div>
         </div>
-        <div class="card-footer">
+        <div class="card-footer actions">
             <button type="submit" class="btn btn-primary">{% trans 'Save' %}</button>
             <a class="btn btn-outline-secondary" href="/peer/manage/?peer={{ current_peer.uuid }}">{% trans 'Back' %}</a>
-            {% if current_ip %}<a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete' onclick='openCommandDialog(this)'>{% trans 'Delete' %}</a>{% endif %}
+            {% if current_ip %}<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#commandDialog'>{% trans 'Delete' %}</button>{% endif %}
         </div>
     </form>
-</div>
-
-</div>
-</div>
-
 {% endblock %}
 
 {% block custom_page_scripts %}
-
-<script>
-    function openCommandDialog(element) {
-        var command = element.getAttribute('data-command');
-        var confirmation = prompt("{% trans 'Please type \"delete\" to remove this IP address.' %}");
-        if (confirmation) {
-            var url = "?ip={{ current_ip.uuid }}&action=delete&confirmation=" + encodeURIComponent(confirmation);
-            window.location.href = url;
-        }
-    }
-</script>
-
+    {% if current_ip %}
+        {% trans 'Please type \"delete\" to remove this IP address.' as message %}
+        {% include 'template_parts/command_dialog.html' with post=True csrf_token=csrf_token message=message|cut:"\\" only %}
+    {% endif %}
 {% endblock %}

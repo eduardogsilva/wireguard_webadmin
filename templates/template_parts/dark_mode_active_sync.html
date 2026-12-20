@@ -1,21 +1,26 @@
 <script>
-(function () {
-    function setCookie(name, value, days) {
-        var d = new Date();
-        d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
-        document.cookie = name + '=' + value + ';path=/;expires=' + d.toUTCString();
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function syncGraphTheme() {
+        const dark = document.documentElement.dataset.bsTheme === 'dark';
+        document.querySelectorAll('img[src^="/rrd/graph/"]').forEach(function (graph) {
+            const url = new URL(graph.src);
+            if ((url.searchParams.get('dark') === '1') !== dark) {
+                url.searchParams.set('dark', dark ? '1' : '0');
+                graph.src = url;
+            }
+        });
     }
-    function getCookie(name) {
-        var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-        return m ? m[1] : null;
+
+    function applyTheme() {
+        const preference = document.cookie.match(/(?:^|; )darkMode=(dark|light)/);
+        const dark = preference ? preference[1] === 'dark' : systemTheme.matches;
+        document.documentElement.dataset.bsTheme = dark ? 'dark' : 'light';
+        document.cookie = 'darkModeActive=' + (dark ? '1' : '0') + ';path=/;max-age=31536000';
+        syncGraphTheme();
     }
-    var userPref = getCookie('darkMode');
-    var isDark;
-    if (userPref) {
-        isDark = userPref === 'dark';
-    } else {
-        isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    setCookie('darkModeActive', isDark ? '1' : '0', 365);
-})();
+
+    document.addEventListener('DOMContentLoaded', syncGraphTheme);
+    systemTheme.addEventListener('change', applyTheme);
+    applyTheme();
 </script>

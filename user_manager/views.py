@@ -172,6 +172,7 @@ def view_manage_user(request):
         'user_acl': user_acl, 
         'instance': user_acl,
         'form_description': form_description,
+        'delete_confirmation_value': user_acl.user.username if user_acl else None,
         'delete_confirmation_message': _('Please type the username to proceed.')
     }
     return render(request, 'generic_form.html', context)

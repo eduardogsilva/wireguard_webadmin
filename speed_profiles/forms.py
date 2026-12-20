@@ -43,8 +43,8 @@ class SpeedProfileForm(forms.ModelForm):
                 css_class='row',
             ),
             Div(
-                Submit('submit', _('Save'), css_class='btn btn-success'),
-                Button('cancel', _('Back'), css_class='btn btn-secondary', onclick="window.location.href='/speed_profiles/'"),
+                Submit('submit', _('Save')),
+                Button('cancel', _('Back'), css_class='btn btn-outline-secondary', onclick="window.location.href='/speed_profiles/'"),
                 css_class='col-md-12',
             ),
         )

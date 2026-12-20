@@ -2,20 +2,18 @@
 {% load i18n %}
 
 {% block content %}
-<div class="card card-danger card-outline">
-    <div class="card-header">
-        <h3 class="card-title">{{ title }}</h3>
-    </div>
+{% if not page_title %}<h1>{{ title }}</h1>{% endif %}
+<div class="card form-panel">
     <form method="post">
         {% csrf_token %}
         <div class="card-body">
-            <p>{{ text }}</p>
+            <p class="mb-0">{{ text }}</p>
         </div>
-        <div class="card-footer">
+        <div class="card-footer actions">
             <button type="submit" class="btn btn-danger">
-                <i class="fas fa-trash"></i> {% trans 'Confirm Delete' %}
+                <i class="ti ti-trash"></i> {% trans 'Confirm Delete' %}
             </button>
-            <a href="{{ cancel_url }}" class="btn btn-secondary">
+            <a href="{{ cancel_url }}" class="btn btn-outline-secondary">
                 {% trans 'Cancel' %}
             </a>
         </div>

@@ -1,0 +1,88 @@
+.form-layout {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 1.25rem;
+}
+main > .form-panel,
+.form-layout > .form-column:only-child {
+    width: 100%;
+    max-width: 46rem;
+}
+.form-panel {
+    --bs-card-spacer-x: clamp(1rem, 2vw, 1.65rem);
+    --bs-card-spacer-y: clamp(1rem, 2vw, 1.5rem);
+    --bs-card-cap-padding-x: var(--bs-card-spacer-x);
+    --bs-card-cap-padding-y: 1rem;
+    margin-bottom: 0;
+}
+.form-panel .row {
+    --bs-gutter-x: 1rem;
+}
+.form-panel :is(.form-label, .col-form-label) {
+    margin-bottom: .375rem;
+    font-size: .875rem;
+    font-weight: 550;
+}
+.form-panel :is(.form-control, .form-select) {
+    padding-block: .5rem;
+    border-radius: .5rem;
+}
+.form-panel .input-group > .form-control:not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+.form-panel .form-check {
+    padding-left: 1.75rem;
+    min-height: 1.5rem;
+}
+.form-panel .form-check-input {
+    margin-left: -1.75rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: .13rem;
+}
+.form-panel .form-check-label { cursor: pointer; }
+.form-panel .form-text { color: var(--bs-secondary-color); }
+.form-panel .asteriskField { color: var(--accent); margin-left: .15rem; }
+.form-panel :is(h3, legend) { font-size: 1.12rem; font-weight: 650; margin-bottom: 1rem; }
+.form-panel h5 { font-size: .98rem; font-weight: 600; margin-bottom: .8rem; }
+.form-panel hr { border-color: var(--line); opacity: 1; margin: .5rem 0 1.2rem; }
+.form-panel > .card-body > :last-child,
+.form-panel form > .mb-3:last-child { margin-bottom: 0 !important; }
+.form-panel form :is(div, fieldset):has(> input[type="submit"]),
+.form-panel > .actions,
+.form-panel .row > .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .55rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+    margin-top: .25rem;
+}
+.form-panel .btn-outline-danger { margin-inline-start: auto; }
+.form-guide {
+    padding: clamp(.9rem, 2vw, 1.5rem);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--surface) 62%, var(--canvas));
+    border: 1px solid var(--line);
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.form-guide :is(h3, h4, h5, h6), .form-guide > strong {
+    display: block;
+    font-size: .96rem;
+    font-weight: 650;
+    margin: 1.2rem 0 .4rem;
+    color: var(--bs-body-color);
+}
+.form-guide > :first-child { margin-top: 0; }
+.form-guide > :last-child { margin-bottom: 0; }
+.form-guide pre { white-space: pre-wrap; }
+@media (max-width: 575px) {
+    .form-layout { --bs-gutter-y: 1rem; }
+    .form-panel .btn { white-space: normal; }
+    .form-panel form div:has(> input[type="submit"]) > .btn { flex: 1 1 auto; }
+    .form-panel .btn-outline-danger { margin-inline-start: 0; }
+}

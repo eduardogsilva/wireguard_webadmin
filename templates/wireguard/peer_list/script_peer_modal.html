@@ -95,7 +95,7 @@
 
             $('#downloadConfigButton').attr('href', downloadUrl);
             $('#qrcodeButton').attr('href', qrUrl);
-            var darkParam = $('body').hasClass('dark-mode') ? '&dark=1' : '';
+            var darkParam = document.documentElement.dataset.bsTheme === 'dark' ? '&dark=1' : '';
             $('#graphImg').attr('src', '/rrd/graph/?peer=' + uuid + darkParam).show();
             $('#peerPreviewModal').data('peer-uuid', uuid);
 
@@ -123,7 +123,7 @@
                     console.error("Error fetching peer info:", error);
                 }
             });
-            $('#peerPreviewModal').modal('show');
+            bootstrap.Modal.getOrCreateInstance('#peerPreviewModal').show();
         } else {
             console.error('Peer element not found for uuid: ' + uuid);
         }
@@ -133,7 +133,7 @@
         e.preventDefault();
         var period = $(this).data('period');
         var uuid = $('#peerPreviewModal').data('peer-uuid');
-        var darkParam = $('body').hasClass('dark-mode') ? '&dark=1' : '';
+        var darkParam = document.documentElement.dataset.bsTheme === 'dark' ? '&dark=1' : '';
         var newSrc = '/rrd/graph/?peer=' + uuid + '&period=' + period + darkParam;
         $('#graphImg').attr('src', newSrc);
     });

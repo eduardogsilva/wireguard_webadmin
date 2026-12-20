@@ -1,0 +1,65 @@
+{% load i18n %}
+<div class="modal" id="commandDialog" tabindex="-1" aria-labelledby="commandTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" method="{% if post %}post{% else %}get{% endif %}"{% if reset %} action="/firewall/reset_to_default/"{% endif %}>
+            {% if post %}{% csrf_token %}{% endif %}
+            {% if console %}
+                <input type="hidden" name="command">
+            {% elif not reset %}
+                <input type="hidden" name="action" value="delete">
+                {% if not post %}<input type="hidden" name="uuid" value="{{ instance.uuid }}">{% endif %}
+            {% endif %}
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="commandTitle"></h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label" for="commandInput">
+                    {% if console %}
+                        {% trans 'Destination Hostname or IP Address' %}
+                    {% elif reset %}
+                        {% trans "Reseting the firewall to default will remove all rules and settings. Are you sure you want to continue?\n\nType 'delete all rules and reset firewall' to confirm." as warning %}
+                        {{ warning }}
+                    {% elif message %}
+                        {{ message }}{% if show_value %} <strong>{{ expected }}</strong>{% endif %}
+                    {% else %}
+                        {% trans "Please type 'delete' to proceed." %}
+                    {% endif %}
+                </label>
+                <input type="text" class="form-control" id="commandInput" autocomplete="off" required
+                       name="{% if console %}target{% else %}confirmation{% endif %}"
+                       {% if not console %}data-expected="{% if reset %}delete all rules and reset firewall{% else %}{{ expected|default:'delete' }}{% endif %}"{% endif %}>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% trans 'Cancel' %}</button>
+                <button type="submit" class="btn {% if console %}btn-primary{% else %}btn-danger{% endif %}" disabled>
+                    {% if console %}{% trans 'Run' %}{% elif reset %}{% trans 'Reset firewall to default' %}{% else %}{% trans 'Delete' %}{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    const commandDialog = document.getElementById('commandDialog');
+    const commandInput = document.getElementById('commandInput');
+    const commandSubmit = commandDialog.querySelector('button[type="submit"]');
+
+    {% if reset %}
+    const warningLabel = commandDialog.querySelector('label');
+    warningLabel.textContent = warningLabel.textContent.replaceAll('\\n', ' ');
+    {% endif %}
+    commandDialog.addEventListener('show.bs.modal', event => {
+        const trigger = event.relatedTarget;
+        commandDialog.querySelector('h2').textContent = trigger.textContent.trim();
+        const command = commandDialog.querySelector('[name="command"]');
+        if (command) command.value = trigger.dataset.command;
+        commandInput.value = '';
+        commandSubmit.disabled = true;
+    });
+    commandDialog.addEventListener('shown.bs.modal', () => commandInput.focus());
+    commandInput.addEventListener('input', () => {
+        commandSubmit.disabled = commandInput.dataset.expected
+            ? commandInput.value !== commandInput.dataset.expected
+            : !commandInput.value.trim();
+    });
+</script>

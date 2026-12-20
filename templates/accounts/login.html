@@ -2,43 +2,35 @@
 {% load i18n %}
 
 {% block content %}
-    <div class="register-box">
-        <div class="register-logo">
-            <a href="/"><b>wireguard-webadmin</b></a>
+    <div class="auth-panel">
+        <div class="auth-title">
+            <a href="/"><i class="ti ti-shield-lock"></i> WireGuard WebAdmin</a>
         </div>
         <div class="card">
-            <div class="card-body register-card-body">
+            <div class="card-body p-4">
                 <form action="/accounts/login/" method="post">
                     {% csrf_token %}
                     <div class="input-group mb-3">
                         <input type="text" class="form-control" placeholder="{% trans 'Username' %}" name="username">
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-user"></span>
-                            </div>
-                        </div>
+                        <span class="input-group-text"><i class="ti ti-user"></i></span>
                     </div>
 
                     <div class="input-group mb-3">
                         <input type="password" class="form-control" placeholder="{% trans 'Password' %}" name="password">
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-lock"></span>
-                            </div>
-                        </div>
+                        <span class="input-group-text"><i class="ti ti-lock"></i></span>
                     </div>
                     <div class="row">
-                        <div class="col-md-6">
-                            <button type="submit" class="btn btn-primary btn-block">{% trans 'Login' %}</button>
+                        <div class="col-6">
+                            <button type="submit" class="btn btn-primary w-100">{% trans 'Login' %}</button>
                         </div>
-                        <div class="col-md-3">
-                            <a class="btn btn-outline-primary btn-block" href="/change_language/" title="{% trans 'Change Language' %}">
-                                <i class="fas fa-language"></i>
+                        <div class="col-3">
+                            <a class="btn btn-outline-primary w-100" href="/change_language/" title="{% trans 'Change Language' %}">
+                                <i class="ti ti-language"></i>
                             </a>
                         </div>
-                        <div class="col-md-3">
-                            <a class="btn btn-outline-primary btn-block" href="#" id="darkModeToggle" title="{% trans 'Toggle Dark Mode' %}">
-                                <i class="fas {% if request.COOKIES.darkMode == 'dark' %}fa-sun{% else %}fa-moon{% endif %}" id="darkModeIcon"></i>
+                        <div class="col-3">
+                            <a class="btn btn-outline-primary w-100" href="#" id="darkModeToggle" title="{% trans 'Toggle Dark Mode' %}">
+                                <i class="ti ti-moon"></i><i class="ti ti-sun"></i>
                             </a>
                         </div>
                     </div>

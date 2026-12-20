@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n %}
 {% block content %}
-    <div class="card card-primary card-outline">
+    <div class="card">
         <div class="card-body">
             {% include "firewall/firewall_nav_tabs.html" %}
             <div class="tab-content" id="custom-content-below-tabContent">
@@ -15,7 +15,7 @@
                             <th>{% trans 'Destination' %}</th>
                             <th>{% trans 'Allow Forward' %}</th>
                             <th>{% trans 'Masquerade Source' %}</th>
-                            <th><i class="far fa-edit"></i></th>
+                            <th><i class="ti ti-edit"></i></th>
                         </tr>
                         </thead>
                         <tbody>
@@ -35,21 +35,21 @@
                                 </td>
                                 <td>
                                     {% if redirect_rule.add_forward_rule %}
-                                        <i class="fas fa-check"></i>
+                                        <i class="ti ti-check"></i>
                                     {% else %}
-                                        <i class="fas fa-times"></i>
+                                        <i class="ti ti-x"></i>
                                     {% endif %}
                                 </td>
                                 <td>
                                     {% if redirect_rule.masquerade_source %}
-                                        <i class="fas fa-check"></i>
-                                        <i class="fas fa-exclamation-triangle" title="{% trans "This serves as a temporary solution when a peer does not use the VPN as its default gateway. It's important to note that this configuration is not recommended, as it alters the source address of all connections to match the IP address of the WireGuard instance." %}"></i>
+                                        <i class="ti ti-check"></i>
+                                        <i class="ti ti-alert-triangle" title="{% trans "This serves as a temporary solution when a peer does not use the VPN as its default gateway. It's important to note that this configuration is not recommended, as it alters the source address of all connections to match the IP address of the WireGuard instance." %}"></i>
                                     {% else %}
-                                        <i class="fas fa-times"></i>
+                                        <i class="ti ti-x"></i>
                                     {% endif %}
                                 </td>
                                 <td style="width: 1%; white-space: nowrap;">
-                                    <a href="/firewall/manage_port_forward_rule/?uuid={{ redirect_rule.uuid }}" ><i class="far fa-edit"></i></a>
+                                    <a href="/firewall/manage_port_forward_rule/?uuid={{ redirect_rule.uuid }}" ><i class="ti ti-edit"></i></a>
                                 </td>
                             </tr>
                         {% endfor %}

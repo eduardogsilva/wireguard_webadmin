@@ -3,162 +3,152 @@
 
 {% block content %}
 
-    <div class="card card-primary card-outline">
-        <div class="card-header">
-            <h3 class="card-title">{% trans 'Peer Configuration' %}</h3>
-        </div>
+    <div class="card">
         <div class="card-body">
             <div class="row">
                 <div class="col-lg-6">
-                    <!-- Name -->
-                    <div class="form-group border-bottom pb-3">
-                        <label>{% trans 'Name' %}</label>
+                    <div class="mb-3 border-bottom pb-3">
+                        <h2 class="h6 mb-1">{% trans 'Name' %}</h2>
                         <div class="d-flex justify-content-between align-items-center">
                             <span>{{ current_peer.name|default:"-" }}</span>
                             <a href="{% url 'wireguard_peer_edit_field' %}?peer={{ current_peer.uuid }}&group=name"
-                               class="btn btn-tool">
-                                <i class="fas fa-pen"></i>
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="ti ti-pencil"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Peer State -->
-                    <div class="form-group border-bottom pb-3">
-                        <label>{% trans 'Peer State' %}</label>
+                    <div class="mb-3 border-bottom pb-3">
+                        <h2 class="h6 mb-1">{% trans 'Peer State' %}</h2>
                         <div class="d-flex justify-content-between align-items-center">
                             <div class="d-flex flex-column">
                                 {% if current_peer.suspended %}
-                                    <span class="text-danger"><i class="fas fa-pause-circle"></i> {% trans 'Suspended' %}</span>
+                                    <span class="text-danger"><i class="ti ti-player-pause"></i> {% trans 'Suspended' %}</span>
                                     {% if current_peer.suspend_reason %}
-                                        <small class="text-muted">{{ current_peer.suspend_reason }}</small>
+                                        <small class="text-body-secondary">{{ current_peer.suspend_reason }}</small>
                                     {% endif %}
                                 {% else %}
-                                    <span class="text-success"><i class="fas fa-check-circle"></i> {% trans 'Active' %}</span>
+                                    <span class="text-success"><i class="ti ti-circle-check"></i> {% trans 'Active' %}</span>
                                 {% endif %}
 
                                 {% if peer_scheduling.next_manual_suspend_at %}
-                                    <small class="text-muted">{% trans 'Scheduled suspend' %}: {{ peer_scheduling.next_manual_suspend_at|date:"Y-m-d H:i" }}</small>
+                                    <small class="text-body-secondary">{% trans 'Scheduled suspend' %}: {{ peer_scheduling.next_manual_suspend_at|date:"Y-m-d H:i" }}</small>
                                 {% endif %}
                                 {% if peer_scheduling.next_manual_unsuspend_at %}
-                                    <small class="text-muted">{% trans 'Scheduled unsuspend' %}: {{ peer_scheduling.next_manual_unsuspend_at|date:"Y-m-d H:i" }}</small>
+                                    <small class="text-body-secondary">{% trans 'Scheduled unsuspend' %}: {{ peer_scheduling.next_manual_unsuspend_at|date:"Y-m-d H:i" }}</small>
                                 {% endif %}
                             </div>
-                            <a href="{% url 'wireguard_peer_suspend' %}?peer={{ current_peer.uuid }}" class="btn btn-tool">
-                                <i class="fas fa-pen"></i>
+                            <a href="{% url 'wireguard_peer_suspend' %}?peer={{ current_peer.uuid }}" class="btn btn-sm btn-outline-secondary">
+                                <i class="ti ti-pencil"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Peer Schedule State -->
-                    <div class="form-group border-bottom pb-3">
-                        <label>{% trans 'Peer Schedule' %}</label>
+                    <div class="mb-3 border-bottom pb-3">
+                        <h2 class="h6 mb-1">{% trans 'Peer Schedule' %}</h2>
                         <div class="d-flex justify-content-between align-items-center">
                             <div class="d-flex flex-column">
                                 {% if peer_scheduling.profile %}
-                                    <span><i class="fas fa-calendar-alt"></i> {{ peer_scheduling.profile.name }}</span>
+                                    <span><i class="ti ti-calendar"></i> {{ peer_scheduling.profile.name }}</span>
                                     {% if current_peer.disabled_by_schedule %}
                                         <small class="text-danger">{% trans 'Disabled by schedule' %}</small>
                                         {% if peer_scheduling.next_scheduled_enable_at %}
-                                            <small class="text-muted">{% trans 'Next enable' %}: {{ peer_scheduling.next_scheduled_enable_at|date:"Y-m-d H:i" }}</small>
+                                            <small class="text-body-secondary">{% trans 'Next enable' %}: {{ peer_scheduling.next_scheduled_enable_at|date:"Y-m-d H:i" }}</small>
                                         {% endif %}
                                     {% else %}
                                         <small class="text-success">{% trans 'Enabled by schedule' %}</small>
                                         {% if peer_scheduling.next_scheduled_disable_at %}
-                                            <small class="text-muted">{% trans 'Next disable' %}: {{ peer_scheduling.next_scheduled_disable_at|date:"Y-m-d H:i" }}</small>
+                                            <small class="text-body-secondary">{% trans 'Next disable' %}: {{ peer_scheduling.next_scheduled_disable_at|date:"Y-m-d H:i" }}</small>
                                         {% endif %}
                                     {% endif %}
                                 {% else %}
-                                    <span class="text-muted">{% trans 'No profile associated' %}</span>
+                                    <span class="text-body-secondary">{% trans 'No profile associated' %}</span>
                                 {% endif %}
                             </div>
                             <a href="{% url 'wireguard_peer_schedule_profile' %}?peer={{ current_peer.uuid }}"
-                               class="btn btn-tool">
-                                <i class="fas fa-pen"></i>
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="ti ti-pencil"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Persistent Keepalive -->
-                    <div class="form-group border-bottom pb-3">
-                        <label>{% trans 'Persistent Keepalive' %}</label>
+                    <div class="mb-3 border-bottom pb-3">
+                        <h2 class="h6 mb-1">{% trans 'Persistent Keepalive' %}</h2>
                         <div class="d-flex justify-content-between align-items-center">
                             <span>{{ current_peer.persistent_keepalive }}</span>
                             <a href="{% url 'wireguard_peer_edit_field' %}?peer={{ current_peer.uuid }}&group=keepalive"
-                               class="btn btn-tool">
-                                <i class="fas fa-pen"></i>
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="ti ti-pencil"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Endpoint -->
-                    <div class="form-group border-bottom pb-3">
-                        <label>{% trans 'Endpoint' %}</label>
+                    <div class="mb-3 border-bottom pb-3">
+                        <h2 class="h6 mb-1">{% trans 'Endpoint' %}</h2>
                         <div class="d-flex justify-content-between align-items-center">
                             <span>
                                 {% if current_peer.endpoint %}
                                     <code>{{ current_peer.endpoint }}</code>
                                     {% if show_active_worker %}
-                                        <br><small class="text-muted">{% trans 'Connected server' %}: {{ current_peer.active_worker.name|default:_('Primary Server') }}</small>
+                                        <br><small class="text-body-secondary">{% trans 'Connected server' %}: {{ current_peer.active_worker.name|default:_('Primary Server') }}</small>
                                     {% endif %}
                                 {% else %}
-                                    <span class="text-muted">{% trans 'Not set' %}</span>
+                                    <span class="text-body-secondary">{% trans 'Not set' %}</span>
                                 {% endif %}
                             </span>
                             <a href="{% url 'wireguard_peer_edit_field' %}?peer={{ current_peer.uuid }}&group=endpoint"
-                               class="btn btn-tool">
-                                <i class="fas fa-pen"></i>
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="ti ti-pencil"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Speed limit -->
-                    <div class="form-group">
-                        <label>{% trans 'Speed Limit' %}</label>
+                    <div class="mb-3">
+                        <h2 class="h6 mb-1">{% trans 'Speed Limit' %}</h2>
                         <div class="d-flex justify-content-between align-items-center">
                             <span>
                                 {% if current_peer.speed_profile %}
                                     {{ current_peer.speed_profile.name }}
-                                    <br><small class="text-muted">{{ current_peer.speed_profile.summary }}</small>
+                                    <br><small class="text-body-secondary">{{ current_peer.speed_profile.summary }}</small>
                                 {% else %}
-                                    <span class="text-muted">{% trans 'No limit' %}</span>
+                                    <span class="text-body-secondary">{% trans 'No limit' %}</span>
                                 {% endif %}
                             </span>
                             <a href="{% url 'wireguard_peer_edit_field' %}?peer={{ current_peer.uuid }}&group=speed"
-                               class="btn btn-tool">
-                                <i class="fas fa-pen"></i>
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="ti ti-pencil"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Keys Section -->
-                    <div class="form-group">
+                    <div class="mb-3">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <label class="mb-0">{% trans 'Keys' %}</label>
+                            <h2 class="h6 mb-1">{% trans 'Keys' %}</h2>
                             <a href="{% url 'wireguard_peer_edit_field' %}?peer={{ current_peer.uuid }}&group=keys"
-                               class="btn btn-tool">
-                                <i class="fas fa-pen"></i>
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="ti ti-pencil"></i>
                             </a>
                         </div>
 
                         <dl>
-                            <dt class="small text-muted font-weight-normal">{% trans 'Public Key' %}</dt>
+                            <dt class="small text-body-secondary fw-normal">{% trans 'Public Key' %}</dt>
                             <dd class="text-break">{{ current_peer.public_key }}</dd>
 
-                            <dt class="small text-muted font-weight-normal">{% trans 'Private Key' %}</dt>
+                            <dt class="small text-body-secondary fw-normal">{% trans 'Private Key' %}</dt>
                             <dd>
                                 {% if current_peer.private_key %}
                                     <code>********************************************</code>
                                 {% else %}
-                                    <span class="text-muted">{% trans 'Not set' %}</span>
+                                    <span class="text-body-secondary">{% trans 'Not set' %}</span>
                                 {% endif %}
                             </dd>
 
-                            <dt class="small text-muted font-weight-normal">{% trans 'Pre-Shared Key' %}</dt>
+                            <dt class="small text-body-secondary fw-normal">{% trans 'Pre-Shared Key' %}</dt>
                             <dd>
                                 {% if current_peer.pre_shared_key %}
                                     <code>********************************************</code>
                                 {% else %}
-                                    <span class="text-muted">{% trans 'Not set' %}</span>
+                                    <span class="text-body-secondary">{% trans 'Not set' %}</span>
                                 {% endif %}
                             </dd>
                         </dl>
@@ -167,46 +157,43 @@
                 </div>
                 <div class="col-lg-6">
 
-                    <div class="row mt-3">
+                    <div class="row mb-3 pb-3 border-bottom">
                         <div class="col-lg-12">
-                            <div class="d-flex justify-content-between align-items-center ">
-                                <label>
-                                    <i class="fas fa-chart-area"></i>
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                <h2 class="h6 mb-1">
+                                    <i class="ti ti-chart-area"></i>
                                     {% trans 'Peer Traffic' %}
-                                </label>
-                                <div class="btn-group" role="group" aria-label="Graph interval">
-                                    <a href="#" data-period="1h" class="btn btn-outline-primary btn-xs">1h</a>
-                                    <a href="#" data-period="3h" class="btn btn-outline-primary btn-xs">3h</a>
-                                    <a href="#" data-period="6h" class="btn btn-outline-primary btn-xs">6h</a>
-                                    <a href="#" data-period="1d" class="btn btn-outline-primary btn-xs">1d</a>
-                                    <a href="#" data-period="7d" class="btn btn-outline-primary btn-xs">7d</a>
-                                    <a href="#" data-period="30d" class="btn btn-outline-primary btn-xs">1m</a>
-                                    <a href="#" data-period="90d" class="btn btn-outline-primary btn-xs">3m</a>
-                                    <a href="#" data-period="180d" class="btn btn-outline-primary btn-xs">6m</a>
-                                    <a href="#" data-period="365d" class="btn btn-outline-primary btn-xs">1y</a>
+                                </h2>
+                                <div class="btn-group btn-group-sm flex-wrap" role="group" aria-label="{% trans 'Graph interval' %}">
+                                    <button type="button" data-period="1h" class="btn btn-outline-primary">1h</button>
+                                    <button type="button" data-period="3h" class="btn btn-outline-primary">3h</button>
+                                    <button type="button" data-period="6h" class="btn btn-outline-primary">6h</button>
+                                    <button type="button" data-period="1d" class="btn btn-outline-primary">1d</button>
+                                    <button type="button" data-period="7d" class="btn btn-outline-primary">7d</button>
+                                    <button type="button" data-period="30d" class="btn btn-outline-primary">1m</button>
+                                    <button type="button" data-period="90d" class="btn btn-outline-primary">3m</button>
+                                    <button type="button" data-period="180d" class="btn btn-outline-primary">6m</button>
+                                    <button type="button" data-period="365d" class="btn btn-outline-primary">1y</button>
                                 </div>
                             </div>
 
-                            <center>
+                            <div class="text-center">
                                 <img id="graphImg" src="/rrd/graph/?peer={{ current_peer.uuid }}{% if request.GET.period %}&period={{ request.GET.period }}{% endif %}{% if request.COOKIES.darkModeActive == '1' %}&dark=1{% endif %}"
                                      class="img-fluid" alt="{% trans 'No traffic history, please wait a few minutes' %}"
                                      onerror="this.onerror=null; this.style.display='none'; this.insertAdjacentHTML('afterend', this.alt);">
-                            </center>
-
-                            <div class="d-flex justify-content-between align-items-center border-bottom mb-3"
-                                 style="padding-top: 16px;"></div>
+                            </div>
                         </div>
                     </div>
 
 
                     <div class="row">
                         <div class="col-md-12">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <label>
-                                    <i class="fas fa-info-circle" title="{% trans 'AllowedIPs at Peer section of wg' %}{{ current_peer.wireguard_instance.instance_id }}.conf"></i>
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                <h2 class="h6 mb-1">
+                                    <i class="ti ti-info-circle" title="{% trans 'AllowedIPs at Peer section of wg' %}{{ current_peer.wireguard_instance.instance_id }}.conf"></i>
                                     {% trans 'Peer IP Addresses and networks' %}
-                                </label>
-                                <a class="btn btn-outline-primary btn-xs"
+                                </h2>
+                                <a class="btn btn-outline-primary btn-sm"
                                    href="/peer/manage_ip_address/?peer={{ current_peer.uuid }}&config=server">
                                     {% trans 'Add IP Address' %}
                                 </a>
@@ -216,11 +203,11 @@
                                 <div class="d-flex justify-content-between align-items-center border-bottom mb-3">
                                     <p>
                                         <a href="/peer/manage_ip_address/?ip={{ ip_address.uuid }}">
-                                            <i class="fas fa-network-wired"></i>
+                                            <i class="ti ti-topology-star"></i>
                                             {{ ip_address }}
                                         </a>
                                     </p>
-                                    <p class="d-flex flex-column text-right small">
+                                    <p class="d-flex flex-column text-end small">
                                         {% if ip_address.priority == 0 %}
                                             {% trans 'Main ip address' %}
                                         {% else %}
@@ -234,18 +221,18 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <label>
-                                    <i class="fas fa-info-circle"
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                <h2 class="h6 mb-1">
+                                    <i class="ti ti-info-circle"
                                        title="{% trans 'AllowedIPs at client configuration file' %}"></i>
                                     {% trans 'Client Routing' %}
-                                </label>
+                                </h2>
                                 <div>
-                                    <a class="btn btn-outline-info btn-xs"
+                                    <a class="btn btn-outline-info btn-sm"
                                        href="/peer/apply_route_template/?peer={{ current_peer.uuid }}">
                                         {% trans 'Apply template' %}
                                     </a>
-                                    <a class="btn btn-outline-primary btn-xs"
+                                    <a class="btn btn-outline-primary btn-sm"
                                        href="/peer/manage_ip_address/?peer={{ current_peer.uuid }}&config=client">
                                         {% trans 'Add Client route' %}
                                     </a>
@@ -256,23 +243,23 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <p>
                                         <a href="/peer/apply_route_template/?peer={{ current_peer.uuid }}">
-                                            <i class="fas fa-route"></i> {{ current_peer.routing_template.name }}
+                                            <i class="ti ti-route"></i> {{ current_peer.routing_template.name }}
                                         </a>
                                     </p>
-                                    <p class="d-flex flex-column text-right small">
+                                    <p class="d-flex flex-column text-end small">
                                         {% trans 'Routing Template' %}
                                     </p>
                                 </div>
 
                                 {% for ip_address in current_peer.routing_template.template_routes %}
-                                    <div class="d-flex justify-content-between align-items-center text-muted">
+                                    <div class="d-flex justify-content-between align-items-center text-body-secondary">
                                         <p>
                                     <span>
-                                        <i class="fas fa-network-wired"></i>
+                                        <i class="ti ti-topology-star"></i>
                                         {{ ip_address }}
                                     </span>
                                         </p>
-                                        <p class="d-flex flex-column text-right small">
+                                        <p class="d-flex flex-column text-end small">
                                             {% trans 'Template Route' %}
                                         </p>
                                     </div>
@@ -285,16 +272,16 @@
                                         <a href="#"
                                                 {% if peer_client_ip_list %}
                                            onclick="alert('{% trans 'The client is not configured to use the VPN as the default gateway.\n\nOnly the specific networks listed below are routed through the VPN.\n\nNote: These routes are not automatically pushed to the client. You will need to manually update the client configuration file to reflect these settings.' %}');"
-                                           style="text-decoration: line-through;"
+                                           class="text-decoration-line-through"
                                                 {% else %}
                                            onclick="alert('{% trans 'The client is configured to use the VPN as the default gateway. \n\nThis setting routes all client internet traffic through the VPN, enhancing privacy and security across all connections.' %}');"
                                                 {% endif %}
                                         >
-                                            <i class="fas fa-network-wired"></i>
+                                            <i class="ti ti-topology-star"></i>
                                             0.0.0.0/0, ::/0
                                         </a>
                                     </p>
-                                    <p class="d-flex flex-column text-right small">
+                                    <p class="d-flex flex-column text-end small">
                                         {% trans 'default route' %}
                                     </p>
                                 </div>
@@ -305,11 +292,11 @@
                                 <div class="d-flex justify-content-between align-items-center border-bottom mb-3">
                                     <p>
                                         <a href="/peer/manage_ip_address/?ip={{ ip_address.uuid }}">
-                                            <i class="fas fa-network-wired"></i>
+                                            <i class="ti ti-topology-star"></i>
                                             {{ ip_address }}
                                         </a>
                                     </p>
-                                    <p class="d-flex flex-column text-right small">
+                                    <p class="d-flex flex-column text-end small">
                                         {% if ip_address.priority == 0 %}
                                             {% trans 'Main ip address' %}
                                         {% else %}
@@ -326,7 +313,7 @@
                 </div>
             </div>
         </div>
-        <div class="card-footer">
+        <div class="card-footer actions">
             <a class="btn btn-outline-primary"
                href="/peer/list/?uuid={{ current_peer.wireguard_instance.uuid }}#peer-{{ current_peer.public_key }}">
                 {% trans 'Peer List' %}
@@ -338,41 +325,30 @@
                     {% trans 'Suspend' %}
                 {% endif %}
             </a>
-            <a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete'
-               onclick='openCommandDialog(this)'>{% trans 'Delete Peer' %}</a>
+            <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#commandDialog">
+                {% trans 'Delete Peer' %}
+            </button>
         </div>
     </div>
 {% endblock %}
 
 {% block custom_page_scripts %}
 
+    {% trans 'Please type \"delete\" to remove peer configuration.' as message %}
+    {% include 'template_parts/command_dialog.html' with post=True csrf_token=csrf_token message=message|cut:"\\" only %}
     <script>
-        function openCommandDialog(element) {
-            var command = element.getAttribute('data-command');
-            var confirmation = prompt("{% trans 'Please type \"delete\" to remove peer configuration.' %}");
-            if (confirmation) {
-                var url = "?peer={{ current_peer.uuid }}&action=delete&confirmation=" + encodeURIComponent(confirmation);
-                window.location.href = url;
-            }
-        }
-    </script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            var buttons = document.querySelectorAll('.btn-group a');
-            buttons.forEach(function (button) {
-                button.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    var period = this.getAttribute('data-period');
-                    var darkParam = $('body').hasClass('dark-mode') ? '&dark=1' : '';
-                    var newSrc = '/rrd/graph/?peer={{ current_peer.uuid }}&period=' + period + darkParam;
-                    var imgElement = document.getElementById('graphImg');
-                    if (imgElement) {
-                        imgElement.setAttribute('src', newSrc);
-                    }
-                });
+        document.querySelectorAll('button[data-period]').forEach(button => {
+            button.addEventListener('click', () => {
+                const graph = document.getElementById('graphImg');
+                const url = new URL(graph.src);
+                url.searchParams.set('period', button.dataset.period);
+                if (document.documentElement.dataset.bsTheme === 'dark') {
+                    url.searchParams.set('dark', '1');
+                } else {
+                    url.searchParams.delete('dark');
+                }
+                graph.src = url;
             });
         });
     </script>
-
 {% endblock %}

@@ -11,10 +11,8 @@
 {% endblock %}
 
 {% block content %}
-<div class="card card-primary card-outline">
-    <div class="card-header">
-        <h3 class="card-title">{{ title }}</h3>
-    </div>
+{% if not page_title %}<h1>{{ title }}</h1>{% endif %}
+<div class="card form-panel{% if profile %} mw-100{% endif %}">
     <form method="post">
         {% csrf_token %}
         <div class="card-body">
@@ -26,14 +24,14 @@
 
             <!-- Schedule Grid Visualization -->
             {% if profile %}
-            <div class="row mt-4">
+            <div class="row mt-2">
                 <div class="col-12">
-                    <div class="card card-outline card-secondary">
+                    <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">{% trans "Schedule Visualization" %}</h4>
                         </div>
                         <div class="card-body p-1">
-                            <div class="schedule-grid-container mb-1">
+                            <div class="schedule-grid-container overflow-x-auto mb-1">
                                 <div class="schedule-grid-header d-flex text-center mb-0">
                                     <div class="flex-grow-1">Mon
                                     </div>
@@ -67,8 +65,8 @@
                                 </div>
                             </div>
                             <div class="d-flex  mt-0 justify-content-center">
-                                <span><i class="fas fa-circle" style="color: #28a745;"></i> {% trans "Active" %}</span> &nbsp;
-                                <span><i class="fas fa-circle" style="color: #dc3545;"></i> {% trans "Inactive" %}</span>
+                                <span><i class="ti ti-circle" style="color: #28a745;"></i> {% trans "Active" %}</span>
+                                <span><i class="ti ti-circle" style="color: #dc3545;"></i> {% trans "Inactive" %}</span>
                             </div>
 
                             <div class="row">
@@ -91,13 +89,13 @@
             </div>
 
             <!-- Existing Table -->
-            <div class="row mt-4">
+            <div class="row mt-2">
                 <div class="col-12">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h4>{% trans "Time Intervals" %}</h4>
                         <a href="{% url 'manage_scheduler_slot' %}?profile_uuid={{ profile.uuid }}"
                             class="btn btn-sm btn-primary">
-                            <i class="fas fa-plus"></i> {% trans "Add Interval" %}
+                            <i class="ti ti-plus"></i> {% trans "Add Interval" %}
                         </a>
                     </div>
                     <div class="table-responsive">
@@ -121,17 +119,17 @@
                                     <td class="text-end">
                                         <a href="{% url 'manage_scheduler_slot' %}?uuid={{ slot.uuid }}"
                                             class="btn btn-sm btn-outline-primary" title="{% trans 'Edit' %}">
-                                            <i class="fas fa-edit"></i>
+                                            <i class="ti ti-edit"></i>
                                         </a>
                                         <a href="{% url 'delete_scheduler_slot' %}?uuid={{ slot.uuid }}"
                                             class="btn btn-sm btn-outline-danger" title="{% trans 'Delete' %}">
-                                            <i class="fas fa-trash"></i>
+                                            <i class="ti ti-trash"></i>
                                         </a>
                                     </td>
                                 </tr>
                                 {% empty %}
                                 <tr>
-                                    <td colspan="5" class="text-center text-muted">
+                                    <td colspan="5" class="text-center text-body-secondary">
                                         {% trans "No time intervals found." %}
                                     </td>
                                 </tr>
@@ -145,9 +143,9 @@
 
             <!-- Peers List Debug Table -->
             {% if show_peers %}
-            <div class="row mt-4">
+            <div class="row mt-2">
                 <div class="col-12">
-                    <div class="card card-outline card-info">
+                    <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">{% trans "Linked Peers (Debug)" %}</h4>
                         </div>
@@ -182,7 +180,7 @@
                                         </tr>
                                         {% empty %}
                                         <tr>
-                                            <td colspan="4" class="text-center text-muted">{% trans "No peers linked to this profile." %}</td>
+                                            <td colspan="4" class="text-center text-body-secondary">{% trans "No peers linked to this profile." %}</td>
                                         </tr>
                                         {% endfor %}
                                     </tbody>
@@ -194,18 +192,18 @@
             </div>
             {% endif %}
 
-            <div class="row mt-4">
-                <div class="col-12 d-flex justify-content-end gap-2">
+            <div class="row mt-2">
+                <div class="col-12 actions">
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save"></i> {% trans "Save" %}
-                    </button> &nbsp;
-                    <a href="{% url 'scheduler_profile_list' %}" class="btn btn-secondary">
-                        <i class="fas fa-times"></i> {% trans "Cancel" %}
-                    </a> &nbsp;
+                        <i class="ti ti-device-floppy"></i> {% trans "Save" %}
+                    </button>
+                    <a href="{% url 'scheduler_profile_list' %}" class="btn btn-outline-secondary">
+                        <i class="ti ti-x"></i> {% trans "Cancel" %}
+                    </a>
                     {% if profile %}
                     <a href="?uuid={{ profile.uuid }}&show_peers=true" class="btn btn-outline-info">
-                        <i class="fas fa-bug"></i> {% trans "Show Peers" %}
-                    </a> &nbsp;
+                        <i class="ti ti-bug"></i> {% trans "Show Peers" %}
+                    </a>
                     {% endif %}
                 </div>
             </div>

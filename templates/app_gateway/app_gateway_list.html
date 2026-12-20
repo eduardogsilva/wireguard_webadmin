@@ -4,7 +4,7 @@
 {% block content %}
 {% include 'app_gateway/caddy_disabled_alert.html' %}
 {% include 'app_gateway/pending_export_alert.html' %}
-<div class="card card-primary card-outline">
+<div class="card">
     <div class="card-body">
 
         <ul class="nav nav-tabs" role="tablist">
@@ -48,17 +48,17 @@
                         <form method="post" action="{% url 'export_caddy_config' %}" class="d-inline">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-outline-secondary">
-                                <i class="fas fa-file-export"></i> {% trans 'Export Configuration' %}
+                                <i class="ti ti-file-export"></i> {% trans 'Export Configuration' %}
                             </button>
                         </form>
                         {% else %}
                         <button type="button" class="btn btn-outline-secondary" disabled
                                 title="{% trans 'Export is not available because Caddy is not enabled.' %}">
-                            <i class="fas fa-file-export"></i> {% trans 'Export Configuration' %}
+                            <i class="ti ti-file-export"></i> {% trans 'Export Configuration' %}
                         </button>
                         {% endif %}
                         <a href="{% url 'manage_application' %}" class="btn btn-outline-primary">
-                            <i class="fas fa-plus"></i> {% trans 'Add Application' %}
+                            <i class="ti ti-plus"></i> {% trans 'Add Application' %}
                         </a>
                     </div>
                     {% endif %}
@@ -145,7 +145,7 @@
             {% elif active_tab == 'policies' %}
                 <div class="mb-3">
                     <a href="{% url 'select_policy_type' %}" class="btn btn-outline-primary btn-sm">
-                        <i class="fas fa-plus"></i> {% trans 'Add Access Policy' %}
+                        <i class="ti ti-plus"></i> {% trans 'Add Access Policy' %}
                     </a>
                 </div>
 
@@ -171,11 +171,11 @@
                                         <td class="min-width">
                                             <a href="{% url 'manage_access_policy' %}?uuid={{ policy.uuid }}"
                                                class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="fas fa-edit"></i>
+                                                <i class="ti ti-edit"></i>
                                             </a>
                                             <a href="{% url 'delete_access_policy' %}?uuid={{ policy.uuid }}"
                                                class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="ti ti-trash"></i>
                                             </a>
                                         </td>
                                     </tr>
@@ -192,7 +192,7 @@
             {% elif active_tab == 'dns_credentials' %}
                 <div class="mb-3">
                     <a href="{% url 'manage_dns_credential' %}" class="btn btn-outline-primary btn-sm">
-                        <i class="fas fa-plus"></i> {% trans 'Add DNS Credential' %}
+                        <i class="ti ti-plus"></i> {% trans 'Add DNS Credential' %}
                     </a>
                 </div>
 
@@ -218,11 +218,11 @@
                                         <td class="min-width">
                                             <a href="{% url 'manage_dns_credential' %}?uuid={{ dns_credential.uuid }}"
                                                class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="fas fa-edit"></i>
+                                                <i class="ti ti-edit"></i>
                                             </a>
                                             <a href="{% url 'delete_dns_credential' %}?uuid={{ dns_credential.uuid }}"
                                                class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="ti ti-trash"></i>
                                             </a>
                                         </td>
                                     </tr>
@@ -254,7 +254,7 @@
 {% block custom_page_scripts %}
 <script>
     $(function () {
-        $('[data-toggle="tooltip"]').tooltip();
+        $('[data-bs-toggle="tooltip"]').tooltip();
     });
 </script>
 {% endblock %}

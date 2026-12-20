@@ -1,46 +1,27 @@
-{% if messages %}
-    <script>
-      {% for message in messages %}
-        var fullMessage = "{{ message.message|escapejs }}";
-        var parts = fullMessage.split("|");
-        if (parts.length > 1) {
-            $(document).Toasts('create', {
-                {% if message.tags %}
-                class: '{% if message.tags == 'error' %}bg-danger{% else %}bg-{{ message.tags }}{% endif %}',
-                {% endif %}
-                title: parts[0],
-                subtitle: '{{ message.tags }}',
-                body: parts[1],
-                delay: 10000, 
-                autohide: true, 
-            });
-        } else {
-            $(document).Toasts('create', {
-                {% if message.tags %}
-                class: '{% if message.tags == 'error' %}bg-danger{% else %}bg-{{ message.tags }}{% endif %}',
-                {% endif %}
-                subtitle: '{{ message.tags }}',
-                body: parts[0],
-                delay: 10000, 
-                autohide: true, 
-            });
-        }
-      {% endfor %}
-    </script>
-{% endif %}
-
-{% if form.errors %}
-    <script>
-        {% for field, errors in form.errors.items %}
-            {% for error in errors %}
-                $(document).Toasts('create', {
-                    class: 'bg-danger', 
-                    title: 'Error!',
-                    body: '{{ error|escapejs }}',
-                    delay: 10000, 
-                    autohide: true, 
-                });
-            {% endfor %}
+{% load i18n %}
+<div id="notifications" class="toast-container position-fixed top-0 end-0 p-3" aria-live="polite"></div>
+<template id="notification"
+          data-error="{% trans 'Error' %}!"
+          data-warning="{% trans 'Warning' %}"
+          data-success="{% trans 'Success' %}"
+          data-info="{% trans 'Information' %}"
+          data-debug="{% trans 'Debug' %}"
+          data-default="{% trans 'Notification' %}">
+    <div class="toast" role="alert">
+        <div class="toast-header">
+            <strong class="me-auto"></strong>
+            <button class="btn-close" data-bs-dismiss="toast" aria-label="{% trans 'Close' %}"></button>
+        </div>
+        <div class="toast-body"></div>
+    </div>
+</template>
+<script>
+    {% for message in messages %}
+        showNotification('{{ message.message|escapejs }}', '{{ message.level_tag|escapejs }}');
+    {% endfor %}
+    {% for field, errors in form.errors.items %}
+        {% for error in errors %}
+            showNotification('{{ error|escapejs }}', 'error');
         {% endfor %}
-    </script>
-{% endif %}
+    {% endfor %}
+</script>

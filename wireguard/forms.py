@@ -77,7 +77,7 @@ class WireGuardInstanceForm(forms.ModelForm):
         delete_label = _("Delete")
 
         if self.instance.pk and not self.instance._state.adding:
-            delete_html = f"<a href='javascript:void(0)' class='btn btn-outline-danger' data-command='delete' onclick='openCommandDialog(this)'>{delete_label}</a>"
+            delete_html = f"<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#commandDialog'>{delete_label}</button>"
         else:
             delete_html = ''
 
@@ -87,59 +87,48 @@ class WireGuardInstanceForm(forms.ModelForm):
             Row(
                 Column(
                     Row(
-                        Column('name', css_class='form-group col-md-6 mb-0'),
-                        Column('peer_list_refresh_interval', css_class='form-group col-md-6 mb-0'),
-                        css_class='form-row'
+                        Column('name', css_class='col-md-6 mb-0'),
+                        Column('peer_list_refresh_interval', css_class='col-md-6 mb-0'),
                     ),
                     Row(
-                        Column('hostname', css_class='form-group col-md-6 mb-0'),
-                        Column('listen_port', css_class='form-group col-md-3 mb-0'),
-                        Column('instance_id', css_class='form-group col-md-3 mb-0'),
-                        css_class='form-row'
+                        Column('hostname', css_class='col-md-6 mb-0'),
+                        Column('listen_port', css_class='col-md-3 mb-0'),
+                        Column('instance_id', css_class='col-md-3 mb-0'),
                     ),
                     Row(
-                        Column('private_key', css_class='form-group col-md-6 mb-0'),
-                        Column('public_key', css_class='form-group col-md-6 mb-0'),
-                        css_class='form-row'
+                        Column('private_key', css_class='col-md-6 mb-0'),
+                        Column('public_key', css_class='col-md-6 mb-0'),
                     ),
                     Row(
-                        Column('address', css_class='form-group col-md-6 mb-0'),
-                        Column('netmask', css_class='form-group col-md-6 mb-0'),
-                        css_class='form-row'
+                        Column('address', css_class='col-md-6 mb-0'),
+                        Column('netmask', css_class='col-md-6 mb-0'),
                     ),
                     Row(
-                         Column('dns_primary', css_class='form-group col-md-6 mb-0'),
-                         Column('dns_secondary', css_class='form-group col-md-6 mb-0'),
-                         css_class='form-row'
+                         Column('dns_primary', css_class='col-md-6 mb-0'),
+                         Column('dns_secondary', css_class='col-md-6 mb-0'),
                     ),
                     Row(
-                        Column('dns_search_domains', css_class='form-group col-md-12 mb-0'),
-                        css_class='form-row'
+                        Column('dns_search_domains', css_class='col-md-12 mb-0'),
                     ),
                     Row(
-                        Column('enforce_route_policy', css_class='form-group col-md-12 mb-0'),
-                        css_class='form-row'
+                        Column('enforce_route_policy', css_class='col-md-12 mb-0'),
                     ),
                     Row(
-                        Column('default_speed_profile', css_class='form-group col-md-12 mb-0'),
-                        css_class='form-row'
+                        Column('default_speed_profile', css_class='col-md-12 mb-0'),
                     ),
                     Row(
-                        Column('worker', css_class='form-group col-md-12 mb-0'),
-                        css_class='form-row'
+                        Column('worker', css_class='col-md-12 mb-0'),
                     ) if distributed else HTML(''),
                     css_class='col-lg-12'
                 ),
-                css_class='row'
             ),
             Row(
                 Column(
-                    Submit('submit', _('Save'), css_class='btn btn-success'),
-                    HTML(f' <a class="btn btn-secondary" href="{reverse_lazy('wireguard_server_list')}">{back_label}</a> '),
+                    Submit('submit', _('Save')),
+                    HTML(f' <a class="btn btn-outline-secondary" href="{reverse_lazy('wireguard_server_list')}">{back_label}</a> '),
                     HTML(delete_html),
                     css_class='col-12'
                 ),
-                css_class='row'
             ),
         )
 

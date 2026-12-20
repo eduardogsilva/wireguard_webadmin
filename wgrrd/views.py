@@ -45,42 +45,48 @@ def view_rrd_graph(request):
 
     dark_mode = request.GET.get('dark') == '1'
 
+    if dark_mode:
+        background = '182233'
+        canvas = '111b2b'
+        grid = '25344a'
+        major_grid = '384a64'
+        text = 'c9d7eb'
+        tx_color = '65baff'
+        rx_color = 'ff809a'
+    else:
+        background = 'ffffff'
+        canvas = 'f5f8fc'
+        grid = 'e3eaf3'
+        major_grid = 'cbd7e6'
+        text = '415570'
+        tx_color = '1768cb'
+        rx_color = 'd33562'
+
     command = [
         "rrdtool", "graph", graph_file,
         "--start", f"-{period}",
-        "--title", f"{graph_title}",
-        "--vertical-label", "Value",
-    ]
-
-    if dark_mode:
-        command += [
-            "--color", "BACK#2d3035",
-            "--color", "CANVAS#353a40",
-            "--color", "SHADEA#2d3035",
-            "--color", "SHADEB#2d3035",
-            "--color", "GRID#555c63",
-            "--color", "MGRID#6c7580",
-            "--color", "FONT#c8c8c8",
-            "--color", "FRAME#2d3035",
-            "--color", "ARROW#c8c8c8",
-        ]
-        tx_color = "4a9eff"
-        rx_color = "ff6b6b"
-    else:
-        tx_color = "0000FF"
-        rx_color = "FF0000"
-
-    command += [
+        "--title", graph_title,
+        "--vertical-label", "Bytes/s",
+        "--color", f"BACK#{background}",
+        "--color", f"CANVAS#{canvas}",
+        "--color", f"SHADEA#{background}",
+        "--color", f"SHADEB#{background}",
+        "--color", f"GRID#{grid}",
+        "--color", f"MGRID#{major_grid}",
+        "--color", f"FONT#{text}",
+        "--color", f"FRAME#{major_grid}",
+        "--color", f"AXIS#{text}",
+        "--color", f"ARROW#{text}",
         f"DEF:txdata={rrd_file_path}:tx:AVERAGE",
         f"DEF:rxdata={rrd_file_path}:rx:AVERAGE",
         "CDEF:tx_mb=txdata,1048576,/",
         "CDEF:rx_mb=rxdata,1048576,/",
         "VDEF:tx_total=tx_mb,TOTAL",
         "VDEF:rx_total=rx_mb,TOTAL",
-        f"LINE1:txdata#{tx_color}:Transmitted ",
+        f"LINE2:txdata#{tx_color}:Transmitted ",
         "GPRINT:tx_total:%6.2lf MB",
         "COMMENT:\\n",
-        f"LINE1:rxdata#{rx_color}:Received ",
+        f"LINE2:rxdata#{rx_color}:Received ",
         "GPRINT:rx_total:%6.2lf MB",
         "COMMENT:\\n"
     ]
