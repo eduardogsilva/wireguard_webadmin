@@ -113,11 +113,24 @@ main {
 #peerThroughput span + span { margin-left: .75rem; }
 :is(.peer-rate, #peerThroughput) .ti-arrow-down { color: var(--download); }
 :is(.peer-rate, #peerThroughput) .ti-arrow-up { color: var(--upload); }
-.peer-chart { grid-area: chart; overflow: hidden; position: relative; width: clamp(100px, 11cqw, 165px); height: 40px; }
-.peer-chart::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px dashed var(--line); z-index: 0; }
-.peer-chart canvas { position: relative; max-width: 100%; min-height: 0; opacity: 0; }
-.peer-chart.has-traffic canvas { opacity: 1; }
-.peer-chart.has-traffic::before { display: none; }
+.peer-chart {
+    grid-area: chart;
+    justify-self: end;
+    position: relative;
+    width: clamp(100px, 11cqw, 165px);
+    height: 40px;
+}
+.peer-chart:not(.has-samples)::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: 1px dashed var(--line);
+}
+.peer-chart canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
 .peer-card[data-state="active"] .peer-avatar {
     color: var(--active);
     background: color-mix(in srgb, var(--active) 10%, var(--surface));

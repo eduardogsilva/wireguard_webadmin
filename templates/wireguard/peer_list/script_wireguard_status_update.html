@@ -1,8 +1,6 @@
 {% load i18n %}
 <script>
-    const previousMeasurements = new Map();
     const syncLabel = document.getElementById('peerSync');
-    const refreshInterval = Math.max(1, {{ refresh_interval }}) * 1000;
     let latestSnapshot = 0;
     let toastShownThisCycle = false;
 
@@ -13,25 +11,33 @@
         return mbps > 100 ? '<strong>' + rate + '</strong>' : rate;
     }
 
-    function updateThroughput(key, transfer, timestamp) {
-        const previous = previousMeasurements.get(key);
-        previousMeasurements.set(key, {timestamp, ...transfer});
-        if (!previous) return;
-
-        const elapsed = timestamp - previous.timestamp;
-        let down = (transfer.tx - previous.tx) * 8 / elapsed / 1000000;
-        let up = (transfer.rx - previous.rx) * 8 / elapsed / 1000000;
-        if (down < 0 || up < 0) {
-            if (!toastShownThisCycle) {
+    function recordThroughput(chart, transfer, timestamp, elapsed) {
+        const previous = chart.transfer;
+        chart.transfer = transfer;
+        let down = null;
+        let up = null;
+        if (previous && transfer && elapsed <= refreshInterval * 1.5 / 1000) {
+            if (transfer.tx >= previous.tx && transfer.rx >= previous.rx) {
+                down = (transfer.tx - previous.tx) * 8 / elapsed / 1000000;
+                up = (transfer.rx - previous.rx) * 8 / elapsed / 1000000;
+            } else if (!toastShownThisCycle) {
                 showNotification('{% trans "Throughput discarded due to counter reset"|escapejs %}', 'info');
                 toastShownThisCycle = true;
             }
-            down = up = 0;
         }
-        document.getElementById('peer-throughput-' + key).innerHTML =
-            '<span><i class="ti ti-arrow-down"></i> ' + formatRate(down) + '</span>' +
-            '<span><i class="ti ti-arrow-up"></i> ' + formatRate(up) + '</span>';
-        updateChart(key, down, up);
+        chart.samples.push({timestamp, down, up});
+        if (chart.samples.length > chartSamples) chart.samples.shift();
+    }
+
+    function updateThroughput(key, sample) {
+        const element = document.getElementById('peer-throughput-' + key);
+        const down = sample?.down == null ? '-' : formatRate(sample.down);
+        const up = sample?.up == null ? '-' : formatRate(sample.up);
+        const signature = down + '/' + up;
+        if (element.dataset.rate === signature) return;
+        element.dataset.rate = signature;
+        element.innerHTML = '<span><i class="ti ti-arrow-down"></i> ' + down + '</span>' +
+            '<span><i class="ti ti-arrow-up"></i> ' + up + '</span>';
     }
 
     function convertBytes(bytes) {
@@ -67,32 +73,45 @@
         card.querySelector('.peer-networks').innerHTML = card.querySelector('.peer-address').innerHTML || '-';
     }
 
-    function updateUI(data, timestamp) {
+    function recordSnapshot(data, timestamp) {
         if (timestamp <= latestSnapshot) return;
+        const elapsed = timestamp - latestSnapshot;
         latestSnapshot = timestamp;
-        toastShownThisCycle = false;
+        chartTime = timestamp;
         const peers = data[peerList.dataset.interface] || {};
+        for (const [key, chart] of peerCharts) {
+            const info = peers[key];
+            const transfer = info?.transfer;
+            const valid = Number.isFinite(transfer?.tx) && Number.isFinite(transfer?.rx);
+            chart.info = valid ? info : null;
+            const handshake = Number(info?.['latest-handshakes']);
+            if (handshake > (chart.handshake || 0)) chart.handshake = handshake;
+            recordThroughput(chart, valid ? transfer : null, timestamp, elapsed);
+        }
+    }
+
+    function updatePeerField(key, field, value) {
+        const element = document.getElementById('peer-' + field + '-' + key);
+        if (element.textContent !== value) element.textContent = value;
+    }
+
+    function updateCards() {
         for (const card of peerCards) {
             const key = card.id.slice(5);
-            const info = peers[key];
-            if (!info?.transfer || !Number.isFinite(info.transfer.tx) || !Number.isFinite(info.transfer.rx)) {
-                if (previousMeasurements.delete(key)) {
-                    for (const field of ['throughput', 'transfer', 'endpoints', 'location']) {
-                        document.getElementById('peer-' + field + '-' + key).textContent = '-';
-                    }
-                    updateChart(key, null, null);
-                }
+            const chart = peerCharts.get(key);
+            const {info, handshake, samples} = chart;
+            if (handshake > Number(card.dataset.handshake)) card.dataset.handshake = handshake;
+            updateThroughput(key, chart.transfer ? samples.at(-1) : null);
+            if (!info) {
+                for (const field of ['transfer', 'endpoints', 'location']) updatePeerField(key, field, '-');
                 continue;
             }
-            const handshake = Number(info['latest-handshakes']);
-            if (handshake > Number(card.dataset.handshake)) card.dataset.handshake = handshake;
             const {tx, rx} = info.transfer;
-            document.getElementById('peer-transfer-' + key).textContent = convertBytes(tx) + ' TX, ' + convertBytes(rx) + ' RX';
-            document.getElementById('peer-endpoints-' + key).textContent = info.endpoints && info.endpoints !== '(none)' ? info.endpoints : '-';
-            document.getElementById('peer-location-' + key).textContent = info.source_uuid
-                ? info.source_label || info.source_name || '-' : "{% trans 'Primary Server'|escapejs %}";
+            updatePeerField(key, 'transfer', convertBytes(tx) + ' TX, ' + convertBytes(rx) + ' RX');
+            updatePeerField(key, 'endpoints', info.endpoints && info.endpoints !== '(none)' ? info.endpoints : '-');
+            updatePeerField(key, 'location', info.source_uuid
+                ? info.source_label || info.source_name || '-' : "{% trans 'Primary Server'|escapejs %}");
             checkAllowedIps(card, info['allowed-ips']);
-            updateThroughput(key, info.transfer, timestamp);
         }
     }
 
@@ -108,13 +127,15 @@
             const created = data.cache_information?.created;
             const timestamp = created ? Date.parse(created) : Date.now();
             if (!Number.isFinite(timestamp)) throw new Error('Invalid snapshot timestamp');
-            updateUI(data, timestamp / 1000);
+            recordSnapshot(data, timestamp / 1000);
             if (!previous) {
                 syncLabel.classList.remove('text-danger');
                 syncLabel.textContent = "{% trans 'Last update'|escapejs %}: " + new Date(latestSnapshot * 1000).toLocaleTimeString();
             }
         } catch (error) {
+            for (const chart of peerCharts.values()) chart.transfer = null;
             if (!previous) {
+                chartTime += refreshInterval / 1000;
                 syncLabel.textContent = "{% trans 'Status unavailable. Retrying...'|escapejs %}";
                 syncLabel.classList.add('text-danger');
                 console.error('Error fetching WireGuard status:', error);
@@ -125,11 +146,14 @@
     }
 
     async function refreshPeers(previous = 0) {
+        toastShownThisCycle = false;
         for (let index = previous; index >= 0; index--) {
             await fetchWireguardStatus(index);
         }
+        updateCards();
         peerCards.forEach(updatePeerStatus);
         filterPeers();
+        drawVisibleCharts();
         const modal = $('#peerPreviewModal');
         if (modal.is(':visible')) {
             const card = peerCards.find(item => item.dataset.uuid === modal.data('peer-uuid'));

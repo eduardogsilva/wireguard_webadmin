@@ -1,57 +1,119 @@
-{% load i18n %}
 <script>
-    const charts = {};
-    const chartObserver = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-            const canvas = entry.target;
-            const key = canvas.id.slice(6);
-            canvas.inView = entry.isIntersecting;
-            if (!canvas.inView || typeof Chart === 'undefined') continue;
-            if (charts[key]) {
-                charts[key].resize();
-                charts[key].update('none');
+    const refreshInterval = Math.max(1, {{ refresh_interval }}) * 1000;
+    let chartTime = 0;
+    const peerCharts = new Map();
+    const visibleCharts = new Set();
+    const chartSamples = 10;
+
+    function drawSeries(context, points, color, baseline) {
+        const gradient = context.createLinearGradient(0, 0, 0, baseline);
+        gradient.addColorStop(0, color);
+        gradient.addColorStop(1, 'transparent');
+        context.lineWidth = 1.75;
+        context.lineJoin = 'round';
+        context.lineCap = 'round';
+        context.strokeStyle = color;
+
+        let start = 0;
+        for (let index = 0; index < points.length; index++) {
+            const point = points[index];
+            if (!point) {
+                start = index + 1;
                 continue;
             }
-            const dataset = (label, color, data) => ({
-                label, data, borderColor: color, backgroundColor: color + '16',
-                fill: true, tension: .25, pointRadius: 0, borderWidth: 2, clip: 2
+            if (index === start) {
+                context.beginPath();
+                context.moveTo(point.x, point.y);
+            } else {
+                context.lineTo(point.x, point.y);
+            }
+            if (points[index + 1]) continue;
+            if (index > start) {
+                context.stroke();
+                context.lineTo(point.x, baseline);
+                context.lineTo(points[start].x, baseline);
+                context.fillStyle = gradient;
+                context.globalAlpha = 0.25;
+                context.fill();
+                context.globalAlpha = 1;
+            }
+            if (index === start || index === points.length - 1) {
+                context.beginPath();
+                context.arc(point.x, point.y, 2.25, 0, Math.PI * 2);
+                context.fillStyle = color;
+                context.fill();
+            }
+        }
+    }
+
+    function drawPeerChart(chart) {
+        const {canvas, samples} = chart;
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        if (!width || !height) return;
+
+        const duration = (chartSamples - 1) * refreshInterval / 1000;
+        const start = chartTime - duration;
+        const history = samples.filter(sample => sample.timestamp >= start - 1);
+        const rates = history.filter(sample => sample.down !== null);
+        canvas.parentElement.classList.toggle('has-samples', rates.length > 0);
+        if (!rates.length) {
+            canvas.width = 0;
+            return;
+        }
+
+        const ratio = window.devicePixelRatio || 1;
+        const context = canvas.getContext('2d');
+        const pixelWidth = Math.round(width * ratio);
+        const pixelHeight = Math.round(height * ratio);
+        if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+        if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        context.clearRect(0, 0, width, height);
+
+        const maximum = Math.max(0.01, ...rates.map(sample => Math.max(sample.down, sample.up)));
+        const style = getComputedStyle(canvas);
+        for (const [field, variable] of [['down', '--download'], ['up', '--upload']]) {
+            const points = history.map(sample => sample[field] === null ? null : {
+                x: 3 + Math.max(0, sample.timestamp - start) / duration * (width - 6),
+                y: height - 4 - sample[field] / maximum * (height - 8)
             });
-            charts[key] = new Chart(canvas, {
-                type: 'line',
-                data: {
-                    labels: Array(10).fill(''),
-                    datasets: [
-                        dataset("{% trans 'Download'|escapejs %}", '#3486e7', canvas.historyDown),
-                        dataset("{% trans 'Upload'|escapejs %}", '#9966eb', canvas.historyUp)
-                    ]
-                },
-                options: {
-                    plugins: {legend: {display: false}, tooltip: {enabled: false}},
-                    maintainAspectRatio: false,
-                    scales: {
-                        x: {display: false},
-                        y: {display: false, beginAtZero: true}
-                    },
-                    events: [],
-                    animation: false
-                }
-            });
+            const active = rates.some(sample => sample[field] > 0);
+            if (!active && rates.some(sample => sample.down || sample.up)) continue;
+            drawSeries(context, points, style.getPropertyValue(active ? variable : '--bs-secondary-color').trim(), height - 4);
+            if (!active) break;
+        }
+    }
+
+    function drawVisibleCharts() {
+        visibleCharts.forEach(drawPeerChart);
+    }
+
+    const chartResize = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+            const chart = peerCharts.get(target.id.slice(6));
+            if (visibleCharts.has(chart)) drawPeerChart(chart);
+        }
+    });
+    const chartObserver = new IntersectionObserver(entries => {
+        for (const {target, isIntersecting} of entries) {
+            const chart = peerCharts.get(target.id.slice(6));
+            if (isIntersecting) {
+                visibleCharts.add(chart);
+                chartResize.observe(target);
+            } else {
+                visibleCharts.delete(chart);
+                chartResize.unobserve(target);
+                target.width = 0;
+            }
         }
     });
     document.querySelectorAll('.peer-chart canvas').forEach(canvas => {
-        canvas.historyDown = Array(10).fill(null);
-        canvas.historyUp = Array(10).fill(null);
+        peerCharts.set(canvas.id.slice(6), {canvas, samples: []});
         chartObserver.observe(canvas);
     });
-
-    function updateChart(key, down, up) {
-        const canvas = document.getElementById('chart-' + key);
-        if (!canvas) return;
-        canvas.historyDown.shift();
-        canvas.historyDown.push(down);
-        canvas.historyUp.shift();
-        canvas.historyUp.push(up);
-        canvas.parentElement.classList.toggle('has-traffic', canvas.historyDown.some(Boolean) || canvas.historyUp.some(Boolean));
-        if (charts[key] && canvas.inView) charts[key].update('none');
-    }
+    window.addEventListener('resize', drawVisibleCharts);
+    new MutationObserver(drawVisibleCharts).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['data-bs-theme']
+    });
 </script>
