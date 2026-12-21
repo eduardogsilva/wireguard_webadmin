@@ -20,7 +20,8 @@ def peer_rrd_path(peer):
 
 def _run_rrdtool(arguments):
     try:
-        result = subprocess.run(['rrdtool', *arguments], capture_output=True, text=True, timeout=30)
+        result = subprocess.run(['rrdtool', *arguments], capture_output=True, text=True, timeout=30,
+                                env={**os.environ, 'LC_ALL': 'C'})
     except (OSError, subprocess.TimeoutExpired) as error:
         raise TrafficHistoryError(str(error))
     if result.returncode != 0:

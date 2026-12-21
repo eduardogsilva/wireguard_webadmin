@@ -2,6 +2,9 @@
 {% load i18n static %}
 
 {% block page_custom_head %}
+    {% if user_acl.user_level >= 30 %}
+        <link rel="stylesheet" href="{% static 'reorder.css' %}">
+    {% endif %}
     <link rel="stylesheet" href="{% static 'traffic-history.css' %}">
     <link rel="stylesheet" href="{% static 'peers.css' %}">
 {% endblock %}
@@ -37,6 +40,13 @@
             </div>
         </div>
         {% include 'wireguard/peer_list/toolbar.html' %}
+        {% if user_acl.user_level >= 30 and peer_list %}
+            <form id="peerOrder" method="post" action="{% url 'wireguard_peer_sort' %}" hidden>
+                {% csrf_token %}
+            </form>
+            <div id="orderFeedback" role="status" class="visually-hidden"
+                 data-saved="{% trans 'Peer order saved' %}" data-error="{% trans 'Could not save the peer order. Please try again.' %}"></div>
+        {% endif %}
         <div id="peerList" data-interface="wg{{ current_instance.instance_id }}" {% if show_only_disabled_peers %}class="disabled-peers"{% endif %}>
             {% include 'wireguard/peer_list/peer_data.html' %}
         </div>
@@ -69,6 +79,13 @@
     {% if wireguard_instances %}
         {% if peer_list %}
             {% include 'wireguard/traffic_history_scripts.html' %}
+            {% if user_acl.user_level >= 30 %}
+                <script src="{% static 'reorder.js' %}"></script>
+                <script>
+                    enableReorder(document.getElementById('peerList'), document.getElementById('peerOrder'), 'peer',
+                        document.getElementById('orderFeedback'));
+                </script>
+            {% endif %}
         {% endif %}
         {% if peer_list and not show_only_disabled_peers %}
             {% include 'wireguard/peer_list/script_peer_charts_init.html' %}

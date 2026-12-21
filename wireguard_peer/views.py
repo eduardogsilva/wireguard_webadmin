@@ -1,16 +1,21 @@
+from uuid import UUID
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.db.models import Q
-from django.http import Http404
+from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.http import require_POST
 
 from cluster.models import ClusterSettings
 from routing_templates.models import RoutingTemplate
 from scheduler.models import PeerScheduling
 from user_manager.models import UserAcl
-from wgwadmlibrary.tools import check_sort_order_conflict, deduplicate_sort_order, default_sort_peers, \
+from wgwadmlibrary.tools import default_sort_peers, move_relative, \
     user_allowed_instances, user_allowed_peers, user_has_access_to_instance, user_has_access_to_peer
 from wireguard.models import Peer, PeerAllowedIP, WireGuardInstance
 from wireguard_peer.forms import PeerAllowedIPForm, PeerEndpointForm, PeerNameForm, PeerKeepaliveForm, PeerKeysForm, \
@@ -48,6 +53,13 @@ def _auto_apply(request, instance):
     return True
 
 
+def _peer_list(user_acl, wireguard_instance, disabled):
+    peers = user_allowed_peers(user_acl, wireguard_instance).order_by('sort_order', 'created', 'uuid')
+    if disabled:
+        return peers.filter(Q(disabled_by_schedule=True) | Q(suspended=True))
+    return peers.filter(disabled_by_schedule=False, suspended=False)
+
+
 @login_required
 def view_wireguard_peer_list(request):
     user_acl = get_object_or_404(UserAcl, user=request.user)
@@ -83,13 +95,9 @@ def view_wireguard_peer_list(request):
         if current_instance not in wireguard_instances:
             raise Http404
         default_sort_peers(current_instance)
-        peer_list = user_allowed_peers(user_acl, current_instance).select_related(
+        peer_list = _peer_list(user_acl, current_instance, show_only_disabled_peers).select_related(
             'peerstatus', 'routing_template', 'wireguard_instance'
         ).prefetch_related('peerallowedip_set')
-        if show_only_disabled_peers:
-            peer_list = peer_list.filter(Q(disabled_by_schedule=True) | Q(suspended=True))
-        else:
-            peer_list = peer_list.filter(disabled_by_schedule=False, suspended=False)
     else:
         current_instance = None
         peer_list = None
@@ -122,41 +130,30 @@ def view_wireguard_peer_list(request):
 
 
 @login_required
+@require_POST
+@transaction.atomic
 def view_wireguard_peer_sort(request):
-    if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=30).exists():
-            return render(request, 'access_denied.html', {'page_title': 'Access Denied'})
-    peer = get_object_or_404(Peer, uuid=request.GET.get('peer'))
-    # check if the current sort order is duplicated with another peer
-    if check_sort_order_conflict(peer):
-        deduplicate_sort_order(peer.wireguard_instance)
-    redirect_url = f'/peer/list/?uuid={peer.wireguard_instance.uuid}#peer-{peer.public_key}'
-    direction = request.GET.get('direction')
-    sort_order_changed = False
-    if direction == 'up':
-        previous_peer = Peer.objects.filter(wireguard_instance=peer.wireguard_instance, sort_order__lt=peer.sort_order).order_by('-sort_order').first()                
-        if previous_peer:
-            peer.sort_order, previous_peer.sort_order = previous_peer.sort_order, peer.sort_order
-            peer.save()
-            previous_peer.save()
-            sort_order_changed = True
-        else:
-            messages.warning(request, 'Cannot move peer up|Peer is already at the top.')
-    elif direction == 'down':
-        next_peer = Peer.objects.filter(wireguard_instance=peer.wireguard_instance, sort_order__gt=peer.sort_order).order_by('sort_order').first()
-        if next_peer:
-            peer.sort_order, next_peer.sort_order = next_peer.sort_order, peer.sort_order
-            peer.save()
-            next_peer.save()
-            sort_order_changed = True
-        else:
-            messages.warning(request, 'Cannot move peer down|Peer is already at the bottom.')
+    user_acl = get_object_or_404(UserAcl, user=request.user)
+    if user_acl.user_level < 30:
+        raise PermissionDenied
 
-    if sort_order_changed:
-        # check if the new sort order is duplicated with another peer
-        if check_sort_order_conflict(peer):
-            deduplicate_sort_order(peer.wireguard_instance)
+    try:
+        peer_uuid = UUID(request.POST.get('peer', ''))
+        target_uuid = UUID(request.POST.get('target', ''))
+    except ValueError:
+        return HttpResponseBadRequest()
+    position = request.POST.get('position')
+    if position not in ('before', 'after') or peer_uuid == target_uuid:
+        return HttpResponseBadRequest()
 
-    return redirect(redirect_url)
+    peer = get_object_or_404(Peer.objects.select_related('wireguard_instance'), uuid=peer_uuid)
+    if not user_has_access_to_peer(user_acl, peer):
+        raise PermissionDenied
+
+    peers = _peer_list(user_acl, peer.wireguard_instance, peer.suspended or peer.disabled_by_schedule)
+    default_sort_peers(peer.wireguard_instance)
+    move_relative(peers, peer_uuid, target_uuid, position)
+    return HttpResponse(status=204)
 
 
 def view_wireguard_peer_create(request):

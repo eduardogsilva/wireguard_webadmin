@@ -209,3 +209,11 @@ main {
     .peer-footer .dropdown .btn { width: 100%; }
     .peer-footer > [data-bs-dismiss] { grid-column: 1 / -1; order: 1; }
 }
+.peer-identity .reorder-handle {
+    margin-inline: -.75rem -.45rem;
+}
+@container (max-width: 480px) {
+    .peer-identity .reorder-handle {
+        margin-inline: -.55rem -.3rem;
+    }
+}

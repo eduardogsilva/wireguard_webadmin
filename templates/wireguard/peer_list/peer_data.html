@@ -3,12 +3,18 @@
     <article id="peer-{{ peer.public_key }}" data-uuid="{{ peer.uuid }}" class="card peer-card"
              data-handshake="{{ peer.peerstatus.last_handshake|date:'U'|default:'0' }}">
         <div class="peer-identity">
+            {% if user_acl.user_level >= 30 and peer_list|length > 1 %}
+                <button type="button" class="reorder-handle" title="{% trans 'Drag to reorder or use the arrow keys' %}"
+                        aria-label="{% trans 'Move' %} {{ peer }}" aria-keyshortcuts="ArrowUp ArrowDown">
+                    <i class="ti ti-grip-vertical" aria-hidden="true"></i>
+                </button>
+            {% endif %}
             <span class="peer-avatar" aria-hidden="true">
                 <i class="ti {% if peer.endpoint %}ti-server{% else %}ti-device-desktop{% endif %}"></i>
             </span>
             <div class="peer-heading">
                 <h2 id="peer-name-{{ peer.public_key }}">
-                    <button type="button" class="peer-name" title="{{ peer }}" onclick="openPeerModal('{{ peer.uuid }}')">{{ peer }}</button>
+                    <button type="button" class="peer-name" data-reorder-label title="{{ peer }}" onclick="openPeerModal('{{ peer.uuid }}')">{{ peer }}</button>
                     {% if peer.is_route_policy_restricted %}
                         <i class="ti ti-lock" title="{% trans 'Route policy enforced' %}"></i>
                     {% endif %}
@@ -29,7 +35,7 @@
             {% endif %}
         </div>
         <div class="dropdown peer-menu">
-            <button class="btn btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% trans 'Actions' %} · {{ peer }}">
+            <button class="btn btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% trans 'Actions' %} - {{ peer }}">
                 <i class="ti ti-dots"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
@@ -37,10 +43,10 @@
                 {% if user_acl.user_level >= 20 %}
                     <li><a class="dropdown-item" href="/peer/manage/?peer={{ peer.uuid }}"><i class="ti ti-pencil"></i> {% trans 'Edit' %}</a></li>
                 {% endif %}
-                {% if user_acl.user_level >= 30 %}
+                {% if user_acl.user_level >= 30 and peer_list|length > 1 %}
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="/peer/sort/?peer={{ peer.uuid }}&direction=up"><i class="ti ti-chevron-up"></i> {% trans 'Move up' %}</a></li>
-                    <li><a class="dropdown-item" href="/peer/sort/?peer={{ peer.uuid }}&direction=down"><i class="ti ti-chevron-down"></i> {% trans 'Move down' %}</a></li>
+                    <li><button type="button" class="dropdown-item" data-move="up"><i class="ti ti-chevron-up"></i> {% trans 'Move up' %}</button></li>
+                    <li><button type="button" class="dropdown-item" data-move="down"><i class="ti ti-chevron-down"></i> {% trans 'Move down' %}</button></li>
                 {% endif %}
             </ul>
         </div>

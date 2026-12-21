@@ -6,10 +6,12 @@ import subprocess
 from datetime import timedelta
 from email.mime.text import MIMEText
 from email.utils import formatdate, make_msgid
+from itertools import chain
 
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
-from django.db.models import Max, Q
+from django.db.models import Count, Min, Q
+from django.http import Http404
 from django.utils import timezone
 
 from user_manager.models import UserAcl
@@ -95,35 +97,46 @@ def list_network_interfaces():
 
 
 def default_sort_peers(wireguard_instance: WireGuardInstance):
-    unsorted_peers = Peer.objects.filter(wireguard_instance=wireguard_instance, sort_order__lte=0).order_by('created')
-    highest_sort_order = Peer.objects.filter(wireguard_instance=wireguard_instance).aggregate(Max('sort_order'))['sort_order__max']
-    if not highest_sort_order:
-        highest_sort_order = 0
-    if unsorted_peers:
-        new_sort_order = highest_sort_order + 1
-        for peer in unsorted_peers:
-            peer.sort_order = new_sort_order
-            peer.save()
-            new_sort_order += 1
-    return unsorted_peers
-
-
-def deduplicate_sort_order(wireguard_instance: WireGuardInstance):
     peers = Peer.objects.filter(wireguard_instance=wireguard_instance)
-    for peer in peers:
-        duplicated_peers = peers.filter(sort_order=peer.sort_order).exclude(uuid=peer.uuid)
-        for duplicated_peer in duplicated_peers:
-            duplicated_peer.sort_order = 0
-            duplicated_peer.save()
-    return peers
+    orders = peers.aggregate(
+        total=Count('sort_order'), unique=Count('sort_order', distinct=True), first=Min('sort_order'),
+    )
+    if not orders['total'] or (orders['first'] > 0 and orders['unique'] == orders['total']):
+        return
+
+    last_order = 0
+    changed = []
+    ordered = peers.filter(sort_order__gt=0).only('sort_order').order_by('sort_order', 'created', 'uuid')
+    pending = peers.filter(sort_order__lte=0).only('sort_order').order_by('created', 'uuid')
+    for peer in chain(ordered, pending):
+        if peer.sort_order <= last_order:
+            peer.sort_order = last_order + 1
+            changed.append(peer)
+        last_order = peer.sort_order
+    Peer.objects.bulk_update(changed, ['sort_order'])
 
 
-def check_sort_order_conflict(peer: Peer):
-    peers = Peer.objects.filter(wireguard_instance=peer.wireguard_instance, sort_order=peer.sort_order).exclude(uuid=peer.uuid)
-    if peers.exists():
-        return True
-    return False
+def move_relative(queryset, source_uuid, target_uuid, position):
+    orders = dict(queryset.filter(uuid__in=[source_uuid, target_uuid]).values_list('uuid', 'sort_order'))
+    if len(orders) != 2:
+        raise Http404
 
+    first, last = sorted(orders.values())
+    items = list(queryset.filter(sort_order__range=(first, last)).only('sort_order').order_by('sort_order'))
+    sort_orders = [item.sort_order for item in items]
+    if orders[source_uuid] < orders[target_uuid]:
+        source = items.pop(0)
+        items.insert(len(items) if position == 'after' else len(items) - 1, source)
+    else:
+        source = items.pop()
+        items.insert(0 if position == 'before' else 1, source)
+
+    changed = []
+    for item, sort_order in zip(items, sort_orders):
+        if item.sort_order != sort_order:
+            item.sort_order = sort_order
+            changed.append(item)
+    queryset.model.objects.bulk_update(changed, ['sort_order'])
 
 
 def create_random_password(length, complexity):
