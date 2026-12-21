@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 19:41-0300\n"
+"POT-Creation-Date: 2026-12-21 13:38-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,42 +17,43 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: api_v2/forms.py:30 cluster/forms.py:28 cluster/forms.py:105 dns/forms.py:25
-#: dns/forms.py:68 dns/forms.py:128 routing_templates/forms.py:36
+#: api_v2/forms.py:30 cluster/forms.py:28 cluster/forms.py:100 dns/forms.py:25
+#: dns/forms.py:62 dns/forms.py:116 routing_templates/forms.py:36
 #: speed_profiles/forms.py:47
-#: templates/app_gateway/application_host_form.html:23
-#: templates/firewall/manage_firewall_rule.html:380
-#: templates/firewall/manage_firewall_settings.html:60
-#: templates/firewall/manage_redirect_rule.html:85
-#: templates/wireguard/apply_route_template.html:63
-#: templates/wireguard/peer_list/peer_preview_modal.html:79
-#: templates/wireguard/wireguard_manage_ip.html:42 user_manager/forms.py:49
-#: user_manager/forms.py:180 vpn_invite/forms.py:192 vpn_invite/forms.py:326
-#: wireguard/forms.py:76 wireguard_peer/forms.py:31 wireguard_peer/forms.py:137
-#: wireguard_peer/forms.py:254 wireguard_peer/forms.py:308
+#: templates/app_gateway/application_host_form.html:21
+#: templates/firewall/manage_firewall_rule.html:326
+#: templates/firewall/manage_firewall_settings.html:38
+#: templates/firewall/manage_redirect_rule.html:78
+#: templates/wireguard/apply_route_template.html:60
+#: templates/wireguard/peer_list/peer_preview_modal.html:57
+#: templates/wireguard/wireguard_manage_ip.html:28 user_manager/forms.py:49
+#: user_manager/forms.py:170 vpn_invite/forms.py:180 vpn_invite/forms.py:310
+#: wireguard/forms.py:76 wireguard_peer/forms.py:32 wireguard_peer/forms.py:149
+#: wireguard_peer/forms.py:266 wireguard_peer/forms.py:320
 msgid "Back"
 msgstr "Retour"
 
-#: api_v2/forms.py:31 cluster/forms.py:29 dns/forms.py:69 dns/forms.py:129
+#: api_v2/forms.py:31 cluster/forms.py:29 dns/forms.py:63 dns/forms.py:117
 #: routing_templates/forms.py:37
 #: templates/app_gateway/app_gateway_list.html:177
 #: templates/app_gateway/app_gateway_list.html:224
 #: templates/app_gateway/application_details.html:116
 #: templates/app_gateway/application_details.html:167
-#: templates/firewall/manage_firewall_rule.html:382
-#: templates/firewall/manage_redirect_rule.html:86
-#: templates/gatekeeper/gatekeeper_list.html:118
-#: templates/gatekeeper/gatekeeper_list.html:161
-#: templates/gatekeeper/gatekeeper_list.html:206
-#: templates/gatekeeper/gatekeeper_list.html:254
-#: templates/gatekeeper/gatekeeper_list.html:271
-#: templates/gatekeeper/gatekeeper_list.html:323
-#: templates/scheduler/scheduleprofile_form.html:127
+#: templates/firewall/manage_firewall_rule.html:328
+#: templates/firewall/manage_redirect_rule.html:79
+#: templates/gatekeeper/gatekeeper_list.html:108
+#: templates/gatekeeper/gatekeeper_list.html:151
+#: templates/gatekeeper/gatekeeper_list.html:196
+#: templates/gatekeeper/gatekeeper_list.html:244
+#: templates/gatekeeper/gatekeeper_list.html:261
+#: templates/gatekeeper/gatekeeper_list.html:313
+#: templates/scheduler/scheduleprofile_form.html:125
 #: templates/scheduler/scheduleprofile_list.html:39
-#: templates/speed_profiles/speed_profile_list.html:57
-#: templates/wireguard/peer_list/peer_preview_modal.html:109
-#: templates/wireguard/wireguard_manage_ip.html:43 user_manager/forms.py:48
-#: user_manager/forms.py:181 wireguard/forms.py:77
+#: templates/speed_profiles/speed_profile_list.html:54
+#: templates/template_parts/command_dialog.html:36
+#: templates/wireguard/peer_list/peer_preview_modal.html:87
+#: templates/wireguard/wireguard_manage_ip.html:29 user_manager/forms.py:48
+#: user_manager/forms.py:171 wireguard/forms.py:77
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -68,67 +69,66 @@ msgstr ""
 "Êtes-vous sûr de vouloir régénérer le jeton ? L'ancien jeton cessera de "
 "fonctionner immédiatement."
 
-#: api_v2/forms.py:68 app_gateway/forms.py:78 app_gateway/forms.py:204
-#: app_gateway/forms.py:249 app_gateway/forms.py:267 app_gateway/forms.py:346
-#: app_gateway/forms.py:388 app_gateway/forms.py:478 cluster/forms.py:70
-#: cluster/forms.py:122 dns/forms.py:37 dns/forms.py:84 dns/forms.py:153
+#: api_v2/forms.py:64 app_gateway/forms.py:80 app_gateway/forms.py:206
+#: app_gateway/forms.py:251 app_gateway/forms.py:269 app_gateway/forms.py:348
+#: app_gateway/forms.py:390 app_gateway/forms.py:480 cluster/forms.py:66
+#: cluster/forms.py:115 dns/forms.py:31 dns/forms.py:72 dns/forms.py:135
 #: gatekeeper/forms.py:72 gatekeeper/forms.py:155 gatekeeper/forms.py:242
 #: gatekeeper/forms.py:367 gatekeeper/forms.py:397 gatekeeper/forms.py:428
-#: routing_templates/forms.py:71 scheduler/forms.py:102
-#: speed_profiles/forms.py:46 templates/firewall/manage_firewall_rule.html:379
-#: templates/firewall/manage_firewall_settings.html:59
-#: templates/firewall/manage_redirect_rule.html:84
-#: templates/scheduler/scheduleprofile_form.html:200
-#: templates/wireguard/wireguard_manage_ip.html:41 user_manager/forms.py:98
-#: user_manager/forms.py:205 vpn_invite/forms.py:191 vpn_invite/forms.py:325
-#: wireguard/forms.py:137 wireguard_peer/forms.py:30
-#: wireguard_peer/forms.py:136 wireguard_peer/forms.py:303
+#: routing_templates/forms.py:67 scheduler/forms.py:102
+#: speed_profiles/forms.py:46 templates/firewall/manage_firewall_rule.html:325
+#: templates/firewall/manage_firewall_settings.html:37
+#: templates/firewall/manage_redirect_rule.html:77
+#: templates/scheduler/scheduleprofile_form.html:198
+#: templates/wireguard/wireguard_manage_ip.html:27 user_manager/forms.py:89
+#: user_manager/forms.py:192 vpn_invite/forms.py:179 vpn_invite/forms.py:309
+#: wireguard/forms.py:127 wireguard_peer/forms.py:31
+#: wireguard_peer/forms.py:148 wireguard_peer/forms.py:315
 msgid "Save"
 msgstr "Enregistrer"
 
-#: api_v2/models.py:10 app_gateway/forms.py:26 app_gateway/forms.py:218
-#: app_gateway/forms.py:424 cluster/forms.py:19 dns/forms.py:130
+#: api_v2/models.py:10 app_gateway/forms.py:26 app_gateway/forms.py:220
+#: app_gateway/forms.py:426 cluster/forms.py:19 dns/forms.py:118
 #: gatekeeper/forms.py:191 routing_templates/forms.py:28
 #: speed_profiles/forms.py:14 templates/api_v2/api_documentation.html:47
-#: templates/api_v2/list.html:8 templates/app_gateway/app_gateway_list.html:73
+#: templates/api_v2/list.html:9 templates/app_gateway/app_gateway_list.html:73
 #: templates/app_gateway/app_gateway_list.html:157
 #: templates/app_gateway/app_gateway_list.html:204
 #: templates/app_gateway/application_details.html:36
-#: templates/app_gateway/application_host_form.html:37
+#: templates/app_gateway/application_host_form.html:35
 #: templates/dns/static_host_list.html:68
-#: templates/gatekeeper/gatekeeper_list.html:190
-#: templates/routing_templates/list.html:8
+#: templates/gatekeeper/gatekeeper_list.html:180
+#: templates/routing_templates/list.html:9
 #: templates/scheduler/scheduleprofile_list.html:13
-#: templates/speed_profiles/speed_profile_list.html:13
-#: templates/user_manager/peer_group_list.html:8
+#: templates/speed_profiles/speed_profile_list.html:10
+#: templates/user_manager/peer_group_list.html:9
 #: templates/wireguard/server_detail.html:12
-#: templates/wireguard/server_list.html:19
-#: templates/wireguard/wireguard_manage_peer.html:15 user_manager/forms.py:177
-#: wireguard_peer/forms.py:36
+#: templates/wireguard/server_list.html:19 user_manager/forms.py:167
+#: wireguard_peer/forms.py:39
 msgid "Name"
 msgstr "Nom"
 
-#: api_v2/models.py:11 cluster/forms.py:26 templates/api_v2/list.html:9
+#: api_v2/models.py:11 cluster/forms.py:26 templates/api_v2/list.html:10
 msgid "Token"
 msgstr "Jeton"
 
-#: api_v2/models.py:12 templates/api_v2/list.html:10
+#: api_v2/models.py:12 templates/api_v2/list.html:11
 msgid "Allowed Instances"
 msgstr "Instances autorisées"
 
-#: api_v2/models.py:13 templates/api_v2/list.html:12
+#: api_v2/models.py:13 templates/api_v2/list.html:13
 msgid "Allow Restart"
 msgstr "Autoriser le redémarrage"
 
-#: api_v2/models.py:14 templates/api_v2/list.html:13
+#: api_v2/models.py:14 templates/api_v2/list.html:14
 msgid "Allow Reload"
 msgstr "Autoriser le rechargement"
 
-#: api_v2/models.py:15 templates/api_v2/list.html:14
+#: api_v2/models.py:15 templates/api_v2/list.html:15
 msgid "Allow Export"
 msgstr "Autoriser l'exportation"
 
-#: api_v2/models.py:17 templates/api_v2/list.html:15
+#: api_v2/models.py:17 templates/api_v2/list.html:16
 msgid "Manage Cluster"
 msgstr "Gérer le cluster"
 
@@ -140,10 +140,10 @@ msgstr ""
 "Permet d’activer et de désactiver les workers du cluster et WireGuard sur le "
 "serveur primaire."
 
-#: api_v2/models.py:20 cluster/forms.py:20 templates/api_v2/list.html:11
-#: templates/api_v2/list.html:42 templates/cluster/worker_details.html:62
+#: api_v2/models.py:20 cluster/forms.py:20 templates/api_v2/list.html:12
+#: templates/api_v2/list.html:43 templates/cluster/worker_details.html:62
 #: templates/cluster/workers_list.html:61 vpn_invite/forms.py:49
-#: vpn_invite/forms.py:294
+#: vpn_invite/forms.py:282
 msgid "Enabled"
 msgstr "Activé"
 
@@ -165,7 +165,8 @@ msgstr "Activé"
 msgid "Access Denied"
 msgstr "Accès refusé"
 
-#: api_v2/views.py:19 templates/template_parts/base_sidebar.html:126
+#: api_v2/views.py:19 templates/template_parts/base_sidebar.html:43
+#: templates/template_parts/base_sidebar.html:44
 msgid "API Keys"
 msgstr "Clés d'API"
 
@@ -173,7 +174,7 @@ msgstr "Clés d'API"
 msgid "Edit API Key: "
 msgstr "Modifier la clé d'API : "
 
-#: api_v2/views.py:35 templates/api_v2/list.html:88
+#: api_v2/views.py:35 templates/api_v2/list.html:90
 msgid "Add API Key"
 msgstr "Ajouter une clé d'API"
 
@@ -226,11 +227,11 @@ msgstr "Supprimer la clé d'API"
 msgid "Are you sure you want to delete the API Key \"%(name)s\"?"
 msgstr "Êtes-vous sûr de vouloir supprimer la clé d'API \"%(name)s\" ?"
 
-#: api_v2/views.py:140 templates/api_v2/list.html:91
+#: api_v2/views.py:140 templates/api_v2/list.html:93
 msgid "API Documentation"
 msgstr "Documentation de l'API"
 
-#: app_gateway/caddy_config_export.py:328
+#: app_gateway/caddy_config_export.py:329
 msgid "Gateway configuration applied automatically."
 msgstr "Configuration de la passerelle appliquée automatiquement."
 
@@ -248,25 +249,29 @@ msgid "Allow invalid/self-signed certificate"
 msgstr "Autoriser un certificat invalide/autosigné"
 
 #: app_gateway/forms.py:29
+msgid "Send the upstream address as Host"
+msgstr ""
+
+#: app_gateway/forms.py:30
 msgid "Serve on the primary server"
 msgstr "Publier sur le serveur primaire"
 
-#: app_gateway/forms.py:30
+#: app_gateway/forms.py:31
 msgid "Serve on all cluster workers"
 msgstr "Publier sur tous les workers du cluster"
 
-#: app_gateway/forms.py:31
+#: app_gateway/forms.py:32
 msgid "Cluster workers"
 msgstr "Workers du cluster"
 
-#: app_gateway/forms.py:43
+#: app_gateway/forms.py:44
 msgid ""
 "Select specific workers, or leave empty when serving on all cluster workers."
 msgstr ""
 "Sélectionnez des workers précis, ou laissez vide pour publier sur tous les "
 "workers du cluster."
 
-#: app_gateway/forms.py:48
+#: app_gateway/forms.py:49
 msgid ""
 "WireGuard is disabled on the primary server in the cluster settings, so it "
 "does not publish applications until it is enabled again."
@@ -274,40 +279,42 @@ msgstr ""
 "WireGuard est désactivé sur le serveur primaire dans les paramètres du "
 "cluster : il ne publie donc pas d’applications tant qu’il n’est pas réactivé."
 
-#: app_gateway/forms.py:52 cluster/views.py:70
-#: templates/template_parts/base_sidebar.html:135
+#: app_gateway/forms.py:53 cluster/views.py:70
+#: templates/template_parts/base_sidebar.html:46
+#: templates/template_parts/base_sidebar.html:47 wireguard_peer/icons.py:54
 msgid "Cluster"
 msgstr "Cluster"
 
-#: app_gateway/forms.py:52
+#: app_gateway/forms.py:53
 msgid "Servers that publish this application."
 msgstr "Serveurs qui publient cette application."
 
-#: app_gateway/forms.py:79 app_gateway/forms.py:205 app_gateway/forms.py:250
-#: app_gateway/forms.py:268 app_gateway/forms.py:347 app_gateway/forms.py:389
-#: app_gateway/forms.py:479 gatekeeper/forms.py:73 gatekeeper/forms.py:156
+#: app_gateway/forms.py:81 app_gateway/forms.py:207 app_gateway/forms.py:252
+#: app_gateway/forms.py:270 app_gateway/forms.py:349 app_gateway/forms.py:391
+#: app_gateway/forms.py:481 gatekeeper/forms.py:73 gatekeeper/forms.py:156
 #: gatekeeper/forms.py:243 gatekeeper/forms.py:368 gatekeeper/forms.py:398
 #: gatekeeper/forms.py:429 scheduler/forms.py:103
-#: templates/app_gateway/access_policy_type_select.html:50
-#: templates/generic_delete_confirmation.html:19
-#: templates/scheduler/scheduleprofile_form.html:203
-#: templates/speed_profiles/speed_profile_delete.html:47
+#: templates/app_gateway/access_policy_type_select.html:47
+#: templates/generic_delete_confirmation.html:17
+#: templates/scheduler/scheduleprofile_form.html:201
+#: templates/speed_profiles/speed_profile_delete.html:44
+#: templates/template_parts/command_dialog.html:34
 msgid "Cancel"
 msgstr "Annuler"
 
-#: app_gateway/forms.py:92
+#: app_gateway/forms.py:94
 msgid "This upstream is reserved by the system."
 msgstr "Cet upstream est réservé par le système."
 
-#: app_gateway/forms.py:95
+#: app_gateway/forms.py:97
 msgid "Upstream URL cannot contain spaces."
 msgstr "L'URL upstream ne peut pas contenir d'espaces."
 
-#: app_gateway/forms.py:101
+#: app_gateway/forms.py:103
 msgid "Enter a valid upstream URL starting with http:// or https://"
 msgstr "Entrez une URL upstream valide commençant par http:// ou https://"
 
-#: app_gateway/forms.py:103
+#: app_gateway/forms.py:105
 msgid ""
 "Upstream must be a bare host address with no path, query or fragment. Use "
 "http://host or http://host:port"
@@ -315,21 +322,21 @@ msgstr ""
 "L'upstream doit être une simple adresse d'hôte, sans chemin, requête ni "
 "fragment. Utilisez http://host ou http://host:port"
 
-#: app_gateway/forms.py:105
+#: app_gateway/forms.py:107
 msgid "This option is only available for https:// upstreams."
 msgstr "Cette option est disponible uniquement pour les upstreams https://."
 
-#: app_gateway/forms.py:111
+#: app_gateway/forms.py:113
 msgid "Leave this empty when the application is served on all cluster workers."
 msgstr ""
 "Laissez vide lorsque l’application est publiée sur tous les workers du "
 "cluster."
 
-#: app_gateway/forms.py:113
+#: app_gateway/forms.py:115
 msgid "Select at least one server to publish this application."
 msgstr "Sélectionnez au moins un serveur pour publier cette application."
 
-#: app_gateway/forms.py:119
+#: app_gateway/forms.py:121
 #, python-format
 msgid ""
 "Applications served by cluster workers require DNS validation or self-signed "
@@ -339,7 +346,7 @@ msgstr ""
 "DNS ou des certificats auto-signés. Modifiez d’abord le certificat de ces "
 "hôtes : %(hosts)s"
 
-#: app_gateway/forms.py:131 cluster/forms.py:25 dns/forms.py:65
+#: app_gateway/forms.py:133 cluster/forms.py:25 dns/forms.py:59
 #: templates/app_gateway/app_gateway_list.html:116
 #: templates/app_gateway/application_details.html:76
 #: templates/cluster/worker_details.html:37
@@ -348,32 +355,32 @@ msgstr ""
 msgid "Hostname"
 msgstr "Nom d’hôte"
 
-#: app_gateway/forms.py:132 templates/app_gateway/app_gateway_list.html:118
+#: app_gateway/forms.py:134 templates/app_gateway/app_gateway_list.html:118
 #: templates/app_gateway/application_details.html:77
 msgid "Certificate"
 msgstr "Certificat"
 
-#: app_gateway/forms.py:133 templates/app_gateway/dns_credential_form.html:24
+#: app_gateway/forms.py:135 templates/app_gateway/dns_credential_form.html:7
 #: templates/app_gateway/host_certificate.html:13
 msgid "DNS Credential"
 msgstr "Identifiant DNS"
 
-#: app_gateway/forms.py:134
+#: app_gateway/forms.py:136
 msgid ""
 "Use a self-signed certificate if the trusted certificate cannot be issued"
 msgstr ""
 "Utiliser un certificat auto-signé si le certificat de confiance ne peut pas "
 "être émis"
 
-#: app_gateway/forms.py:145
+#: app_gateway/forms.py:147
 msgid "Hostname contains invalid characters."
 msgstr "Le nom d'hôte contient des caractères invalides."
 
-#: app_gateway/forms.py:149
+#: app_gateway/forms.py:151
 msgid "This hostname is already used by WireGuard WebAdmin."
 msgstr "Ce nom d'hôte est déjà utilisé par WireGuard WebAdmin."
 
-#: app_gateway/forms.py:154
+#: app_gateway/forms.py:156
 msgid ""
 "This application is served by cluster workers. Use DNS validation or a self-"
 "signed certificate."
@@ -381,15 +388,15 @@ msgstr ""
 "Cette application est publiée par des workers du cluster. Utilisez la "
 "validation DNS ou un certificat auto-signé."
 
-#: app_gateway/forms.py:158
+#: app_gateway/forms.py:160
 msgid "IP addresses can only use a self-signed certificate."
 msgstr "Les adresses IP ne peuvent utiliser qu'un certificat auto-signé."
 
-#: app_gateway/forms.py:162
+#: app_gateway/forms.py:164
 msgid "Select a DNS credential to use the DNS validation."
 msgstr "Sélectionnez un identifiant DNS pour utiliser la validation DNS."
 
-#: app_gateway/forms.py:165
+#: app_gateway/forms.py:167
 msgid ""
 "The challenge record of this hostname in the delegation domain exceeds the "
 "DNS name limit."
@@ -397,40 +404,40 @@ msgstr ""
 "L’enregistrement de challenge de ce nom d’hôte dans le domaine de délégation "
 "dépasse la longueur maximale d’un nom DNS."
 
-#: app_gateway/forms.py:168
+#: app_gateway/forms.py:170
 msgid "A DNS credential can only be used with the DNS validation."
 msgstr "Un identifiant DNS ne peut être utilisé qu'avec la validation DNS."
 
-#: app_gateway/forms.py:219 templates/app_gateway/app_gateway_list.html:158
+#: app_gateway/forms.py:221 templates/app_gateway/app_gateway_list.html:158
 msgid "Policy Type"
 msgstr "Type de politique"
 
-#: app_gateway/forms.py:220
+#: app_gateway/forms.py:222
 msgid "Allowed Groups"
 msgstr "Groupes autorisés"
 
-#: app_gateway/forms.py:221 templates/gatekeeper/gatekeeper_list.html:31
+#: app_gateway/forms.py:223 templates/gatekeeper/gatekeeper_list.html:21
 msgid "Authentication Methods"
 msgstr "Méthodes d'authentification"
 
-#: app_gateway/forms.py:301
+#: app_gateway/forms.py:303
 msgid "Cannot select more than one Local Password authentication method."
 msgstr ""
 "Impossible de sélectionner plus d'une méthode d'authentification par mot de "
 "passe local."
 
-#: app_gateway/forms.py:305
+#: app_gateway/forms.py:307
 msgid ""
 "Cannot select more than one OpenID Connect (OIDC) authentication method."
 msgstr ""
 "Impossible de sélectionner plus d'une méthode d'authentification OpenID "
 "Connect (OIDC)."
 
-#: app_gateway/forms.py:309
+#: app_gateway/forms.py:311
 msgid "Cannot select more than one TOTP authentication method."
 msgstr "Impossible de sélectionner plus d'une méthode d'authentification TOTP."
 
-#: app_gateway/forms.py:313
+#: app_gateway/forms.py:315
 msgid ""
 "Cannot select both Local Password and OpenID Connect (OIDC) authentication "
 "methods."
@@ -438,7 +445,7 @@ msgstr ""
 "Impossible de sélectionner à la fois les méthodes d'authentification par mot "
 "de passe local et OpenID Connect (OIDC)."
 
-#: app_gateway/forms.py:317
+#: app_gateway/forms.py:319
 msgid ""
 "At least one user group must be selected when using Local Password "
 "authentication."
@@ -446,60 +453,60 @@ msgstr ""
 "Au moins un groupe d'utilisateurs doit être sélectionné lors de "
 "l'utilisation de l'authentification par mot de passe local."
 
-#: app_gateway/forms.py:321
+#: app_gateway/forms.py:323
 msgid "User groups can only be used with Local Password authentication."
 msgstr ""
 "Les groupes d'utilisateurs ne peuvent être utilisés qu'avec "
 "l'authentification par mot de passe local."
 
-#: app_gateway/forms.py:331 templates/app_gateway/app_gateway_list.html:77
+#: app_gateway/forms.py:333 templates/app_gateway/app_gateway_list.html:77
 #: templates/app_gateway/application_details.html:40
 #: templates/firewall/firewall_nav_tabs.html:15
 msgid "Default Policy"
 msgstr "Politique par défaut"
 
-#: app_gateway/forms.py:360 templates/app_gateway/application_details.html:147
+#: app_gateway/forms.py:362 templates/app_gateway/application_details.html:147
 msgid "Route Name"
 msgstr "Nom de la route"
 
-#: app_gateway/forms.py:361 templates/app_gateway/application_details.html:148
+#: app_gateway/forms.py:363 templates/app_gateway/application_details.html:148
 msgid "Path Prefix"
 msgstr "Préfixe de chemin"
 
-#: app_gateway/forms.py:362 templates/app_gateway/application_details.html:149
+#: app_gateway/forms.py:364 templates/app_gateway/application_details.html:149
 msgid "Policy"
 msgstr "Politique"
 
-#: app_gateway/forms.py:363 templates/app_gateway/application_details.html:150
+#: app_gateway/forms.py:365 templates/app_gateway/application_details.html:150
 msgid "Order"
 msgstr "Ordre"
 
-#: app_gateway/forms.py:404
+#: app_gateway/forms.py:406
 msgid "Path prefix must start with /."
 msgstr "Le préfixe du chemin doit commencer par /."
 
-#: app_gateway/forms.py:406
+#: app_gateway/forms.py:408
 msgid "Path prefix cannot contain spaces."
 msgstr "Le préfixe du chemin ne peut pas contenir d'espaces."
 
-#: app_gateway/forms.py:408
+#: app_gateway/forms.py:410
 msgid "Path prefix contains invalid characters."
 msgstr "Le préfixe du chemin contient des caractères invalides."
 
-#: app_gateway/forms.py:413
+#: app_gateway/forms.py:415
 msgid "This path prefix is reserved by the system."
 msgstr "Ce préfixe de chemin est réservé par le système."
 
-#: app_gateway/forms.py:425 templates/app_gateway/app_gateway_list.html:205
+#: app_gateway/forms.py:427 templates/app_gateway/app_gateway_list.html:205
 msgid "Provider"
 msgstr "Fournisseur"
 
-#: app_gateway/forms.py:426 templates/app_gateway/app_gateway_list.html:206
-#: templates/app_gateway/dns_credential_form.html:31
+#: app_gateway/forms.py:428 templates/app_gateway/app_gateway_list.html:206
+#: templates/app_gateway/dns_credential_form.html:14
 msgid "Delegation domain"
 msgstr "Domaine de délégation"
 
-#: app_gateway/forms.py:430
+#: app_gateway/forms.py:432
 msgid ""
 "Optional. Zone managed by this credential that receives the challenge "
 "records of other domains, e.g. acme.example.net. Each host then needs a "
@@ -509,17 +516,17 @@ msgstr ""
 "challenge d’autres domaines, par ex. acme.example.net. Chaque hôte a alors "
 "besoin d’un enregistrement CNAME pointant vers cette zone."
 
-#: app_gateway/forms.py:450
+#: app_gateway/forms.py:452
 #, python-format
 msgid "Leave blank to keep the current value (ending in %(suffix)s)."
 msgstr ""
 "Laissez vide pour conserver la valeur actuelle (se terminant par %(suffix)s)."
 
-#: app_gateway/forms.py:493
+#: app_gateway/forms.py:495
 msgid "Enter a valid domain, e.g. acme.example.net"
 msgstr "Saisissez un domaine valide, par ex. acme.example.net"
 
-#: app_gateway/forms.py:501
+#: app_gateway/forms.py:503
 #, python-format
 msgid ""
 "The challenge record of these hosts would exceed the DNS name limit: "
@@ -528,15 +535,15 @@ msgstr ""
 "L’enregistrement de challenge de ces hôtes dépasserait la longueur maximale "
 "d’un nom DNS : %(hosts)s"
 
-#: app_gateway/forms.py:522
+#: app_gateway/forms.py:524
 msgid "This field is required."
 msgstr "Ce champ est obligatoire."
 
-#: app_gateway/forms.py:524
+#: app_gateway/forms.py:526
 msgid "This field contains invalid characters."
 msgstr "Ce champ contient des caractères non valides."
 
-#: app_gateway/forms.py:526
+#: app_gateway/forms.py:528
 msgid "The value does not match the expected format for this provider."
 msgstr "La valeur ne correspond pas au format attendu pour ce fournisseur."
 
@@ -561,36 +568,42 @@ msgid "Allow invalid or self-signed TLS certificates from the upstream"
 msgstr ""
 "Autoriser les certificats TLS invalides ou autosignés depuis l'upstream"
 
-#: app_gateway/models.py:127 app_gateway/views.py:107
+#: app_gateway/models.py:70
+msgid ""
+"Enable when the upstream selects the site by name, such as shared hosting, "
+"cloud services or CDNs. By default, the original Host of the request is sent."
+msgstr ""
+
+#: app_gateway/models.py:128 app_gateway/views.py:107
 #: templates/cluster/worker_details.html:118
 msgid "Self-signed"
 msgstr "Auto-signé"
 
-#: app_gateway/models.py:129
+#: app_gateway/models.py:130
 msgid "HTTP validation"
 msgstr "Validation HTTP"
 
-#: app_gateway/models.py:131
+#: app_gateway/models.py:132
 msgid "DNS validation (delegated)"
 msgstr "Validation DNS (déléguée)"
 
-#: app_gateway/models.py:132
+#: app_gateway/models.py:133
 msgid "DNS validation"
 msgstr "Validation DNS"
 
-#: app_gateway/models.py:151
-#: templates/app_gateway/access_policy_type_select.html:19
+#: app_gateway/models.py:152
+#: templates/app_gateway/access_policy_type_select.html:16
 msgid "Public"
 msgstr "Public"
 
-#: app_gateway/models.py:151
-#: templates/app_gateway/access_policy_type_select.html:30
+#: app_gateway/models.py:152
+#: templates/app_gateway/access_policy_type_select.html:27
 msgid "Protected"
 msgstr "Protégé"
 
-#: app_gateway/models.py:151 gatekeeper/models.py:142
-#: templates/app_gateway/access_policy_type_select.html:41
-#: templates/gatekeeper/gatekeeper_list.html:313
+#: app_gateway/models.py:152 gatekeeper/models.py:142
+#: templates/app_gateway/access_policy_type_select.html:38
+#: templates/gatekeeper/gatekeeper_list.html:303
 msgid "Deny"
 msgstr "Refuser"
 
@@ -642,11 +655,10 @@ msgstr "Indisponible"
 msgid "No certificate is being served for this hostname."
 msgstr "Aucun certificat n'est servi pour ce nom d'hôte."
 
-#: app_gateway/views.py:156 templates/gatekeeper/gatekeeper_list.html:366
-#: templates/wireguard/peer_list/peer_data.html:44
-#: templates/wireguard/peer_list/script_wireguard_status_update.html:146
-#: templates/wireguard/wireguard_manage_peer.html:101 wireguard/forms.py:65
-#: wireguard_peer/forms.py:116 wireguard_tools/functions.py:82
+#: app_gateway/views.py:156 templates/gatekeeper/gatekeeper_list.html:356
+#: templates/wireguard/peer_list/script_wireguard_status_update.html:113
+#: templates/wireguard/wireguard_manage_peer.html:97 wireguard/forms.py:65
+#: wireguard_peer/forms.py:128 wireguard_tools/functions.py:82
 #: wireguard_tools/functions.py:86
 msgid "Primary Server"
 msgstr "Serveur primaire"
@@ -831,7 +843,6 @@ msgid "Are you sure you want to delete the host \"%(hostname)s\"?"
 msgstr "Êtes-vous sûr de vouloir supprimer l'hôte \"%(hostname)s\" ?"
 
 #: app_gateway/views.py:366
-#: templates/app_gateway/access_policy_type_select.html:9
 msgid "Select Access Policy Type"
 msgstr "Sélectionner le type de politique d'accès"
 
@@ -1105,15 +1116,15 @@ msgstr "Configuration exportée avec succès."
 msgid "IP Lock"
 msgstr "Verrouillage IP"
 
-#: cluster/forms.py:22 dns/forms.py:67 gatekeeper/forms.py:320
+#: cluster/forms.py:22 dns/forms.py:61 gatekeeper/forms.py:320
 #: templates/cluster/worker_details.html:39
 #: templates/dns/static_host_list.html:18
-#: templates/firewall/manage_redirect_rule.html:43
-#: templates/firewall/manage_redirect_rule.html:67
-#: templates/firewall/manage_redirect_rule.html:68
-#: templates/gatekeeper/gatekeeper_list.html:297
-#: templates/gatekeeper/gatekeeper_list.html:350
-#: templates/wireguard/wireguard_status.html:45
+#: templates/firewall/manage_redirect_rule.html:35
+#: templates/firewall/manage_redirect_rule.html:59
+#: templates/firewall/manage_redirect_rule.html:60
+#: templates/gatekeeper/gatekeeper_list.html:287
+#: templates/gatekeeper/gatekeeper_list.html:340
+#: templates/wireguard/wireguard_status.html:42
 msgid "IP Address"
 msgstr "Adresse IP"
 
@@ -1125,31 +1136,31 @@ msgstr "Pays"
 msgid "City"
 msgstr "Ville"
 
-#: cluster/forms.py:85
+#: cluster/forms.py:80
 msgid "A worker with that name already exists."
 msgstr "Un worker avec ce nom existe déjà."
 
-#: cluster/forms.py:88
+#: cluster/forms.py:83
 msgid "IP Address is required when IP Lock is enabled."
 msgstr "L'adresse IP est requise lorsque le verrouillage IP est activé."
 
-#: cluster/forms.py:100
+#: cluster/forms.py:95
 msgid "Cluster Enabled"
 msgstr "Cluster activé"
 
-#: cluster/forms.py:101
+#: cluster/forms.py:96
 msgid "Primary Enable WireGuard"
 msgstr "Habilitation primaire de WireGuard"
 
-#: cluster/forms.py:102 templates/cluster/workers_list.html:202
+#: cluster/forms.py:97 templates/cluster/workers_list.html:202
 msgid "Cluster Mode"
 msgstr "Mode du cluster"
 
-#: cluster/forms.py:103 templates/cluster/workers_list.html:204
+#: cluster/forms.py:98 templates/cluster/workers_list.html:204
 msgid "Worker Display"
 msgstr "Affichage du Worker"
 
-#: cluster/forms.py:135
+#: cluster/forms.py:127
 msgid ""
 "The primary server can only be disabled in mirror mode. In distributed mode, "
 "move its instances to workers instead."
@@ -1157,12 +1168,12 @@ msgstr ""
 "Le serveur primaire ne peut être désactivé qu’en mode miroir. En mode "
 "distribué, déplacez plutôt ses instances vers les workers."
 
-#: cluster/forms.py:140
+#: cluster/forms.py:132
 msgid "Cluster mode requires WireGuard status cache to be enabled."
 msgstr ""
 "Le mode cluster nécessite que le cache d'état de WireGuard soit activé."
 
-#: cluster/forms.py:149
+#: cluster/forms.py:141
 #, python-format
 msgid ""
 "The distributed cluster mode does not allow firewall rules bound to a "
@@ -1417,11 +1428,7 @@ msgstr "DNS primaire"
 msgid "Secondary DNS"
 msgstr "DNS secondaire"
 
-#: dns/forms.py:29
-msgid "Resolver Settings"
-msgstr "Paramètres du résolveur"
-
-#: dns/forms.py:66
+#: dns/forms.py:60
 msgid ""
 "Exact hostname or domain rule (e.g. *.example.com matches example.com and "
 "all subdomains)"
@@ -1429,36 +1436,28 @@ msgstr ""
 "Nom d'hôte exact ou règle de domaine (ex: *.exemple.com correspond à "
 "exemple.com et tous les sous-domaines)"
 
-#: dns/forms.py:76
-msgid "Static DNS"
-msgstr "DNS statique"
-
-#: dns/forms.py:94 dns/forms.py:98 dns/forms.py:104 dns/forms.py:108
-#: dns/forms.py:110 dns/forms.py:112
+#: dns/forms.py:82 dns/forms.py:86 dns/forms.py:92 dns/forms.py:96
+#: dns/forms.py:98 dns/forms.py:100
 msgid "Invalid hostname."
 msgstr "Nom d'hôte invalide."
 
-#: dns/forms.py:131 firewall/forms.py:112 gatekeeper/forms.py:323
+#: dns/forms.py:119 firewall/forms.py:112 gatekeeper/forms.py:323
 #: templates/api_v2/api_documentation.html:51
 #: templates/dns/static_host_list.html:69
-#: templates/firewall/manage_redirect_rule.html:18
-#: templates/firewall/manage_redirect_rule.html:19
+#: templates/firewall/manage_redirect_rule.html:10
+#: templates/firewall/manage_redirect_rule.html:11
 msgid "Description"
 msgstr "Description"
 
-#: dns/forms.py:132
+#: dns/forms.py:120
 msgid "List URL"
 msgstr "URL de la liste"
-
-#: dns/forms.py:144
-msgid "DNS Filter List Details"
-msgstr "Détails de la liste de filtres DNS"
 
 #: dns/models.py:35 templates/dns/static_host_list.html:89
 msgid "Unsupported"
 msgstr "Non supporté"
 
-#: dns/views.py:25 dns/views.py:317 dns/views.py:325
+#: dns/views.py:25 dns/views.py:320 dns/views.py:328
 msgid "DNS configuration reloaded automatically."
 msgstr "Configuration DNS rechargée automatiquement."
 
@@ -1488,76 +1487,88 @@ msgstr ""
 "Toutes les requêtes DNS seront transmises au résolveur primaire. Si celui‑ci "
 "est indisponible, le résolveur secondaire sera utilisé."
 
-#: dns/views.py:139
+#: dns/views.py:119
+msgid "Resolver Settings"
+msgstr "Paramètres du résolveur"
+
+#: dns/views.py:140
 msgid "Static DNS deleted successfully"
 msgstr "Entrée DNS statique supprimée avec succès"
 
-#: dns/views.py:145
+#: dns/views.py:146
 msgid "Static DNS not deleted|Invalid confirmation"
 msgstr "DNS statique non supprimé|Confirmation invalide"
 
-#: dns/views.py:153
+#: dns/views.py:154
 msgid "Static DNS saved successfully"
 msgstr "DNS statique enregistré avec succès"
 
-#: dns/views.py:179
+#: dns/views.py:161
+msgid "Static DNS"
+msgstr "DNS statique"
+
+#: dns/views.py:181
 msgid "DNS Filter List not deleted | Filter List is enabled"
 msgstr "Liste de filtres DNS non supprimée | La liste est activée"
 
-#: dns/views.py:186
+#: dns/views.py:188
 msgid "Error removing config file: "
 msgstr "Erreur lors de la suppression du fichier de configuration: "
 
-#: dns/views.py:189
+#: dns/views.py:191
 msgid "DNS Filter List deleted successfully"
 msgstr "Liste de filtres DNS supprimée avec succès"
 
-#: dns/views.py:192
+#: dns/views.py:194
 msgid "DNS Filter List not deleted | Invalid confirmation"
 msgstr "Liste de filtres DNS non supprimée | Confirmation invalide"
 
-#: dns/views.py:204
+#: dns/views.py:206
 msgid "DNS Filter List saved successfully"
 msgstr "Liste de filtres DNS enregistrée avec succès"
 
-#: dns/views.py:231
+#: dns/views.py:210
+msgid "DNS Filter List Details"
+msgstr "Détails de la liste de filtres DNS"
+
+#: dns/views.py:234
 msgid "Failed to read existing config file: "
 msgstr "Impossible de lire le fichier de configuration existant: "
 
-#: dns/views.py:249
+#: dns/views.py:252
 msgid "Failed to fetch the host list: "
 msgstr "Échec du téléchargement de la liste d’hôtes: "
 
-#: dns/views.py:259
+#: dns/views.py:262
 msgid "Failed to write config file: "
 msgstr "Impossible d’écrire le fichier de configuration: "
 
-#: dns/views.py:282
+#: dns/views.py:285
 msgid "DNS Filter List disabled | Unsupported format detected"
 msgstr "Liste de filtres DNS désactivée | Format non supporté détecté"
 
-#: dns/views.py:295
+#: dns/views.py:298
 msgid "DNS Filter List updated successfully"
 msgstr "Liste de filtres DNS mise à jour avec succès"
 
-#: dns/views.py:309
+#: dns/views.py:312
 msgid "DNS Filter List not enabled | Unsupported format"
 msgstr "Liste de filtres DNS non activée | Format non supporté"
 
-#: dns/views.py:311
+#: dns/views.py:314
 msgid "DNS Filter List not enabled | List has not been downloaded yet"
 msgstr ""
 "Liste de filtres DNS non activée | La liste n'a pas encore été téléchargée"
 
-#: dns/views.py:316
+#: dns/views.py:319
 msgid "DNS Filter List enabled successfully"
 msgstr "Liste de filtres DNS activée avec succès"
 
-#: dns/views.py:319
+#: dns/views.py:322
 msgid "DNS Filter List not enabled | No valid hosts found"
 msgstr "Liste de filtres DNS non activée | Aucun hôte valide trouvé"
 
-#: dns/views.py:324
+#: dns/views.py:327
 msgid "DNS Filter List disabled successfully"
 msgstr "Liste de filtres DNS désactivée avec succès"
 
@@ -1609,7 +1620,7 @@ msgid "Source IP"
 msgstr "IP source"
 
 #: firewall/forms.py:117 firewall/forms.py:122 wireguard/forms.py:25
-#: wireguard_peer/forms.py:160
+#: wireguard_peer/forms.py:172
 msgid "Netmask"
 msgstr "Masque"
 
@@ -1641,36 +1652,36 @@ msgstr "Inclure les réseaux du Peer destination"
 msgid "Not Destination"
 msgstr "Non‑destination"
 
-#: firewall/forms.py:126 templates/firewall/firewall_rule_list.html:44
-#: templates/firewall/manage_firewall_rule.html:263
-#: templates/firewall/manage_redirect_rule.html:22
+#: firewall/forms.py:126 templates/firewall/firewall_rule_list.html:45
+#: templates/firewall/manage_firewall_rule.html:227
+#: templates/firewall/manage_redirect_rule.html:14
 #: templates/firewall/redirect_rule_list.html:13
 msgid "Protocol"
 msgstr "Protocole"
 
-#: firewall/forms.py:127 templates/firewall/manage_redirect_rule.html:35
+#: firewall/forms.py:127 templates/firewall/manage_redirect_rule.html:27
 msgid "Destination Port"
 msgstr "Port de destination"
 
-#: firewall/forms.py:128 templates/firewall/firewall_rule_list.html:155
+#: firewall/forms.py:128 templates/firewall/firewall_rule_list.html:156
 msgid "New"
 msgstr "Nouveau"
 
-#: firewall/forms.py:129 templates/firewall/firewall_rule_list.html:60
-#: templates/firewall/firewall_rule_list.html:156
+#: firewall/forms.py:129 templates/firewall/firewall_rule_list.html:61
+#: templates/firewall/firewall_rule_list.html:157
 msgid "Related"
 msgstr "Connexe"
 
-#: firewall/forms.py:130 templates/firewall/firewall_rule_list.html:61
-#: templates/firewall/firewall_rule_list.html:157
+#: firewall/forms.py:130 templates/firewall/firewall_rule_list.html:62
+#: templates/firewall/firewall_rule_list.html:158
 msgid "Established"
 msgstr "Établi"
 
-#: firewall/forms.py:131 templates/firewall/firewall_rule_list.html:158
+#: firewall/forms.py:131 templates/firewall/firewall_rule_list.html:159
 msgid "Invalid"
 msgstr "Invalide"
 
-#: firewall/forms.py:132 templates/firewall/firewall_rule_list.html:159
+#: firewall/forms.py:132 templates/firewall/firewall_rule_list.html:160
 msgid "Untracked"
 msgstr "Non suivi"
 
@@ -1699,16 +1710,16 @@ msgid "Default Forward Policy"
 msgstr "Politique de transfert par défaut"
 
 #: firewall/forms.py:192 firewall/models.py:66 firewall/models.py:86
-#: firewall/models.py:87 templates/firewall/firewall_rule_list.html:63
-#: templates/firewall/firewall_rule_list.html:105
-#: templates/firewall/firewall_rule_list.html:182
-#: templates/firewall/firewall_rule_list.html:201
+#: firewall/models.py:87 templates/firewall/firewall_rule_list.html:64
+#: templates/firewall/firewall_rule_list.html:106
+#: templates/firewall/firewall_rule_list.html:183
+#: templates/firewall/firewall_rule_list.html:202
 msgid "ACCEPT"
 msgstr "Accepter"
 
 #: firewall/forms.py:192 firewall/models.py:66
-#: templates/firewall/firewall_rule_list.html:184
-#: templates/firewall/firewall_rule_list.html:201
+#: templates/firewall/firewall_rule_list.html:185
+#: templates/firewall/firewall_rule_list.html:202
 msgid "REJECT"
 msgstr "Rejeter"
 
@@ -1801,9 +1812,9 @@ msgstr "Gérer les paramètres du pare‑feu"
 msgid "Firewall settings saved successfully"
 msgstr "Paramètres du pare‑feu enregistrés avec succès"
 
-#: gatekeeper/forms.py:19 templates/accounts/login.html:23
-#: templates/vpn_invite/invite_settings.html:19 user_manager/forms.py:14
-#: vpn_invite/forms.py:282
+#: gatekeeper/forms.py:19 templates/accounts/login.html:19
+#: templates/vpn_invite/invite_settings.html:17 user_manager/forms.py:14
+#: vpn_invite/forms.py:270
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -1832,16 +1843,16 @@ msgstr ""
 "d'authentification pour valider le secret."
 
 #: gatekeeper/forms.py:40 templates/accounts/login.html:14
-#: templates/gatekeeper/gatekeeper_list.html:86
-#: templates/user_manager/list.html:8 user_manager/forms.py:13
-#: vpn_invite/forms.py:281
+#: templates/gatekeeper/gatekeeper_list.html:76
+#: templates/user_manager/list.html:9 user_manager/forms.py:13
+#: vpn_invite/forms.py:269
 msgid "Username"
 msgstr "Nom d’utilisateur"
 
 #: gatekeeper/forms.py:41 gatekeeper/forms.py:412
-#: templates/gatekeeper/gatekeeper_list.html:87
-#: templates/gatekeeper/gatekeeper_list.html:245
-#: templates/wireguard/peer_list/peer_preview_modal.html:103
+#: templates/gatekeeper/gatekeeper_list.html:77
+#: templates/gatekeeper/gatekeeper_list.html:235
+#: templates/wireguard/peer_list/peer_preview_modal.html:81
 msgid "Email"
 msgstr "E‑mail"
 
@@ -1853,7 +1864,7 @@ msgstr "Secret TOTP"
 msgid "Password is required."
 msgstr "Le mot de passe est obligatoire."
 
-#: gatekeeper/forms.py:92 user_manager/forms.py:127
+#: gatekeeper/forms.py:92 user_manager/forms.py:117
 msgid "Password must be at least 8 characters long."
 msgstr "Le mot de passe doit comporter au moins 8 caractères."
 
@@ -1890,11 +1901,11 @@ msgid "TOTP secret is too short. It must be at least 24 characters long."
 msgstr ""
 "Le secret TOTP est trop court. Il doit comporter au moins 24 caractères."
 
-#: gatekeeper/forms.py:134 templates/gatekeeper/gatekeeper_list.html:145
+#: gatekeeper/forms.py:134 templates/gatekeeper/gatekeeper_list.html:135
 msgid "Group Name"
 msgstr "Nom du groupe"
 
-#: gatekeeper/forms.py:135 templates/gatekeeper/gatekeeper_list.html:146
+#: gatekeeper/forms.py:135 templates/gatekeeper/gatekeeper_list.html:136
 msgid "Members"
 msgstr "Membres"
 
@@ -1985,13 +1996,13 @@ msgstr ""
 msgid "Authentication Method"
 msgstr "Méthode d'authentification"
 
-#: gatekeeper/forms.py:321 templates/gatekeeper/gatekeeper_list.html:298
+#: gatekeeper/forms.py:321 templates/gatekeeper/gatekeeper_list.html:288
 msgid "Prefix Length"
 msgstr "Longueur du préfixe"
 
-#: gatekeeper/forms.py:322 templates/firewall/firewall_rule_list.html:47
-#: templates/firewall/manage_firewall_rule.html:360
-#: templates/gatekeeper/gatekeeper_list.html:299
+#: gatekeeper/forms.py:322 templates/firewall/firewall_rule_list.html:48
+#: templates/firewall/manage_firewall_rule.html:307
+#: templates/gatekeeper/gatekeeper_list.html:289
 msgid "Action"
 msgstr "Action"
 
@@ -2002,7 +2013,7 @@ msgstr ""
 "La longueur du préfixe pour IPv%(version)d doit être comprise entre 0 et "
 "%(max)d."
 
-#: gatekeeper/forms.py:381 templates/gatekeeper/gatekeeper_list.html:262
+#: gatekeeper/forms.py:381 templates/gatekeeper/gatekeeper_list.html:252
 msgid "Domain"
 msgstr "Domaine"
 
@@ -2040,7 +2051,7 @@ msgstr ""
 msgid "Per-user TOTP secret key"
 msgstr "Clé secrète TOTP par utilisateur"
 
-#: gatekeeper/models.py:142 templates/gatekeeper/gatekeeper_list.html:311
+#: gatekeeper/models.py:142 templates/gatekeeper/gatekeeper_list.html:301
 msgid "Allow"
 msgstr "Autoriser"
 
@@ -2233,7 +2244,7 @@ msgstr ""
 msgid "Edit Allowed Domain"
 msgstr "Modifier le domaine autorisé"
 
-#: gatekeeper/views.py:333 templates/gatekeeper/gatekeeper_list.html:227
+#: gatekeeper/views.py:333 templates/gatekeeper/gatekeeper_list.html:217
 msgid "Add Allowed Domain"
 msgstr "Ajouter un domaine autorisé"
 
@@ -2259,7 +2270,7 @@ msgstr ""
 msgid "Edit Allowed Email"
 msgstr "Modifier l'e-mail autorisé"
 
-#: gatekeeper/views.py:388 templates/gatekeeper/gatekeeper_list.html:224
+#: gatekeeper/views.py:388 templates/gatekeeper/gatekeeper_list.html:214
 msgid "Add Allowed Email"
 msgstr "Ajouter un e-mail autorisé"
 
@@ -2284,8 +2295,8 @@ msgstr "Êtes-vous sûr de vouloir supprimer l'e-mail autorisé \"%(email)s\" ?
 msgid "Edit IP Address"
 msgstr "Modifier l'adresse IP"
 
-#: gatekeeper/views.py:443 templates/gatekeeper/gatekeeper_list.html:288
-#: templates/wireguard/wireguard_manage_peer.html:211
+#: gatekeeper/views.py:443 templates/gatekeeper/gatekeeper_list.html:278
+#: templates/wireguard/wireguard_manage_peer.html:177
 msgid "Add IP Address"
 msgstr "Ajouter une adresse IP"
 
@@ -2357,12 +2368,13 @@ msgstr "Êtes-vous sûr de vouloir supprimer l'adresse IP \"%(address)s\" ?"
 msgid "Language"
 msgstr "Langue"
 
-#: intl_tools/forms.py:24 templates/accounts/login.html:35
-#: templates/template_parts/base_navbar.html:19
+#: intl_tools/forms.py:20 intl_tools/views.py:24
+#: templates/accounts/login.html:27
+#: templates/template_parts/base_navbar.html:13
 msgid "Change Language"
 msgstr "Changer de langue"
 
-#: intl_tools/forms.py:28
+#: intl_tools/forms.py:23
 msgid ""
 "If you find any issues with the translation or would like to request a new "
 "language, please open an"
@@ -2371,16 +2383,16 @@ msgstr ""
 "nouvelle langue, veuillez ouvrir une"
 
 #: routing_templates/forms.py:29
-#: templates/firewall/manage_redirect_rule.html:57
-#: templates/routing_templates/list.html:9
+#: templates/firewall/manage_redirect_rule.html:49
+#: templates/routing_templates/list.html:10
 msgid "WireGuard Instance"
 msgstr "Instance WireGuard"
 
-#: routing_templates/forms.py:30 templates/routing_templates/list.html:24
+#: routing_templates/forms.py:30 templates/routing_templates/list.html:25
 msgid "Default Template"
 msgstr "Modèle par Défaut"
 
-#: routing_templates/forms.py:31 templates/routing_templates/list.html:10
+#: routing_templates/forms.py:31 templates/routing_templates/list.html:11
 msgid "Route Type"
 msgstr "Type de Route"
 
@@ -2393,17 +2405,17 @@ msgid "Allow Peer Custom Routes"
 msgstr "Autoriser les Routes Personnalisées des Pairs"
 
 #: routing_templates/forms.py:34
-#: templates/wireguard/wireguard_manage_server.html:69 wireguard/forms.py:33
+#: templates/wireguard/wireguard_manage_server.html:51 wireguard/forms.py:33
 msgid "Enforce Route Policy"
 msgstr "Appliquer la politique de routage"
 
-#: routing_templates/forms.py:91
+#: routing_templates/forms.py:86
 msgid "Custom routes should be empty when Route Type is 'Default Route'."
 msgstr ""
 "Les routes personnalisées doivent être vides lorsque le Type de Route est "
 "'Route par Défaut'."
 
-#: routing_templates/forms.py:96
+#: routing_templates/forms.py:91
 msgid ""
 "Allowing peer custom routes is not applicable when Route Type is 'Default "
 "Route'."
@@ -2411,13 +2423,13 @@ msgstr ""
 "L'autorisation de routes personnalisées de peers n'est pas applicable "
 "lorsque le Type de Route est 'Route par Défaut'."
 
-#: routing_templates/forms.py:103
+#: routing_templates/forms.py:98
 msgid "At least one route must be provided when Route Type is 'Custom'."
 msgstr ""
 "Au moins une route doit être fournie lorsque le Type de Route est "
 "'Personnalisée'."
 
-#: routing_templates/forms.py:114 routing_templates/forms.py:124
+#: routing_templates/forms.py:109 routing_templates/forms.py:119
 #, python-format
 msgid ""
 "Invalid route format: '%(line)s'. Please use CIDR notation (e.g., "
@@ -2426,14 +2438,14 @@ msgstr ""
 "Format de route invalide : '%(line)s'. Veuillez utiliser la notation CIDR "
 "(ex : 10.0.0.0/24)."
 
-#: routing_templates/forms.py:132
+#: routing_templates/forms.py:127
 #, python-format
 msgid ""
 "The route %(route)s is not allowed. Use the 'Default Route' type instead."
 msgstr ""
 "La route %(route)s n'est pas autorisée. Utilisez le type 'Route par Défaut'."
 
-#: routing_templates/forms.py:140
+#: routing_templates/forms.py:135
 #, python-format
 msgid ""
 "'%(line)s' is not a network address. Use the network address (e.g., "
@@ -2458,7 +2470,8 @@ msgstr "Routes de Tous les Pairs"
 msgid "One route per line in CIDR notation."
 msgstr "Une route par ligne en notation CIDR."
 
-#: routing_templates/views.py:16 templates/template_parts/base_sidebar.html:42
+#: routing_templates/views.py:16 templates/template_parts/base_sidebar.html:14
+#: templates/template_parts/base_sidebar.html:15
 msgid "Routing Templates"
 msgstr "Modèles de Routage"
 
@@ -2474,7 +2487,7 @@ msgstr "Modèle de Routage supprimé|Modèle de Routage supprimé: "
 msgid "Routing Template not deleted|Invalid confirmation."
 msgstr "Modèle de Routage non supprimé|Confirmation invalide."
 
-#: routing_templates/views.py:44 templates/routing_templates/list.html:38
+#: routing_templates/views.py:44 templates/routing_templates/list.html:40
 msgid "Add Routing Template"
 msgstr "Ajouter un Modèle de Routage"
 
@@ -2563,19 +2576,19 @@ msgstr ""
 msgid "Profile Name"
 msgstr "Nom du Profil"
 
-#: scheduler/forms.py:74 templates/scheduler/scheduleprofile_form.html:107
+#: scheduler/forms.py:74 templates/scheduler/scheduleprofile_form.html:105
 msgid "Start Day"
 msgstr "Jour de Début"
 
-#: scheduler/forms.py:75 templates/scheduler/scheduleprofile_form.html:108
+#: scheduler/forms.py:75 templates/scheduler/scheduleprofile_form.html:106
 msgid "Start Time"
 msgstr "Heure de Début"
 
-#: scheduler/forms.py:76 templates/scheduler/scheduleprofile_form.html:109
+#: scheduler/forms.py:76 templates/scheduler/scheduleprofile_form.html:107
 msgid "End Day"
 msgstr "Jour de Fin"
 
-#: scheduler/forms.py:77 templates/scheduler/scheduleprofile_form.html:110
+#: scheduler/forms.py:77 templates/scheduler/scheduleprofile_form.html:108
 msgid "End Time"
 msgstr "Heure de Fin"
 
@@ -2648,7 +2661,7 @@ msgstr "Profil de planification supprimé avec succès."
 msgid "Delete Schedule Profile"
 msgstr "Supprimer le Profil de Planification"
 
-#: scheduler/views.py:82 templates/speed_profiles/speed_profile_delete.html:34
+#: scheduler/views.py:82 templates/speed_profiles/speed_profile_delete.html:31
 #, python-format
 msgid "Are you sure you want to delete the profile \"%(name)s\"?"
 msgstr "Êtes-vous sûr de vouloir supprimer le profil \"%(name)s\" ?"
@@ -2725,9 +2738,7 @@ msgstr "La rafale nécessite une limite de téléchargement."
 msgid "The burst requires an upload limit."
 msgstr "La rafale nécessite une limite d'envoi."
 
-#: speed_profiles/views.py:34
-#: templates/speed_profiles/speed_profile_list.html:7
-#: templates/wireguard/wireguard_peer_list.html:52
+#: speed_profiles/views.py:34 templates/wireguard/wireguard_peer_list.html:27
 msgid "Speed Profiles"
 msgstr "Profils de Vitesse"
 
@@ -2790,7 +2801,6 @@ msgid "Speed profile deleted|Speed profile deleted successfully."
 msgstr "Profil de vitesse supprimé|Profil de vitesse supprimé avec succès."
 
 #: speed_profiles/views.py:104
-#: templates/speed_profiles/speed_profile_delete.html:7
 msgid "Delete Speed Profile"
 msgstr "Supprimer le Profil de Vitesse"
 
@@ -2805,12 +2815,13 @@ msgstr ""
 "Veuillez contacter votre administrateur système si vous pensez qu’il s’agit "
 "d’une erreur."
 
-#: templates/accounts/login.html:32
+#: templates/accounts/login.html:24
+#: templates/vpn_invite/public_vpn_invite.html:34
 msgid "Login"
 msgstr "Connexion"
 
-#: templates/accounts/login.html:40
-#: templates/template_parts/base_navbar.html:14
+#: templates/accounts/login.html:32
+#: templates/template_parts/base_navbar.html:10
 msgid "Toggle Dark Mode"
 msgstr "Basculer le mode sombre"
 
@@ -2831,15 +2842,15 @@ msgid "Parameters"
 msgstr "Paramètres"
 
 #: templates/api_v2/api_documentation.html:48
-#: templates/firewall/firewall_rule_list.html:40
+#: templates/firewall/firewall_rule_list.html:41
 msgid "In"
 msgstr "Entrée"
 
 #: templates/api_v2/api_documentation.html:49
-#: templates/app_gateway/application_host_form.html:36
-#: templates/gatekeeper/gatekeeper_list.html:191
-#: templates/gatekeeper/gatekeeper_list.html:236
-#: templates/wireguard/apply_route_template.html:27
+#: templates/app_gateway/application_host_form.html:34
+#: templates/gatekeeper/gatekeeper_list.html:181
+#: templates/gatekeeper/gatekeeper_list.html:226
+#: templates/wireguard/apply_route_template.html:24
 msgid "Type"
 msgstr "Type"
 
@@ -2848,14 +2859,14 @@ msgid "Required"
 msgstr "Obligatoire"
 
 #: templates/api_v2/api_documentation.html:62
-#: templates/gatekeeper/gatekeeper_list.html:100
-#: templates/scheduler/scheduleprofile_form.html:175
+#: templates/gatekeeper/gatekeeper_list.html:90
+#: templates/scheduler/scheduleprofile_form.html:173
 msgid "Yes"
 msgstr "Oui"
 
 #: templates/api_v2/api_documentation.html:64
-#: templates/gatekeeper/gatekeeper_list.html:102
-#: templates/scheduler/scheduleprofile_form.html:177
+#: templates/gatekeeper/gatekeeper_list.html:92
+#: templates/scheduler/scheduleprofile_form.html:175
 msgid "No"
 msgstr "Non"
 
@@ -2885,59 +2896,61 @@ msgstr "Une méthode ou une fonctionnalité manquante ?"
 msgid "Open an issue on GitHub"
 msgstr "Ouvrir un ticket sur GitHub"
 
-#: templates/api_v2/list.html:37 templates/user_manager/list.html:26
+#: templates/api_v2/list.html:38 templates/user_manager/list.html:27
+#: templates/wireguard/peer_list/toolbar.html:8
 msgid "All"
 msgstr "Tous"
 
-#: templates/api_v2/list.html:44 templates/cluster/worker_details.html:10
+#: templates/api_v2/list.html:45 templates/cluster/worker_details.html:10
 #: templates/cluster/workers_list.html:61
 #: templates/cluster/workers_list.html:116 vpn_invite/forms.py:49
 msgid "Disabled"
 msgstr "Désactivé"
 
-#: templates/api_v2/list.html:76
+#: templates/api_v2/list.html:77
 #: templates/app_gateway/app_gateway_list.html:173
 #: templates/app_gateway/app_gateway_list.html:220
 #: templates/app_gateway/application_details.html:104
 #: templates/app_gateway/application_details.html:112
 #: templates/app_gateway/application_details.html:163
 #: templates/cluster/workers_list.html:176
-#: templates/gatekeeper/gatekeeper_list.html:114
-#: templates/gatekeeper/gatekeeper_list.html:157
-#: templates/gatekeeper/gatekeeper_list.html:202
-#: templates/gatekeeper/gatekeeper_list.html:250
-#: templates/gatekeeper/gatekeeper_list.html:267
-#: templates/gatekeeper/gatekeeper_list.html:319
-#: templates/routing_templates/list.html:29
-#: templates/scheduler/scheduleprofile_form.html:123
+#: templates/gatekeeper/gatekeeper_list.html:104
+#: templates/gatekeeper/gatekeeper_list.html:147
+#: templates/gatekeeper/gatekeeper_list.html:192
+#: templates/gatekeeper/gatekeeper_list.html:240
+#: templates/gatekeeper/gatekeeper_list.html:257
+#: templates/gatekeeper/gatekeeper_list.html:309
+#: templates/routing_templates/list.html:30
+#: templates/scheduler/scheduleprofile_form.html:121
 #: templates/scheduler/scheduleprofile_list.html:30
-#: templates/speed_profiles/speed_profile_list.html:48
-#: templates/user_manager/list.html:53
-#: templates/user_manager/peer_group_list.html:35
-#: templates/wireguard/peer_list/peer_preview_modal.html:137
+#: templates/speed_profiles/speed_profile_list.html:45
+#: templates/user_manager/list.html:54
+#: templates/user_manager/peer_group_list.html:36
+#: templates/wireguard/peer_list/peer_data.html:44
+#: templates/wireguard/peer_list/peer_preview_modal.html:109
 msgid "Edit"
 msgstr "Modifier"
 
-#: templates/app_gateway/access_policy_type_select.html:12
+#: templates/app_gateway/access_policy_type_select.html:9
 msgid "Choose the type of access policy you want to create."
 msgstr "Choisissez le type de politique d'accès que vous souhaitez créer."
 
-#: templates/app_gateway/access_policy_type_select.html:20
+#: templates/app_gateway/access_policy_type_select.html:17
 msgid "Allow access to everyone without authentication."
 msgstr "Autoriser l'accès à tout le monde sans authentification."
 
-#: templates/app_gateway/access_policy_type_select.html:21
-#: templates/app_gateway/access_policy_type_select.html:32
-#: templates/app_gateway/access_policy_type_select.html:43
+#: templates/app_gateway/access_policy_type_select.html:18
+#: templates/app_gateway/access_policy_type_select.html:29
+#: templates/app_gateway/access_policy_type_select.html:40
 msgid "Select"
 msgstr "Sélectionner"
 
-#: templates/app_gateway/access_policy_type_select.html:31
+#: templates/app_gateway/access_policy_type_select.html:28
 msgid "Require authentication using specified methods or groups."
 msgstr ""
 "Nécessite une authentification à l'aide de méthodes ou de groupes spécifiés."
 
-#: templates/app_gateway/access_policy_type_select.html:42
+#: templates/app_gateway/access_policy_type_select.html:39
 msgid "Deny all access."
 msgstr "Refuser tout accès."
 
@@ -3000,8 +3013,8 @@ msgid "Add Access Policy"
 msgstr "Ajouter une politique d'accès"
 
 #: templates/app_gateway/app_gateway_list.html:159
-#: templates/gatekeeper/gatekeeper_list.html:68
-#: templates/gatekeeper/gatekeeper_list.html:89
+#: templates/gatekeeper/gatekeeper_list.html:58
+#: templates/gatekeeper/gatekeeper_list.html:79
 msgid "Groups"
 msgstr "Groupes"
 
@@ -3014,14 +3027,15 @@ msgstr "Méthodes d'authentification"
 #: templates/app_gateway/application_details.html:79
 #: templates/app_gateway/application_details.html:151
 #: templates/cluster/workers_list.html:91
-#: templates/gatekeeper/gatekeeper_list.html:90
-#: templates/gatekeeper/gatekeeper_list.html:147
-#: templates/gatekeeper/gatekeeper_list.html:192
-#: templates/gatekeeper/gatekeeper_list.html:239
-#: templates/scheduler/scheduleprofile_form.html:111
+#: templates/gatekeeper/gatekeeper_list.html:80
+#: templates/gatekeeper/gatekeeper_list.html:137
+#: templates/gatekeeper/gatekeeper_list.html:182
+#: templates/gatekeeper/gatekeeper_list.html:229
+#: templates/scheduler/scheduleprofile_form.html:109
 #: templates/scheduler/scheduleprofile_list.html:15
-#: templates/speed_profiles/speed_profile_list.html:17
-#: templates/wireguard/apply_route_template.html:28
+#: templates/speed_profiles/speed_profile_list.html:14
+#: templates/wireguard/apply_route_template.html:25
+#: templates/wireguard/peer_list/peer_data.html:38
 msgid "Actions"
 msgstr "Actions"
 
@@ -3065,8 +3079,10 @@ msgstr "Ajouter un hôte"
 #: templates/app_gateway/application_details.html:78
 #: templates/cluster/worker_details.html:75
 #: templates/cluster/workers_list.html:87
-#: templates/scheduler/scheduleprofile_form.html:82
-#: templates/template_parts/base_sidebar.html:13 vpn_invite/forms.py:78
+#: templates/scheduler/scheduleprofile_form.html:80
+#: templates/template_parts/base_sidebar.html:5
+#: templates/template_parts/base_sidebar.html:6
+#: templates/wireguard/peer_list/toolbar.html:7 vpn_invite/forms.py:78
 #: vpn_invite/forms.py:79 vpn_invite/forms.py:80 vpn_invite/forms.py:81
 #: vpn_invite/forms.py:82
 msgid "Status"
@@ -3102,11 +3118,16 @@ msgid "CNAME record required"
 msgstr "Enregistrement CNAME requis"
 
 #: templates/app_gateway/application_host_form.html:11
-#: templates/wireguard/peer_list/peer_preview_modal.html:121
+#: templates/template_parts/base_messages.html:13
+#: templates/template_parts/command_dialog.html:14
+#: templates/template_parts/update_modal.html:16
+#: templates/template_parts/update_modal.html:40
+#: templates/wireguard/peer_list/peer_preview_modal.html:11
+#: templates/wireguard/peer_list/peer_preview_modal.html:97
 msgid "Close"
 msgstr "Fermer"
 
-#: templates/app_gateway/application_host_form.html:16
+#: templates/app_gateway/application_host_form.html:14
 msgid ""
 "Make sure this record exists in the DNS zone of the hostname. The "
 "certificate is requested as soon as the configuration is applied, and "
@@ -3116,15 +3137,16 @@ msgstr ""
 "certificat est demandé dès que la configuration est appliquée et, sans "
 "l’enregistrement, il ne peut pas être émis."
 
-#: templates/app_gateway/application_host_form.html:24
+#: templates/app_gateway/application_host_form.html:22
 msgid "I created the record, save"
 msgstr "J’ai créé l’enregistrement, enregistrer"
 
-#: templates/app_gateway/application_host_form.html:38
+#: templates/app_gateway/application_host_form.html:36
+#: wireguard_peer/icons.py:176
 msgid "Target"
 msgstr "Cible"
 
-#: templates/app_gateway/application_host_form.html:39
+#: templates/app_gateway/application_host_form.html:37
 #: templates/cluster/worker_details.html:146
 #: templates/cluster/worker_details.html:154
 #: templates/cluster/worker_details.html:162
@@ -3166,7 +3188,7 @@ msgstr ""
 msgid "For more information, see the discussion:"
 msgstr "Pour plus d'informations, consultez la discussion :"
 
-#: templates/app_gateway/dns_credential_form.html:25
+#: templates/app_gateway/dns_credential_form.html:8
 msgid ""
 "Credentials used to create the DNS records required by the ACME DNS "
 "challenge."
@@ -3174,7 +3196,7 @@ msgstr ""
 "Identifiants utilisés pour créer les enregistrements DNS requis par le défi "
 "DNS ACME."
 
-#: templates/app_gateway/dns_credential_form.html:26
+#: templates/app_gateway/dns_credential_form.html:9
 msgid ""
 "Use a token restricted to editing DNS records of the zones you need. For "
 "Cloudflare, create an API Token with the <strong>Zone / Zone / Read</strong> "
@@ -3184,7 +3206,7 @@ msgstr ""
 "nécessaires. Pour Cloudflare, créez un API Token avec les autorisations "
 "<strong>Zone / Zone / Read</strong> et <strong>Zone / DNS / Edit</strong>."
 
-#: templates/app_gateway/dns_credential_form.html:30
+#: templates/app_gateway/dns_credential_form.html:13
 msgid ""
 "Secret values are never displayed after saving. Leave them blank when "
 "editing to keep the current value."
@@ -3192,7 +3214,7 @@ msgstr ""
 "Les valeurs secrètes ne sont jamais affichées après l'enregistrement. "
 "Laissez-les vides lors de la modification pour conserver la valeur actuelle."
 
-#: templates/app_gateway/dns_credential_form.html:32
+#: templates/app_gateway/dns_credential_form.html:15
 msgid ""
 "Use a delegation domain when the zone of the hostnames is not managed by "
 "this provider, or to keep the token restricted to a zone used only for "
@@ -3205,7 +3227,7 @@ msgstr ""
 "est créé dans le domaine de délégation, et chaque nom d’hôte a besoin d’un "
 "enregistrement CNAME pointant vers celui-ci :"
 
-#: templates/app_gateway/dns_credential_form.html:39
+#: templates/app_gateway/dns_credential_form.html:22
 msgid ""
 "The token must be able to edit the DNS records of the delegation domain "
 "zone. The required record of each host is shown when the host is edited and "
@@ -3266,12 +3288,15 @@ msgstr "Refusé"
 
 #: templates/cluster/worker_details.html:14
 #: templates/cluster/workers_list.html:120
-#: templates/gatekeeper/gatekeeper_list.html:372
+#: templates/gatekeeper/gatekeeper_list.html:362
+#: templates/wireguard/traffic_history.html:18
+#: templates/wireguard/traffic_history.html:51
 msgid "Online"
 msgstr "En ligne"
 
 #: templates/cluster/worker_details.html:16
 #: templates/cluster/workers_list.html:122
+#: templates/wireguard/traffic_history.html:50
 msgid "Offline"
 msgstr "Hors ligne"
 
@@ -3298,8 +3323,9 @@ msgid "IP Lock Enabled"
 msgstr "Verrouillage IP activé"
 
 #: templates/cluster/worker_details.html:41
-#: templates/wireguard/peer_list/peer_data.html:43
-#: templates/wireguard/peer_list/peer_preview_modal.html:28
+#: templates/wireguard/peer_list/peer_data.html:61
+#: templates/wireguard/peer_list/peer_preview_modal.html:29
+#: wireguard_peer/icons.py:119
 msgid "Location"
 msgstr "Emplacement"
 
@@ -3310,12 +3336,16 @@ msgstr "Dernière connexion"
 
 #: templates/cluster/worker_details.html:48
 #: templates/cluster/workers_list.html:125
+#: templates/wireguard/peer_list/script_peer_extras_toggle.html:15
+#: templates/wireguard/peer_list/toolbar.html:12
 msgid "Never"
 msgstr "Jamais"
 
 #: templates/cluster/worker_details.html:49
 #: templates/cluster/workers_list.html:90
-#: templates/template_parts/base_footer.html:7
+#: templates/template_parts/base_footer.html:8
+#: templates/template_parts/update_modal.html:11
+#: templates/template_parts/update_modal.html:30
 msgid "Version"
 msgstr "Version"
 
@@ -3345,6 +3375,7 @@ msgid "Section"
 msgstr "Section"
 
 #: templates/cluster/worker_details.html:75
+#: templates/wireguard/peer_list/script_wireguard_status_update.html:133
 msgid "Last update"
 msgstr "Dernière mise à jour"
 
@@ -3361,6 +3392,7 @@ msgstr "Synchronisé"
 
 #: templates/cluster/worker_details.html:84
 #: templates/cluster/workers_list.html:136
+#: templates/template_parts/base_messages.html:4
 msgid "Error"
 msgstr "Erreur"
 
@@ -3518,6 +3550,7 @@ msgid "Certificates unavailable or expiring soon"
 msgstr "Certificats indisponibles ou bientôt expirés"
 
 #: templates/cluster/workers_list.html:175
+#: templates/wireguard/peer_list/peer_data.html:42
 msgid "Details"
 msgstr "Détails"
 
@@ -3526,6 +3559,7 @@ msgid "No workers configured"
 msgstr "Aucun worker configuré"
 
 #: templates/cluster/workers_list.html:195
+#: templates/cluster/workers_list.html:197
 msgid "Diagnostics"
 msgstr "Diagnostic"
 
@@ -3550,12 +3584,9 @@ msgid "Cluster Cache Processing Time"
 msgstr "Temps de traitement du cache du cluster"
 
 #: templates/console/console.html:12
+#: templates/wireguard/wireguard_peer_list.html:56
 msgid "Clear"
 msgstr "Effacer"
-
-#: templates/console/console.html:28
-msgid "Destination Hostname or IP Address"
-msgstr "Nom d’hôte ou adresse IP de destination"
 
 #: templates/dns/static_host_list.html:9
 msgid "Static Host List"
@@ -3570,7 +3601,7 @@ msgid "Settings"
 msgstr "Paramètres"
 
 #: templates/dns/static_host_list.html:47
-#: templates/wireguard/apply_route_template.html:41
+#: templates/wireguard/apply_route_template.html:38
 msgid "Apply"
 msgstr "Appliquer"
 
@@ -3590,85 +3621,91 @@ msgstr "Dernière mise à jour"
 msgid "Add Filter List"
 msgstr "Ajouter une liste de filtres"
 
+#: templates/firewall/firewall_migration_required.html:26
+#: templates/firewall/manage_firewall_settings.html:39
+#: templates/template_parts/command_dialog.html:36
+msgid "Reset firewall to default"
+msgstr "Réinitialiser le pare‑feu"
+
 #: templates/firewall/firewall_nav_tabs.html:11
 msgid "Port Forward"
 msgstr "Redirection de port"
 
-#: templates/firewall/firewall_rule_list.html:41
+#: templates/firewall/firewall_rule_list.html:42
 msgid "Out"
 msgstr "Sortie"
 
-#: templates/firewall/firewall_rule_list.html:42
-#: templates/firewall/manage_firewall_rule.html:141
+#: templates/firewall/firewall_rule_list.html:43
+#: templates/firewall/manage_firewall_rule.html:119
 msgid "Source"
 msgstr "Source"
 
-#: templates/firewall/firewall_rule_list.html:43
-#: templates/firewall/manage_firewall_rule.html:202
+#: templates/firewall/firewall_rule_list.html:44
+#: templates/firewall/manage_firewall_rule.html:173
 #: templates/firewall/redirect_rule_list.html:15
 msgid "Destination"
 msgstr "Destination"
 
-#: templates/firewall/firewall_rule_list.html:45
-#: templates/firewall/manage_redirect_rule.html:30
+#: templates/firewall/firewall_rule_list.html:46
+#: templates/firewall/manage_redirect_rule.html:22
 #: templates/firewall/redirect_rule_list.html:14
-#: templates/wireguard/wireguard_status.html:47 vpn_invite/forms.py:284
+#: templates/wireguard/wireguard_status.html:46 vpn_invite/forms.py:272
 msgid "Port"
 msgstr "Port"
 
-#: templates/firewall/firewall_rule_list.html:46
+#: templates/firewall/firewall_rule_list.html:47
 msgid "State"
 msgstr "État"
 
-#: templates/firewall/firewall_rule_list.html:53
+#: templates/firewall/firewall_rule_list.html:54
 msgid "Automatic rule: Allow established/related traffic"
 msgstr "Règle automatique: autoriser le trafic établi/associé"
 
-#: templates/firewall/firewall_rule_list.html:58
-#: templates/firewall/firewall_rule_list.html:74
-#: templates/firewall/firewall_rule_list.html:152
+#: templates/firewall/firewall_rule_list.html:59
+#: templates/firewall/firewall_rule_list.html:75
+#: templates/firewall/firewall_rule_list.html:153
 msgid "all"
 msgstr "tous"
 
-#: templates/firewall/firewall_rule_list.html:69
+#: templates/firewall/firewall_rule_list.html:70
 msgid "Automatic rule: Route Policy"
 msgstr "Règle automatique : politique de routage"
 
-#: templates/firewall/firewall_rule_list.html:77
+#: templates/firewall/firewall_rule_list.html:78
 msgid "RETURN"
 msgstr "RETOUR"
 
-#: templates/firewall/firewall_rule_list.html:85
-#: templates/firewall/firewall_rule_list.html:111
+#: templates/firewall/firewall_rule_list.html:86
+#: templates/firewall/firewall_rule_list.html:112
 msgid "Automatic Rule: Port forward."
 msgstr "Règle automatique: redirection de port."
 
-#: templates/firewall/firewall_rule_list.html:172
+#: templates/firewall/firewall_rule_list.html:173
 msgid "Automatic Rule: Firewall Settings Peer to Peer traffic"
 msgstr "Règle automatique: trafic Peer ↔ Peer (paramètres du pare‑feu)"
 
-#: templates/firewall/firewall_rule_list.html:193
+#: templates/firewall/firewall_rule_list.html:194
 msgid "Automatic Rule: Firewall Settings Instance to Instance"
 msgstr "Règle automatique: trafic Instance ↔ Instance (paramètres du pare‑feu)"
 
-#: templates/firewall/firewall_rule_list.html:208
+#: templates/firewall/firewall_rule_list.html:210
 msgid "Create Firewall Rule"
 msgstr "Créer une règle de pare‑feu"
 
-#: templates/firewall/firewall_rule_list.html:209
+#: templates/firewall/firewall_rule_list.html:211
 #: templates/firewall/redirect_rule_list.html:59
 msgid "Firewall Settings"
 msgstr "Paramètres du pare‑feu"
 
-#: templates/firewall/firewall_rule_list.html:210
+#: templates/firewall/firewall_rule_list.html:212
 msgid "Display automatic rules"
 msgstr "Afficher les règles automatiques"
 
-#: templates/firewall/manage_firewall_rule.html:18
+#: templates/firewall/manage_firewall_rule.html:41
 msgid "General"
 msgstr "Général"
 
-#: templates/firewall/manage_firewall_rule.html:79
+#: templates/firewall/manage_firewall_rule.html:71
 msgid ""
 "\n"
 "                                    <h5>Advanced VPN Firewall Configuration</"
@@ -3698,11 +3735,11 @@ msgstr ""
 "                                    </p>\n"
 "                                    "
 
-#: templates/firewall/manage_firewall_rule.html:100
+#: templates/firewall/manage_firewall_rule.html:86
 msgid "Interface"
 msgstr "Interface"
 
-#: templates/firewall/manage_firewall_rule.html:179
+#: templates/firewall/manage_firewall_rule.html:155
 msgid ""
 "\n"
 "                                    <h5>Source Selection</h5>\n"
@@ -3737,7 +3774,7 @@ msgstr ""
 "                                    </p>\n"
 "                                    "
 
-#: templates/firewall/manage_firewall_rule.html:240
+#: templates/firewall/manage_firewall_rule.html:209
 msgid ""
 "\n"
 "                                    <h5>Destination Selection</h5>\n"
@@ -3774,7 +3811,7 @@ msgstr ""
 "                                    </p>\n"
 "                                    "
 
-#: templates/firewall/manage_firewall_rule.html:297
+#: templates/firewall/manage_firewall_rule.html:255
 msgid ""
 "\n"
 "                                    <h5>Protocol and Port</h5>\n"
@@ -3802,49 +3839,35 @@ msgstr ""
 "                                    </p>\n"
 "                                    "
 
-#: templates/firewall/manage_firewall_rule.html:320
+#: templates/firewall/manage_firewall_rule.html:272
 msgid "Packet State"
 msgstr "État du paquet"
 
-#: templates/firewall/manage_firewall_rule.html:471
+#: templates/firewall/manage_firewall_rule.html:406
 msgid "Please type 'delete' to remove this firewall rule."
 msgstr "Tapez « delete » pour supprimer cette règle de pare‑feu."
 
-#: templates/firewall/manage_firewall_settings.html:61
-msgid "Reset firewall to default"
-msgstr "Réinitialiser le pare‑feu"
-
-#: templates/firewall/manage_firewall_settings.html:77
-msgid ""
-"Reseting the firewall to default will remove all rules and settings. Are you "
-"sure you want to continue?\\n\\nType 'delete all rules and reset firewall' "
-"to confirm."
-msgstr ""
-"Réinitialiser le pare‑feu supprimera toutes les règles et paramètres. "
-"Voulez‑vous vraiment continuer ?\\n\\nTapez « delete all rules and reset "
-"firewall » pour confirmer."
-
-#: templates/firewall/manage_redirect_rule.html:40
+#: templates/firewall/manage_redirect_rule.html:32
 msgid "Destination Type"
 msgstr "Type de destination"
 
-#: templates/firewall/manage_redirect_rule.html:42
-#: templates/firewall/manage_redirect_rule.html:48
-#: templates/scheduler/scheduleprofile_form.html:159
-#: templates/vpn_invite/invite_settings.html:17 user_manager/forms.py:178
+#: templates/firewall/manage_redirect_rule.html:34
+#: templates/firewall/manage_redirect_rule.html:40
+#: templates/scheduler/scheduleprofile_form.html:157
+#: templates/vpn_invite/invite_settings.html:15 user_manager/forms.py:168
 msgid "Peer"
 msgstr "Pair"
 
-#: templates/firewall/manage_redirect_rule.html:74
+#: templates/firewall/manage_redirect_rule.html:66
 msgid "Add Forward Rule (allow)"
 msgstr "Ajouter une règle Forward (allow)"
 
-#: templates/firewall/manage_redirect_rule.html:80
+#: templates/firewall/manage_redirect_rule.html:72
 #: templates/firewall/redirect_rule_list.html:17
 msgid "Masquerade Source"
 msgstr "Masquer l’adresse source"
 
-#: templates/firewall/manage_redirect_rule.html:91
+#: templates/firewall/manage_redirect_rule.html:85
 #, python-format
 msgid ""
 "\n"
@@ -3897,7 +3920,7 @@ msgstr ""
 "l’instance WireGuard.</p>\n"
 "                        "
 
-#: templates/firewall/manage_redirect_rule.html:143
+#: templates/firewall/manage_redirect_rule.html:132
 msgid "To delete this rule, please type:"
 msgstr "Pour supprimer cette règle, saisissez:"
 
@@ -3924,99 +3947,100 @@ msgstr ""
 msgid "Create Port forwarding Rule"
 msgstr "Créer une règle de redirection de port"
 
-#: templates/gatekeeper/gatekeeper_auth_method_form.html:67
-#: templates/gatekeeper/gatekeeper_user_form.html:43
+#: templates/gatekeeper/gatekeeper_auth_method_form.html:32
+#: templates/gatekeeper/gatekeeper_user_form.html:8
+#: templates/vpn_invite/public_vpn_invite.html:52
 msgid "View QR Code"
 msgstr "Voir le code QR"
 
-#: templates/gatekeeper/gatekeeper_auth_method_form.html:68
-#: templates/gatekeeper/gatekeeper_user_form.html:44
+#: templates/gatekeeper/gatekeeper_auth_method_form.html:33
+#: templates/gatekeeper/gatekeeper_user_form.html:9
 msgid "Generate TOTP Secret"
 msgstr "Générer un secret TOTP"
 
-#: templates/gatekeeper/gatekeeper_auth_method_form.html:105
-#: templates/gatekeeper/gatekeeper_user_form.html:81
+#: templates/gatekeeper/gatekeeper_auth_method_form.html:70
+#: templates/gatekeeper/gatekeeper_user_form.html:46
 msgid "Please enter a TOTP Secret first to generate the QR code."
 msgstr "Veuillez d'abord saisir un secret TOTP pour générer le code QR."
 
-#: templates/gatekeeper/gatekeeper_auth_method_form.html:127
-#: templates/gatekeeper/gatekeeper_user_form.html:103
+#: templates/gatekeeper/gatekeeper_auth_method_form.html:92
+#: templates/gatekeeper/gatekeeper_user_form.html:68
 msgid "Error generating QR code."
 msgstr "Erreur lors de la génération du code QR."
 
-#: templates/gatekeeper/gatekeeper_list.html:37
+#: templates/gatekeeper/gatekeeper_list.html:27
 msgid "Gatekeeper Users"
 msgstr "Utilisateurs de Gatekeeper"
 
-#: templates/gatekeeper/gatekeeper_list.html:43
+#: templates/gatekeeper/gatekeeper_list.html:33
 msgid "Allowed Emails & Domains"
 msgstr "E-mails et domaines autorisés"
 
-#: templates/gatekeeper/gatekeeper_list.html:49
+#: templates/gatekeeper/gatekeeper_list.html:39
 msgid "IP Addresses"
 msgstr "Adresses IP"
 
-#: templates/gatekeeper/gatekeeper_list.html:55
+#: templates/gatekeeper/gatekeeper_list.html:45
 msgid "Sessions"
 msgstr "Sessions"
 
-#: templates/gatekeeper/gatekeeper_list.html:65
-#: templates/user_manager/peer_group_list.html:11
+#: templates/gatekeeper/gatekeeper_list.html:55
+#: templates/user_manager/peer_group_list.html:12
 msgid "Users"
 msgstr "Utilisateurs"
 
-#: templates/gatekeeper/gatekeeper_list.html:76
+#: templates/gatekeeper/gatekeeper_list.html:66
 #: templates/user_manager/list_buttons.html:2 user_manager/views.py:111
 msgid "Add User"
 msgstr "Ajouter un utilisateur"
 
-#: templates/gatekeeper/gatekeeper_list.html:88
+#: templates/gatekeeper/gatekeeper_list.html:78
 msgid "TOTP"
 msgstr "TOTP"
 
-#: templates/gatekeeper/gatekeeper_list.html:129
+#: templates/gatekeeper/gatekeeper_list.html:119
 msgid "No Gatekeeper Users found."
 msgstr "Aucun utilisateur Gatekeeper trouvé."
 
-#: templates/gatekeeper/gatekeeper_list.html:136
+#: templates/gatekeeper/gatekeeper_list.html:126
 msgid "Add Group"
 msgstr "Ajouter un groupe"
 
-#: templates/gatekeeper/gatekeeper_list.html:172
+#: templates/gatekeeper/gatekeeper_list.html:162
 msgid "No Gatekeeper Groups found."
 msgstr "Aucun groupe Gatekeeper trouvé."
 
-#: templates/gatekeeper/gatekeeper_list.html:181
+#: templates/gatekeeper/gatekeeper_list.html:171
 msgid "Add Auth Method"
 msgstr "Ajouter une méthode d'authentification"
 
-#: templates/gatekeeper/gatekeeper_list.html:217
+#: templates/gatekeeper/gatekeeper_list.html:207
 msgid "No Authentication Methods found."
 msgstr "Aucune méthode d'authentification trouvée."
 
-#: templates/gatekeeper/gatekeeper_list.html:237
+#: templates/gatekeeper/gatekeeper_list.html:227
 msgid "Identity"
 msgstr "Identité"
 
-#: templates/gatekeeper/gatekeeper_list.html:238
-#: templates/gatekeeper/gatekeeper_list.html:300
+#: templates/gatekeeper/gatekeeper_list.html:228
+#: templates/gatekeeper/gatekeeper_list.html:290
 msgid "Auth Method"
 msgstr "Méthode d'authentification"
 
-#: templates/gatekeeper/gatekeeper_list.html:282
+#: templates/gatekeeper/gatekeeper_list.html:272
 msgid "No Allowed Emails or Domains found."
 msgstr "Aucun e-mail ou domaine autorisé trouvé."
 
-#: templates/gatekeeper/gatekeeper_list.html:301
-#: templates/gatekeeper/gatekeeper_list.html:355
+#: templates/gatekeeper/gatekeeper_list.html:291
+#: templates/gatekeeper/gatekeeper_list.html:345
 msgid "Manage"
 msgstr "Gérer"
 
-#: templates/gatekeeper/gatekeeper_list.html:334
+#: templates/gatekeeper/gatekeeper_list.html:324
 msgid "No IP Addresses found."
 msgstr "Aucune adresse IP trouvée."
 
-#: templates/gatekeeper/gatekeeper_list.html:340
+#: templates/gatekeeper/gatekeeper_list.html:330
 msgid ""
 "Sessions opened on the App Gateway login. A session is online when it was "
 "used in the last 10 minutes. Sessions of cluster workers are the last ones "
@@ -4027,165 +4051,168 @@ msgstr ""
 "sessions des workers du cluster sont les dernières signalées par chaque "
 "worker."
 
-#: templates/gatekeeper/gatekeeper_list.html:346
+#: templates/gatekeeper/gatekeeper_list.html:336 wireguard_peer/icons.py:102
 msgid "User"
 msgstr "Utilisateur"
 
-#: templates/gatekeeper/gatekeeper_list.html:347
-#: templates/wireguard/peer_list/peer_preview_modal.html:146
-#: wireguard/forms.py:64
+#: templates/gatekeeper/gatekeeper_list.html:337
+#: templates/template_parts/config_action.html:13 wireguard/forms.py:64
+#: wireguard_peer/icons.py:17
 msgid "Server"
 msgstr "Serveur"
 
-#: templates/gatekeeper/gatekeeper_list.html:348 vpn_invite/forms.py:283
+#: templates/gatekeeper/gatekeeper_list.html:338 vpn_invite/forms.py:271
 msgid "Host"
 msgstr "Hôte"
 
-#: templates/gatekeeper/gatekeeper_list.html:349
+#: templates/gatekeeper/gatekeeper_list.html:339
 msgid "Last access"
 msgstr "Dernier accès"
 
-#: templates/gatekeeper/gatekeeper_list.html:351
+#: templates/gatekeeper/gatekeeper_list.html:341
 msgid "Factors"
 msgstr "Facteurs"
 
-#: templates/gatekeeper/gatekeeper_list.html:352
+#: templates/gatekeeper/gatekeeper_list.html:342
 msgid "Started"
 msgstr "Début"
 
-#: templates/gatekeeper/gatekeeper_list.html:353
+#: templates/gatekeeper/gatekeeper_list.html:343
 msgid "Expires"
 msgstr "Expire"
 
-#: templates/gatekeeper/gatekeeper_list.html:354
+#: templates/gatekeeper/gatekeeper_list.html:344
 msgid "Browser"
 msgstr "Navigateur"
 
-#: templates/gatekeeper/gatekeeper_list.html:367
+#: templates/gatekeeper/gatekeeper_list.html:357
 msgid "Last report"
 msgstr "Dernier rapport"
 
-#: templates/gatekeeper/gatekeeper_list.html:367
+#: templates/gatekeeper/gatekeeper_list.html:357
 msgid "Worker offline"
 msgstr "Worker hors ligne"
 
-#: templates/gatekeeper/gatekeeper_list.html:384
+#: templates/gatekeeper/gatekeeper_list.html:374
 msgid "Ending"
 msgstr "Fermeture en cours"
 
-#: templates/gatekeeper/gatekeeper_list.html:389
+#: templates/gatekeeper/gatekeeper_list.html:379
 msgid "End session"
 msgstr "Fermer la session"
 
-#: templates/gatekeeper/gatekeeper_list.html:401
+#: templates/gatekeeper/gatekeeper_list.html:391
 msgid "No active sessions."
 msgstr "Aucune session active."
 
-#: templates/gatekeeper/gatekeeper_list.html:440
+#: templates/gatekeeper/gatekeeper_list.html:430
 msgid "Columns"
 msgstr "Colonnes"
 
-#: templates/gatekeeper/gatekeeper_list.html:443
+#: templates/gatekeeper/gatekeeper_list.html:433
+#: templates/wireguard/peer_list/toolbar.html:5
 msgid "Search:"
 msgstr "Rechercher :"
 
-#: templates/gatekeeper/gatekeeper_list.html:444
+#: templates/gatekeeper/gatekeeper_list.html:434
 msgid "Showing _START_ to _END_ of _TOTAL_ sessions"
 msgstr "Affichage de _START_ à _END_ sur _TOTAL_ sessions"
 
-#: templates/gatekeeper/gatekeeper_list.html:445
+#: templates/gatekeeper/gatekeeper_list.html:435
 msgid "No sessions to show"
 msgstr "Aucune session à afficher"
 
-#: templates/gatekeeper/gatekeeper_list.html:446
+#: templates/gatekeeper/gatekeeper_list.html:436
 msgid "(filtered from _MAX_ sessions)"
 msgstr "(filtré parmi _MAX_ sessions)"
 
-#: templates/gatekeeper/gatekeeper_list.html:447
+#: templates/gatekeeper/gatekeeper_list.html:437
 msgid "No matching sessions"
 msgstr "Aucune session correspondante"
 
-#: templates/gatekeeper/gatekeeper_list.html:448
+#: templates/gatekeeper/gatekeeper_list.html:438
 msgid "Previous"
 msgstr "Précédent"
 
-#: templates/gatekeeper/gatekeeper_list.html:448
+#: templates/gatekeeper/gatekeeper_list.html:438
 msgid "Next"
 msgstr "Suivant"
 
-#: templates/generic_delete_confirmation.html:16
-#: templates/speed_profiles/speed_profile_delete.html:44
+#: templates/generic_delete_confirmation.html:14
+#: templates/speed_profiles/speed_profile_delete.html:41
 msgid "Confirm Delete"
 msgstr "Confirmer la Suppression"
 
-#: templates/routing_templates/list.html:11
+#: templates/routing_templates/list.html:12
 msgid "Default"
 msgstr "Politique par défaut"
 
-#: templates/routing_templates/list.html:12
+#: templates/routing_templates/list.html:13
 msgid "Updated"
 msgstr "Mettre à jour"
 
-#: templates/scheduler/scheduleprofile_form.html:33
+#: templates/scheduler/scheduleprofile_form.html:31
 msgid "Schedule Visualization"
 msgstr "Visualisation de la planification"
 
-#: templates/scheduler/scheduleprofile_form.html:70
-#: templates/wireguard/apply_route_template.html:44
-#: templates/wireguard/wireguard_manage_peer.html:36
+#: templates/scheduler/scheduleprofile_form.html:68
+#: templates/wireguard/apply_route_template.html:41
+#: templates/wireguard/peer_list/toolbar.html:10
+#: templates/wireguard/wireguard_manage_peer.html:35
 msgid "Active"
 msgstr "Actif"
 
-#: templates/scheduler/scheduleprofile_form.html:71
-#: templates/scheduler/scheduleprofile_form.html:82
+#: templates/scheduler/scheduleprofile_form.html:69
+#: templates/scheduler/scheduleprofile_form.html:80
+#: templates/wireguard/peer_list/toolbar.html:11
 msgid "Inactive"
 msgstr "Inactif"
 
-#: templates/scheduler/scheduleprofile_form.html:78
+#: templates/scheduler/scheduleprofile_form.html:76
 msgid "Current time"
 msgstr "Heure actuelle"
 
-#: templates/scheduler/scheduleprofile_form.html:79
+#: templates/scheduler/scheduleprofile_form.html:77
 msgid "Becomes active at"
 msgstr "Devient actif à"
 
-#: templates/scheduler/scheduleprofile_form.html:80
+#: templates/scheduler/scheduleprofile_form.html:78
 msgid "Becomes inactive at"
 msgstr "Devient inactif à"
 
-#: templates/scheduler/scheduleprofile_form.html:97
+#: templates/scheduler/scheduleprofile_form.html:95
 msgid "Time Intervals"
 msgstr "Intervalles de Temps"
 
-#: templates/scheduler/scheduleprofile_form.html:100
+#: templates/scheduler/scheduleprofile_form.html:98
 msgid "Add Interval"
 msgstr "Ajouter um Intervalle"
 
-#: templates/scheduler/scheduleprofile_form.html:135
+#: templates/scheduler/scheduleprofile_form.html:133
 msgid "No time intervals found."
 msgstr "Aucun intervalle de temps trouvé."
 
-#: templates/scheduler/scheduleprofile_form.html:152
+#: templates/scheduler/scheduleprofile_form.html:150
 msgid "Linked Peers (Debug)"
 msgstr "Peers liés (Debug)"
 
-#: templates/scheduler/scheduleprofile_form.html:160
+#: templates/scheduler/scheduleprofile_form.html:158
 msgid "Disabled by Schedule"
 msgstr "Désactivé par la planification"
 
-#: templates/scheduler/scheduleprofile_form.html:161
+#: templates/scheduler/scheduleprofile_form.html:159
 msgid "Next Enable"
 msgstr "Prochaine activation"
 
-#: templates/scheduler/scheduleprofile_form.html:162
+#: templates/scheduler/scheduleprofile_form.html:160
 msgid "Next Disable"
 msgstr "Prochaine désactivation"
 
-#: templates/scheduler/scheduleprofile_form.html:185
+#: templates/scheduler/scheduleprofile_form.html:183
 msgid "No peers linked to this profile."
 msgstr "Aucun peer lié à ce profil."
 
-#: templates/scheduler/scheduleprofile_form.html:207
+#: templates/scheduler/scheduleprofile_form.html:205
 msgid "Show Peers"
 msgstr "Afficher les Peers"
 
@@ -4194,11 +4221,12 @@ msgid "Schedule Profiles"
 msgstr "Profils de Planification"
 
 #: templates/scheduler/scheduleprofile_list.html:14
-#: templates/speed_profiles/speed_profile_list.html:16
-#: templates/user_manager/peer_group_list.html:9
+#: templates/speed_profiles/speed_profile_list.html:13
+#: templates/user_manager/peer_group_list.html:10
+#: templates/wireguard/peer_list/toolbar.html:5
 #: templates/wireguard/server_detail.html:43
 #: templates/wireguard/server_list.html:22
-#: templates/wireguard/wireguard_status.html:48
+#: templates/wireguard/wireguard_status.html:36
 msgid "Peers"
 msgstr "Peers"
 
@@ -4207,24 +4235,24 @@ msgid "No schedule profiles found."
 msgstr "Aucun profil de planification trouvé."
 
 #: templates/scheduler/scheduleprofile_list.html:60
-#: templates/speed_profiles/speed_profile_list.html:78
+#: templates/speed_profiles/speed_profile_list.html:75
 msgid "Add Profile"
 msgstr "Ajouter un Profil"
 
-#: templates/speed_profiles/speed_profile_delete.html:13
+#: templates/speed_profiles/speed_profile_delete.html:10
 #, python-format
 msgid "The profile \"%(name)s\" is in use."
 msgstr "Le profil \"%(name)s\" est utilisé."
 
-#: templates/speed_profiles/speed_profile_delete.html:15
+#: templates/speed_profiles/speed_profile_delete.html:12
 msgid "Peers using this profile"
 msgstr "Peers utilisant ce profil"
 
-#: templates/speed_profiles/speed_profile_delete.html:23
+#: templates/speed_profiles/speed_profile_delete.html:20
 msgid "Default profile of the instances"
 msgstr "Profil par défaut des instances"
 
-#: templates/speed_profiles/speed_profile_delete.html:31
+#: templates/speed_profiles/speed_profile_delete.html:28
 msgid ""
 "Unlinking removes the profile from these peers and instances. The peers will "
 "have no speed limit."
@@ -4232,41 +4260,82 @@ msgstr ""
 "La dissociation retire le profil de ces peers et instances. Les peers "
 "n'auront plus de limite de vitesse."
 
-#: templates/speed_profiles/speed_profile_delete.html:40
+#: templates/speed_profiles/speed_profile_delete.html:37
 msgid "Unlink and Delete"
 msgstr "Dissocier et Supprimer"
 
-#: templates/speed_profiles/speed_profile_list.html:14
+#: templates/speed_profiles/speed_profile_list.html:11
+#: templates/vpn_invite/public_vpn_invite.html:51
+#: templates/wireguard/peer_list/peer_data.html:53
+#: templates/wireguard/traffic_history.html:8
 msgid "Download"
 msgstr "Téléchargement"
 
-#: templates/speed_profiles/speed_profile_list.html:15
+#: templates/speed_profiles/speed_profile_list.html:12
+#: templates/wireguard/peer_list/peer_data.html:53
+#: templates/wireguard/traffic_history.html:9
 msgid "Upload"
 msgstr "Envoi"
 
-#: templates/speed_profiles/speed_profile_list.html:27
-#: templates/speed_profiles/speed_profile_list.html:35
+#: templates/speed_profiles/speed_profile_list.html:24
+#: templates/speed_profiles/speed_profile_list.html:32
 msgid "burst"
 msgstr "rafale"
 
-#: templates/speed_profiles/speed_profile_list.html:29
-#: templates/speed_profiles/speed_profile_list.html:37
-#: templates/wireguard/wireguard_manage_peer.html:123 wireguard/forms.py:36
-#: wireguard_peer/forms.py:99
+#: templates/speed_profiles/speed_profile_list.html:26
+#: templates/speed_profiles/speed_profile_list.html:34
+#: templates/wireguard/wireguard_manage_peer.html:118 wireguard/forms.py:36
+#: wireguard_peer/forms.py:111
 msgid "No limit"
 msgstr "Sans limite"
 
-#: templates/speed_profiles/speed_profile_list.html:64
+#: templates/speed_profiles/speed_profile_list.html:61
 msgid "No speed profiles found."
 msgstr "Aucun profil de vitesse trouvé."
 
-#: templates/speed_profiles/speed_profile_list.html:80
+#: templates/speed_profiles/speed_profile_list.html:77
 msgid "Back to Peers"
 msgstr "Retour aux Peers"
 
-#: templates/template_parts/base_footer.html:4
+#: templates/template_parts/base_footer.html:6
 msgid "Update Available"
 msgstr "Mise à jour disponible"
+
+#: templates/template_parts/base_messages.html:5
+msgid "Warning"
+msgstr ""
+
+#: templates/template_parts/base_messages.html:6
+msgid "Success"
+msgstr ""
+
+#: templates/template_parts/base_messages.html:7
+#, fuzzy
+#| msgid "Cluster Information"
+msgid "Information"
+msgstr "Informations sur le cluster"
+
+#: templates/template_parts/base_messages.html:8
+msgid "Debug"
+msgstr ""
+
+#: templates/template_parts/base_messages.html:9
+#, fuzzy
+#| msgid "Location"
+msgid "Notification"
+msgstr "Emplacement"
+
+#: templates/template_parts/base_navbar.html:3
+#: templates/template_parts/base_navbar.html:6
+#: templates/template_parts/base_sidebar.html:2
+#, fuzzy
+#| msgid "DNS validation"
+msgid "Navigation"
+msgstr "Validation DNS"
+
+#: templates/template_parts/base_navbar.html:14
+msgid "Logout"
+msgstr ""
 
 #: templates/template_parts/base_pending_changes_warning.html:4
 msgid "Update Required"
@@ -4288,46 +4357,108 @@ msgstr "Mettre à jour et redémarrer le service"
 msgid "Update and reload service"
 msgstr "Mettre à jour et recharger le service"
 
-#: templates/template_parts/base_sidebar.html:32
+#: templates/template_parts/base_sidebar.html:11
+#: templates/template_parts/base_sidebar.html:12
 msgid "Scheduler"
 msgstr "Planificateur"
 
-#: templates/template_parts/base_sidebar.html:97 user_manager/views.py:74
+#: templates/template_parts/base_sidebar.html:34
+#: templates/template_parts/base_sidebar.html:35 user_manager/views.py:74
 msgid "User Manager"
 msgstr "Gestion des utilisateurs"
 
-#: templates/template_parts/base_sidebar.html:116
-#: templates/wireguard/peer_list/peer_preview_modal.html:133
+#: templates/template_parts/base_sidebar.html:40
+#: templates/template_parts/base_sidebar.html:41
+#: templates/vpn_invite/public_vpn_invite.html:10
+#: templates/vpn_invite/public_vpn_invite.html:24
+#: templates/wireguard/peer_list/peer_preview_modal.html:106
 #: vpn_invite/views.py:37
 msgid "VPN Invite"
 msgstr "Invitation VPN"
 
-#: templates/user_manager/list.html:9 user_manager/forms.py:20
+#: templates/template_parts/command_dialog.html:19
+msgid "Destination Hostname or IP Address"
+msgstr "Nom d’hôte ou adresse IP de destination"
+
+#: templates/template_parts/command_dialog.html:21
+msgid ""
+"Reseting the firewall to default will remove all rules and settings. Are you "
+"sure you want to continue?\\n\\nType 'delete all rules and reset firewall' "
+"to confirm."
+msgstr ""
+"Réinitialiser le pare‑feu supprimera toutes les règles et paramètres. "
+"Voulez‑vous vraiment continuer ?\\n\\nTapez « delete all rules and reset "
+"firewall » pour confirmer."
+
+#: templates/template_parts/command_dialog.html:26
+#, fuzzy
+#| msgid "Please type the username to proceed."
+msgid "Please type 'delete' to proceed."
+msgstr "Veuillez saisir le nom d’utilisateur pour continuer."
+
+#: templates/template_parts/command_dialog.html:36
+#, fuzzy
+#| msgid "Returns"
+msgid "Run"
+msgstr "Retourne"
+
+#: templates/template_parts/update_modal.html:20
+#: templates/vpn_invite/public_vpn_invite.html:61
+#: templates/wireguard/traffic_history.html:16
+#: templates/wireguard/wireguard_peer_list.html:59
+#, fuzzy
+#| msgid "Ending"
+msgid "Loading"
+msgstr "Fermeture en cours"
+
+#: templates/template_parts/update_modal.html:23
+msgid "Could not load the release notes."
+msgstr ""
+
+#: templates/template_parts/update_modal.html:24
+#, fuzzy
+#| msgid "Login again"
+msgid "Try again"
+msgstr "Se reconnecter"
+
+#: templates/template_parts/update_modal.html:31
+#, fuzzy
+#| msgid "Last update"
+msgid "Security update"
+msgstr "Dernière mise à jour"
+
+#: templates/template_parts/update_modal.html:42
+#, fuzzy
+#| msgid "Web Page Instructions"
+msgid "Update Instructions"
+msgstr "Instructions de la page Web"
+
+#: templates/user_manager/list.html:10 user_manager/forms.py:20
 msgid "User Level"
 msgstr "Niveau utilisateur"
 
-#: templates/user_manager/list.html:10 user_manager/forms.py:24
+#: templates/user_manager/list.html:11 user_manager/forms.py:24
 #: user_manager/views.py:17
 msgid "Peer Groups"
 msgstr "Groupes de peers"
 
-#: templates/user_manager/list.html:11
+#: templates/user_manager/list.html:12
 msgid "Permissions"
 msgstr "Autorisations"
 
-#: templates/user_manager/list.html:31
+#: templates/user_manager/list.html:32
 msgid "Restart Enabled"
 msgstr "Redémarrage autorisé"
 
-#: templates/user_manager/list.html:36
+#: templates/user_manager/list.html:37
 msgid "Reload Enabled"
 msgstr "Rechargement autorisé"
 
-#: templates/user_manager/list.html:42
+#: templates/user_manager/list.html:43
 msgid "Console Enabled"
 msgstr "Console autorisée"
 
-#: templates/user_manager/list.html:48
+#: templates/user_manager/list.html:49
 msgid "Enhanced Filter Enabled"
 msgstr "Filtre avancé activé"
 
@@ -4343,143 +4474,47 @@ msgstr "Lister les groupes de peers"
 msgid "Add Peer Group"
 msgstr "Ajouter un groupe de peers"
 
-#: templates/user_manager/peer_group_list.html:10 user_manager/forms.py:179
+#: templates/user_manager/manage_user.html:81 user_manager/views.py:176
+msgid "Please type the username to proceed."
+msgstr "Veuillez saisir le nom d’utilisateur pour continuer."
+
+#: templates/user_manager/peer_group_list.html:11 user_manager/forms.py:169
 msgid "Server Instance"
 msgstr "Instance serveur"
 
-#: templates/vpn_invite/invite_settings.html:18
+#: templates/vpn_invite/invite_settings.html:16
 msgid "Expiration"
 msgstr "Expiration"
 
-#: templates/vpn_invite/invite_settings.html:31
+#: templates/vpn_invite/invite_settings.html:29
 msgid "Remove VPN invitation for peer"
 msgstr "Supprimer l’invitation VPN du peer"
 
-#: templates/vpn_invite/invite_settings.html:38
+#: templates/vpn_invite/invite_settings.html:36
 msgid "No active VPN invitations"
 msgstr "Aucune invitation VPN active"
 
-#: templates/vpn_invite/invite_settings.html:49 vpn_invite/views.py:77
+#: templates/vpn_invite/invite_settings.html:48 vpn_invite/views.py:77
 msgid "Email Settings"
 msgstr "Paramètres e‑mail"
 
-#: templates/vpn_invite/invite_settings.html:50
+#: templates/vpn_invite/invite_settings.html:49
 msgid "Invite Settings"
 msgstr "Paramètres d’invitation"
 
-#: templates/wireguard/apply_route_template.html:8 wireguard_peer/views.py:408
-msgid "Apply Route Template"
-msgstr "Appliquer le modèle de routage"
-
-#: templates/wireguard/apply_route_template.html:13
-msgid "Select a routing template to apply to the peer"
-msgstr "Sélectionnez un modèle de routage à appliquer au peer"
-
-#: templates/wireguard/apply_route_template.html:16
-msgid "Current Active Template:"
-msgstr "Modèle actif actuel :"
-
-#: templates/wireguard/apply_route_template.html:26
-msgid "Template Name"
-msgstr "Nom du modèle"
-
-#: templates/wireguard/apply_route_template.html:48
-msgid "Unlink"
-msgstr "Dissocier"
-
-#: templates/wireguard/apply_route_template.html:55
-msgid "No routing templates available for this interface."
-msgstr "Aucun modèle de routage disponible pour cette interface."
-
-#: templates/wireguard/peer_list/peer_data.html:30
-msgid "Route policy enforced"
-msgstr "Politique de routage appliquée"
-
-#: templates/wireguard/peer_list/peer_data.html:36
-#: templates/wireguard/peer_list/peer_preview_modal.html:16
-msgid "Throughput"
-msgstr "Débit"
-
-#: templates/wireguard/peer_list/peer_data.html:39
-#: templates/wireguard/peer_list/peer_preview_modal.html:20
-msgid "Transfer"
-msgstr "Transfert"
-
-#: templates/wireguard/peer_list/peer_data.html:47
-#: templates/wireguard/peer_list/peer_preview_modal.html:24
-msgid "Latest Handshake"
-msgstr "Dernier handshake"
-
-#: templates/wireguard/peer_list/peer_data.html:61
-#: templates/wireguard/peer_list/peer_preview_modal.html:32
-msgid "Endpoints"
-msgstr "Points de terminaison"
-
-#: templates/wireguard/peer_list/peer_data.html:66
-#: templates/wireguard/peer_list/peer_preview_modal.html:36
-msgid "Allowed IPs"
-msgstr "IPs autorisées"
-
-#: templates/wireguard/peer_list/peer_preview_modal.html:45
-#: templates/wireguard/wireguard_manage_peer.html:175
-msgid "Peer Traffic"
-msgstr "Trafic du peer"
-
-#: templates/wireguard/peer_list/peer_preview_modal.html:61
-#: templates/wireguard/wireguard_manage_peer.html:192
-msgid "No traffic history, please wait a few minutes"
-msgstr "Aucun historique de trafic ; veuillez patienter quelques minutes"
-
-#: templates/wireguard/peer_list/peer_preview_modal.html:69
-msgid "Close QR Code"
-msgstr "Fermer le QR Code"
-
-#: templates/wireguard/peer_list/peer_preview_modal.html:82
-msgid "VPN Invite Details"
-msgstr "Détails de l’invitation VPN"
-
-#: templates/wireguard/peer_list/peer_preview_modal.html:88
-msgid "Expires on"
-msgstr "Expire le"
-
-#: templates/wireguard/peer_list/peer_preview_modal.html:90
-msgid "Refresh Invite"
-msgstr "Actualiser l'invitation"
-
-#: templates/wireguard/peer_list/peer_preview_modal.html:94
-msgid "Enter Email or WhatsApp Number"
-msgstr "Saisir l’e‑mail ou le numéro WhatsApp"
-
-#: templates/wireguard/peer_list/peer_preview_modal.html:96
-msgid "Email or phone number"
-msgstr "E‑mail ou numéro de téléphone"
-
+#: templates/vpn_invite/public_vpn_invite.html:24
 #: templates/wireguard/peer_list/peer_preview_modal.html:100
-msgid "Copy Text"
-msgstr "Copier le texte"
-
-#: templates/wireguard/peer_list/peer_preview_modal.html:106
-msgid "WhatsApp"
-msgstr "WhatsApp"
-
-#: templates/wireguard/peer_list/peer_preview_modal.html:125
 msgid "Config"
 msgstr "Config"
 
-#: templates/wireguard/peer_list/peer_preview_modal.html:129
-msgid "QR Code"
-msgstr "QR Code"
+#: templates/vpn_invite/public_vpn_invite.html:30
+#: templates/wireguard/peer_list/script_vpn_invite.html:36
+#: templates/wireguard/peer_list/script_vpn_invite.html:170
+msgid "Access Password"
+msgstr "Mot de passe d’accès"
 
-#: templates/wireguard/peer_list/script_peer_extras_toggle.html:7
-msgid "Hide extras"
-msgstr "Masquer les extras"
-
-#: templates/wireguard/peer_list/script_peer_extras_toggle.html:10
-#: templates/wireguard/wireguard_peer_list.html:39
-msgid "Show extras"
-msgstr "Afficher les extras"
-
-#: templates/wireguard/peer_list/script_peer_modal.html:50
+#: templates/vpn_invite/public_vpn_invite.html:46
+#: templates/wireguard/peer_list/script_peer_modal.html:30
 msgid ""
 "This configuration does not contain a private key. You must add the private "
 "key manually in your client before using it."
@@ -4487,10 +4522,154 @@ msgstr ""
 "Cette configuration ne contient pas de clé privée. Vous devez ajouter la clé "
 "privée manuellement dans votre client avant de l'utiliser."
 
-#: templates/wireguard/peer_list/script_vpn_invite.html:36
-#: templates/wireguard/peer_list/script_vpn_invite.html:170
-msgid "Access Password"
-msgstr "Mot de passe d’accès"
+#: templates/vpn_invite/public_vpn_invite.html:59
+#: templates/wireguard/peer_list/peer_preview_modal.html:47
+msgid "Close QR Code"
+msgstr "Fermer le QR Code"
+
+#: templates/vpn_invite/public_vpn_invite.html:61
+msgid "Unable to load the QR code."
+msgstr ""
+
+#: templates/vpn_invite/public_vpn_invite.html:62
+#: templates/wireguard/peer_list/peer_preview_modal.html:50
+#: templates/wireguard/peer_list/peer_preview_modal.html:101
+msgid "QR Code"
+msgstr "QR Code"
+
+#: templates/vpn_invite/public_vpn_invite.html:65
+#: templates/wireguard/peer_list/peer_preview_modal.html:66
+msgid "Expires on"
+msgstr "Expire le"
+
+#: templates/wireguard/apply_route_template.html:10
+msgid "Select a routing template to apply to the peer"
+msgstr "Sélectionnez un modèle de routage à appliquer au peer"
+
+#: templates/wireguard/apply_route_template.html:13
+msgid "Current Active Template:"
+msgstr "Modèle actif actuel :"
+
+#: templates/wireguard/apply_route_template.html:23
+msgid "Template Name"
+msgstr "Nom du modèle"
+
+#: templates/wireguard/apply_route_template.html:45
+msgid "Unlink"
+msgstr "Dissocier"
+
+#: templates/wireguard/apply_route_template.html:52
+msgid "No routing templates available for this interface."
+msgstr "Aucun modèle de routage disponible pour cette interface."
+
+#: templates/wireguard/peer_icon.html:13
+msgid "Automatic"
+msgstr ""
+
+#: templates/wireguard/peer_icon.html:18 templates/wireguard/peer_icon.html:19
+#, fuzzy
+#| msgid "DNS Search Domains"
+msgid "Search icons"
+msgstr "Domaines de recherche DNS"
+
+#: templates/wireguard/peer_icon.html:36
+#, fuzzy
+#| msgid "No Applications found."
+msgid "No icons found"
+msgstr "Aucune application trouvée."
+
+#: templates/wireguard/peer_list/peer_data.html:7
+msgid "Drag to reorder or use the arrow keys"
+msgstr ""
+
+#: templates/wireguard/peer_list/peer_data.html:8
+msgid "Move"
+msgstr ""
+
+#: templates/wireguard/peer_list/peer_data.html:19
+msgid "Route policy enforced"
+msgstr "Politique de routage appliquée"
+
+#: templates/wireguard/peer_list/peer_data.html:31
+#: templates/wireguard/wireguard_manage_peer.html:30
+msgid "Suspended"
+msgstr "Suspendu"
+
+#: templates/wireguard/peer_list/peer_data.html:31 wireguard_peer/forms.py:249
+msgid "Schedule"
+msgstr "Programmer"
+
+#: templates/wireguard/peer_list/peer_data.html:48
+msgid "Move up"
+msgstr ""
+
+#: templates/wireguard/peer_list/peer_data.html:49
+msgid "Move down"
+msgstr ""
+
+#: templates/wireguard/peer_list/peer_data.html:57
+#: templates/wireguard/peer_list/peer_preview_modal.html:17
+msgid "Throughput"
+msgstr "Débit"
+
+#: templates/wireguard/peer_list/peer_data.html:60
+#: templates/wireguard/peer_list/peer_preview_modal.html:21
+msgid "Transfer"
+msgstr "Transfert"
+
+#: templates/wireguard/peer_list/peer_data.html:62
+#: templates/wireguard/peer_list/peer_preview_modal.html:25
+#: templates/wireguard/peer_list/script_peer_extras_toggle.html:21
+#: templates/wireguard/peer_list/toolbar.html:10
+msgid "Latest Handshake"
+msgstr "Dernier handshake"
+
+#: templates/wireguard/peer_list/peer_data.html:63
+#: templates/wireguard/peer_list/peer_preview_modal.html:33
+msgid "Endpoints"
+msgstr "Points de terminaison"
+
+#: templates/wireguard/peer_list/peer_data.html:64
+#: templates/wireguard/peer_list/peer_preview_modal.html:37
+msgid "Allowed IPs"
+msgstr "IPs autorisées"
+
+#: templates/wireguard/peer_list/peer_preview_modal.html:9
+msgid "Peer Preview"
+msgstr ""
+
+#: templates/wireguard/peer_list/peer_preview_modal.html:60
+msgid "VPN Invite Details"
+msgstr "Détails de l’invitation VPN"
+
+#: templates/wireguard/peer_list/peer_preview_modal.html:68
+msgid "Refresh Invite"
+msgstr "Actualiser l'invitation"
+
+#: templates/wireguard/peer_list/peer_preview_modal.html:72
+msgid "Enter Email or WhatsApp Number"
+msgstr "Saisir l’e‑mail ou le numéro WhatsApp"
+
+#: templates/wireguard/peer_list/peer_preview_modal.html:74
+msgid "Email or phone number"
+msgstr "E‑mail ou numéro de téléphone"
+
+#: templates/wireguard/peer_list/peer_preview_modal.html:78
+msgid "Copy Text"
+msgstr "Copier le texte"
+
+#: templates/wireguard/peer_list/peer_preview_modal.html:84
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: templates/wireguard/peer_list/script_peer_extras_toggle.html:84
+msgid "Hide extras"
+msgstr "Masquer les extras"
+
+#: templates/wireguard/peer_list/script_peer_extras_toggle.html:84
+#: templates/wireguard/peer_list/toolbar.html:16
+msgid "Show extras"
+msgstr "Afficher les extras"
 
 #: templates/wireguard/peer_list/script_vpn_invite.html:36
 #: templates/wireguard/peer_list/script_vpn_invite.html:170
@@ -4551,7 +4730,11 @@ msgstr "Aucune donnée d’invitation à actualiser."
 msgid "Error closing invite:"
 msgstr "Erreur lors de la fermeture de l’invitation:"
 
-#: templates/wireguard/peer_list/script_wireguard_status_update.html:267
+#: templates/wireguard/peer_list/script_wireguard_status_update.html:24
+msgid "Throughput discarded due to counter reset"
+msgstr ""
+
+#: templates/wireguard/peer_list/script_wireguard_status_update.html:60
 msgid ""
 "This address does not appear in the wg show command output, likely "
 "indicating that another peer has an IP overlapping this network or that the "
@@ -4561,7 +4744,7 @@ msgstr ""
 "est probable qu’un autre peer utilise un IP chevauchant ce réseau ou que le "
 "fichier de configuration soit obsolète."
 
-#: templates/wireguard/peer_list/script_wireguard_status_update.html:282
+#: templates/wireguard/peer_list/script_wireguard_status_update.html:68
 msgid ""
 "At least one address does not appear in the wg show command output, which "
 "may indicate that another peer is using an overlapping IP or that the "
@@ -4571,9 +4754,31 @@ msgstr ""
 "signifier qu’un autre peer utilise un IP chevauchant ou que la configuration "
 "est obsolète."
 
+#: templates/wireguard/peer_list/script_wireguard_status_update.html:139
+#, fuzzy
+#| msgid "Certificates unavailable or expiring soon"
+msgid "Status unavailable. Retrying..."
+msgstr "Certificats indisponibles ou bientôt expirés"
+
+#: templates/wireguard/peer_list/toolbar.html:11
+#, fuzzy
+#| msgid "Latest Handshake"
+msgid "Latest Handshake >= 10 min"
+msgstr "Dernier handshake"
+
+#: templates/wireguard/peer_list/toolbar.html:19
+msgid "Grid"
+msgstr ""
+
+#: templates/wireguard/peer_list/toolbar.html:20
+#, fuzzy
+#| msgid "List URL"
+msgid "List"
+msgstr "URL de la liste"
+
 #: templates/wireguard/server_detail.html:17
-#: templates/wireguard/wireguard_manage_peer.html:144 wireguard/forms.py:21
-#: wireguard_peer/forms.py:56
+#: templates/wireguard/wireguard_manage_peer.html:138 wireguard/forms.py:21
+#: wireguard_peer/forms.py:68
 msgid "Public Key"
 msgstr "Clé publique"
 
@@ -4595,7 +4800,7 @@ msgstr "Modifier l'instance"
 msgid "Traffic Graph"
 msgstr "Graphique de trafic"
 
-#: templates/wireguard/server_list.html:7 wireguard/views.py:225
+#: templates/wireguard/server_list.html:7 wireguard/views.py:228
 msgid "WireGuard Instances"
 msgstr "Instances WireGuard"
 
@@ -4607,141 +4812,191 @@ msgstr "Créer une instance"
 msgid "No WireGuard instances found."
 msgstr "Aucune instance WireGuard trouvée."
 
-#: templates/wireguard/wireguard_manage_ip.html:18
+#: templates/wireguard/traffic_history.html:3
+msgid "Instance Traffic"
+msgstr "Trafic de l’instance"
+
+#: templates/wireguard/traffic_history.html:4
+#, fuzzy
+#| msgid "Transfer"
+msgid "Transmitted"
+msgstr "Transfert"
+
+#: templates/wireguard/traffic_history.html:5
+msgid "Received"
+msgstr ""
+
+#: templates/wireguard/traffic_history.html:7
+msgid "Peer Traffic"
+msgstr "Trafic du peer"
+
+#: templates/wireguard/traffic_history.html:14
+msgid "No traffic history, please wait a few minutes"
+msgstr "Aucun historique de trafic ; veuillez patienter quelques minutes"
+
+#: templates/wireguard/traffic_history.html:15 wgrrd/views.py:62
+msgid "Traffic history unavailable"
+msgstr ""
+
+#: templates/wireguard/traffic_history.html:17
+#: templates/wireguard/traffic_history.html:48
+msgid "No data"
+msgstr ""
+
+#: templates/wireguard/traffic_history.html:21
+msgid "Chart type"
+msgstr ""
+
+#: templates/wireguard/traffic_history.html:26
+#, fuzzy
+#| msgid "Add Interval"
+msgid "Graph interval"
+msgstr "Ajouter um Intervalle"
+
+#: templates/wireguard/traffic_history.html:49
+msgid ""
+"Handshake in the last 5 minutes at each sample. Consolidated intervals show "
+"the average."
+msgstr ""
+
+#: templates/wireguard/wireguard_manage_ip.html:9
 msgid "Enter Allowed IP"
 msgstr "Saisir l’IP autorisée"
 
-#: templates/wireguard/wireguard_manage_ip.html:34
-#: templates/wireguard/wireguard_manage_peer.html:227
-#: templates/wireguard/wireguard_manage_peer.html:316
-#: wireguard_peer/forms.py:161
+#: templates/wireguard/wireguard_manage_ip.html:23
+#: templates/wireguard/wireguard_manage_peer.html:193
+#: templates/wireguard/wireguard_manage_peer.html:282
+#: wireguard_peer/forms.py:173
 msgid "Priority"
 msgstr "Priorité"
 
-#: templates/wireguard/wireguard_manage_ip.html:58
+#: templates/wireguard/wireguard_manage_ip.html:36
 msgid "Please type \\\"delete\\\" to remove this IP address."
 msgstr "Tapez \\\"delete\\\" pour supprimer cette adresse IP."
 
-#: templates/wireguard/wireguard_manage_peer.html:8
-msgid "Peer Configuration"
-msgstr "Configuration du peer"
+#: templates/wireguard/wireguard_manage_peer.html:15
+msgid "Name and Icon"
+msgstr ""
 
-#: templates/wireguard/wireguard_manage_peer.html:27
+#: templates/wireguard/wireguard_manage_peer.html:19
+#: wireguard_peer/views.py:261
+#, fuzzy
+#| msgid "Edit Peer Name"
+msgid "Edit Peer Name and Icon"
+msgstr "Modifier le Nom du Peer"
+
+#: templates/wireguard/wireguard_manage_peer.html:26
 msgid "Peer State"
 msgstr "État du Peer"
 
-#: templates/wireguard/wireguard_manage_peer.html:31
-msgid "Suspended"
-msgstr "Suspendu"
-
-#: templates/wireguard/wireguard_manage_peer.html:40
+#: templates/wireguard/wireguard_manage_peer.html:39
 msgid "Scheduled suspend"
 msgstr "Suspension agendée"
 
-#: templates/wireguard/wireguard_manage_peer.html:43
+#: templates/wireguard/wireguard_manage_peer.html:42
 msgid "Scheduled unsuspend"
 msgstr "Réactivation agendée"
 
-#: templates/wireguard/wireguard_manage_peer.html:54
+#: templates/wireguard/wireguard_manage_peer.html:52
 msgid "Peer Schedule"
 msgstr "Calendrier du Peer"
 
-#: templates/wireguard/wireguard_manage_peer.html:60
+#: templates/wireguard/wireguard_manage_peer.html:58
 msgid "Disabled by schedule"
 msgstr "Désactivé par le calendrier"
 
-#: templates/wireguard/wireguard_manage_peer.html:62
+#: templates/wireguard/wireguard_manage_peer.html:60
 msgid "Next enable"
 msgstr "Prochaine activation"
 
-#: templates/wireguard/wireguard_manage_peer.html:65
+#: templates/wireguard/wireguard_manage_peer.html:63
 msgid "Enabled by schedule"
 msgstr "Activé par le calendrier"
 
-#: templates/wireguard/wireguard_manage_peer.html:67
+#: templates/wireguard/wireguard_manage_peer.html:65
 msgid "Next disable"
 msgstr "Prochaine désactivation"
 
-#: templates/wireguard/wireguard_manage_peer.html:71
+#: templates/wireguard/wireguard_manage_peer.html:69
 msgid "No profile associated"
 msgstr "Aucun profil associé"
 
-#: templates/wireguard/wireguard_manage_peer.html:83 wireguard_peer/forms.py:45
+#: templates/wireguard/wireguard_manage_peer.html:80 wireguard_peer/forms.py:57
 msgid "Persistent Keepalive"
 msgstr "Keep‑alive persistant"
 
-#: templates/wireguard/wireguard_manage_peer.html:95
-#: wireguard_peer/forms.py:110
+#: templates/wireguard/wireguard_manage_peer.html:91
+#: wireguard_peer/forms.py:122
 msgid "Endpoint"
 msgstr "Point de terminaison"
 
-#: templates/wireguard/wireguard_manage_peer.html:101
-#: wireguard_peer/forms.py:115
+#: templates/wireguard/wireguard_manage_peer.html:97
+#: wireguard_peer/forms.py:127
 msgid "Connected server"
 msgstr "Serveur connecté"
 
-#: templates/wireguard/wireguard_manage_peer.html:104
-#: templates/wireguard/wireguard_manage_peer.html:152
-#: templates/wireguard/wireguard_manage_peer.html:161
+#: templates/wireguard/wireguard_manage_peer.html:100
+#: templates/wireguard/wireguard_manage_peer.html:146
+#: templates/wireguard/wireguard_manage_peer.html:155
 msgid "Not set"
 msgstr "Non défini"
 
-#: templates/wireguard/wireguard_manage_peer.html:116
+#: templates/wireguard/wireguard_manage_peer.html:111
 msgid "Speed Limit"
 msgstr "Limite de Vitesse"
 
-#: templates/wireguard/wireguard_manage_peer.html:136
+#: templates/wireguard/wireguard_manage_peer.html:130
 msgid "Keys"
 msgstr "Clés"
 
-#: templates/wireguard/wireguard_manage_peer.html:147 wireguard/forms.py:20
-#: wireguard_peer/forms.py:57
+#: templates/wireguard/wireguard_manage_peer.html:141 wireguard/forms.py:20
+#: wireguard_peer/forms.py:69
 msgid "Private Key"
 msgstr "Clé privée"
 
-#: templates/wireguard/wireguard_manage_peer.html:156
-#: wireguard_peer/forms.py:58
+#: templates/wireguard/wireguard_manage_peer.html:150
+#: wireguard_peer/forms.py:70
 msgid "Pre-Shared Key"
 msgstr "Clé pré‑partagée"
 
-#: templates/wireguard/wireguard_manage_peer.html:206
+#: templates/wireguard/wireguard_manage_peer.html:172
 msgid "AllowedIPs at Peer section of wg"
 msgstr "AllowedIPs dans la section Peer de wg"
 
-#: templates/wireguard/wireguard_manage_peer.html:207
+#: templates/wireguard/wireguard_manage_peer.html:173
 msgid "Peer IP Addresses and networks"
 msgstr "Adresses IP et réseaux du peer"
 
-#: templates/wireguard/wireguard_manage_peer.html:225
-#: templates/wireguard/wireguard_manage_peer.html:314
+#: templates/wireguard/wireguard_manage_peer.html:191
+#: templates/wireguard/wireguard_manage_peer.html:280
 msgid "Main ip address"
 msgstr "Adresse IP principale"
 
-#: templates/wireguard/wireguard_manage_peer.html:240
+#: templates/wireguard/wireguard_manage_peer.html:206
 msgid "AllowedIPs at client configuration file"
 msgstr "AllowedIPs dans le fichier de configuration client"
 
-#: templates/wireguard/wireguard_manage_peer.html:241
+#: templates/wireguard/wireguard_manage_peer.html:207
 msgid "Client Routing"
 msgstr "Routage client"
 
-#: templates/wireguard/wireguard_manage_peer.html:246
+#: templates/wireguard/wireguard_manage_peer.html:212
 msgid "Apply template"
 msgstr "Appliquer le modèle"
 
-#: templates/wireguard/wireguard_manage_peer.html:250
+#: templates/wireguard/wireguard_manage_peer.html:216
 msgid "Add Client route"
 msgstr "Ajouter une route client"
 
-#: templates/wireguard/wireguard_manage_peer.html:263
+#: templates/wireguard/wireguard_manage_peer.html:229
 msgid "Routing Template"
 msgstr "Modèle de Routage"
 
-#: templates/wireguard/wireguard_manage_peer.html:276
+#: templates/wireguard/wireguard_manage_peer.html:242
 msgid "Template Route"
 msgstr "Route du modèle"
 
-#: templates/wireguard/wireguard_manage_peer.html:287
+#: templates/wireguard/wireguard_manage_peer.html:253
 msgid ""
 "The client is not configured to use the VPN as the default gateway."
 "\\n\\nOnly the specific networks listed below are routed through the VPN."
@@ -4754,7 +5009,7 @@ msgstr ""
 "\\n\\nRemarque: ces routes ne sont pas poussées automatiquement vers le "
 "client ; vous devrez mettre à jour manuellement son fichier de configuration."
 
-#: templates/wireguard/wireguard_manage_peer.html:290
+#: templates/wireguard/wireguard_manage_peer.html:256
 msgid ""
 "The client is configured to use the VPN as the default gateway. \\n\\nThis "
 "setting routes all client internet traffic through the VPN, enhancing "
@@ -4764,35 +5019,35 @@ msgstr ""
 "\\n\\nTout son trafic Internet passe donc par le VPN, améliorant la "
 "confidentialité et la sécurité de ses connexions."
 
-#: templates/wireguard/wireguard_manage_peer.html:298
+#: templates/wireguard/wireguard_manage_peer.html:264
 msgid "default route"
 msgstr "route par défaut"
 
-#: templates/wireguard/wireguard_manage_peer.html:332
+#: templates/wireguard/wireguard_manage_peer.html:298
 msgid "Peer List"
 msgstr "Liste des Peers"
 
-#: templates/wireguard/wireguard_manage_peer.html:336
+#: templates/wireguard/wireguard_manage_peer.html:302
 msgid "Reactivate"
 msgstr "Réactiver"
 
-#: templates/wireguard/wireguard_manage_peer.html:338
+#: templates/wireguard/wireguard_manage_peer.html:304
 msgid "Suspend"
 msgstr "Suspendre"
 
-#: templates/wireguard/wireguard_manage_peer.html:342
+#: templates/wireguard/wireguard_manage_peer.html:308
 msgid "Delete Peer"
 msgstr "Supprimer le peer"
 
-#: templates/wireguard/wireguard_manage_peer.html:352
+#: templates/wireguard/wireguard_manage_peer.html:316
 msgid "Please type \\\"delete\\\" to remove peer configuration."
 msgstr "Tapez \\\"delete\\\" pour supprimer la configuration du peer."
 
-#: templates/wireguard/wireguard_manage_server.html:25 wireguard/forms.py:18
+#: templates/wireguard/wireguard_manage_server.html:7 wireguard/forms.py:18
 msgid "Display Name"
 msgstr "Nom à afficher"
 
-#: templates/wireguard/wireguard_manage_server.html:27
+#: templates/wireguard/wireguard_manage_server.html:9
 msgid ""
 "\n"
 "                                Optional name used only for display in the "
@@ -4804,11 +5059,11 @@ msgstr ""
 "l'affichage dans l'interface web.\n"
 "                            "
 
-#: templates/wireguard/wireguard_manage_server.html:31 wireguard/forms.py:26
+#: templates/wireguard/wireguard_manage_server.html:13 wireguard/forms.py:26
 msgid "Web Refresh Interval"
 msgstr "Intervalle d’actualisation Web"
 
-#: templates/wireguard/wireguard_manage_server.html:33
+#: templates/wireguard/wireguard_manage_server.html:15
 msgid ""
 "\n"
 "                                Interval used to refresh WireGuard status "
@@ -4820,12 +5075,12 @@ msgstr ""
 "informations d'état de WireGuard dans l'interface web.\n"
 "                            "
 
-#: templates/wireguard/wireguard_manage_server.html:37
-#: templates/wireguard/wireguard_status.html:46 wireguard/forms.py:22
+#: templates/wireguard/wireguard_manage_server.html:19
+#: templates/wireguard/wireguard_status.html:44 wireguard/forms.py:22
 msgid "Public Address"
 msgstr "Adresse publique"
 
-#: templates/wireguard/wireguard_manage_server.html:39
+#: templates/wireguard/wireguard_manage_server.html:21
 msgid ""
 "\n"
 "                                Public hostname or IP address and UDP port "
@@ -4843,11 +5098,11 @@ msgstr ""
 "mappé dans votre fichier Docker compose (YAML).\n"
 "                            "
 
-#: templates/wireguard/wireguard_manage_server.html:45
+#: templates/wireguard/wireguard_manage_server.html:27
 msgid "Interface Keys"
 msgstr "Clés de l'interface"
 
-#: templates/wireguard/wireguard_manage_server.html:47
+#: templates/wireguard/wireguard_manage_server.html:29
 msgid ""
 "\n"
 "                                WireGuard private and public keys for this "
@@ -4867,11 +5122,11 @@ msgstr ""
 "toutes les configurations des pairs.\n"
 "                            "
 
-#: templates/wireguard/wireguard_manage_server.html:54
+#: templates/wireguard/wireguard_manage_server.html:36
 msgid "Internal Network"
 msgstr "Réseau Interne"
 
-#: templates/wireguard/wireguard_manage_server.html:56
+#: templates/wireguard/wireguard_manage_server.html:38
 msgid ""
 "\n"
 "                                Internal IP address and netmask used by the "
@@ -4883,11 +5138,11 @@ msgstr ""
 "utilisés par l'interface WireGuard.\n"
 "                            "
 
-#: templates/wireguard/wireguard_manage_server.html:60
+#: templates/wireguard/wireguard_manage_server.html:42
 msgid "DNS Configuration"
 msgstr "Configuration DNS"
 
-#: templates/wireguard/wireguard_manage_server.html:62
+#: templates/wireguard/wireguard_manage_server.html:44
 msgid ""
 "\n"
 "                                DNS servers pushed to peers.\n"
@@ -4905,7 +5160,7 @@ msgstr ""
 "                                et le filtrage DNS.\n"
 "                            "
 
-#: templates/wireguard/wireguard_manage_server.html:71
+#: templates/wireguard/wireguard_manage_server.html:53
 msgid ""
 "\n"
 "                                Enforces routing rules defined by routing "
@@ -4931,28 +5186,47 @@ msgstr ""
 "                                un grand nombre de règles de pare-feu.\n"
 "                            "
 
-#: templates/wireguard/wireguard_peer_list.html:33
+#: templates/wireguard/wireguard_peer_list.html:30
+msgid "Enabled Peers"
+msgstr "Peers activés"
+
+#: templates/wireguard/wireguard_peer_list.html:32
+msgid "Disabled Peers"
+msgstr "Peers désactivés"
+
+#: templates/wireguard/wireguard_peer_list.html:36
 msgid "Are you sure you want to create a new peer?"
 msgstr "Voulez‑vous vraiment créer un nouveau peer ?"
 
-#: templates/wireguard/wireguard_peer_list.html:34
 #: templates/wireguard/wireguard_peer_list.html:37
 msgid "Create Peer"
 msgstr "Créer un peer"
 
-#: templates/wireguard/wireguard_peer_list.html:43
-msgid "Enabled Peers"
-msgstr "Peers activés"
+#: templates/wireguard/wireguard_peer_list.html:48
+msgid "Peer order saved"
+msgstr ""
 
 #: templates/wireguard/wireguard_peer_list.html:48
-msgid "Disabled Peers"
-msgstr "Peers désactivés"
+msgid "Could not save the peer order. Please try again."
+msgstr ""
 
-#: templates/wireguard/wireguard_peer_list.html:64
+#: templates/wireguard/wireguard_peer_list.html:55
+#, fuzzy
+#| msgid "No matching sessions"
+msgid "No matching peers"
+msgstr "Aucune session correspondante"
+
+#: templates/wireguard/wireguard_peer_list.html:55
+#, fuzzy
+#| msgid "No speed profiles found."
+msgid "No peers found"
+msgstr "Aucun profil de vitesse trouvé."
+
+#: templates/wireguard/wireguard_peer_list.html:66
 msgid "No WireGuard Instances Found"
 msgstr "Aucune instance WireGuard trouvée"
 
-#: templates/wireguard/wireguard_peer_list.html:66
+#: templates/wireguard/wireguard_peer_list.html:68
 msgid ""
 "There are no WireGuard instances configured. You can add a new instance by "
 "clicking the button below."
@@ -4960,25 +5234,21 @@ msgstr ""
 "Aucune instance WireGuard n’est configurée. Vous pouvez en ajouter une en "
 "cliquant sur le bouton ci‑dessous."
 
-#: templates/wireguard/wireguard_peer_list.html:70
+#: templates/wireguard/wireguard_peer_list.html:72
 msgid "Add WireGuard Instance"
 msgstr "Ajouter une instance WireGuard"
 
-#: templates/wireguard/wireguard_status.html:9
+#: templates/wireguard/wireguard_status.html:10
 msgid "Update Configuration"
 msgstr "Mettre à jour la configuration"
 
-#: templates/wireguard/wireguard_status.html:16
+#: templates/wireguard/wireguard_status.html:17
 msgid "Restart Wireguard service"
 msgstr "Redémarrer le service WireGuard"
 
-#: templates/wireguard/wireguard_status.html:24
+#: templates/wireguard/wireguard_status.html:25
 msgid "Reload Wireguard service"
 msgstr "Recharger le service WireGuard"
-
-#: templates/wireguard/wireguard_status.html:42
-msgid "Instance Traffic"
-msgstr "Trafic de l’instance"
 
 #: user_manager/forms.py:15
 msgid "Password Confirmation"
@@ -4996,20 +5266,20 @@ msgstr "Redémarrer WireGuard"
 msgid "Enhanced Filter"
 msgstr "Filtre avancé"
 
-#: user_manager/forms.py:119
+#: user_manager/forms.py:109
 msgid "Password is required for new users."
 msgstr "Le mot de passe est requis pour les nouveaux utilisateurs."
 
-#: user_manager/forms.py:121
+#: user_manager/forms.py:111
 msgid "Password confirmation is required for new users."
 msgstr ""
 "La confirmation du mot de passe est requise pour les nouveaux utilisateurs."
 
-#: user_manager/forms.py:125
+#: user_manager/forms.py:115
 msgid "The two password fields didn't match."
 msgstr "Les deux champs de mot de passe ne correspondent pas."
 
-#: user_manager/forms.py:220
+#: user_manager/forms.py:206
 msgid "A peer group with that name already exists."
 msgstr "Un groupe de peers portant ce nom existe déjà."
 
@@ -5030,6 +5300,7 @@ msgid "WireGuard Manager"
 msgstr "Gestionnaire WireGuard"
 
 #: user_manager/models.py:17 vpn_invite/models.py:25
+#: wireguard_peer/icons.py:104
 msgid "Administrator"
 msgstr "Administrateur"
 
@@ -5175,10 +5446,6 @@ msgstr ""
 "\n"
 "        "
 
-#: user_manager/views.py:175
-msgid "Please type the username to proceed."
-msgstr "Veuillez saisir le nom d’utilisateur pour continuer."
-
 #: vpn_invite/forms.py:68 vpn_invite/forms.py:69 vpn_invite/forms.py:70
 #: vpn_invite/forms.py:71 vpn_invite/forms.py:72
 msgid "URL"
@@ -5249,93 +5516,93 @@ msgstr "Complexité du mot de passe aléatoire"
 msgid "General Settings"
 msgstr "Paramètres généraux"
 
-#: vpn_invite/forms.py:125
+#: vpn_invite/forms.py:123
 msgid "Download Buttons"
 msgstr "Boutons de téléchargement"
 
-#: vpn_invite/forms.py:158
+#: vpn_invite/forms.py:151
 msgid "Message templates"
 msgstr "Modèles de message"
 
-#: vpn_invite/forms.py:165
+#: vpn_invite/forms.py:157
 msgid "Email Message Template"
 msgstr "Modèle de message e‑mail"
 
-#: vpn_invite/forms.py:176
+#: vpn_invite/forms.py:166
 msgid "WhatsApp Message Template"
 msgstr "Modèle de message WhatsApp"
 
-#: vpn_invite/forms.py:183
+#: vpn_invite/forms.py:172
 msgid "Text Message Template"
 msgstr "Modèle de message texte"
 
-#: vpn_invite/forms.py:205
+#: vpn_invite/forms.py:193
 #, python-format
 msgid "Invite URL must start with %(prefix)s."
 msgstr "L’URL d’invitation doit commencer par %(prefix)s."
 
-#: vpn_invite/forms.py:207
+#: vpn_invite/forms.py:195
 msgid "Invite URL must end with '/invite/'."
 msgstr "L’URL d’invitation doit se terminer par « /invite/ »."
 
-#: vpn_invite/forms.py:213
+#: vpn_invite/forms.py:201
 msgid "Expiration (minutes) must be between 1 and 1440."
 msgstr "L’expiration (en minutes) doit être comprise entre 1 et 1440."
 
-#: vpn_invite/forms.py:222
+#: vpn_invite/forms.py:210
 msgid "Default password must not be provided when random password is enabled."
 msgstr ""
 "Le mot de passe par défaut ne doit pas être fourni lorsque le mot de passe "
 "aléatoire est activé."
 
-#: vpn_invite/forms.py:224
+#: vpn_invite/forms.py:212
 msgid "Random password length must be at least 6 characters."
 msgstr ""
 "La longueur du mot de passe aléatoire doit être d’au moins 6 caractères."
 
-#: vpn_invite/forms.py:229
+#: vpn_invite/forms.py:217
 msgid "Default password must be provided when random password is disabled."
 msgstr ""
 "Un mot de passe par défaut doit être fourni lorsque le mot de passe "
 "aléatoire est désactivé."
 
-#: vpn_invite/forms.py:231
+#: vpn_invite/forms.py:219
 msgid "Default password must be at least 6 characters long."
 msgstr "Le mot de passe par défaut doit comporter au moins 6 caractères."
 
-#: vpn_invite/forms.py:241
+#: vpn_invite/forms.py:229
 msgid "Text field must not be empty when download button is enabled."
 msgstr ""
 "Le champ texte ne doit pas être vide lorsque le bouton de téléchargement est "
 "activé."
 
-#: vpn_invite/forms.py:243
+#: vpn_invite/forms.py:231
 msgid "URL field must not be empty when download button is enabled."
 msgstr ""
 "Le champ URL ne doit pas être vide lorsque le bouton de téléchargement est "
 "activé."
 
-#: vpn_invite/forms.py:252
+#: vpn_invite/forms.py:240
 msgid ""
 "Default password must not be contained in any message template. Found at: "
 msgstr ""
 "Le mot de passe par défaut ne doit figurer dans aucun modèle de message. "
 "Trouvé dans: "
 
-#: vpn_invite/forms.py:259
+#: vpn_invite/forms.py:247
 #, python-brace-format
 msgid "The template must include the placeholder '{invite_url}'."
 msgstr "Le modèle doit contenir l’espace réservé « {invite_url} »."
 
-#: vpn_invite/forms.py:285
+#: vpn_invite/forms.py:273
 msgid "Encryption"
 msgstr "Chiffrement"
 
-#: vpn_invite/forms.py:286
+#: vpn_invite/forms.py:274
 msgid "From Address"
 msgstr "Adresse de l’expéditeur"
 
-#: vpn_invite/forms.py:337
+#: vpn_invite/forms.py:320
 msgid "SMTP port must be between 1 and 65535."
 msgstr "Le port SMTP doit être compris entre 1 et 65535."
 
@@ -5422,6 +5689,16 @@ msgstr "Paramètres de l’invitation VPN"
 msgid "Email Settings|Settings saved successfully."
 msgstr "Paramètres e‑mail | Paramètres enregistrés avec succès."
 
+#: vpn_invite_public/views.py:41
+msgid "Invalid password. Please try again."
+msgstr ""
+
+#: wgrrd/views.py:55
+#, fuzzy
+#| msgid "Invalid command"
+msgid "Invalid period"
+msgstr "Commande invalide"
+
 #: wireguard/forms.py:19
 msgid "Instance ID"
 msgstr "ID de l’instance"
@@ -5457,26 +5734,26 @@ msgstr ""
 "L’instance ne fonctionne que sur ce serveur. Les configurations de pair des "
 "instances sur un worker utilisent le nom d’hôte du worker comme endpoint."
 
-#: wireguard/forms.py:165
+#: wireguard/forms.py:154
 #, python-format
 msgid "Invalid search domain: %(domain)s"
 msgstr "Domaine de recherche invalide : %(domain)s"
 
-#: wireguard/forms.py:182
+#: wireguard/forms.py:171
 msgid "DNS Search Domains requires at least one DNS server."
 msgstr "Les domaines de recherche DNS nécessitent au moins un serveur DNS."
 
-#: wireguard/forms.py:186
+#: wireguard/forms.py:175
 msgid "Peer List Refresh Interval must be at least 5 seconds"
 msgstr ""
 "L'intervalle d'actualisation de la liste des peers doit être d'au moins 5 "
 "secondes."
 
-#: wireguard/forms.py:189
+#: wireguard/forms.py:178
 msgid "Invalid hostname or IP Address"
 msgstr "Nom d’hôte ou adresse IP invalide"
 
-#: wireguard/forms.py:199
+#: wireguard/forms.py:188
 msgid "The selected network range overlaps with another instance."
 msgstr "La plage réseau sélectionnée chevauche une autre instance."
 
@@ -5522,23 +5799,33 @@ msgstr "Créer une nouvelle instance WireGuard"
 msgid "New WireGuard Instance"
 msgstr "Nouvelle instance WireGuard"
 
-#: wireguard_peer/forms.py:81 wireguard_peer/forms.py:92
+#: wireguard/views.py:179
+#, fuzzy, python-format
+#| msgid "Please type \\\"delete\\\" to remove peer configuration."
+msgid "Please type delete wg%(id)s to remove the configuration."
+msgstr "Tapez \\\"delete\\\" pour supprimer la configuration du peer."
+
+#: wireguard_peer/forms.py:40
+msgid "Icon"
+msgstr ""
+
+#: wireguard_peer/forms.py:93 wireguard_peer/forms.py:104
 msgid "Enter the endpoint as host:port, e.g. vpn.example.com:51820"
 msgstr ""
 "Saisissez le point de terminaison au format hôte:port, par exemple "
 "vpn.example.com:51820"
 
-#: wireguard_peer/forms.py:86
+#: wireguard_peer/forms.py:98
 msgid "Enter a valid IPv6 address between brackets, e.g. [2001:db8::1]:51820"
 msgstr ""
 "Saisissez une adresse IPv6 valide entre crochets, par exemple "
 "[2001:db8::1]:51820"
 
-#: wireguard_peer/forms.py:98
+#: wireguard_peer/forms.py:110
 msgid "Speed profile"
 msgstr "Profil de vitesse"
 
-#: wireguard_peer/forms.py:100
+#: wireguard_peer/forms.py:112
 msgid ""
 "Download and upload limits of this peer. Speed profiles are managed from the "
 "peer list."
@@ -5546,7 +5833,7 @@ msgstr ""
 "Limites de téléchargement et d'envoi de ce peer. Les profils de vitesse se "
 "gèrent depuis la liste des peers."
 
-#: wireguard_peer/forms.py:111
+#: wireguard_peer/forms.py:123
 msgid ""
 "Address (host:port) of a remote WireGuard server. This server connects to "
 "it, instead of waiting for the peer to connect. Leave empty for a regular "
@@ -5555,7 +5842,7 @@ msgstr ""
 "Adresse (hôte:port) d’un serveur WireGuard distant. Ce serveur s’y connecte, "
 "au lieu d’attendre que le peer se connecte. Laissez vide pour un peer normal."
 
-#: wireguard_peer/forms.py:117
+#: wireguard_peer/forms.py:129
 msgid ""
 "Cluster server that connects to the endpoint. The networks of this peer are "
 "reachable from the clients connected to that server."
@@ -5563,23 +5850,23 @@ msgstr ""
 "Serveur du cluster qui se connecte au point de terminaison. Les réseaux de "
 "ce peer sont accessibles depuis les clients connectés à ce serveur."
 
-#: wireguard_peer/forms.py:159
+#: wireguard_peer/forms.py:171
 msgid "Allowed IP or Network"
 msgstr "IP ou réseau autorisé"
 
-#: wireguard_peer/forms.py:169
+#: wireguard_peer/forms.py:181
 msgid "Please provide a valid IP address."
 msgstr "Veuillez fournir une adresse IP valide."
 
-#: wireguard_peer/forms.py:178
+#: wireguard_peer/forms.py:190
 msgid "A peer can have only one IP with priority zero."
 msgstr "Un peer ne peut avoir qu’une seule IP de priorité zéro."
 
-#: wireguard_peer/forms.py:184
+#: wireguard_peer/forms.py:196
 msgid "This IP is already in use by another peer."
 msgstr "Cette adresse IP est déjà utilisée par un autre peer."
 
-#: wireguard_peer/forms.py:187
+#: wireguard_peer/forms.py:199
 msgid ""
 "The IP address does not belong to the Peer's WireGuard instance network "
 "range. Please check the IP address or change the priority."
@@ -5587,16 +5874,16 @@ msgstr ""
 "L’adresse IP n’appartient pas à la plage réseau de l’instance WireGuard du "
 "peer. Veuillez vérifier l’adresse ou modifier la priorité."
 
-#: wireguard_peer/forms.py:189
+#: wireguard_peer/forms.py:201
 msgid "The netmask for priority 0 IP must be 32."
 msgstr "Le masque de sous‑réseau pour une IP de priorité 0 doit être 32."
 
-#: wireguard_peer/forms.py:191
+#: wireguard_peer/forms.py:203
 msgid "The IP address is the same as the Peer's WireGuard instance address."
 msgstr ""
 "Cette adresse IP est identique à celle de l’instance WireGuard du peer."
 
-#: wireguard_peer/forms.py:194
+#: wireguard_peer/forms.py:206
 msgid ""
 "The IP address belongs to the Peer's WireGuard instance network range. "
 "Please check the IP address or change use priority 0 instead."
@@ -5604,7 +5891,7 @@ msgstr ""
 "L’adresse IP se trouve déjà dans la plage réseau de l’instance WireGuard du "
 "peer. Vérifiez l’adresse ou utilisez plutôt la priorité 0."
 
-#: wireguard_peer/forms.py:198
+#: wireguard_peer/forms.py:210
 #, python-format
 msgid ""
 "This network is already used by peer %(peer)s of wg%(instance)s. A network "
@@ -5613,35 +5900,31 @@ msgstr ""
 "Ce réseau est déjà utilisé par le pair %(peer)s de wg%(instance)s. Un réseau "
 "ne peut être routé que vers une seule instance WireGuard."
 
-#: wireguard_peer/forms.py:204
+#: wireguard_peer/forms.py:216
 msgid "The peer's routing template does not allow custom routes."
 msgstr "Le modèle de routage du pair n'autorise pas les routes personnalisées."
 
-#: wireguard_peer/forms.py:206
+#: wireguard_peer/forms.py:218
 msgid "Priority must be greater than or equal to 1"
 msgstr "La priorité doit être supérieure ou égale à 1."
 
-#: wireguard_peer/forms.py:208
+#: wireguard_peer/forms.py:220
 msgid "Invalid config file"
 msgstr "Fichier de configuration invalide"
 
-#: wireguard_peer/forms.py:223
+#: wireguard_peer/forms.py:235
 msgid "Reactivate now"
 msgstr "Réactiver maintenant"
 
-#: wireguard_peer/forms.py:226
+#: wireguard_peer/forms.py:238
 msgid "Suspend now"
 msgstr "Suspendre maintenant"
 
-#: wireguard_peer/forms.py:237
-msgid "Schedule"
-msgstr "Programmer"
-
-#: wireguard_peer/forms.py:241
+#: wireguard_peer/forms.py:253
 msgid "Clear Schedule"
 msgstr "Effacer la programmation"
 
-#: wireguard_peer/forms.py:279
+#: wireguard_peer/forms.py:291
 msgid ""
 "The difference between suspend and unsuspend times must be at least 5 "
 "minutes."
@@ -5649,12 +5932,12 @@ msgstr ""
 "La différence entre les heures de suspension et de réactivation doit être "
 "d'au moins 5 minutes."
 
-#: wireguard_peer/forms.py:283
+#: wireguard_peer/forms.py:295
 msgid "Scheduled suspension time must be at least 10 minutes in the future."
 msgstr ""
 "L'heure de suspension programmée doit être au moins 10 minutes dans le futur."
 
-#: wireguard_peer/forms.py:286
+#: wireguard_peer/forms.py:298
 msgid "Scheduled unsuspension time must be at least 10 minutes in the future."
 msgstr ""
 "L'heure de réactivation programmée doit être au moins 10 minutes dans le "
@@ -5667,7 +5950,7 @@ msgstr ""
 "Erreur lors de la création du peer | L'adresse IP spécifiée n'est pas "
 "disponible."
 
-#: wireguard_peer/functions.py:123 wireguard_peer/views.py:172
+#: wireguard_peer/functions.py:123 wireguard_peer/views.py:171
 msgid "Peer created|Peer created successfully."
 msgstr "Peer créé | Peer créé avec succès."
 
@@ -5675,7 +5958,673 @@ msgstr "Peer créé | Peer créé avec succès."
 msgid "Error creating peer|No available IP address found for peer creation."
 msgstr "Erreur de création | Aucune adresse IP disponible pour créer le peer."
 
-#: wireguard_peer/views.py:29
+#: wireguard_peer/icons.py:5
+#, fuzzy
+#| msgid "Services"
+msgid "Devices"
+msgstr "Services"
+
+#: wireguard_peer/icons.py:6
+msgid "Desktop"
+msgstr ""
+
+#: wireguard_peer/icons.py:7
+msgid "Laptop"
+msgstr ""
+
+#: wireguard_peer/icons.py:8
+msgid "Mobile phone"
+msgstr ""
+
+#: wireguard_peer/icons.py:9
+#, fuzzy
+#| msgid "Enabled"
+msgid "Tablet"
+msgstr "Activé"
+
+#: wireguard_peer/icons.py:10
+msgid "TV"
+msgstr ""
+
+#: wireguard_peer/icons.py:11
+msgid "Smartwatch"
+msgstr ""
+
+#: wireguard_peer/icons.py:12
+#, fuzzy
+#| msgid "Console"
+msgid "Game console"
+msgstr "Console"
+
+#: wireguard_peer/icons.py:13
+msgid "iMac"
+msgstr ""
+
+#: wireguard_peer/icons.py:14
+msgid "Multiple devices"
+msgstr ""
+
+#: wireguard_peer/icons.py:16
+msgid "Infrastructure"
+msgstr ""
+
+#: wireguard_peer/icons.py:18
+#, fuzzy
+#| msgid "Server"
+msgid "Server rack"
+msgstr "Serveur"
+
+#: wireguard_peer/icons.py:19
+msgid "Database"
+msgstr ""
+
+#: wireguard_peer/icons.py:20
+msgid "Cloud"
+msgstr ""
+
+#: wireguard_peer/icons.py:21
+#, fuzzy
+#| msgid "Client Routing"
+msgid "Cloud computing"
+msgstr "Routage client"
+
+#: wireguard_peer/icons.py:22
+msgid "Processor"
+msgstr ""
+
+#: wireguard_peer/icons.py:23
+msgid "Container"
+msgstr ""
+
+#: wireguard_peer/icons.py:24
+msgid "Docker"
+msgstr ""
+
+#: wireguard_peer/icons.py:25
+msgid "Terminal"
+msgstr ""
+
+#: wireguard_peer/icons.py:27
+msgid "Networking"
+msgstr ""
+
+#: wireguard_peer/icons.py:28
+#, fuzzy
+#| msgid "Routes"
+msgid "Router"
+msgstr "Routes"
+
+#: wireguard_peer/icons.py:29
+#, fuzzy
+#| msgid "Access Policies"
+msgid "Access point"
+msgstr "Politiques d'accès"
+
+#: wireguard_peer/icons.py:30
+msgid "Wi-Fi"
+msgstr ""
+
+#: wireguard_peer/icons.py:31
+#, fuzzy
+#| msgid "Internal Network"
+msgid "Network"
+msgstr "Réseau Interne"
+
+#: wireguard_peer/icons.py:32
+#, fuzzy
+#| msgid "Interface"
+msgid "Internet"
+msgstr "Interface"
+
+#: wireguard_peer/icons.py:33
+msgid "Globe"
+msgstr ""
+
+#: wireguard_peer/icons.py:34
+msgid "Antenna"
+msgstr ""
+
+#: wireguard_peer/icons.py:35
+msgid "Satellite"
+msgstr ""
+
+#: wireguard_peer/icons.py:36
+msgid "Plug"
+msgstr ""
+
+#: wireguard_peer/icons.py:38
+msgid "Operating systems"
+msgstr ""
+
+#: wireguard_peer/icons.py:39
+msgid "Windows"
+msgstr ""
+
+#: wireguard_peer/icons.py:40
+#, fuzzy
+#| msgid "Apply"
+msgid "Apple"
+msgstr "Appliquer"
+
+#: wireguard_peer/icons.py:41
+msgid "Android"
+msgstr ""
+
+#: wireguard_peer/icons.py:42
+msgid "Ubuntu"
+msgstr ""
+
+#: wireguard_peer/icons.py:43
+msgid "Debian"
+msgstr ""
+
+#: wireguard_peer/icons.py:44
+msgid "Red Hat"
+msgstr ""
+
+#: wireguard_peer/icons.py:46
+#, fuzzy
+#| msgid "Schedule Visualization"
+msgid "Storage and virtualization"
+msgstr "Visualisation de la planification"
+
+#: wireguard_peer/icons.py:47
+#, fuzzy
+#| msgid "Destination"
+msgid "Workstation"
+msgstr "Destination"
+
+#: wireguard_peer/icons.py:48
+msgid "Remote desktop"
+msgstr ""
+
+#: wireguard_peer/icons.py:49
+msgid "Virtual machine"
+msgstr ""
+
+#: wireguard_peer/icons.py:50
+msgid "Storage"
+msgstr ""
+
+#: wireguard_peer/icons.py:51
+#, fuzzy
+#| msgid "Back"
+msgid "Backup"
+msgstr "Retour"
+
+#: wireguard_peer/icons.py:52
+#, fuzzy
+#| msgid "Manage Cluster"
+msgid "Managed server"
+msgstr "Gérer le cluster"
+
+#: wireguard_peer/icons.py:53
+msgid "Compute node"
+msgstr ""
+
+#: wireguard_peer/icons.py:55
+#, fuzzy
+#| msgid "Internal Network"
+msgid "Virtual network"
+msgstr "Réseau Interne"
+
+#: wireguard_peer/icons.py:57
+msgid "Connectivity"
+msgstr ""
+
+#: wireguard_peer/icons.py:58
+msgid "Wired connection"
+msgstr ""
+
+#: wireguard_peer/icons.py:59
+msgid "Network switch"
+msgstr ""
+
+#: wireguard_peer/icons.py:60
+msgid "Mesh"
+msgstr ""
+
+#: wireguard_peer/icons.py:61
+msgid "Network hierarchy"
+msgstr ""
+
+#: wireguard_peer/icons.py:62
+msgid "Cloud gateway"
+msgstr ""
+
+#: wireguard_peer/icons.py:63
+msgid "Home network"
+msgstr ""
+
+#: wireguard_peer/icons.py:64
+msgid "Mobile network"
+msgstr ""
+
+#: wireguard_peer/icons.py:65
+msgid "Broadcast"
+msgstr ""
+
+#: wireguard_peer/icons.py:66
+msgid "Tunnel"
+msgstr ""
+
+#: wireguard_peer/icons.py:68 wireguard_peer/icons.py:71
+msgid "Security"
+msgstr ""
+
+#: wireguard_peer/icons.py:69
+#, fuzzy
+#| msgid "Firewall Chain"
+msgid "Firewall"
+msgstr "Chaîne du pare‑feu"
+
+#: wireguard_peer/icons.py:70
+msgid "OpenVPN"
+msgstr ""
+
+#: wireguard_peer/icons.py:72
+msgid "Shield"
+msgstr ""
+
+#: wireguard_peer/icons.py:73
+#, fuzzy
+#| msgid "IP Lock"
+msgid "Lock"
+msgstr "Verrouillage IP"
+
+#: wireguard_peer/icons.py:74
+#, fuzzy
+#| msgid "Keys"
+msgid "Key"
+msgstr "Clés"
+
+#: wireguard_peer/icons.py:75
+msgid "Fingerprint"
+msgstr ""
+
+#: wireguard_peer/icons.py:76
+#, fuzzy
+#| msgid "Private Key"
+msgid "Private cloud"
+msgstr "Clé privée"
+
+#: wireguard_peer/icons.py:77
+#, fuzzy
+#| msgid "Protected"
+msgid "Protected home"
+msgstr "Protégé"
+
+#: wireguard_peer/icons.py:79
+#, fuzzy
+#| msgid "Reload Wireguard service"
+msgid "Cloud and services"
+msgstr "Recharger le service WireGuard"
+
+#: wireguard_peer/icons.py:80
+msgid "AWS"
+msgstr ""
+
+#: wireguard_peer/icons.py:81
+msgid "Azure"
+msgstr ""
+
+#: wireguard_peer/icons.py:82
+msgid "Cloudflare"
+msgstr ""
+
+#: wireguard_peer/icons.py:83
+msgid "Vercel"
+msgstr ""
+
+#: wireguard_peer/icons.py:84
+msgid "GitHub"
+msgstr ""
+
+#: wireguard_peer/icons.py:85
+msgid "GitLab"
+msgstr ""
+
+#: wireguard_peer/icons.py:86
+msgid "Bitbucket"
+msgstr ""
+
+#: wireguard_peer/icons.py:87
+msgid "Chrome"
+msgstr ""
+
+#: wireguard_peer/icons.py:88
+msgid "Firefox"
+msgstr ""
+
+#: wireguard_peer/icons.py:90 wireguard_peer/icons.py:93
+msgid "Development"
+msgstr ""
+
+#: wireguard_peer/icons.py:91
+msgid "Developer"
+msgstr ""
+
+#: wireguard_peer/icons.py:92
+msgid "Git"
+msgstr ""
+
+#: wireguard_peer/icons.py:94
+msgid "Laboratory"
+msgstr ""
+
+#: wireguard_peer/icons.py:95
+#, fuzzy
+#| msgid "Settings"
+msgid "Testing"
+msgstr "Paramètres"
+
+#: wireguard_peer/icons.py:96
+#, fuzzy
+#| msgid "Debugging Analyst"
+msgid "Debugging"
+msgstr "Analyste de débogage"
+
+#: wireguard_peer/icons.py:97
+#, fuzzy
+#| msgid "Location"
+msgid "Production"
+msgstr "Emplacement"
+
+#: wireguard_peer/icons.py:98
+msgid "Monitoring"
+msgstr ""
+
+#: wireguard_peer/icons.py:99
+#, fuzzy
+#| msgid "Authentication"
+msgid "Automation"
+msgstr "Authentification"
+
+#: wireguard_peer/icons.py:101
+msgid "People"
+msgstr ""
+
+#: wireguard_peer/icons.py:103
+msgid "Team"
+msgstr ""
+
+#: wireguard_peer/icons.py:105
+#, fuzzy
+#| msgid "Worker"
+msgid "Work"
+msgstr "Worker"
+
+#: wireguard_peer/icons.py:106
+msgid "Technician"
+msgstr ""
+
+#: wireguard_peer/icons.py:107
+msgid "VIP"
+msgstr ""
+
+#: wireguard_peer/icons.py:108
+msgid "Friends"
+msgstr ""
+
+#: wireguard_peer/icons.py:109
+#, fuzzy
+#| msgid "Synchronization"
+msgid "Organization"
+msgstr "Synchronisation"
+
+#: wireguard_peer/icons.py:110
+msgid "Headset"
+msgstr ""
+
+#: wireguard_peer/icons.py:112
+#, fuzzy
+#| msgid "Location"
+msgid "Locations"
+msgstr "Emplacement"
+
+#: wireguard_peer/icons.py:113
+msgid "Home"
+msgstr ""
+
+#: wireguard_peer/icons.py:114
+msgid "Remote home"
+msgstr ""
+
+#: wireguard_peer/icons.py:115
+msgid "Office"
+msgstr ""
+
+#: wireguard_peer/icons.py:116
+#, fuzzy
+#| msgid "Factors"
+msgid "Factory"
+msgstr "Facteurs"
+
+#: wireguard_peer/icons.py:117
+msgid "Store"
+msgstr ""
+
+#: wireguard_peer/icons.py:118
+msgid "Warehouse"
+msgstr ""
+
+#: wireguard_peer/icons.py:120
+msgid "Headquarters"
+msgstr ""
+
+#: wireguard_peer/icons.py:121
+msgid "Bank"
+msgstr ""
+
+#: wireguard_peer/icons.py:123
+msgid "Sites and facilities"
+msgstr ""
+
+#: wireguard_peer/icons.py:124
+msgid "Hospital"
+msgstr ""
+
+#: wireguard_peer/icons.py:125
+msgid "School"
+msgstr ""
+
+#: wireguard_peer/icons.py:126
+msgid "Hotel"
+msgstr ""
+
+#: wireguard_peer/icons.py:127
+#, fuzzy
+#| msgid "Restart Mode"
+msgid "Restaurant"
+msgstr "Mode de redémarrage"
+
+#: wireguard_peer/icons.py:128
+msgid "Cafe"
+msgstr ""
+
+#: wireguard_peer/icons.py:129
+msgid "Shopping"
+msgstr ""
+
+#: wireguard_peer/icons.py:130
+msgid "Stadium"
+msgstr ""
+
+#: wireguard_peer/icons.py:131
+msgid "Community"
+msgstr ""
+
+#: wireguard_peer/icons.py:132
+msgid "Airport"
+msgstr ""
+
+#: wireguard_peer/icons.py:134
+msgid "Peripherals"
+msgstr ""
+
+#: wireguard_peer/icons.py:135
+msgid "Camera"
+msgstr ""
+
+#: wireguard_peer/icons.py:136
+msgid "Video camera"
+msgstr ""
+
+#: wireguard_peer/icons.py:137
+msgid "Printer"
+msgstr ""
+
+#: wireguard_peer/icons.py:138
+msgid "Phone"
+msgstr ""
+
+#: wireguard_peer/icons.py:139
+msgid "Webcam"
+msgstr ""
+
+#: wireguard_peer/icons.py:140
+msgid "Speaker"
+msgstr ""
+
+#: wireguard_peer/icons.py:141
+msgid "Projector"
+msgstr ""
+
+#: wireguard_peer/icons.py:142
+msgid "USB drive"
+msgstr ""
+
+#: wireguard_peer/icons.py:143
+#, fuzzy
+#| msgid "Memory usage"
+msgid "Memory card"
+msgstr "Utilisation de la mémoire"
+
+#: wireguard_peer/icons.py:145
+msgid "Smart home and industry"
+msgstr ""
+
+#: wireguard_peer/icons.py:146
+msgid "Surveillance camera"
+msgstr ""
+
+#: wireguard_peer/icons.py:147
+msgid "Light bulb"
+msgstr ""
+
+#: wireguard_peer/icons.py:148
+msgid "Alarm"
+msgstr ""
+
+#: wireguard_peer/icons.py:149
+msgid "Smart lock"
+msgstr ""
+
+#: wireguard_peer/icons.py:150
+msgid "Temperature sensor"
+msgstr ""
+
+#: wireguard_peer/icons.py:151
+msgid "Robot"
+msgstr ""
+
+#: wireguard_peer/icons.py:152
+msgid "Machinery"
+msgstr ""
+
+#: wireguard_peer/icons.py:153
+msgid "Tools"
+msgstr ""
+
+#: wireguard_peer/icons.py:154
+msgid "Motor"
+msgstr ""
+
+#: wireguard_peer/icons.py:156
+msgid "Vehicles"
+msgstr ""
+
+#: wireguard_peer/icons.py:157
+#, fuzzy
+#| msgid "Clear"
+msgid "Car"
+msgstr "Effacer"
+
+#: wireguard_peer/icons.py:158
+msgid "Truck"
+msgstr ""
+
+#: wireguard_peer/icons.py:159
+msgid "Motorcycle"
+msgstr ""
+
+#: wireguard_peer/icons.py:160
+msgid "Bus"
+msgstr ""
+
+#: wireguard_peer/icons.py:161
+msgid "Airplane"
+msgstr ""
+
+#: wireguard_peer/icons.py:162
+msgid "Ship"
+msgstr ""
+
+#: wireguard_peer/icons.py:163
+msgid "Train"
+msgstr ""
+
+#: wireguard_peer/icons.py:164
+msgid "Ambulance"
+msgstr ""
+
+#: wireguard_peer/icons.py:165
+msgid "Bicycle"
+msgstr ""
+
+#: wireguard_peer/icons.py:167
+#, fuzzy
+#| msgid "Workers"
+msgid "Markers"
+msgstr "Workers"
+
+#: wireguard_peer/icons.py:168
+#, fuzzy
+#| msgid "Started"
+msgid "Star"
+msgstr "Début"
+
+#: wireguard_peer/icons.py:169
+msgid "Heart"
+msgstr ""
+
+#: wireguard_peer/icons.py:170
+msgid "Flag"
+msgstr ""
+
+#: wireguard_peer/icons.py:171
+msgid "Bookmark"
+msgstr ""
+
+#: wireguard_peer/icons.py:172
+#, fuzzy
+#| msgid "Target"
+msgid "Tag"
+msgstr "Cible"
+
+#: wireguard_peer/icons.py:173
+msgid "Lightning"
+msgstr ""
+
+#: wireguard_peer/icons.py:174
+msgid "Crown"
+msgstr ""
+
+#: wireguard_peer/icons.py:175
+msgid "Diamond"
+msgstr ""
+
+#: wireguard_peer/views.py:34
 #, python-format
 msgid ""
 "wg%(id)s runs on %(worker)s, which applies the change on its next "
@@ -5684,7 +6633,7 @@ msgstr ""
 "wg%(id)s fonctionne sur %(worker)s, qui applique la modification lors de sa "
 "prochaine synchronisation."
 
-#: wireguard_peer/views.py:35
+#: wireguard_peer/views.py:40
 msgid ""
 "WireGuard is disabled on the primary server. The cluster workers apply the "
 "change on their next synchronization."
@@ -5692,7 +6641,7 @@ msgstr ""
 "WireGuard est désactivé sur le serveur primaire. Les workers du cluster "
 "appliquent la modification lors de leur prochaine synchronisation."
 
-#: wireguard_peer/views.py:41
+#: wireguard_peer/views.py:46
 #, python-format
 msgid ""
 "wg%(id)s reloaded automatically, but the speed limits were not fully "
@@ -5701,72 +6650,68 @@ msgstr ""
 "wg%(id)s rechargée automatiquement, mais les limites de vitesse n'ont pas "
 "été entièrement appliquées : "
 
-#: wireguard_peer/views.py:45
+#: wireguard_peer/views.py:50
 #, python-format
 msgid "wg%(id)s reloaded automatically."
 msgstr "wg%(id)s rechargé automatiquement."
 
-#: wireguard_peer/views.py:47
+#: wireguard_peer/views.py:52
 #, python-format
 msgid "Auto-apply failed for wg%(id)s: "
 msgstr "Échec de l’application automatique pour wg%(id)s : "
 
-#: wireguard_peer/views.py:56
+#: wireguard_peer/views.py:68
 msgid "Disabled WireGuard Peer List"
 msgstr "Liste des peers WireGuard désactivés"
 
-#: wireguard_peer/views.py:59
+#: wireguard_peer/views.py:71
 msgid "WireGuard Peer List"
 msgstr "Liste des peers WireGuard"
 
-#: wireguard_peer/views.py:181
+#: wireguard_peer/views.py:180
 msgid "Peer not created|Missing instance parameter."
 msgstr "Peer non créé|Paramètre d'instance manquant."
 
-#: wireguard_peer/views.py:200
+#: wireguard_peer/views.py:199
 msgid "Peer deleted|Peer deleted successfully."
 msgstr "Peer supprimé | Peer supprimé avec succès."
 
-#: wireguard_peer/views.py:206
+#: wireguard_peer/views.py:205
 msgid ""
 "Error deleting peer|Invalid confirmation message. Type \"delete\" to confirm."
 msgstr ""
 "Erreur de suppression | Message de confirmation invalide. Tapez « delete » "
 "pour confirmer."
 
-#: wireguard_peer/views.py:208
+#: wireguard_peer/views.py:207
 msgid "Peer Configuration: "
 msgstr "Configuration du peer: "
 
-#: wireguard_peer/views.py:257
+#: wireguard_peer/views.py:256
 msgid "Peer updated|Peer updated successfully."
 msgstr "Peer mis à jour | Peer mis à jour avec succès."
 
-#: wireguard_peer/views.py:260
+#: wireguard_peer/views.py:259
 msgid "Edit Peer"
 msgstr "Modifier le Peer"
 
-#: wireguard_peer/views.py:262
-msgid "Edit Peer Name"
-msgstr "Modifier le Nom du Peer"
-
-#: wireguard_peer/views.py:264
+#: wireguard_peer/views.py:263
 msgid "Edit Keepalive"
 msgstr "Modifier le Keepalive"
 
-#: wireguard_peer/views.py:266
+#: wireguard_peer/views.py:265
 msgid "Edit Keys"
 msgstr "Modifier les Clés"
 
-#: wireguard_peer/views.py:268
+#: wireguard_peer/views.py:267
 msgid "Edit Endpoint"
 msgstr "Modifier le point de terminaison"
 
-#: wireguard_peer/views.py:270
+#: wireguard_peer/views.py:269
 msgid "Edit Speed Limit"
 msgstr "Modifier la Limite de Vitesse"
 
-#: wireguard_peer/views.py:279
+#: wireguard_peer/views.py:278
 msgid ""
 "\n"
 "            <h5>Endpoint</h5>\n"
@@ -5803,7 +6748,7 @@ msgstr ""
 "ce peer.</p>\n"
 "            "
 
-#: wireguard_peer/views.py:291
+#: wireguard_peer/views.py:290
 msgid ""
 "\n"
 "            <h5>Connected server</h5>\n"
@@ -5817,7 +6762,7 @@ msgstr ""
 "terminaison. S’il est vide, le serveur primaire s’y connecte.</p>\n"
 "            "
 
-#: wireguard_peer/views.py:295
+#: wireguard_peer/views.py:294
 msgid ""
 "\n"
 "            <h5>Client configuration</h5>\n"
@@ -5831,11 +6776,11 @@ msgstr ""
 "à télécharger, ni QR code, ni invitation VPN.</p>\n"
 "            "
 
-#: wireguard_peer/views.py:326
+#: wireguard_peer/views.py:325
 msgid "IP address deleted|IP address deleted successfully."
 msgstr "Adresse IP supprimée | Suppression réussie."
 
-#: wireguard_peer/views.py:332
+#: wireguard_peer/views.py:331
 msgid ""
 "Error deleting IP address|Invalid confirmation message. Type \"delete\" to "
 "confirm."
@@ -5843,27 +6788,27 @@ msgstr ""
 "Erreur de suppression de l’IP | Message de confirmation invalide. Tapez "
 "« delete » pour confirmer."
 
-#: wireguard_peer/views.py:337
+#: wireguard_peer/views.py:336
 msgid "Manage client route"
 msgstr "Gérer la route client"
 
-#: wireguard_peer/views.py:339
+#: wireguard_peer/views.py:338
 msgid "Manage IP address or Network"
 msgstr "Gérer l’adresse IP ou le réseau"
 
-#: wireguard_peer/views.py:353
+#: wireguard_peer/views.py:352
 msgid "IP address updated|IP address updated successfully."
 msgstr "Adresse IP mise à jour | Mise à jour réussie."
 
-#: wireguard_peer/views.py:355
+#: wireguard_peer/views.py:354
 msgid "IP address added|IP address added successfully."
 msgstr "Adresse IP ajoutée | Ajout réussi."
 
-#: wireguard_peer/views.py:387
+#: wireguard_peer/views.py:386
 msgid "Route template unlinked successfully."
 msgstr "Modèle de routage dissocié avec succès."
 
-#: wireguard_peer/views.py:397
+#: wireguard_peer/views.py:396
 msgid ""
 "Cannot apply template: This template does not allow custom routes, but the "
 "peer has custom client routes defined."
@@ -5871,15 +6816,19 @@ msgstr ""
 "Impossible d'appliquer le modèle : ce modèle n'autorise pas les routes "
 "personnalisées, mais le peer a des routes client personnalisées définies."
 
-#: wireguard_peer/views.py:404
+#: wireguard_peer/views.py:403
 msgid "Route template applied successfully."
 msgstr "Modèle de routage appliqué avec succès."
 
-#: wireguard_peer/views.py:437
+#: wireguard_peer/views.py:407
+msgid "Apply Route Template"
+msgstr "Appliquer le modèle de routage"
+
+#: wireguard_peer/views.py:436
 msgid "Peer suspension/unsuspension scheduled successfully."
 msgstr "Suspension/réactivation du peer programmée avec succès."
 
-#: wireguard_peer/views.py:439
+#: wireguard_peer/views.py:438
 msgid ""
 "Error scheduling peer suspension/unsuspension. Please correct the errors "
 "below."
@@ -5887,39 +6836,39 @@ msgstr ""
 "Erreur lors de la programmation de la suspension/réactivation du peer. "
 "Veuillez corriger les erreurs ci-dessous."
 
-#: wireguard_peer/views.py:446
+#: wireguard_peer/views.py:445
 msgid "Schedule cleared successfully."
 msgstr "Programmation effacée avec succès."
 
-#: wireguard_peer/views.py:460
+#: wireguard_peer/views.py:459
 msgid "Peer suspended successfully."
 msgstr "Peer suspendu avec succès."
 
-#: wireguard_peer/views.py:462
+#: wireguard_peer/views.py:461
 msgid "Peer suspended, but failed to reload WireGuard interface: "
 msgstr "Peer suspendu, mais échec du rechargement de l'interface WireGuard : "
 
-#: wireguard_peer/views.py:472
+#: wireguard_peer/views.py:471
 msgid "Peer reactivated successfully."
 msgstr "Peer réactivé avec succès."
 
-#: wireguard_peer/views.py:474
+#: wireguard_peer/views.py:473
 msgid "Peer reactivated, but failed to reload WireGuard interface: "
 msgstr "Peer réactivé, mais échec du rechargement de l'interface WireGuard : "
 
-#: wireguard_peer/views.py:477
+#: wireguard_peer/views.py:476
 msgid "Invalid action."
 msgstr "Action invalide."
 
-#: wireguard_peer/views.py:482
+#: wireguard_peer/views.py:481
 msgid "Suspend / Reactivate Peer"
 msgstr "Suspendre / Réactiver le Peer"
 
-#: wireguard_peer/views.py:505
+#: wireguard_peer/views.py:504
 msgid "Peer scheduling profile updated successfully."
 msgstr "Profil de planification du peer mis à jour avec succès."
 
-#: wireguard_peer/views.py:518
+#: wireguard_peer/views.py:517
 msgid "Manage Peer Schedule Profile"
 msgstr "Gérer le Profil de Planification du Peer"
 
@@ -5943,12 +6892,12 @@ msgstr ""
 "Exportation réussie! | Les fichiers WireGuard ont été exportés vers /etc/"
 "wireguard/. N’oubliez pas de redémarrer les interfaces."
 
-#: wireguard_tools/views.py:332 wireguard_tools/views.py:342
-#: wireguard_tools/views.py:393
+#: wireguard_tools/views.py:335 wireguard_tools/views.py:345
+#: wireguard_tools/views.py:396
 msgid "Error stopping"
 msgstr "Erreur à l’arrêt"
 
-#: wireguard_tools/views.py:344
+#: wireguard_tools/views.py:347
 msgid ""
 "WireGuard disabled on the primary server|The interfaces of this server are "
 "stopped. Cluster workers keep serving the peers."
@@ -5956,15 +6905,15 @@ msgstr ""
 "WireGuard désactivé sur le serveur primaire|Les interfaces de ce serveur "
 "sont arrêtées. Les workers du cluster continuent de servir les peers."
 
-#: wireguard_tools/views.py:378
+#: wireguard_tools/views.py:381
 msgid "Error reloading"
 msgstr "Erreur de rechargement"
 
-#: wireguard_tools/views.py:398
+#: wireguard_tools/views.py:401
 msgid "Error starting"
 msgstr "Erreur au démarrage"
 
-#: wireguard_tools/views.py:406
+#: wireguard_tools/views.py:409
 msgid ""
 "WARNING|Please note that the interface was reloaded, not restarted. Double-"
 "check if the the peers are working as expected. If you find any issues, "
@@ -5973,26 +6922,26 @@ msgstr ""
 "AVERTISSEMENT | L’interface a été rechargée, pas redémarrée. Vérifiez que "
 "les peers fonctionnent comme prévu ; signalez tout problème rencontré."
 
-#: wireguard_tools/views.py:407
+#: wireguard_tools/views.py:410
 msgid "WireGuard reloaded|The WireGuard service has been reloaded."
 msgstr "WireGuard rechargé | Le service WireGuard a été rechargé."
 
-#: wireguard_tools/views.py:409
+#: wireguard_tools/views.py:412
 msgid "WireGuard restarted|The WireGuard service has been restarted."
 msgstr "WireGuard redémarré | Le service WireGuard a été redémarré."
 
-#: wireguard_tools/views.py:412
+#: wireguard_tools/views.py:415
 msgid "Errors encountered|Error processing one or more interfaces."
 msgstr ""
 "Erreurs rencontrées | Problème lors du traitement d’une ou plusieurs "
 "interfaces."
 
-#: wireguard_tools/views.py:415
+#: wireguard_tools/views.py:418
 msgid "No interfaces found|No WireGuard interfaces were found to process."
 msgstr "Aucune interface trouvée | Aucune interface WireGuard à traiter."
 
-#~ msgid "Restart Mode"
-#~ msgstr "Mode de redémarrage"
+#~ msgid "Peer Configuration"
+#~ msgstr "Configuration du peer"
 
 #~ msgid ""
 #~ "Please report worker_config_version, worker_dns_version and "
@@ -6092,9 +7041,6 @@ msgstr "Aucune interface trouvée | Aucune interface WireGuard à traiter."
 
 #~ msgid "Last seen more than 10 minutes ago or never seen."
 #~ msgstr "Vu pour la dernière fois il y a plus de 10 minutes ou jamais vu."
-
-#~ msgid "Cluster Information"
-#~ msgstr "Informations sur le cluster"
 
 #~ msgid "DNS Version"
 #~ msgstr "Version du DNS"
