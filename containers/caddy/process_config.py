@@ -316,7 +316,9 @@ def build_caddyfile(apps, auth_policies, routes, tls_data=None):
             cache_control = _safe_value(static_route.get("cache_control", ""))
             lines.append(f"  handle_path {path_prefix}/* {{")
             lines.append(f"    root * {root_dir}")
-            lines.append("    file_server")
+            lines.append("    file_server {")
+            lines.append("      precompressed gzip")
+            lines.append("    }")
             if cache_control:
                 lines.append(f"    header Cache-Control \"{cache_control}\"")
             lines.append("  }")
