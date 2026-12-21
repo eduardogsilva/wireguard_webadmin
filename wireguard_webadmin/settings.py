@@ -154,6 +154,8 @@ LANGUAGES = [
     ('it',    'Italiano'),
     ('sk',    'Slovak'),
     ('nl',    'Nederlands'),
+    ('pl',    'Polski'),
+    ('ru',    'Русский'),
 ]
 
 LOCALE_PATHS = [
