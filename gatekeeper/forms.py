@@ -1,3 +1,4 @@
+import base64
 import binascii
 import ipaddress
 import re
@@ -12,6 +13,13 @@ from django.utils.translation import gettext_lazy as _
 
 from gatekeeper.models import GatekeeperUser, GatekeeperGroup, AuthMethod, AuthMethodAllowedDomain, \
     AuthMethodAllowedEmail, GatekeeperIPAddress
+
+TOTP_MIN_SECRET_BITS = 128
+
+
+def totp_secret_length_bits(totp_secret):
+    padding = '=' * (-len(totp_secret) % 8)
+    return len(base64.b32decode(totp_secret + padding, casefold=True)) * 8
 
 
 class GatekeeperUserForm(forms.ModelForm):
@@ -105,13 +113,14 @@ class GatekeeperUserForm(forms.ModelForm):
                 self.add_error('totp_pin', _('Please provide a PIN to validate the TOTP secret.'))
             else:
                 try:
-                    totp = pyotp.TOTP(totp_secret)
-                    if not totp.verify(totp_pin):
-                        self.add_error('totp_pin', _('Invalid TOTP PIN.'))
+                    if totp_secret_length_bits(totp_secret) < TOTP_MIN_SECRET_BITS:
+                        self.add_error('totp_secret', _('TOTP secret is too short. It must be at least 26 characters long.'))
+                    else:
+                        totp = pyotp.TOTP(totp_secret)
+                        if not totp.verify(totp_pin):
+                            self.add_error('totp_pin', _('Invalid TOTP PIN.'))
                 except binascii.Error:
                     self.add_error('totp_secret', _('Invalid TOTP secret format. Must be a valid Base32 string.'))
-                except ValueError:
-                    self.add_error('totp_secret', _('TOTP secret is too short. It must be at least 24 characters long.'))
 
         return cleaned_data
 
@@ -279,13 +288,14 @@ class AuthMethodForm(forms.ModelForm):
                     self.add_error('totp_pin', _('Please provide a PIN to validate the TOTP secret.'))
                 else:
                     try:
-                        totp = pyotp.TOTP(totp_secret)
-                        if not totp.verify(totp_pin):
-                            self.add_error('totp_pin', _('Invalid TOTP PIN.'))
+                        if totp_secret_length_bits(totp_secret) < TOTP_MIN_SECRET_BITS:
+                            self.add_error('totp_secret', _('TOTP secret is too short. It must be at least 26 characters long.'))
+                        else:
+                            totp = pyotp.TOTP(totp_secret)
+                            if not totp.verify(totp_pin):
+                                self.add_error('totp_pin', _('Invalid TOTP PIN.'))
                     except binascii.Error:
                         self.add_error('totp_secret', _('Invalid TOTP secret format. Must be a valid Base32 string.'))
-                    except ValueError:
-                        self.add_error('totp_secret', _('TOTP secret is too short. It must be at least 24 characters long.'))
         elif auth_type == 'oidc':
             self.add_error('auth_type', _('OIDC authentication is temporarily unavailable and will be available soon.'))
             if totp_secret:

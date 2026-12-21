@@ -4,7 +4,7 @@ from .models import DNSSettings, StaticHost, DNSFilterList
 
 
 def generate_unbound_config():
-    dns_settings = DNSSettings.objects.get(name='dns_settings')
+    dns_settings, dns_settings_created = DNSSettings.objects.get_or_create(name='dns_settings')
     static_hosts = StaticHost.objects.all()
     if dns_settings.dns_primary:
         do_not_query_localhost = 'yes'
@@ -38,7 +38,7 @@ server:
 
 
 def generate_dnsdist_config():
-    dns_settings = DNSSettings.objects.get(name='dns_settings')
+    dns_settings, dns_settings_created = DNSSettings.objects.get_or_create(name='dns_settings')
     static_hosts = StaticHost.objects.all()
     dnsdist_config = "setLocal('0.0.0.0:53')\n"
     dnsdist_config += "setACL('0.0.0.0/0')\n"
@@ -57,7 +57,7 @@ def generate_dnsdist_config():
 
 
 def generate_dnsmasq_config(cluster_node=False):
-    dns_settings = DNSSettings.objects.get(name='dns_settings')
+    dns_settings, dns_settings_created = DNSSettings.objects.get_or_create(name='dns_settings')
     static_hosts = StaticHost.objects.all()
     dns_lists = DNSFilterList.objects.filter(enabled=True)
     if cluster_node:

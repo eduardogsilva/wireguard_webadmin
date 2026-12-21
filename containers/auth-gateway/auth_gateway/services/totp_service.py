@@ -1,3 +1,5 @@
+import base64
+import binascii
 import hashlib
 import logging
 import time
@@ -8,6 +10,7 @@ import pyotp
 logger = logging.getLogger("uvicorn.error")
 
 VALID_WINDOW = 1
+MIN_SECRET_BITS = 128
 # (secret hash, time step) of codes already accepted, so a code cannot be used twice
 _used_codes: dict[tuple[str, int], float] = {}
 
@@ -19,16 +22,25 @@ def _forget_expired_codes(now: float, interval: int) -> None:
             del _used_codes[key]
 
 
+def secret_length_bits(secret: str) -> int:
+    padding = "=" * (-len(secret) % 8)
+    return len(base64.b32decode(secret + padding, casefold=True)) * 8
+
+
 def verify_totp(secret: str, token: str) -> bool:
     normalized_secret = secret.strip()
     normalized_token = token.strip().replace(" ", "")
     if not normalized_secret or not normalized_token:
         return False
     try:
-        totp = pyotp.TOTP(normalized_secret)
-    except ValueError as error:
-        logger.warning("TOTP secret rejected (%s) — generate a new secret with at least 24 Base32 characters.", error)
+        length_bits = secret_length_bits(normalized_secret)
+    except (binascii.Error, ValueError):
+        logger.warning("TOTP secret rejected: not a valid Base32 string.")
         return False
+    if length_bits < MIN_SECRET_BITS:
+        logger.warning("TOTP secret rejected: %d bits, at least %d are required. Generate a new secret with at least 26 Base32 characters.", length_bits, MIN_SECRET_BITS)
+        return False
+    totp = pyotp.TOTP(normalized_secret)
 
     now = time.time()
     _forget_expired_codes(now, totp.interval)

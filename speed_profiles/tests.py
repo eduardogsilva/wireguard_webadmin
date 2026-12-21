@@ -1,8 +1,10 @@
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from decimal import Decimal
+from unittest import skipUnless
 from unittest.mock import patch
 
 from django.conf import settings
@@ -152,6 +154,7 @@ class SpeedProfileEditTests(SpeedProfileViewMixin, TestCase):
         self.assertFalse(self.other_instance.pending_changes)
 
 
+@skipUnless(shutil.which('wg'), 'requires the wg command to create peers')
 class DefaultSpeedProfileTests(TestCase):
     def setUp(self):
         self.default_profile = SpeedProfile.objects.create(name='Default', download_limit=10)
