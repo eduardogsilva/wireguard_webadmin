@@ -1,48 +1,53 @@
 {% extends "base.html" %}
 {% load i18n static %}
 
+{% block page_custom_head %}
+    <link rel="stylesheet" href="{% static 'traffic-history.css' %}">
+    <link rel="stylesheet" href="{% static 'peers.css' %}">
+{% endblock %}
+
 {% block content %}
     {% if wireguard_instances %}
-        <ul class="nav nav-tabs">
-            {% for wgconf in wireguard_instances %}
-                <li class="nav-item">
-                    <a class="nav-link {% if wgconf == current_instance %}active{% endif %}"
-                       href="{% url 'wireguard_peer_list' %}?uuid={{ wgconf.uuid }}">
-                        wg{{ wgconf.instance_id }} {% if wgconf.name %}({{ wgconf.name }}){% endif %}
+        <div class="peer-top">
+            <ul class="nav nav-tabs">
+                {% for wgconf in wireguard_instances %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if wgconf == current_instance %}active{% endif %}"
+                           href="{% url 'wireguard_peer_list' %}?uuid={{ wgconf.uuid }}">
+                            wg{{ wgconf.instance_id }} {% if wgconf.name %}({{ wgconf.name }}){% endif %}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+            <div class="peer-actions actions">
+                <a class="btn btn-outline-secondary" href="{% url 'speed_profile_list' %}">
+                    <i class="ti ti-dashboard"></i> {% trans 'Speed Profiles' %}
+                </a>
+                {% if show_only_disabled_peers %}
+                    <a class="btn btn-outline-secondary" href="{% url 'wireguard_peer_list' %}?uuid={{ current_instance.uuid }}">{% trans 'Enabled Peers' %}</a>
+                {% else %}
+                    <a class="btn btn-outline-secondary" href="{% url 'wireguard_peer_list' %}?uuid={{ current_instance.uuid }}&peer_status=disabled">{% trans 'Disabled Peers' %}</a>
+                {% endif %}
+                {% if add_peer_enabled %}
+                    <a class="btn btn-primary" href="{% url 'wireguard_peer_create' %}?instance={{ current_instance.uuid }}"
+                       onclick="return confirm('{% trans 'Are you sure you want to create a new peer?'|escapejs %}');">
+                        <i class="ti ti-plus"></i> {% trans 'Create Peer' %}
                     </a>
-                </li>
-            {% endfor %}
-        </ul>
-
-        <div class="actions my-3">
-            {% if add_peer_enabled %}
-                <a class="btn btn-primary"
-                   href="{% url 'wireguard_peer_create' %}?instance={{ current_instance.uuid }}"
-                   onclick="return confirm('{% trans 'Are you sure you want to create a new peer?' %}');">
-                    <i class="ti ti-plus"></i> {% trans 'Create Peer' %}
-                </a>
-            {% else %}
-                <a class="btn btn-primary disabled" href=""><i class="ti ti-plus"></i> {% trans 'Create Peer' %}</a>
-            {% endif %}
-            <button id="toggleExtraInfo" class="btn btn-outline-primary">{% trans 'Show extras' %}</button>
-            {% if show_only_disabled_peers %}
-                <a class="btn btn-outline-secondary"
-                   href="{% url 'wireguard_peer_list' %}?uuid={{ current_instance.uuid }}">
-                {% trans 'Enabled Peers' %}
-                </a>
-            {% else %}
-                <a class="btn btn-outline-secondary"
-                   href="{% url 'wireguard_peer_list' %}?uuid={{ current_instance.uuid }}&peer_status=disabled">
-                {% trans 'Disabled Peers' %}
-                </a>
-            {% endif %}
-            <a class="btn btn-outline-secondary" href="{% url 'speed_profile_list' %}">
-                <i class="ti ti-dashboard"></i> {% trans 'Speed Profiles' %}
-            </a>
+                {% endif %}
+            </div>
         </div>
-        <div class="row g-3">
+        {% include 'wireguard/peer_list/toolbar.html' %}
+        <div id="peerList" data-interface="wg{{ current_instance.instance_id }}" {% if show_only_disabled_peers %}class="disabled-peers"{% endif %}>
             {% include 'wireguard/peer_list/peer_data.html' %}
         </div>
+        <div id="peerEmpty" class="card text-center p-5" hidden>
+            <i class="ti ti-devices fs-2 text-body-secondary"></i>
+            <p class="mt-2 mb-0">{% if peer_list %}{% trans 'No matching peers' %}{% else %}{% trans 'No peers found' %}{% endif %}</p>
+            {% if peer_list %}<button class="btn btn-link" id="resetPeers">{% trans 'Clear' %}</button>{% endif %}
+        </div>
+        {% if peer_list and not show_only_disabled_peers %}
+            <div class="peer-sync"><i class="ti ti-refresh"></i> <span id="peerSync" role="status">{% trans 'Loading' %}...</span></div>
+        {% endif %}
 
         {% include 'wireguard/peer_list/peer_preview_modal.html' %}
 
@@ -61,14 +66,20 @@
 
 
 {% block custom_page_scripts %}
-    <script src="{% static 'vendor/chart.js/Chart.min.js' %}"></script>
+    {% if wireguard_instances %}
+        {% if peer_list %}
+            {% include 'wireguard/traffic_history_scripts.html' %}
+        {% endif %}
+        {% if peer_list and not show_only_disabled_peers %}
+            {% include 'wireguard/peer_list/script_peer_charts_init.html' %}
+        {% endif %}
+        {% include 'wireguard/peer_list/script_peer_modal.html' %}
+        {% include 'wireguard/peer_list/script_peer_extras_toggle.html' %}
+        {% if peer_list and not show_only_disabled_peers %}
+            {% include 'wireguard/peer_list/script_wireguard_status_update.html' %}
+        {% endif %}
 
-    {% include 'wireguard/peer_list/script_peer_charts_init.html' %}
-    {% include 'wireguard/peer_list/script_peer_modal.html' %}
-    {% if not show_only_disabled_peers %}
-        {% include 'wireguard/peer_list/script_wireguard_status_update.html' %}
+        {% include 'wireguard/peer_list/script_vpn_invite.html' %}
     {% endif %}
-    {% include 'wireguard/peer_list/script_peer_extras_toggle.html' %}
-    {% include 'wireguard/peer_list/script_vpn_invite.html' %}
 
 {% endblock %}

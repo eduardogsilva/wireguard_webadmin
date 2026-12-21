@@ -3,42 +3,5 @@
 <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
 <script src="{% static 'dashboard.js' %}"></script>
 {% if webadmin_version.update_available %}
-<script>
-    $(document).ready(function() {
-        const webadminVersion = '{{ webadmin_version.current_version }}';
-
-        $('#btn_update_changelog').on('click', function() {
-            $.ajax({
-                url: `https://updates.eth0.com.br/api/application_changelog/?app=wireguard_webadmin&version=${webadminVersion}`,
-                type: 'GET',
-                success: function(response) {
-                    const updates = response.updates.sort((a, b) => new Date(b.release_date) - new Date(a.release_date));
-                    let updatesHtml = '';
-                    updates.forEach(update => {
-                        updatesHtml += `<div class="update">
-                                        <h5>Version ${update.version}</h5>
-                                        <p>${update.release_notes.replace(/\r\n/g, "<br>")}</p>
-                                    </div>`;
-                    });
-
-                    $('#genericModalLabel').text('Wireguard Webadmin Updates');
-                    $('#genericModalBody').html(updatesHtml);
-                    $('#genericModalCloseButton').text('Close');
-                    $('#genericModalActionButton').show().text('Update Instructions').attr('href', 'https://github.com/eduardogsilva/wireguard_webadmin').attr('target', '_blank');
-
-                    bootstrap.Modal.getOrCreateInstance('#genericModal').show();
-                },
-                error: function(xhr, status, error) {
-                    $('#genericModalLabel').text('Error');
-                    $('#genericModalBody').html('<p>An error occurred while fetching the update information. Please try again later.</p>');
-                    $('#genericModalCloseButton').text('Close');
-                    $('#genericModalActionButton').hide();
-
-                    bootstrap.Modal.getOrCreateInstance('#genericModal').show();
-                    console.error("An error occurred while fetching updates: ", error);
-                }
-            });
-        });
-    });
-</script>
+    <script src="{% static 'updates.js' %}"></script>
 {% endif %}

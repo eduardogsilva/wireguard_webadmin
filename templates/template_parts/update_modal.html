@@ -1,0 +1,47 @@
+{% load i18n %}
+<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateTitle" aria-hidden="true"
+     data-url="https://updates.eth0.com.br/api/application_changelog/?app=wireguard_webadmin&amp;version={{ webadmin_version.current_version }}">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header gap-3">
+                <i class="ti ti-arrow-up-circle update-icon" aria-hidden="true"></i>
+                <div>
+                    <h2 class="modal-title h5 fw-semibold" id="updateTitle">wireguard_webadmin</h2>
+                    <div class="small text-body-secondary">
+                        {% trans 'Version' %} {{ webadmin_version.current_version }}
+                        <i class="ti ti-arrow-right"></i>
+                        <strong class="text-primary-emphasis">{{ webadmin_version.latest_version }}</strong>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body">
+                <div role="status" class="text-center py-4 text-body-secondary">
+                    <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span> {% trans 'Loading' %}...
+                </div>
+                <div role="alert" class="text-center py-4" hidden>
+                    <p>{% trans 'Could not load the release notes.' %}</p>
+                    <button type="button" class="btn btn-outline-primary"><i class="ti ti-refresh"></i> {% trans 'Try again' %}</button>
+                </div>
+                <div class="update-list"></div>
+                <template>
+                    <details>
+                        <summary>
+                            <strong>{% trans 'Version' %} <span></span></strong>
+                            <span class="badge text-bg-warning" hidden><i class="ti ti-shield-exclamation"></i> {% trans 'Security update' %}</span>
+                            <time class="small text-body-secondary"></time>
+                            <i class="ti ti-chevron-down"></i>
+                        </summary>
+                        <div class="release-notes"></div>
+                    </details>
+                </template>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% trans 'Close' %}</button>
+                <a class="btn btn-primary" href="https://github.com/eduardogsilva/wireguard_webadmin" target="_blank" rel="noopener noreferrer">
+                    <i class="ti ti-brand-github"></i> {% trans 'Update Instructions' %}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

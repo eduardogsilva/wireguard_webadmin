@@ -4,6 +4,7 @@ from django.contrib.auth.models import User
 from django.test import Client, TestCase, override_settings
 
 from api_v2.models import ApiKey
+from cluster.models import ClusterSettings, Worker
 from user_manager.models import UserAcl
 from wireguard.models import Peer, PeerAllowedIP, WireGuardInstance
 from wireguard_peer.forms import PeerAllowedIPForm
@@ -128,3 +129,55 @@ class PeerDeletionTests(NetworkSetupMixin, TestCase):
 
     def test_delete_ip(self):
         self.check_deletion(f'/peer/manage_ip_address/?ip={self.network_wg0.uuid}', self.network_wg0)
+
+
+class PeerListTests(NetworkSetupMixin, TestCase):
+    def setUp(self):
+        super().setUp()
+        user = User.objects.create_user(username='peer-viewer')
+        UserAcl.objects.create(user=user, user_level=20)
+        self.client.force_login(user)
+        self.url = f'/peer/list/?uuid={self.wg0.uuid}'
+
+    def test_list_limits_peers_to_current_interface(self):
+        response = self.client.get(self.url)
+        self.assertContains(response, 'data-interface="wg0"')
+        self.assertContains(response, f'data-uuid="{self.peer_wg0.uuid}"')
+        self.assertContains(response, '10.188.0.2/32')
+        self.assertContains(response, '192.168.74.0/24')
+        self.assertNotContains(response, str(self.peer_wg1.uuid))
+        self.assertNotContains(response, '/peer/sort/')
+
+    def test_config_server_picker_requires_multiple_servers(self):
+        response = self.client.get(self.url)
+        self.assertNotContains(response, 'class="dropdown-menu peer-servers"')
+        self.assertContains(response, 'data-config="download" data-worker=""')
+        self.assertContains(response, 'data-config="qrcode" data-worker=""')
+
+        settings, _ = ClusterSettings.objects.update_or_create(name='cluster_settings', defaults={'enabled': True})
+        response = self.client.get(self.url)
+        self.assertNotContains(response, 'class="dropdown-menu peer-servers"')
+        self.assertContains(response, 'id="downloadConfigButton"')
+        self.assertContains(response, 'id="qrcodeButton"')
+
+        worker = Worker.objects.create(name='node-a', hostname='node-a.example.test')
+        response = self.client.get(self.url)
+        self.assertContains(response, 'class="dropdown-menu peer-servers"', count=2)
+        self.assertContains(response, f'data-worker="{worker.uuid}"', count=2)
+
+        settings.primary_enable_wireguard = False
+        settings.save()
+        response = self.client.get(self.url)
+        self.assertNotContains(response, 'class="dropdown-menu peer-servers"')
+        self.assertContains(response, f'data-worker="{worker.uuid}"', count=2)
+
+    def test_suspended_peer_has_no_live_chart(self):
+        self.peer_wg0.suspended = True
+        self.peer_wg0.save()
+        self.assertNotContains(self.client.get(self.url), str(self.peer_wg0.uuid))
+        response = self.client.get(self.url + '&peer_status=disabled')
+        self.assertContains(response, str(self.peer_wg0.uuid))
+        self.assertNotContains(response, 'class="peer-chart"')
+        self.assertNotContains(response, f'id="chart-{self.peer_wg0.public_key}"')
+        self.assertContains(response, 'class="traffic-history"')
+        self.assertNotContains(response, '/api/wireguard_status/')

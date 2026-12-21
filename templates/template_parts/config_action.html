@@ -1,0 +1,27 @@
+{% load i18n %}
+{% if disabled %}
+    <button type="button" class="btn btn-outline-primary" id="{{ button_id }}" disabled>
+        <i class="ti ti-{{ icon }}"></i> {{ label }}
+    </button>
+{% elif servers|length > 1 %}
+    <div class="dropdown">
+        <button type="button" class="btn {{ button_class|default:"btn-outline-primary" }} dropdown-toggle" id="{{ button_id }}"
+                data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="ti ti-{{ icon }}"></i> {{ label }}
+        </button>
+        <ul class="dropdown-menu peer-servers" aria-labelledby="{{ button_id }}">
+            <li class="dropdown-header">{% trans 'Server' %}</li>
+            {% for server in servers %}
+                <li>
+                    <a class="dropdown-item" href="#" data-config="{{ action }}" data-worker="{{ server.uuid }}">
+                        <i class="ti ti-server"></i> {{ server.name }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% else %}
+    <a class="btn {{ button_class|default:"btn-outline-primary" }}" href="#" id="{{ button_id }}" data-config="{{ action }}" data-worker="{{ servers.0.uuid }}">
+        <i class="ti ti-{{ icon }}"></i> {{ label }}
+    </a>
+{% endif %}

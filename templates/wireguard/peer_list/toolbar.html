@@ -1,0 +1,22 @@
+{% load i18n %}
+<div class="peer-toolbar">
+    <label class="peer-search">
+        <i class="ti ti-search"></i>
+        <input type="search" id="peerSearch" class="form-control" autocomplete="off" placeholder="{% trans 'Search:' %} {% trans 'Peers' %}" aria-label="{% trans 'Search:' %} {% trans 'Peers' %}">
+    </label>
+    <div class="peer-filters" role="group" aria-label="{% trans 'Status' %}">
+        <button data-filter="all" aria-pressed="true">{% trans 'All' %} <span>{{ peer_list|length }}</span></button>
+        {% if not show_only_disabled_peers %}
+            <button title="{% trans 'Latest Handshake' %} &lt; 10 min" data-filter="active" aria-pressed="false"><i></i>{% trans 'Active' %} <span>0</span></button>
+            <button title="{% trans 'Latest Handshake >= 10 min' %}" data-filter="inactive" aria-pressed="false"><i></i>{% trans 'Inactive' %} <span>0</span></button>
+            <button data-filter="never" aria-pressed="false"><i></i>{% trans 'Never' %} <span>0</span></button>
+        {% endif %}
+    </div>
+    <button id="toggleExtraInfo" class="btn btn-outline-secondary" aria-pressed="false">
+        <i class="ti ti-adjustments"></i> <span>{% trans 'Show extras' %}</span>
+    </button>
+    <div class="peer-views">
+        <button data-view="grid" aria-pressed="true" title="{% trans 'Grid' %}" aria-label="{% trans 'Grid' %}"><i class="ti ti-layout-grid"></i></button>
+        <button data-view="list" aria-pressed="false" title="{% trans 'List' %}" aria-label="{% trans 'List' %}"><i class="ti ti-layout-list"></i></button>
+    </div>
+</div>

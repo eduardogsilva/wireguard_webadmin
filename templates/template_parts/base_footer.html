@@ -1,9 +1,10 @@
 {% load i18n %}
-<footer class="d-flex justify-content-between small text-body-secondary">
-    {% if webadmin_version.update_available %}
-        <a class='btn btn-sm btn-danger' id="btn_update_changelog">{% trans 'Update Available' %}</a>{% else %}
-        wireguard-webadmin {% endif %}
-    <div class="float-end d-none d-sm-inline-block">
-        <b>{% trans 'Version' %}</b> {{ webadmin_version.current_version }}
+<footer class="d-flex align-items-center justify-content-between flex-wrap gap-2 small text-body-secondary">
+    {% include 'template_parts/project_signature.html' only %}
+    <div class="d-flex align-items-center gap-3">
+        {% if webadmin_version.update_available %}
+            <button type="button" class="btn btn-sm btn-danger" id="btn_update_changelog" data-bs-toggle="modal" data-bs-target="#updateModal">{% trans 'Update Available' %}</button>
+        {% endif %}
+        <span class="d-none d-sm-inline"><b>{% trans 'Version' %}</b> {{ webadmin_version.current_version }}</span>
     </div>
 </footer>

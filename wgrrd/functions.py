@@ -28,13 +28,7 @@ def _run_rrdtool(arguments):
     return result.stdout
 
 
-def peer_traffic_totals(rrd_path, start, end):
-    """Traffic of a peer between two timestamps (seconds), read from its RRD file.
-
-    The RRD stores the average rate (bytes per second) of each interval; the total is the rate multiplied by the
-    interval length. tx is what the server sent to the peer (the peer download) and rx what it received (upload).
-    Returns a dict with the totals, the period effectively covered, the resolution and the intervals without data.
-    """
+def _traffic_samples(rrd_path, start, end):
     last_update = int(_run_rrdtool(['last', rrd_path]).strip())
     output = _run_rrdtool([
         'fetch', rrd_path, 'AVERAGE', '--start', str(int(start)), '--end', str(int(end)),
@@ -42,21 +36,53 @@ def peer_traffic_totals(rrd_path, start, end):
     ])
 
     lines = [line for line in output.splitlines() if line.strip()]
+    if not lines:
+        raise TrafficHistoryError('Empty RRD response')
     columns = lines[0].split()
-    tx_index, rx_index = columns.index('tx'), columns.index('rx')
+    if 'tx' not in columns or 'rx' not in columns:
+        raise TrafficHistoryError('Missing RRD traffic columns')
+
     rows = []
     for line in lines[1:]:
-        timestamp, _, values = line.partition(':')
-        values = values.split()
-        rows.append((int(timestamp), float(values[tx_index]), float(values[rx_index])))
+        timestamp, separator, values = line.partition(':')
+        sample = dict(zip(columns, map(float, values.split())))
+        rows.append((int(timestamp), sample['tx'], sample['rx'], sample.get('status')))
 
     step = rows[1][0] - rows[0][0] if len(rows) > 1 else DETAILED_RESOLUTION
-    # Each row covers the interval that ends at its timestamp; intervals after the last update are still open
+    return rows, step, last_update, 'status' in columns
+
+
+def traffic_history(rrd_path, start, end):
+    rows, step, last_update, has_status = _traffic_samples(rrd_path, start, end)
+    samples = []
+    for timestamp, tx, rx, status in rows:
+        if timestamp > end:
+            break
+        if timestamp > last_update:
+            samples.append([timestamp, None, None, None])
+        else:
+            samples.append([
+                timestamp,
+                tx if math.isfinite(tx) else None,
+                rx if math.isfinite(rx) else None,
+                status if status is not None and math.isfinite(status) else None,
+            ])
+    return {'samples': samples, 'step': step, 'has_status': has_status}
+
+
+def peer_traffic_totals(rrd_path, start, end):
+    """Traffic of a peer between two timestamps (seconds), read from its RRD file.
+
+    The RRD stores the average rate (bytes per second) of each interval; the total is the rate multiplied by the
+    interval length. tx is what the server sent to the peer (the peer download) and rx what it received (upload).
+    Returns a dict with the totals, the period effectively covered, the resolution and the intervals without data.
+    """
+    rows, step, last_update, has_status = _traffic_samples(rrd_path, start, end)
     rows = [row for row in rows if row[0] <= last_update]
 
     download = upload = 0.0
     missing = 0
-    for _, tx, rx in rows:
+    for timestamp, tx, rx, status in rows:
         if math.isnan(tx) or math.isnan(rx):
             missing += 1
             continue

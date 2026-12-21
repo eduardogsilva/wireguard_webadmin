@@ -1,0 +1,56 @@
+{% load i18n %}
+{% if instance %}
+    {% trans 'Instance Traffic' as title %}
+    {% trans 'Transmitted' as transmitted %}
+    {% trans 'Received' as received %}
+{% else %}
+    {% trans 'Peer Traffic' as title %}
+    {% trans 'Download' as transmitted %}
+    {% trans 'Upload' as received %}
+{% endif %}
+<section class="traffic-history" aria-label="{{ title }}"
+         data-kind="{% if instance %}instance{% else %}peer{% endif %}"
+         data-uuid="{% if instance %}{{ instance.uuid }}{% else %}{{ peer_uuid }}{% endif %}"
+         data-empty="{% trans 'No traffic history, please wait a few minutes' %}"
+         data-error="{% trans 'Traffic history unavailable' %}"
+         data-loading="{% trans 'Loading' %}..."
+         data-missing="{% trans 'No data' %}"
+         data-status="{% trans 'Online' %}">
+    <div class="history-header">
+        <h2 class="h6"><i class="ti ti-chart-area"></i> {{ title }}</h2>
+        <div class="history-switch" role="group" aria-label="{% trans 'Chart type' %}">
+            <button type="button" data-mode="chart" aria-pressed="true">Chart.js</button>
+            <button type="button" data-mode="rrd" aria-pressed="false">RRD</button>
+        </div>
+    </div>
+    <div class="history-periods" role="group" aria-label="{% trans 'Graph interval' %}">
+        <button type="button" data-period="1h">1h</button>
+        <button type="button" data-period="3h">3h</button>
+        <button type="button" data-period="6h" aria-pressed="true">6h</button>
+        <button type="button" data-period="1d">1d</button>
+        <button type="button" data-period="7d">7d</button>
+        <button type="button" data-period="30d">1m</button>
+        <button type="button" data-period="90d">3m</button>
+        <button type="button" data-period="180d">6m</button>
+        <button type="button" data-period="365d">1y</button>
+    </div>
+    <div class="history-message" role="status"></div>
+    <div class="history-interactive" hidden>
+        <div class="history-summary">
+            <div><span><i class="ti ti-arrow-{% if instance %}up{% else %}down{% endif %}"></i> {{ transmitted }}</span><strong></strong></div>
+            <div><span><i class="ti ti-arrow-{% if instance %}down{% else %}up{% endif %}"></i> {{ received }}</span><strong></strong></div>
+        </div>
+        <div class="history-plot">
+            <canvas role="img" aria-label="{{ title }}"></canvas>
+        </div>
+        <div class="history-key">
+            <span class="history-step"></span>
+            <span class="history-gap">{% trans 'No data' %}</span>
+            <span class="history-status" title="{% trans 'Handshake in the last 5 minutes at each sample. Consolidated intervals show the average.' %}">
+                <span class="history-offline">{% trans 'Offline' %}</span>
+                <span class="history-online">{% trans 'Online' %}</span>
+            </span>
+        </div>
+    </div>
+    <div class="history-image" hidden></div>
+</section>

@@ -251,10 +251,13 @@ def view_export_wireguard_configs(request):
 
 def download_config_or_qrcode(request):
     # This view is used for private and public use. If the user is not authenticated properly, it will return a 404 instead of 403 to avoid leaking any further information.
-    if request.GET.get('token') and request.GET.get('password'):
+    params = request.POST if request.method == 'POST' else request.GET
+    if request.method == 'POST' or params.get('token'):
+        if not params.get('token') or not params.get('password'):
+            raise Http404
         PeerInvite.objects.filter(invite_expiration__lt=timezone.now()).delete()
         try:
-            peer_invite = get_object_or_404(PeerInvite, uuid=request.GET.get('token'), invite_password=request.GET.get('password'))
+            peer_invite = get_object_or_404(PeerInvite, uuid=params.get('token'), invite_password=params.get('password'))
             peer = peer_invite.peer
         except:
             raise Http404
@@ -264,7 +267,7 @@ def download_config_or_qrcode(request):
 
         if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=20).exists():
             return render(request, 'access_denied.html', {'page_title': 'Access Denied'})
-        peer = get_object_or_404(Peer, uuid=request.GET.get('uuid'))
+        peer = get_object_or_404(Peer, uuid=params.get('uuid'))
         user_acl = get_object_or_404(UserAcl, user=request.user)
 
         if not user_has_access_to_peer(user_acl, peer):
@@ -274,8 +277,8 @@ def download_config_or_qrcode(request):
     if peer.endpoint:
         raise Http404
 
-    format_type = request.GET.get('format', 'conf')
-    worker_uuid = request.GET.get('worker')
+    format_type = params.get('format', 'conf')
+    worker_uuid = params.get('worker')
     server_address = None
 
     # In the distributed cluster mode the endpoint is always the server that runs the instance

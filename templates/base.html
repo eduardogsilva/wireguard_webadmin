@@ -18,7 +18,9 @@
         </main>
         {% include 'template_parts/base_footer.html' %}
     </div>
-    {% include 'template_parts/base_generic_modal.html' %}
+    {% if webadmin_version.update_available %}
+        {% include 'template_parts/update_modal.html' %}
+    {% endif %}
     {% include 'template_parts/base_scripts.html' %}
     {% include 'template_parts/base_messages.html' %}
     {% block custom_page_scripts %}{% endblock %}

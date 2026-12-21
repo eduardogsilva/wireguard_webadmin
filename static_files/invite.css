@@ -1,0 +1,88 @@
+body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 1rem;
+    background: radial-gradient(ellipse at 50% 0, #4285ee1c, transparent 65%), var(--canvas);
+}
+.invite-page { width: min(100%, 38rem); min-width: 0; }
+.invite {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 60px #102b5712;
+    border-radius: 1.25rem;
+    padding: clamp(1.25rem, 5vw, 2.25rem);
+    overflow-wrap: anywhere;
+}
+.invite-login { max-width: 26rem; }
+.invite header, .invite footer, .invite-mark, .app-links, .app-links a {
+    display: flex;
+    align-items: center;
+}
+.invite header { gap: 1rem; margin-bottom: 1.5rem; }
+.invite-mark {
+    flex: none;
+    justify-content: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 1rem;
+    font-size: 1.65rem;
+    color: white;
+    background: linear-gradient(135deg, #377cf1, #1748af);
+    box-shadow: 0 5px 12px #205ed22b;
+}
+.invite-brand { color: var(--accent); font-weight: 650; font-size: .82rem; }
+.invite h1 { margin: .2rem 0 0; font-size: clamp(1.26rem, 4vw, 1.6rem); letter-spacing: -.025em; }
+.instructions { color: var(--bs-secondary-color); line-height: 1.65; }
+.instructions h2 { font-size: 1.1rem; color: var(--bs-body-color); }
+.instructions img { max-width: 100%; }
+.app-links { flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.app-links a {
+    gap: .35rem;
+    color: var(--bs-body-color);
+    background: var(--canvas);
+    font-size: .83rem;
+    font-weight: 500;
+    padding: .45rem .65rem;
+    border-radius: .55rem;
+}
+.app-links i { color: var(--accent); }
+.app-links a:hover { background: var(--bs-primary-bg-subtle); }
+.invite .btn, .invite .form-control { padding: .7rem .85rem; }
+.invite .btn { width: 100%; font-weight: 600; }
+.invite .btn i { margin-inline: .2rem; }
+#configForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+}
+#qrCodeContainer {
+    background: var(--canvas);
+    margin-top: 1rem;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 1rem;
+}
+#qrCodeContainer img { margin-top: .8rem; width: min(100%, 20rem); border-radius: .6rem; }
+.invite footer { gap: .4rem; justify-content: center; color: var(--bs-secondary-color); font-size: .8rem; padding: 1.4rem 0 0; }
+@media (max-width: 520px) {
+    #configForm { grid-template-columns: 1fr; }
+    .invite footer { flex-wrap: wrap; }
+}
+
+.invite-signature {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    width: fit-content;
+    margin: 1rem auto 0;
+    color: var(--bs-secondary-color);
+    font-size: .8rem;
+}
+.invite-signature i { font-size: 1.1rem; }
+.invite-signature:hover { color: var(--accent); text-decoration: underline; }

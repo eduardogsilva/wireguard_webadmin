@@ -83,7 +83,9 @@ def view_wireguard_peer_list(request):
         if current_instance not in wireguard_instances:
             raise Http404
         default_sort_peers(current_instance)
-        peer_list = user_allowed_peers(user_acl, current_instance)
+        peer_list = user_allowed_peers(user_acl, current_instance).select_related(
+            'peerstatus', 'routing_template', 'wireguard_instance'
+        ).prefetch_related('peerallowedip_set')
         if show_only_disabled_peers:
             peer_list = peer_list.filter(Q(disabled_by_schedule=True) | Q(suspended=True))
         else:

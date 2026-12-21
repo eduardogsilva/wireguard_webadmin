@@ -1,5 +1,9 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
+
+{% block page_custom_head %}
+    <link rel="stylesheet" href="{% static 'traffic-history.css' %}">
+{% endblock %}
 
 {% block content %}
 
@@ -157,34 +161,9 @@
                 </div>
                 <div class="col-lg-6">
 
-                    <div class="row mb-3 pb-3 border-bottom">
-                        <div class="col-lg-12">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                                <h2 class="h6 mb-1">
-                                    <i class="ti ti-chart-area"></i>
-                                    {% trans 'Peer Traffic' %}
-                                </h2>
-                                <div class="btn-group btn-group-sm flex-wrap" role="group" aria-label="{% trans 'Graph interval' %}">
-                                    <button type="button" data-period="1h" class="btn btn-outline-primary">1h</button>
-                                    <button type="button" data-period="3h" class="btn btn-outline-primary">3h</button>
-                                    <button type="button" data-period="6h" class="btn btn-outline-primary">6h</button>
-                                    <button type="button" data-period="1d" class="btn btn-outline-primary">1d</button>
-                                    <button type="button" data-period="7d" class="btn btn-outline-primary">7d</button>
-                                    <button type="button" data-period="30d" class="btn btn-outline-primary">1m</button>
-                                    <button type="button" data-period="90d" class="btn btn-outline-primary">3m</button>
-                                    <button type="button" data-period="180d" class="btn btn-outline-primary">6m</button>
-                                    <button type="button" data-period="365d" class="btn btn-outline-primary">1y</button>
-                                </div>
-                            </div>
-
-                            <div class="text-center">
-                                <img id="graphImg" src="/rrd/graph/?peer={{ current_peer.uuid }}{% if request.GET.period %}&period={{ request.GET.period }}{% endif %}{% if request.COOKIES.darkModeActive == '1' %}&dark=1{% endif %}"
-                                     class="img-fluid" alt="{% trans 'No traffic history, please wait a few minutes' %}"
-                                     onerror="this.onerror=null; this.style.display='none'; this.insertAdjacentHTML('afterend', this.alt);">
-                            </div>
-                        </div>
+                    <div class="mb-3 pb-3 border-bottom">
+                        {% include 'wireguard/traffic_history.html' with peer_uuid=current_peer.uuid only %}
                     </div>
-
 
                     <div class="row">
                         <div class="col-md-12">
@@ -336,19 +315,5 @@
 
     {% trans 'Please type \"delete\" to remove peer configuration.' as message %}
     {% include 'template_parts/command_dialog.html' with post=True csrf_token=csrf_token message=message|cut:"\\" only %}
-    <script>
-        document.querySelectorAll('button[data-period]').forEach(button => {
-            button.addEventListener('click', () => {
-                const graph = document.getElementById('graphImg');
-                const url = new URL(graph.src);
-                url.searchParams.set('period', button.dataset.period);
-                if (document.documentElement.dataset.bsTheme === 'dark') {
-                    url.searchParams.set('dark', '1');
-                } else {
-                    url.searchParams.delete('dark');
-                }
-                graph.src = url;
-            });
-        });
-    </script>
+    {% include 'wireguard/traffic_history_scripts.html' %}
 {% endblock %}

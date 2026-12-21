@@ -1,34 +1,77 @@
 import os
 import subprocess
 import tempfile
+import time
 
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.http import Http404, HttpResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext as _
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET
 
 from user_manager.models import UserAcl
-from wgrrd.functions import peer_rrd_path
-from wgwadmlibrary.tools import user_has_access_to_peer
+from wgrrd.functions import TrafficHistoryError, peer_rrd_path, traffic_history
+from wgwadmlibrary.tools import user_has_access_to_instance, user_has_access_to_peer
 from wireguard.models import Peer, WireGuardInstance
+
+HISTORY_PERIODS = {
+    '1h': 1 * 3600, '3h': 3 * 3600, '6h': 6 * 3600,
+    '1d': 1 * 86400, '7d': 7 * 86400, '30d': 30 * 86400,
+    '90d': 90 * 86400, '180d': 180 * 86400, '365d': 365 * 86400,
+}
+
+
+def _get_peer(user_acl, uuid):
+    peer = get_object_or_404(Peer, uuid=uuid)
+    if not user_has_access_to_peer(user_acl, peer):
+        raise PermissionDenied
+    return peer
+
+
+def _get_instance(user_acl, uuid):
+    wireguard_instance = get_object_or_404(WireGuardInstance, uuid=uuid)
+    if not user_has_access_to_instance(user_acl, wireguard_instance):
+        raise PermissionDenied
+    return wireguard_instance
+
+
+def _instance_rrd_path(wireguard_instance):
+    return f'/rrd_data/wginstances/wg{wireguard_instance.instance_id}.rrd'
+
+
+@login_required
+@require_GET
+@never_cache
+def view_traffic_history(request, uuid=None, instance_uuid=None):
+    user_acl = get_object_or_404(UserAcl, user=request.user)
+    if instance_uuid:
+        rrd_path = _instance_rrd_path(_get_instance(user_acl, instance_uuid))
+    else:
+        rrd_path = peer_rrd_path(_get_peer(user_acl, uuid))
+    seconds = HISTORY_PERIODS.get(request.GET.get('period', '6h'))
+    if not seconds:
+        return JsonResponse({'error': _('Invalid period')}, status=400)
+    if not os.path.isfile(rrd_path):
+        return JsonResponse({'samples': [], 'has_status': False})
+    end = int(time.time())
+    try:
+        return JsonResponse(traffic_history(rrd_path, end - seconds, end))
+    except (TrafficHistoryError, ValueError, KeyError):
+        return JsonResponse({'error': _('Traffic history unavailable')}, status=503)
 
 
 @login_required
 def view_rrd_graph(request):
     user_acl = get_object_or_404(UserAcl, user=request.user)
-    peer = None
-    instance = None
     if request.GET.get('peer'):
-        peer = get_object_or_404(Peer, uuid=request.GET.get('peer'))
-        if not user_has_access_to_peer(user_acl, peer):
-            raise PermissionDenied
-        graph_type = 'peer'
+        peer = _get_peer(user_acl, request.GET.get('peer'))
         rrd_file_path = peer_rrd_path(peer)
         graph_title = f'Peer {peer}'
     elif request.GET.get('instance'):
-        wireguard_instance = get_object_or_404(WireGuardInstance, uuid=request.GET.get('instance'))
-        graph_type = 'instance'
-        rrd_file_path = f'/rrd_data/wginstances/wg{wireguard_instance.instance_id}.rrd'
+        wireguard_instance = _get_instance(user_acl, request.GET.get('instance'))
+        rrd_file_path = _instance_rrd_path(wireguard_instance)
         graph_title = f'Instance wg{wireguard_instance.instance_id}'
     else:
         raise Http404

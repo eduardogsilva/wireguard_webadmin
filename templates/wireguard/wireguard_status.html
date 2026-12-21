@@ -1,5 +1,9 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
+
+{% block page_custom_head %}
+    <link rel="stylesheet" href="{% static 'traffic-history.css' %}">
+{% endblock %}
 
 {% block content %}
     <div class="actions mb-4">
@@ -19,16 +23,6 @@
                 href='#' class='btn btn-outline-primary disabled'
                 {% endif %}
         >{% trans 'Reload Wireguard service' %}</a>
-
-        <div class="btn-group ms-lg-auto" role="group" aria-label="{% trans 'Graph interval' %}">
-            {% with period=request.GET.period|default:"6h" %}
-                <a href="?period=6h" class="btn btn-outline-primary {% if period == '6h' %}active{% endif %}">6h</a>
-                <a href="?period=7d" class="btn btn-outline-primary {% if period == '7d' %}active{% endif %}">7d</a>
-                <a href="?period=30d" class="btn btn-outline-primary {% if period == '30d' %}active{% endif %}">1m</a>
-                <a href="?period=180d" class="btn btn-outline-primary {% if period == '180d' %}active{% endif %}">6m</a>
-                <a href="?period=365d" class="btn btn-outline-primary {% if period == '365d' %}active{% endif %}">1y</a>
-            {% endwith %}
-        </div>
     </div>
     <div class="row g-4">
         {% for wireguard_instance in wireguard_instances %}
@@ -43,8 +37,7 @@
                         </a>
                     </div>
                     <div class="card-body">
-                        <h3 class="small text-body-secondary"><i class="ti ti-chart-area"></i> {% trans 'Instance Traffic' %}</h3>
-                        <img src="/rrd/graph/?instance={{ wireguard_instance.uuid }}{% if request.GET.period %}&period={{ request.GET.period }}{% endif %}{% if request.COOKIES.darkModeActive == '1' %}&dark=1{% endif %}" class="img-fluid w-100" alt="No traffic history, please wait a few minutes" onerror="this.onerror=null; this.style.display='none'; this.insertAdjacentHTML('afterend', this.alt);">
+                        {% include 'wireguard/traffic_history.html' with instance=wireguard_instance only %}
                         <dl class="instance-details">
                             <dt><i class="ti ti-topology-star"></i> {% trans 'IP Address' %}</dt>
                             <dd>{{ wireguard_instance.address }}/{{ wireguard_instance.netmask }}</dd>
@@ -58,4 +51,8 @@
             </div>
         {% endfor %}
     </div>
+{% endblock %}
+
+{% block custom_page_scripts %}
+    {% include 'wireguard/traffic_history_scripts.html' %}
 {% endblock %}

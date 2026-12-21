@@ -1,79 +1,61 @@
 {% load i18n %}
 {% for peer in peer_list %}
-    <div class="col-xl-6" id="peer-{{ peer.public_key }}" data-uuid="{{ peer.uuid }}">
-        <div class="peer-card position-relative">
-            <div class="position-absolute p-3 div-peer-text-information">
-                <div class="d-flex justify-content-between align-items-start">
-                    <h5 id="peer-name-{{ peer.public_key }}">
-                        <a href="#" onclick="openPeerModal('{{ peer.uuid }}'); return false;" style="text-decoration: none">
-                            {{ peer }}
-                        </a>
-                    </h5>
-                    <span>
-                        <div class="d-inline-flex flex-column align-items-end">
-                        {% if user_acl.user_level >= 30 %}
-                            <div class="peer-order">
-                                <a href="/peer/sort/?peer={{ peer.uuid }}&direction=up" aria-label="{% trans 'Move up' %}"><i class="ti ti-chevron-up"></i></a>
-                                <a href="/peer/sort/?peer={{ peer.uuid }}&direction=down" aria-label="{% trans 'Move down' %}"><i class="ti ti-chevron-down"></i></a>
-                            </div>
-                        {% endif %}
-
-                        {% if peer.is_route_policy_restricted %}
-                            <i class="ti ti-lock peer-lock-icon" title="{% trans 'Route policy enforced' %}"></i>
-                        {% endif %}
-
-                        </div>
-                    </span>
+    <article id="peer-{{ peer.public_key }}" data-uuid="{{ peer.uuid }}" class="card peer-card"
+             data-handshake="{{ peer.peerstatus.last_handshake|date:'U'|default:'0' }}">
+        <div class="peer-identity">
+            <span class="peer-avatar" aria-hidden="true">
+                <i class="ti {% if peer.endpoint %}ti-server{% else %}ti-device-desktop{% endif %}"></i>
+            </span>
+            <div class="peer-heading">
+                <h2 id="peer-name-{{ peer.public_key }}">
+                    <button type="button" class="peer-name" title="{{ peer }}" onclick="openPeerModal('{{ peer.uuid }}')">{{ peer }}</button>
+                    {% if peer.is_route_policy_restricted %}
+                        <i class="ti ti-lock" title="{% trans 'Route policy enforced' %}"></i>
+                    {% endif %}
+                </h2>
+                <div class="peer-address" id="peer-allowed-ips-{{ peer.public_key }}">
+                    {% spaceless %}{% for address in peer.peerallowedip_set.all|dictsort:"priority" %}
+                        {% if address.config_file == 'server' %}<span>{{ address }}</span>{% endif %}
+                    {% endfor %}{% endspaceless %}
                 </div>
-                <b class="peer-extra-info">{% trans 'Throughput' %}: </b>
-                <span id="peer-throughput-{{ peer.public_key }}"></span><br>
-
-                <span class="peer-extra-info"><b>{% trans 'Transfer' %}:</b>
-                    <span id="peer-transfer-{{ peer.public_key }}"></span><br>
-                </span>
-
-                <span class="peer-extra-info"><b>{% trans 'Location' %}:</b>
-                    <span id="peer-location-{{ peer.public_key }}">{% trans 'Primary Server' %}</span><br>
-                </span>
-
-                <span class="peer-extra-info"><b>{% trans 'Latest Handshake' %}:</b>
-                    <span id="peer-latest-handshake-{{ peer.public_key }}"></span>
-                </span>
-
-                <span class="peer-extra-info">
-                    <span style="display: none;" id="peer-stored-latest-handshake-{{ peer.public_key }}">
-                        {% if peer.peerstatus.last_handshake %}
-                            {{ peer.peerstatus.last_handshake|date:"U" }}
-                        {% else %}
-                            0
-                        {% endif %}
-                    </span><br>
-                </span>
-
-                <span class="peer-extra-info"><b>{% trans 'Endpoints' %}:</b>
-                    <span id="peer-endpoints-{{ peer.public_key }}"></span><br>
-                </span>
-
-                <span class="peer-extra-info" id="peer-extra-info-allowed-ips-{{ peer.public_key }}">
-                    <b>{% trans 'Allowed IPs' %}:</b>
-                    <span id="peer-allowed-ips-{{ peer.public_key }}">
-                        {% for address in peer.peerallowedip_set.all %}
-                            {% if address.priority == 0 and address.config_file == 'server' %}
-                                {{ address }}
-                            {% endif %}
-                        {% endfor %}
-                        {% for address in peer.peerallowedip_set.all %}
-                            {% if address.priority >= 1 and address.config_file == 'server' %}
-                                {{ address }}
-                            {% endif %}
-                        {% endfor %}
-                    </span>
-                </span>
-
             </div>
-
-            <canvas id="chart-{{ peer.public_key }}" width="800" height="130"></canvas>
-
         </div>
-    </div>
+        <div class="peer-state">
+            {% if show_only_disabled_peers %}
+                <i class="ti ti-clock"></i> {% if peer.suspended %}{% trans 'Suspended' %}{% else %}{% trans 'Schedule' %}{% endif %}
+            {% else %}
+                <span class="peer-dot"></span>
+                <span class="peer-age"></span>
+            {% endif %}
+        </div>
+        <div class="dropdown peer-menu">
+            <button class="btn btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% trans 'Actions' %} · {{ peer }}">
+                <i class="ti ti-dots"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><button class="dropdown-item" onclick="openPeerModal('{{ peer.uuid }}')"><i class="ti ti-devices"></i> {% trans 'Details' %}</button></li>
+                {% if user_acl.user_level >= 20 %}
+                    <li><a class="dropdown-item" href="/peer/manage/?peer={{ peer.uuid }}"><i class="ti ti-pencil"></i> {% trans 'Edit' %}</a></li>
+                {% endif %}
+                {% if user_acl.user_level >= 30 %}
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="/peer/sort/?peer={{ peer.uuid }}&direction=up"><i class="ti ti-chevron-up"></i> {% trans 'Move up' %}</a></li>
+                    <li><a class="dropdown-item" href="/peer/sort/?peer={{ peer.uuid }}&direction=down"><i class="ti ti-chevron-down"></i> {% trans 'Move down' %}</a></li>
+                {% endif %}
+            </ul>
+        </div>
+        <div class="peer-rate" id="peer-throughput-{{ peer.public_key }}" title="{% trans 'Download' %} / {% trans 'Upload' %}">
+            <span><i class="ti ti-arrow-down"></i> -</span><span><i class="ti ti-arrow-up"></i> -</span>
+        </div>
+        {% if not show_only_disabled_peers %}
+            <div class="peer-chart"><canvas id="chart-{{ peer.public_key }}" aria-label="{% trans 'Throughput' %}"></canvas></div>
+        {% endif %}
+        <dl class="peer-extra-info">
+            <dt>{% trans 'Transfer' %}</dt><dd id="peer-transfer-{{ peer.public_key }}">-</dd>
+            <dt>{% trans 'Location' %}</dt><dd id="peer-location-{{ peer.public_key }}">-</dd>
+            <dt>{% trans 'Latest Handshake' %}</dt><dd id="peer-latest-handshake-{{ peer.public_key }}">-</dd>
+            <dt>{% trans 'Endpoints' %}</dt><dd id="peer-endpoints-{{ peer.public_key }}">-</dd>
+            <dt>{% trans 'Allowed IPs' %}</dt><dd class="peer-networks"></dd>
+        </dl>
+    </article>
 {% endfor %}

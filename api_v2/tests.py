@@ -455,11 +455,11 @@ class ApiV2PeerTrafficTests(TestCase):
             HTTP_TOKEN=str((api_key or self.api_key).token),
         )
 
-    def create_history(self, updates=24):
+    def create_history(self, updates=24, resolution=300):
         """Two hours of history ending about an hour ago: 1000 B/s of download and 500 B/s of upload."""
         if not shutil.which("rrdtool"):
             self.skipTest("rrdtool is not installed")
-        self.history_start = (int(time.time()) // 300) * 300 - 3 * 3600
+        self.history_start = (int(time.time()) - 3 * 3600) // resolution * resolution
         create_traffic_rrd(peer_rrd_path(self.peer), self.history_start, updates)
 
     def iso(self, timestamp):
@@ -499,7 +499,7 @@ class ApiV2PeerTrafficTests(TestCase):
         self.assertNotIn("warning", body)
 
     def test_old_period_returns_the_resolution_and_a_warning(self):
-        self.create_history()
+        self.create_history(resolution=7200)
         response = self.request({
             "instance": "wg0", "peer_uuid": str(self.peer.uuid),
             "start": self.iso(time.time() - 30 * 86400),

@@ -105,7 +105,6 @@ main > .table-responsive {
 .alert-heading { font-size: 1.05rem; font-weight: 600; }
 .alert p:last-child { margin-bottom: 0; }
 .alert .btn { margin-block: 2px; }
-.peer-card [id^="peer-throughput-"]:empty::after { content: "—"; }
 main, footer {
     width: min(100%, 1520px);
     margin-inline: auto;
@@ -119,7 +118,7 @@ h1 {
     letter-spacing: -.035em;
     margin-bottom: 1.3rem;
 }
-.card, .peer-card {
+.card {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -160,34 +159,6 @@ h1 {
 .auth-page { display: grid; place-items: center; min-height: 100vh; padding: 1rem; }
 .auth-panel { width: min(100%, 410px); min-width: 0; }
 .auth-title a { justify-content: center; font-size: 1.25rem; margin-bottom: 1.5rem; }
-.peer-card {
-    margin: 0;
-    overflow: hidden;
-    border-left: 4px solid var(--peer-status, var(--bs-secondary-color));
-    transition: border-color .4s;
-}
-.status-success { --peer-status: #15b889; }
-.status-info { --peer-status: #399be6; }
-.status-warning { --peer-status: #eea431; }
-.status-danger { --peer-status: #e65767; }
-.peer-card canvas { min-height: 100px; }
-.div-peer-text-information {
-    inset: 0;
-    z-index: 1;
-    overflow-wrap: anywhere;
-    background: linear-gradient(100deg, var(--surface) 26%, transparent 92%);
-}
-.peer-card h5 { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 1.03rem; font-weight: 650; margin-bottom: 12px; }
-.peer-card h5 a { color: var(--bs-body-color); }
-.peer-card h5 a:hover { color: var(--accent); }
-.peer-order { display: flex; gap: 4px; background: var(--surface); border-radius: 6px; }
-.peer-order a { color: var(--bs-secondary-color); padding: 0 4px; border-radius: 5px; }
-.peer-order a:hover { background: var(--canvas); color: var(--accent); }
-.peer-lock-icon { position: absolute; right: 18px; top: 52px; }
-.peer-extra-info { display: none; }
-[id^="peer-throughput-"] { font-variant-numeric: tabular-nums; color: var(--bs-secondary-color); }
-.peer-card .ti-arrow-down { color: #329be2; }
-.peer-card .ti-arrow-up { color: #ea607c; }
 #inviteTextContainer { padding: 1rem; background: var(--canvas); margin-bottom: 1rem; }
 #inviteText { white-space: pre-line; text-align: left; }
 .blink { animation: blink .8s infinite alternate; }
@@ -214,3 +185,64 @@ h1 {
 }
 .instance-details dt { font-weight: 500; color: var(--bs-secondary-color); }
 .instance-details dd { text-align: end; font-family: var(--bs-font-monospace); margin: 0; }
+
+.peer-servers {
+    width: max-content;
+    min-width: min(14rem, 85vw);
+    max-height: min(45vh, 20rem);
+    max-width: min(20rem, 85vw);
+    overflow-y: auto;
+    padding: .35rem;
+    border-color: var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 28px #0a193524;
+}
+.peer-servers .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .55rem .7rem;
+    border-radius: 7px;
+    font-size: .9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.peer-servers i { color: var(--accent); }
+
+#updateModal .modal-content { border: 1px solid var(--line); border-radius: 1rem; }
+#updateModal .modal-header { padding: 1.15rem 1.3rem; }
+#updateModal .modal-body { background: var(--canvas); }
+.update-icon {
+    padding: .6rem;
+    font-size: 1.6rem;
+    border-radius: .8rem;
+    color: var(--accent);
+    background: var(--canvas);
+}
+.update-list details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+}
+.update-list details + details { margin-top: .6rem; }
+.update-list summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem .75rem;
+    padding: .9rem 1rem;
+    list-style: none;
+}
+.update-list summary::-webkit-details-marker { display: none; }
+.update-list summary:hover, .update-list details[open] strong { color: var(--accent); }
+.update-list time { margin-left: auto; }
+.update-list details[open] .ti-chevron-down { transform: rotate(180deg); }
+.release-notes { padding: 0 1rem 1rem; line-height: 1.6; overflow-wrap: anywhere; }
+.release-notes ul { padding-left: 1.2rem; }
+.release-notes li::marker { color: var(--accent); }
+.release-notes li + li { margin-top: .35rem; }
+.release-notes > :last-child { margin-bottom: 0; }
+@media (max-width: 575px) {
+    .update-list .badge { order: 1; }
+    #updateModal .modal-footer .btn { flex: auto; }
+}

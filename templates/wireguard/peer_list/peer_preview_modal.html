@@ -5,7 +5,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="peerPreviewModalLabel">Peer Preview</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
             </div>
             <div class="modal-body">
                 <!-- Info content section -->
@@ -35,30 +35,7 @@
                         <span id="peerAllowedIPs">--</span>
                     </p>
 
-                    <!-- Traffic Graph -->
-                    <div class="graph-container" style="margin-top:20px;">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <label>
-                                <i class="ti ti-chart-area"></i>
-                                {% trans 'Peer Traffic' %}
-                            </label>
-                            <div class="btn-group" role="group" aria-label="Graph interval">
-                                <a href="#" data-period="1h" class="btn btn-outline-primary btn-sm">1h</a>
-                                <a href="#" data-period="3h" class="btn btn-outline-primary btn-sm">3h</a>
-                                <a href="#" data-period="6h" class="btn btn-outline-primary btn-sm">6h</a>
-                                <a href="#" data-period="1d" class="btn btn-outline-primary btn-sm">1d</a>
-                                <a href="#" data-period="7d" class="btn btn-outline-primary btn-sm">7d</a>
-                                <a href="#" data-period="30d" class="btn btn-outline-primary btn-sm">1m</a>
-                                <a href="#" data-period="90d" class="btn btn-outline-primary btn-sm">3m</a>
-                                <a href="#" data-period="180d" class="btn btn-outline-primary btn-sm">6m</a>
-                                <a href="#" data-period="365d" class="btn btn-outline-primary btn-sm">1y</a>
-                            </div>
-                        </div>
-                        <center style="margin-top:10px;">
-                            <img id="graphImg" src="" class="img-fluid" style="display:block;"
-                                 alt="{% trans 'No traffic history, please wait a few minutes' %}">
-                        </center>
-                    </div>
+                    {% include 'wireguard/traffic_history.html' only %}
                 </div>
 
                 <!-- QR Code content section (initially hidden) -->
@@ -67,7 +44,7 @@
                         <i class="ti ti-x"></i> {% trans 'Close QR Code' %}
                     </button><br>
                     <div style="text-align: center;">
-                        <img id="qrCodeImg" src="" alt="QR Code" class="img-fluid" style="max-width: 400px" />
+                        <img id="qrCodeImg" alt="{% trans 'QR Code' %}" class="img-fluid" />
                     </div>
                 </div>
 
@@ -112,46 +89,22 @@
                 </div>
             </div>
 
-            <div class="modal-footer d-flex flex-column align-items-stretch">
-                <!-- Row 1: buttons -->
-                <div class="d-flex w-100 justify-content-end flex-wrap">
-                    <button type="button" class="btn btn-secondary mb-2" data-bs-dismiss="modal">
-                        <i class="ti ti-x"></i> {% trans 'Close' %}
-                    </button>
-
-                    <a href="#" class="btn btn-outline-primary ms-2 mb-2" id="downloadConfigButton">
-                        <i class="ti ti-download"></i> {% trans 'Config' %}
-                    </a>
-
-                    <a href="#" class="btn btn-outline-primary ms-2 mb-2" id="qrcodeButton">
-                        <i class="ti ti-qrcode"></i> {% trans 'QR Code' %}
-                    </a>
-
-                    <a href="#" class="btn btn-outline-primary ms-2 mb-2" id="inviteButton">
-                        <i class="ti ti-share"></i> {% trans 'VPN Invite' %}
-                    </a>
-
-                    <a href="#" class="btn btn-outline-primary ms-2 mb-2" id="editPeerButton">
-                        <i class="ti ti-edit"></i> {% trans 'Edit' %}
-                    </a>
+            <div class="modal-footer peer-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <i class="ti ti-x"></i> {% trans 'Close' %}
+                </button>
+                <div id="peerConfigActions" class="d-none">
+                    {% trans 'Config' as config_label %}
+                    {% trans 'QR Code' as qr_label %}
+                    {% include 'template_parts/config_action.html' with action='download' button_id='downloadConfigButton' icon='download' label=config_label %}
+                    {% include 'template_parts/config_action.html' with action='qrcode' button_id='qrcodeButton' icon='qrcode' label=qr_label %}
                 </div>
-
-                <!-- Row 2: server select (right aligned) -->
-                {% if cluster_settings and servers|length > 1 %}
-                    <div class="w-100" id="serverSelectRow">
-                        <div class="d-flex w-100 mt-2">
-                            <div class="d-flex flex-wrap gap-2 align-items-center ms-auto">
-                                <label class="me-2 mb-0" for="server_select">{% trans 'Server' %}:</label>
-                                <select class="form-select" id="server_select" style="max-width: 100%;">
-                                    {% for server in servers %}
-                                        <option value="{{ server.uuid }}">{{ server.name }}</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                {% endif %}
-
+                <button type="button" class="btn btn-outline-primary d-none" id="inviteButton">
+                    <i class="ti ti-share"></i> {% trans 'VPN Invite' %}
+                </button>
+                <a href="#" class="btn btn-outline-primary" id="editPeerButton">
+                    <i class="ti ti-edit"></i> {% trans 'Edit' %}
+                </a>
             </div>
         </div>
     </div>
