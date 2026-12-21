@@ -251,7 +251,7 @@ msgstr "Ungültiges/selbstsigniertes Zertifikat zulassen"
 
 #: app_gateway/forms.py:29
 msgid "Send the upstream address as Host"
-msgstr ""
+msgstr "Upstream-Adresse als Host senden"
 
 #: app_gateway/forms.py:30
 msgid "Serve on the primary server"
@@ -579,6 +579,9 @@ msgid ""
 "Enable when the upstream selects the site by name, such as shared hosting, "
 "cloud services or CDNs. By default, the original Host of the request is sent."
 msgstr ""
+"Aktivieren, wenn der Upstream die Website anhand des Namens auswählt, z. B. "
+"bei Shared Hosting, Cloud-Diensten oder CDNs. Standardmäßig wird der "
+"ursprüngliche Host der Anfrage gesendet."
 
 #: app_gateway/models.py:128 app_gateway/views.py:107
 #: templates/cluster/worker_details.html:118
@@ -4335,39 +4338,33 @@ msgstr "Aktualisierung verfügbar"
 
 #: templates/template_parts/base_messages.html:5
 msgid "Warning"
-msgstr ""
+msgstr "Warnung"
 
 #: templates/template_parts/base_messages.html:6
 msgid "Success"
-msgstr ""
+msgstr "Erfolg"
 
 #: templates/template_parts/base_messages.html:7
-#, fuzzy
-#| msgid "Cluster Information"
 msgid "Information"
-msgstr "Cluster-Informationen"
+msgstr "Information"
 
 #: templates/template_parts/base_messages.html:8
 msgid "Debug"
-msgstr ""
+msgstr "Debug"
 
 #: templates/template_parts/base_messages.html:9
-#, fuzzy
-#| msgid "Location"
 msgid "Notification"
-msgstr "Standort"
+msgstr "Benachrichtigung"
 
 #: templates/template_parts/base_navbar.html:3
 #: templates/template_parts/base_navbar.html:6
 #: templates/template_parts/base_sidebar.html:2
-#, fuzzy
-#| msgid "DNS validation"
 msgid "Navigation"
-msgstr "DNS-Validierung"
+msgstr "Navigation"
 
 #: templates/template_parts/base_navbar.html:14
 msgid "Logout"
-msgstr ""
+msgstr "Abmelden"
 
 #: templates/template_parts/base_pending_changes_warning.html:4
 msgid "Update Required"
@@ -4423,47 +4420,35 @@ msgstr ""
 "rules and reset firewall' ein, um zu bestätigen."
 
 #: templates/template_parts/command_dialog.html:26
-#, fuzzy
-#| msgid "Please type the username to proceed."
 msgid "Please type 'delete' to proceed."
-msgstr "Bitte geben Sie den Benutzernamen ein, um fortzufahren."
+msgstr "Geben Sie 'delete' ein, um fortzufahren."
 
 #: templates/template_parts/command_dialog.html:36
-#, fuzzy
-#| msgid "Returns"
 msgid "Run"
-msgstr "Rückgabewerte"
+msgstr "Ausführen"
 
 #: templates/template_parts/update_modal.html:20
 #: templates/vpn_invite/public_vpn_invite.html:61
 #: templates/wireguard/traffic_history.html:16
 #: templates/wireguard/wireguard_peer_list.html:59
-#, fuzzy
-#| msgid "Ending"
 msgid "Loading"
-msgstr "Wird beendet"
+msgstr "Wird geladen"
 
 #: templates/template_parts/update_modal.html:23
 msgid "Could not load the release notes."
-msgstr ""
+msgstr "Die Versionshinweise konnten nicht geladen werden."
 
 #: templates/template_parts/update_modal.html:24
-#, fuzzy
-#| msgid "Login again"
 msgid "Try again"
-msgstr "Erneut anmelden"
+msgstr "Erneut versuchen"
 
 #: templates/template_parts/update_modal.html:31
-#, fuzzy
-#| msgid "Last update"
 msgid "Security update"
-msgstr "Letzte Aktualisierung"
+msgstr "Sicherheitsupdate"
 
 #: templates/template_parts/update_modal.html:42
-#, fuzzy
-#| msgid "Web Page Instructions"
 msgid "Update Instructions"
-msgstr "Webseiten‑Anleitung"
+msgstr "Update-Anleitung"
 
 #: templates/user_manager/list.html:10 user_manager/forms.py:20
 msgid "User Level"
@@ -4562,7 +4547,7 @@ msgstr "QR‑Code schließen"
 
 #: templates/vpn_invite/public_vpn_invite.html:61
 msgid "Unable to load the QR code."
-msgstr ""
+msgstr "Der QR-Code konnte nicht geladen werden."
 
 #: templates/vpn_invite/public_vpn_invite.html:62
 #: templates/wireguard/peer_list/peer_preview_modal.html:50
@@ -4598,27 +4583,23 @@ msgstr "Keine Routen-Vorlagen für diese Schnittstelle verfügbar."
 
 #: templates/wireguard/peer_icon.html:13
 msgid "Automatic"
-msgstr ""
+msgstr "Automatisch"
 
 #: templates/wireguard/peer_icon.html:18 templates/wireguard/peer_icon.html:19
-#, fuzzy
-#| msgid "DNS Search Domains"
 msgid "Search icons"
-msgstr "DNS-Suchdomänen"
+msgstr "Symbole suchen"
 
 #: templates/wireguard/peer_icon.html:36
-#, fuzzy
-#| msgid "No Applications found."
 msgid "No icons found"
-msgstr "Keine Anwendungen gefunden."
+msgstr "Keine Symbole gefunden"
 
 #: templates/wireguard/peer_list/peer_data.html:7
 msgid "Drag to reorder or use the arrow keys"
-msgstr ""
+msgstr "Zum Neuordnen ziehen oder die Pfeiltasten verwenden"
 
 #: templates/wireguard/peer_list/peer_data.html:8
 msgid "Move"
-msgstr ""
+msgstr "Verschieben"
 
 #: templates/wireguard/peer_list/peer_data.html:19
 msgid "Route policy enforced"
@@ -4635,11 +4616,11 @@ msgstr "Planen"
 
 #: templates/wireguard/peer_list/peer_data.html:48
 msgid "Move up"
-msgstr ""
+msgstr "Nach oben"
 
 #: templates/wireguard/peer_list/peer_data.html:49
 msgid "Move down"
-msgstr ""
+msgstr "Nach unten"
 
 #: templates/wireguard/peer_list/peer_data.html:57
 #: templates/wireguard/peer_list/peer_preview_modal.html:17
@@ -4670,7 +4651,7 @@ msgstr "Erlaubte IPs"
 
 #: templates/wireguard/peer_list/peer_preview_modal.html:9
 msgid "Peer Preview"
-msgstr ""
+msgstr "Peer-Vorschau"
 
 #: templates/wireguard/peer_list/peer_preview_modal.html:60
 msgid "VPN Invite Details"
@@ -4766,7 +4747,7 @@ msgstr "Fehler beim Schließen der Einladung:"
 
 #: templates/wireguard/peer_list/script_wireguard_status_update.html:24
 msgid "Throughput discarded due to counter reset"
-msgstr ""
+msgstr "Durchsatz wegen Zählerrücksetzung verworfen"
 
 #: templates/wireguard/peer_list/script_wireguard_status_update.html:60
 msgid ""
@@ -4789,26 +4770,20 @@ msgstr ""
 "Konfiguration ist veraltet."
 
 #: templates/wireguard/peer_list/script_wireguard_status_update.html:139
-#, fuzzy
-#| msgid "Certificates unavailable or expiring soon"
 msgid "Status unavailable. Retrying..."
-msgstr "Zertifikate nicht verfügbar oder bald ablaufend"
+msgstr "Status nicht verfügbar. Neuer Versuch..."
 
 #: templates/wireguard/peer_list/toolbar.html:11
-#, fuzzy
-#| msgid "Latest Handshake"
 msgid "Latest Handshake >= 10 min"
-msgstr "Letzter Handshake"
+msgstr "Letzter Handshake >= 10 min"
 
 #: templates/wireguard/peer_list/toolbar.html:19
 msgid "Grid"
-msgstr ""
+msgstr "Raster"
 
 #: templates/wireguard/peer_list/toolbar.html:20
-#, fuzzy
-#| msgid "List URL"
 msgid "List"
-msgstr "Listen‑URL"
+msgstr "Liste"
 
 #: templates/wireguard/server_detail.html:17
 #: templates/wireguard/wireguard_manage_peer.html:138 wireguard/forms.py:21
@@ -4851,14 +4826,12 @@ msgid "Instance Traffic"
 msgstr "Instanz‑Traffic"
 
 #: templates/wireguard/traffic_history.html:4
-#, fuzzy
-#| msgid "Transfer"
 msgid "Transmitted"
-msgstr "Übertragen"
+msgstr "Gesendet"
 
 #: templates/wireguard/traffic_history.html:5
 msgid "Received"
-msgstr ""
+msgstr "Empfangen"
 
 #: templates/wireguard/traffic_history.html:7
 msgid "Peer Traffic"
@@ -4870,28 +4843,28 @@ msgstr "Keine Verkehrsdaten vorhanden, bitte einige Minuten warten"
 
 #: templates/wireguard/traffic_history.html:15 wgrrd/views.py:62
 msgid "Traffic history unavailable"
-msgstr ""
+msgstr "Verkehrsverlauf nicht verfügbar"
 
 #: templates/wireguard/traffic_history.html:17
 #: templates/wireguard/traffic_history.html:48
 msgid "No data"
-msgstr ""
+msgstr "Keine Daten"
 
 #: templates/wireguard/traffic_history.html:21
 msgid "Chart type"
-msgstr ""
+msgstr "Diagrammtyp"
 
 #: templates/wireguard/traffic_history.html:26
-#, fuzzy
-#| msgid "Add Interval"
 msgid "Graph interval"
-msgstr "Intervall hinzufügen"
+msgstr "Diagrammzeitraum"
 
 #: templates/wireguard/traffic_history.html:49
 msgid ""
 "Handshake in the last 5 minutes at each sample. Consolidated intervals show "
 "the average."
 msgstr ""
+"Handshake in den letzten 5 Minuten bei jeder Messung. Zusammengefasste "
+"Intervalle zeigen den Durchschnitt."
 
 #: templates/wireguard/wireguard_manage_ip.html:9
 msgid "Enter Allowed IP"
@@ -4910,14 +4883,12 @@ msgstr "Geben Sie \\\"delete\\\" ein, um diese IP‑Adresse zu löschen."
 
 #: templates/wireguard/wireguard_manage_peer.html:15
 msgid "Name and Icon"
-msgstr ""
+msgstr "Name und Symbol"
 
 #: templates/wireguard/wireguard_manage_peer.html:19
 #: wireguard_peer/views.py:261
-#, fuzzy
-#| msgid "Edit Peer Name"
 msgid "Edit Peer Name and Icon"
-msgstr "Peernamen bearbeiten"
+msgstr "Peer-Namen und Symbol bearbeiten"
 
 #: templates/wireguard/wireguard_manage_peer.html:26
 msgid "Peer State"
@@ -5238,23 +5209,21 @@ msgstr "Peer erstellen"
 
 #: templates/wireguard/wireguard_peer_list.html:48
 msgid "Peer order saved"
-msgstr ""
+msgstr "Peer-Reihenfolge gespeichert"
 
 #: templates/wireguard/wireguard_peer_list.html:48
 msgid "Could not save the peer order. Please try again."
 msgstr ""
+"Die Peer-Reihenfolge konnte nicht gespeichert werden. Bitte versuchen Sie es "
+"erneut."
 
 #: templates/wireguard/wireguard_peer_list.html:55
-#, fuzzy
-#| msgid "No matching sessions"
 msgid "No matching peers"
-msgstr "Keine passenden Sitzungen"
+msgstr "Keine passenden Peers"
 
 #: templates/wireguard/wireguard_peer_list.html:55
-#, fuzzy
-#| msgid "No speed profiles found."
 msgid "No peers found"
-msgstr "Keine Geschwindigkeitsprofile gefunden."
+msgstr "Keine Peers gefunden"
 
 #: templates/wireguard/wireguard_peer_list.html:66
 msgid "No WireGuard Instances Found"
@@ -5725,13 +5694,11 @@ msgstr "E‑Mail‑Einstellungen|Einstellungen erfolgreich gespeichert."
 
 #: vpn_invite_public/views.py:41
 msgid "Invalid password. Please try again."
-msgstr ""
+msgstr "Ungültiges Passwort. Bitte versuchen Sie es erneut."
 
 #: wgrrd/views.py:55
-#, fuzzy
-#| msgid "Invalid command"
 msgid "Invalid period"
-msgstr "Ungültiger Befehl"
+msgstr "Ungültiger Zeitraum"
 
 #: wireguard/forms.py:19
 msgid "Instance ID"
@@ -5835,14 +5802,13 @@ msgid "New WireGuard Instance"
 msgstr "Neue WireGuard‑Instanz"
 
 #: wireguard/views.py:179
-#, fuzzy, python-format
-#| msgid "Please type \\\"delete\\\" to remove peer configuration."
+#, python-format
 msgid "Please type delete wg%(id)s to remove the configuration."
-msgstr "Geben Sie \\\"delete\\\" ein, um die Peer‑Konfiguration zu entfernen."
+msgstr "Geben Sie delete wg%(id)s ein, um die Konfiguration zu entfernen."
 
 #: wireguard_peer/forms.py:40
 msgid "Icon"
-msgstr ""
+msgstr "Symbol"
 
 #: wireguard_peer/forms.py:93 wireguard_peer/forms.py:104
 msgid "Enter the endpoint as host:port, e.g. vpn.example.com:51820"
@@ -5992,670 +5958,600 @@ msgid "Error creating peer|No available IP address found for peer creation."
 msgstr "Fehler beim Erstellen des Peers|Keine freie IP‑Adresse verfügbar."
 
 #: wireguard_peer/icons.py:5
-#, fuzzy
-#| msgid "Services"
 msgid "Devices"
-msgstr "Dienste"
+msgstr "Geräte"
 
 #: wireguard_peer/icons.py:6
 msgid "Desktop"
-msgstr ""
+msgstr "Desktop"
 
 #: wireguard_peer/icons.py:7
 msgid "Laptop"
-msgstr ""
+msgstr "Laptop"
 
 #: wireguard_peer/icons.py:8
 msgid "Mobile phone"
-msgstr ""
+msgstr "Mobiltelefon"
 
 #: wireguard_peer/icons.py:9
-#, fuzzy
-#| msgid "Enabled"
 msgid "Tablet"
-msgstr "Aktiviert"
+msgstr "Tablet"
 
 #: wireguard_peer/icons.py:10
 msgid "TV"
-msgstr ""
+msgstr "Fernseher"
 
 #: wireguard_peer/icons.py:11
 msgid "Smartwatch"
-msgstr ""
+msgstr "Smartwatch"
 
 #: wireguard_peer/icons.py:12
-#, fuzzy
-#| msgid "Console"
 msgid "Game console"
-msgstr "Konsole"
+msgstr "Spielkonsole"
 
 #: wireguard_peer/icons.py:13
 msgid "iMac"
-msgstr ""
+msgstr "iMac"
 
 #: wireguard_peer/icons.py:14
 msgid "Multiple devices"
-msgstr ""
+msgstr "Mehrere Geräte"
 
 #: wireguard_peer/icons.py:16
 msgid "Infrastructure"
-msgstr ""
+msgstr "Infrastruktur"
 
 #: wireguard_peer/icons.py:18
-#, fuzzy
-#| msgid "Server"
 msgid "Server rack"
-msgstr "Server"
+msgstr "Server-Rack"
 
 #: wireguard_peer/icons.py:19
 msgid "Database"
-msgstr ""
+msgstr "Datenbank"
 
 #: wireguard_peer/icons.py:20
 msgid "Cloud"
-msgstr ""
+msgstr "Cloud"
 
 #: wireguard_peer/icons.py:21
-#, fuzzy
-#| msgid "Client Routing"
 msgid "Cloud computing"
-msgstr "Client-Routing"
+msgstr "Cloud-Computing"
 
 #: wireguard_peer/icons.py:22
 msgid "Processor"
-msgstr ""
+msgstr "Prozessor"
 
 #: wireguard_peer/icons.py:23
 msgid "Container"
-msgstr ""
+msgstr "Container"
 
 #: wireguard_peer/icons.py:24
 msgid "Docker"
-msgstr ""
+msgstr "Docker"
 
 #: wireguard_peer/icons.py:25
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 #: wireguard_peer/icons.py:27
 msgid "Networking"
-msgstr ""
+msgstr "Netzwerktechnik"
 
 #: wireguard_peer/icons.py:28
-#, fuzzy
-#| msgid "Routes"
 msgid "Router"
-msgstr "Routen"
+msgstr "Router"
 
 #: wireguard_peer/icons.py:29
-#, fuzzy
-#| msgid "Access Policies"
 msgid "Access point"
-msgstr "Zugriffsrichtlinien"
+msgstr "Access Point"
 
 #: wireguard_peer/icons.py:30
 msgid "Wi-Fi"
-msgstr ""
+msgstr "WLAN"
 
 #: wireguard_peer/icons.py:31
-#, fuzzy
-#| msgid "Internal Network"
 msgid "Network"
-msgstr "Internes Netzwerk"
+msgstr "Netzwerk"
 
 #: wireguard_peer/icons.py:32
-#, fuzzy
-#| msgid "Interface"
 msgid "Internet"
-msgstr "Schnittstelle"
+msgstr "Internet"
 
 #: wireguard_peer/icons.py:33
 msgid "Globe"
-msgstr ""
+msgstr "Globus"
 
 #: wireguard_peer/icons.py:34
 msgid "Antenna"
-msgstr ""
+msgstr "Antenne"
 
 #: wireguard_peer/icons.py:35
 msgid "Satellite"
-msgstr ""
+msgstr "Satellit"
 
 #: wireguard_peer/icons.py:36
 msgid "Plug"
-msgstr ""
+msgstr "Stecker"
 
 #: wireguard_peer/icons.py:38
 msgid "Operating systems"
-msgstr ""
+msgstr "Betriebssysteme"
 
 #: wireguard_peer/icons.py:39
 msgid "Windows"
-msgstr ""
+msgstr "Windows"
 
 #: wireguard_peer/icons.py:40
-#, fuzzy
-#| msgid "Apply"
 msgid "Apple"
-msgstr "Anwenden"
+msgstr "Apple"
 
 #: wireguard_peer/icons.py:41
 msgid "Android"
-msgstr ""
+msgstr "Android"
 
 #: wireguard_peer/icons.py:42
 msgid "Ubuntu"
-msgstr ""
+msgstr "Ubuntu"
 
 #: wireguard_peer/icons.py:43
 msgid "Debian"
-msgstr ""
+msgstr "Debian"
 
 #: wireguard_peer/icons.py:44
 msgid "Red Hat"
-msgstr ""
+msgstr "Red Hat"
 
 #: wireguard_peer/icons.py:46
-#, fuzzy
-#| msgid "Schedule Visualization"
 msgid "Storage and virtualization"
-msgstr "Zeitplan-Visualisierung"
+msgstr "Speicher und Virtualisierung"
 
 #: wireguard_peer/icons.py:47
-#, fuzzy
-#| msgid "Destination"
 msgid "Workstation"
-msgstr "Ziel"
+msgstr "Workstation"
 
 #: wireguard_peer/icons.py:48
 msgid "Remote desktop"
-msgstr ""
+msgstr "Remotedesktop"
 
 #: wireguard_peer/icons.py:49
 msgid "Virtual machine"
-msgstr ""
+msgstr "Virtuelle Maschine"
 
 #: wireguard_peer/icons.py:50
 msgid "Storage"
-msgstr ""
+msgstr "Speicher"
 
 #: wireguard_peer/icons.py:51
-#, fuzzy
-#| msgid "Back"
 msgid "Backup"
-msgstr "Zurück"
+msgstr "Backup"
 
 #: wireguard_peer/icons.py:52
-#, fuzzy
-#| msgid "Manage Cluster"
 msgid "Managed server"
-msgstr "Cluster verwalten"
+msgstr "Verwalteter Server"
 
 #: wireguard_peer/icons.py:53
 msgid "Compute node"
-msgstr ""
+msgstr "Rechenknoten"
 
 #: wireguard_peer/icons.py:55
-#, fuzzy
-#| msgid "Internal Network"
 msgid "Virtual network"
-msgstr "Internes Netzwerk"
+msgstr "Virtuelles Netzwerk"
 
 #: wireguard_peer/icons.py:57
 msgid "Connectivity"
-msgstr ""
+msgstr "Konnektivität"
 
 #: wireguard_peer/icons.py:58
 msgid "Wired connection"
-msgstr ""
+msgstr "Kabelverbindung"
 
 #: wireguard_peer/icons.py:59
 msgid "Network switch"
-msgstr ""
+msgstr "Netzwerk-Switch"
 
 #: wireguard_peer/icons.py:60
 msgid "Mesh"
-msgstr ""
+msgstr "Mesh"
 
 #: wireguard_peer/icons.py:61
 msgid "Network hierarchy"
-msgstr ""
+msgstr "Netzwerkhierarchie"
 
 #: wireguard_peer/icons.py:62
 msgid "Cloud gateway"
-msgstr ""
+msgstr "Cloud-Gateway"
 
 #: wireguard_peer/icons.py:63
 msgid "Home network"
-msgstr ""
+msgstr "Heimnetzwerk"
 
 #: wireguard_peer/icons.py:64
 msgid "Mobile network"
-msgstr ""
+msgstr "Mobilfunknetz"
 
 #: wireguard_peer/icons.py:65
 msgid "Broadcast"
-msgstr ""
+msgstr "Broadcast"
 
 #: wireguard_peer/icons.py:66
 msgid "Tunnel"
-msgstr ""
+msgstr "Tunnel"
 
 #: wireguard_peer/icons.py:68 wireguard_peer/icons.py:71
 msgid "Security"
-msgstr ""
+msgstr "Sicherheit"
 
 #: wireguard_peer/icons.py:69
-#, fuzzy
-#| msgid "Firewall Chain"
 msgid "Firewall"
-msgstr "Firewall‑Kette"
+msgstr "Firewall"
 
 #: wireguard_peer/icons.py:70
 msgid "OpenVPN"
-msgstr ""
+msgstr "OpenVPN"
 
 #: wireguard_peer/icons.py:72
 msgid "Shield"
-msgstr ""
+msgstr "Schild"
 
 #: wireguard_peer/icons.py:73
-#, fuzzy
-#| msgid "IP Lock"
 msgid "Lock"
-msgstr "IP-Sperre"
+msgstr "Schloss"
 
 #: wireguard_peer/icons.py:74
-#, fuzzy
-#| msgid "Keys"
 msgid "Key"
 msgstr "Schlüssel"
 
 #: wireguard_peer/icons.py:75
 msgid "Fingerprint"
-msgstr ""
+msgstr "Fingerabdruck"
 
 #: wireguard_peer/icons.py:76
-#, fuzzy
-#| msgid "Private Key"
 msgid "Private cloud"
-msgstr "Private Key"
+msgstr "Private Cloud"
 
 #: wireguard_peer/icons.py:77
-#, fuzzy
-#| msgid "Protected"
 msgid "Protected home"
-msgstr "Geschützt"
+msgstr "Geschütztes Zuhause"
 
 #: wireguard_peer/icons.py:79
-#, fuzzy
-#| msgid "Reload Wireguard service"
 msgid "Cloud and services"
-msgstr "WireGuard‑Dienst neu laden"
+msgstr "Cloud und Dienste"
 
 #: wireguard_peer/icons.py:80
 msgid "AWS"
-msgstr ""
+msgstr "AWS"
 
 #: wireguard_peer/icons.py:81
 msgid "Azure"
-msgstr ""
+msgstr "Azure"
 
 #: wireguard_peer/icons.py:82
 msgid "Cloudflare"
-msgstr ""
+msgstr "Cloudflare"
 
 #: wireguard_peer/icons.py:83
 msgid "Vercel"
-msgstr ""
+msgstr "Vercel"
 
 #: wireguard_peer/icons.py:84
 msgid "GitHub"
-msgstr ""
+msgstr "GitHub"
 
 #: wireguard_peer/icons.py:85
 msgid "GitLab"
-msgstr ""
+msgstr "GitLab"
 
 #: wireguard_peer/icons.py:86
 msgid "Bitbucket"
-msgstr ""
+msgstr "Bitbucket"
 
 #: wireguard_peer/icons.py:87
 msgid "Chrome"
-msgstr ""
+msgstr "Chrome"
 
 #: wireguard_peer/icons.py:88
 msgid "Firefox"
-msgstr ""
+msgstr "Firefox"
 
 #: wireguard_peer/icons.py:90 wireguard_peer/icons.py:93
 msgid "Development"
-msgstr ""
+msgstr "Entwicklung"
 
 #: wireguard_peer/icons.py:91
 msgid "Developer"
-msgstr ""
+msgstr "Entwickler"
 
 #: wireguard_peer/icons.py:92
 msgid "Git"
-msgstr ""
+msgstr "Git"
 
 #: wireguard_peer/icons.py:94
 msgid "Laboratory"
-msgstr ""
+msgstr "Labor"
 
 #: wireguard_peer/icons.py:95
-#, fuzzy
-#| msgid "Settings"
 msgid "Testing"
-msgstr "Einstellungen"
+msgstr "Tests"
 
 #: wireguard_peer/icons.py:96
-#, fuzzy
-#| msgid "Debugging Analyst"
 msgid "Debugging"
-msgstr "Debug‑Analyst"
+msgstr "Fehlersuche"
 
 #: wireguard_peer/icons.py:97
-#, fuzzy
-#| msgid "Location"
 msgid "Production"
-msgstr "Standort"
+msgstr "Produktion"
 
 #: wireguard_peer/icons.py:98
 msgid "Monitoring"
-msgstr ""
+msgstr "Überwachung"
 
 #: wireguard_peer/icons.py:99
-#, fuzzy
-#| msgid "Authentication"
 msgid "Automation"
-msgstr "Authentifizierung"
+msgstr "Automatisierung"
 
 #: wireguard_peer/icons.py:101
 msgid "People"
-msgstr ""
+msgstr "Personen"
 
 #: wireguard_peer/icons.py:103
 msgid "Team"
-msgstr ""
+msgstr "Team"
 
 #: wireguard_peer/icons.py:105
-#, fuzzy
-#| msgid "Worker"
 msgid "Work"
-msgstr "Worker"
+msgstr "Arbeit"
 
 #: wireguard_peer/icons.py:106
 msgid "Technician"
-msgstr ""
+msgstr "Techniker"
 
 #: wireguard_peer/icons.py:107
 msgid "VIP"
-msgstr ""
+msgstr "VIP"
 
 #: wireguard_peer/icons.py:108
 msgid "Friends"
-msgstr ""
+msgstr "Freunde"
 
 #: wireguard_peer/icons.py:109
-#, fuzzy
-#| msgid "Synchronization"
 msgid "Organization"
-msgstr "Synchronisierung"
+msgstr "Organisation"
 
 #: wireguard_peer/icons.py:110
 msgid "Headset"
-msgstr ""
+msgstr "Headset"
 
 #: wireguard_peer/icons.py:112
-#, fuzzy
-#| msgid "Location"
 msgid "Locations"
-msgstr "Standort"
+msgstr "Standorte"
 
 #: wireguard_peer/icons.py:113
 msgid "Home"
-msgstr ""
+msgstr "Zuhause"
 
 #: wireguard_peer/icons.py:114
 msgid "Remote home"
-msgstr ""
+msgstr "Entferntes Zuhause"
 
 #: wireguard_peer/icons.py:115
 msgid "Office"
-msgstr ""
+msgstr "Büro"
 
 #: wireguard_peer/icons.py:116
-#, fuzzy
-#| msgid "Factors"
 msgid "Factory"
-msgstr "Faktoren"
+msgstr "Fabrik"
 
 #: wireguard_peer/icons.py:117
 msgid "Store"
-msgstr ""
+msgstr "Geschäft"
 
 #: wireguard_peer/icons.py:118
 msgid "Warehouse"
-msgstr ""
+msgstr "Lager"
 
 #: wireguard_peer/icons.py:120
 msgid "Headquarters"
-msgstr ""
+msgstr "Hauptsitz"
 
 #: wireguard_peer/icons.py:121
 msgid "Bank"
-msgstr ""
+msgstr "Bank"
 
 #: wireguard_peer/icons.py:123
 msgid "Sites and facilities"
-msgstr ""
+msgstr "Orte und Einrichtungen"
 
 #: wireguard_peer/icons.py:124
 msgid "Hospital"
-msgstr ""
+msgstr "Krankenhaus"
 
 #: wireguard_peer/icons.py:125
 msgid "School"
-msgstr ""
+msgstr "Schule"
 
 #: wireguard_peer/icons.py:126
 msgid "Hotel"
-msgstr ""
+msgstr "Hotel"
 
 #: wireguard_peer/icons.py:127
-#, fuzzy
-#| msgid "Restart Mode"
 msgid "Restaurant"
-msgstr "Neustart-Modus"
+msgstr "Restaurant"
 
 #: wireguard_peer/icons.py:128
 msgid "Cafe"
-msgstr ""
+msgstr "Café"
 
 #: wireguard_peer/icons.py:129
 msgid "Shopping"
-msgstr ""
+msgstr "Einkaufen"
 
 #: wireguard_peer/icons.py:130
 msgid "Stadium"
-msgstr ""
+msgstr "Stadion"
 
 #: wireguard_peer/icons.py:131
 msgid "Community"
-msgstr ""
+msgstr "Gemeinschaft"
 
 #: wireguard_peer/icons.py:132
 msgid "Airport"
-msgstr ""
+msgstr "Flughafen"
 
 #: wireguard_peer/icons.py:134
 msgid "Peripherals"
-msgstr ""
+msgstr "Peripheriegeräte"
 
 #: wireguard_peer/icons.py:135
 msgid "Camera"
-msgstr ""
+msgstr "Kamera"
 
 #: wireguard_peer/icons.py:136
 msgid "Video camera"
-msgstr ""
+msgstr "Videokamera"
 
 #: wireguard_peer/icons.py:137
 msgid "Printer"
-msgstr ""
+msgstr "Drucker"
 
 #: wireguard_peer/icons.py:138
 msgid "Phone"
-msgstr ""
+msgstr "Telefon"
 
 #: wireguard_peer/icons.py:139
 msgid "Webcam"
-msgstr ""
+msgstr "Webcam"
 
 #: wireguard_peer/icons.py:140
 msgid "Speaker"
-msgstr ""
+msgstr "Lautsprecher"
 
 #: wireguard_peer/icons.py:141
 msgid "Projector"
-msgstr ""
+msgstr "Projektor"
 
 #: wireguard_peer/icons.py:142
 msgid "USB drive"
-msgstr ""
+msgstr "USB-Stick"
 
 #: wireguard_peer/icons.py:143
-#, fuzzy
-#| msgid "Memory usage"
 msgid "Memory card"
-msgstr "Speicherauslastung"
+msgstr "Speicherkarte"
 
 #: wireguard_peer/icons.py:145
 msgid "Smart home and industry"
-msgstr ""
+msgstr "Smart Home und Industrie"
 
 #: wireguard_peer/icons.py:146
 msgid "Surveillance camera"
-msgstr ""
+msgstr "Überwachungskamera"
 
 #: wireguard_peer/icons.py:147
 msgid "Light bulb"
-msgstr ""
+msgstr "Glühbirne"
 
 #: wireguard_peer/icons.py:148
 msgid "Alarm"
-msgstr ""
+msgstr "Alarm"
 
 #: wireguard_peer/icons.py:149
 msgid "Smart lock"
-msgstr ""
+msgstr "Smart Lock"
 
 #: wireguard_peer/icons.py:150
 msgid "Temperature sensor"
-msgstr ""
+msgstr "Temperatursensor"
 
 #: wireguard_peer/icons.py:151
 msgid "Robot"
-msgstr ""
+msgstr "Roboter"
 
 #: wireguard_peer/icons.py:152
 msgid "Machinery"
-msgstr ""
+msgstr "Maschinen"
 
 #: wireguard_peer/icons.py:153
 msgid "Tools"
-msgstr ""
+msgstr "Werkzeuge"
 
 #: wireguard_peer/icons.py:154
 msgid "Motor"
-msgstr ""
+msgstr "Motor"
 
 #: wireguard_peer/icons.py:156
 msgid "Vehicles"
-msgstr ""
+msgstr "Fahrzeuge"
 
 #: wireguard_peer/icons.py:157
-#, fuzzy
-#| msgid "Clear"
 msgid "Car"
-msgstr "Leeren"
+msgstr "Auto"
 
 #: wireguard_peer/icons.py:158
 msgid "Truck"
-msgstr ""
+msgstr "Lkw"
 
 #: wireguard_peer/icons.py:159
 msgid "Motorcycle"
-msgstr ""
+msgstr "Motorrad"
 
 #: wireguard_peer/icons.py:160
 msgid "Bus"
-msgstr ""
+msgstr "Bus"
 
 #: wireguard_peer/icons.py:161
 msgid "Airplane"
-msgstr ""
+msgstr "Flugzeug"
 
 #: wireguard_peer/icons.py:162
 msgid "Ship"
-msgstr ""
+msgstr "Schiff"
 
 #: wireguard_peer/icons.py:163
 msgid "Train"
-msgstr ""
+msgstr "Zug"
 
 #: wireguard_peer/icons.py:164
 msgid "Ambulance"
-msgstr ""
+msgstr "Krankenwagen"
 
 #: wireguard_peer/icons.py:165
 msgid "Bicycle"
-msgstr ""
+msgstr "Fahrrad"
 
 #: wireguard_peer/icons.py:167
-#, fuzzy
-#| msgid "Workers"
 msgid "Markers"
-msgstr "Worker"
+msgstr "Markierungen"
 
 #: wireguard_peer/icons.py:168
-#, fuzzy
-#| msgid "Started"
 msgid "Star"
-msgstr "Beginn"
+msgstr "Stern"
 
 #: wireguard_peer/icons.py:169
 msgid "Heart"
-msgstr ""
+msgstr "Herz"
 
 #: wireguard_peer/icons.py:170
 msgid "Flag"
-msgstr ""
+msgstr "Flagge"
 
 #: wireguard_peer/icons.py:171
 msgid "Bookmark"
-msgstr ""
+msgstr "Lesezeichen"
 
 #: wireguard_peer/icons.py:172
-#, fuzzy
-#| msgid "Target"
 msgid "Tag"
-msgstr "Ziel"
+msgstr "Etikett"
 
 #: wireguard_peer/icons.py:173
 msgid "Lightning"
-msgstr ""
+msgstr "Blitz"
 
 #: wireguard_peer/icons.py:174
 msgid "Crown"
-msgstr ""
+msgstr "Krone"
 
 #: wireguard_peer/icons.py:175
 msgid "Diamond"
-msgstr ""
+msgstr "Diamant"
 
 #: wireguard_peer/views.py:34
 #, python-format
@@ -6979,148 +6875,3 @@ msgid "No interfaces found|No WireGuard interfaces were found to process."
 msgstr ""
 "Keine Schnittstellen gefunden|Es wurden keine WireGuard‑Schnittstellen "
 "gefunden."
-
-#~ msgid "Peer Configuration"
-#~ msgstr "Peer‑Konfiguration"
-
-#~ msgid ""
-#~ "Please report worker_config_version, worker_dns_version and "
-#~ "worker_version in the API request."
-#~ msgstr ""
-#~ "Bitte geben Sie worker_config_version, worker_dns_version und "
-#~ "worker_version in der API-Anfrage an."
-
-#~ msgid ""
-#~ "\n"
-#~ "        <h5>Worker Configuration</h5>\n"
-#~ "        <p>Configure a cluster worker node that will synchronize with "
-#~ "this primary instance.</p>\n"
-#~ "        \n"
-#~ "        <h5>Name</h5>\n"
-#~ "        <p>A unique name to identify this worker.</p>\n"
-#~ "        \n"
-#~ "        <h5>IP Address</h5>\n"
-#~ "        <p>The IP address of the worker node. Leave empty if IP lock is "
-#~ "disabled.</p>\n"
-#~ "        \n"
-#~ "        <h5>IP Lock</h5>\n"
-#~ "        <p>When enabled, the worker can only connect from the specified "
-#~ "IP address.</p>\n"
-#~ "        \n"
-#~ "        <h5>Location Information</h5>\n"
-#~ "        <p>Optional location details for this worker (country, city, "
-#~ "hostname).</p>\n"
-#~ "        "
-#~ msgstr ""
-#~ "\n"
-#~ "        <h5>Worker-Konfiguration</h5>\n"
-#~ "        <p>Konfigurieren Sie einen Cluster-Worker-Knoten, der mit dieser "
-#~ "primären Instanz synchronisiert wird.</p>\n"
-#~ "        \n"
-#~ "        <h5>Name</h5>\n"
-#~ "        <p>Ein eindeutiger Name zur Identifizierung dieses Workers.</p>\n"
-#~ "        \n"
-#~ "        <h5>IP-Adresse</h5>\n"
-#~ "        <p>Die IP-Adresse des Worker-Knotens. Leer lassen, wenn die IP-"
-#~ "Sperre deaktiviert ist.</p>\n"
-#~ "        \n"
-#~ "        <h5>IP-Sperre</h5>\n"
-#~ "        <p>Wenn aktiviert, kann sich der Worker nur von der angegebenen "
-#~ "IP-Adresse verbinden.</p>\n"
-#~ "        \n"
-#~ "        <h5>Standortinformationen</h5>\n"
-#~ "        <p>Optionale Standortdetails für diesen Worker (Land, Stadt, "
-#~ "Hostname).</p>\n"
-#~ "        "
-
-#~ msgid ""
-#~ "\n"
-#~ "        <h5>Cluster Mode</h5>\n"
-#~ "        <p>Configure how the cluster operates and synchronizes "
-#~ "configurations between nodes.</p>\n"
-#~ "        \n"
-#~ "        <h5>Sync Intervals</h5>\n"
-#~ "        <p>Configure how frequently statistics and cache data are "
-#~ "synchronized between cluster nodes.</p>\n"
-#~ "        \n"
-#~ "        <h5>Restart Mode</h5>\n"
-#~ "        <p>Choose whether WireGuard services should be automatically "
-#~ "restarted when configurations change, or if manual intervention is "
-#~ "required.</p>\n"
-#~ "        \n"
-#~ "        <h5>Worker Display</h5>\n"
-#~ "        <p>Select how workers should be identified in the interface - by "
-#~ "name, server address, location, or a combination.</p>\n"
-#~ "        "
-#~ msgstr ""
-#~ "\n"
-#~ "        <h5>Cluster-Modus</h5>\n"
-#~ "        <p>Konfigurieren Sie, wie der Cluster arbeitet und "
-#~ "Konfigurationen zwischen den Knoten synchronisiert.</p>\n"
-#~ "        \n"
-#~ "        <h5>Synchronisationsintervalle</h5>\n"
-#~ "        <p>Konfigurieren Sie, wie oft Statistiken und Cache-Daten "
-#~ "zwischen den Cluster-Knoten synchronisiert werden.</p>\n"
-#~ "        \n"
-#~ "        <h5>Neustart-Modus</h5>\n"
-#~ "        <p>Wählen Sie, ob WireGuard-Dienste automatisch neu gestartet "
-#~ "werden sollen, wenn sich Konfigurationen ändern, oder ob ein manuelles "
-#~ "Eingreifen erforderlich ist.</p>\n"
-#~ "        \n"
-#~ "        <h5>Worker-Anzeige</h5>\n"
-#~ "        <p>Wählen Sie aus, wie Worker in der Benutzeroberfläche "
-#~ "identifiziert werden sollen – nach Name, Serveradresse, Standort oder "
-#~ "einer Kombination.</p>\n"
-#~ "        "
-
-#~ msgid "Config Version"
-#~ msgstr "Konfigurationsversion"
-
-#~ msgid "Configuration sync in progress"
-#~ msgstr "Konfigurationssynchronisierung läuft"
-
-#~ msgid "Last seen more than 10 minutes ago or never seen."
-#~ msgstr "Zuletzt vor mehr als 10 Minuten gesehen oder noch nie gesehen."
-
-#~ msgid "DNS Version"
-#~ msgstr "DNS-Version"
-
-#~ msgid "Cache Enabled"
-#~ msgstr "Cache aktiviert"
-
-#~ msgid "Cluster Feature – Testing Phase"
-#~ msgstr "Cluster-Funktion – Testphase"
-
-#~ msgid "The cluster functionality is currently released as experimental."
-#~ msgstr ""
-#~ "Die Cluster-Funktionalität ist derzeit als experimentell freigegeben."
-
-#~ msgid "At this stage, only core features are implemented:"
-#~ msgstr "In diesem Stadium sind nur Kernfunktionen implementiert:"
-
-#~ msgid "Configuration synchronization service"
-#~ msgstr "Konfigurations-Synchronisationsdienst"
-
-#~ msgid "Primary node mirroring (WireGuard and firewall rules)"
-#~ msgstr "Primärknoten-Spiegelung (WireGuard und Firewall-Regeln)"
-
-#~ msgid "DNS rules mirroring"
-#~ msgstr "DNS-Regel-Spiegelung"
-
-#~ msgid ""
-#~ "Server selection dropdown before downloading peer configs or VPN invites"
-#~ msgstr ""
-#~ "Server-Auswahlliste vor dem Herunterladen von Peer-Konfigurationen oder "
-#~ "VPN-Einladungen"
-
-#~ msgid "For more information, please visit:"
-#~ msgstr "Für weitere Informationen besuchen Sie bitte:"
-
-#~ msgid "I Understand"
-#~ msgstr "Ich verstehe"
-
-#~ msgid "HTTP challenge"
-#~ msgstr "HTTP-Challenge"
-
-#~ msgid "DNS challenge"
-#~ msgstr "DNS-Challenge"

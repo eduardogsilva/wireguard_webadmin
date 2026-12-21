@@ -249,7 +249,7 @@ msgstr "Povoliť neplatný/samopodpísaný certifikát"
 
 #: app_gateway/forms.py:29
 msgid "Send the upstream address as Host"
-msgstr ""
+msgstr "Odoslať adresu upstreamu ako Host"
 
 #: app_gateway/forms.py:30
 msgid "Serve on the primary server"
@@ -567,6 +567,9 @@ msgid ""
 "Enable when the upstream selects the site by name, such as shared hosting, "
 "cloud services or CDNs. By default, the original Host of the request is sent."
 msgstr ""
+"Povoľte, ak upstream vyberá stránku podľa názvu, napríklad pri zdieľanom "
+"hostingu, cloudových službách alebo CDN. Predvolene sa odosiela pôvodný Host "
+"požiadavky."
 
 #: app_gateway/models.py:128 app_gateway/views.py:107
 #: templates/cluster/worker_details.html:118
@@ -4239,39 +4242,33 @@ msgstr "Aktualizácia dostupná"
 
 #: templates/template_parts/base_messages.html:5
 msgid "Warning"
-msgstr ""
+msgstr "Upozornenie"
 
 #: templates/template_parts/base_messages.html:6
 msgid "Success"
-msgstr ""
+msgstr "Úspech"
 
 #: templates/template_parts/base_messages.html:7
-#, fuzzy
-#| msgid "Cluster Information"
 msgid "Information"
-msgstr "Informácie o klastri"
+msgstr "Informácia"
 
 #: templates/template_parts/base_messages.html:8
 msgid "Debug"
-msgstr ""
+msgstr "Ladenie"
 
 #: templates/template_parts/base_messages.html:9
-#, fuzzy
-#| msgid "Location"
 msgid "Notification"
-msgstr "Umiestnenie"
+msgstr "Oznámenie"
 
 #: templates/template_parts/base_navbar.html:3
 #: templates/template_parts/base_navbar.html:6
 #: templates/template_parts/base_sidebar.html:2
-#, fuzzy
-#| msgid "DNS validation"
 msgid "Navigation"
-msgstr "Overenie cez DNS"
+msgstr "Navigácia"
 
 #: templates/template_parts/base_navbar.html:14
 msgid "Logout"
-msgstr ""
+msgstr "Odhlásiť sa"
 
 #: templates/template_parts/base_pending_changes_warning.html:4
 msgid "Update Required"
@@ -4327,47 +4324,35 @@ msgstr ""
 "rules and reset firewall' pre potvrdenie."
 
 #: templates/template_parts/command_dialog.html:26
-#, fuzzy
-#| msgid "Please type the username to proceed."
 msgid "Please type 'delete' to proceed."
-msgstr "Prosím zadajte používateľské meno na pokračovanie."
+msgstr "Pre pokračovanie zadajte 'delete'."
 
 #: templates/template_parts/command_dialog.html:36
-#, fuzzy
-#| msgid "Returns"
 msgid "Run"
-msgstr "Vracia"
+msgstr "Spustiť"
 
 #: templates/template_parts/update_modal.html:20
 #: templates/vpn_invite/public_vpn_invite.html:61
 #: templates/wireguard/traffic_history.html:16
 #: templates/wireguard/wireguard_peer_list.html:59
-#, fuzzy
-#| msgid "Ending"
 msgid "Loading"
-msgstr "Ukončuje sa"
+msgstr "Načítava sa"
 
 #: templates/template_parts/update_modal.html:23
 msgid "Could not load the release notes."
-msgstr ""
+msgstr "Poznámky k vydaniu sa nepodarilo načítať."
 
 #: templates/template_parts/update_modal.html:24
-#, fuzzy
-#| msgid "Login again"
 msgid "Try again"
-msgstr "Prihlásiť sa znovu"
+msgstr "Skúsiť znova"
 
 #: templates/template_parts/update_modal.html:31
-#, fuzzy
-#| msgid "Last update"
 msgid "Security update"
-msgstr "Posledná aktualizácia"
+msgstr "Bezpečnostná aktualizácia"
 
 #: templates/template_parts/update_modal.html:42
-#, fuzzy
-#| msgid "Web Page Instructions"
 msgid "Update Instructions"
-msgstr "Pokyny webovej stránky"
+msgstr "Pokyny na aktualizáciu"
 
 #: templates/user_manager/list.html:10 user_manager/forms.py:20
 msgid "User Level"
@@ -4465,7 +4450,7 @@ msgstr "Zavrieť QR kód"
 
 #: templates/vpn_invite/public_vpn_invite.html:61
 msgid "Unable to load the QR code."
-msgstr ""
+msgstr "QR kód sa nepodarilo načítať."
 
 #: templates/vpn_invite/public_vpn_invite.html:62
 #: templates/wireguard/peer_list/peer_preview_modal.html:50
@@ -4500,27 +4485,23 @@ msgstr "Pre toto rozhranie nie sú k dispozícii žiadne smerovacie šablóny."
 
 #: templates/wireguard/peer_icon.html:13
 msgid "Automatic"
-msgstr ""
+msgstr "Automaticky"
 
 #: templates/wireguard/peer_icon.html:18 templates/wireguard/peer_icon.html:19
-#, fuzzy
-#| msgid "DNS Search Domains"
 msgid "Search icons"
-msgstr "Vyhľadávacie domény DNS"
+msgstr "Hľadať ikony"
 
 #: templates/wireguard/peer_icon.html:36
-#, fuzzy
-#| msgid "No Applications found."
 msgid "No icons found"
-msgstr "Nenašli sa žiadne aplikácie."
+msgstr "Nenašli sa žiadne ikony"
 
 #: templates/wireguard/peer_list/peer_data.html:7
 msgid "Drag to reorder or use the arrow keys"
-msgstr ""
+msgstr "Presuňte na zmenu poradia alebo použite šípky"
 
 #: templates/wireguard/peer_list/peer_data.html:8
 msgid "Move"
-msgstr ""
+msgstr "Presunúť"
 
 #: templates/wireguard/peer_list/peer_data.html:19
 msgid "Route policy enforced"
@@ -4537,11 +4518,11 @@ msgstr "Naplánovať"
 
 #: templates/wireguard/peer_list/peer_data.html:48
 msgid "Move up"
-msgstr ""
+msgstr "Posunúť nahor"
 
 #: templates/wireguard/peer_list/peer_data.html:49
 msgid "Move down"
-msgstr ""
+msgstr "Posunúť nadol"
 
 #: templates/wireguard/peer_list/peer_data.html:57
 #: templates/wireguard/peer_list/peer_preview_modal.html:17
@@ -4572,7 +4553,7 @@ msgstr "Povolené IP adresy"
 
 #: templates/wireguard/peer_list/peer_preview_modal.html:9
 msgid "Peer Preview"
-msgstr ""
+msgstr "Náhľad peera"
 
 #: templates/wireguard/peer_list/peer_preview_modal.html:60
 msgid "VPN Invite Details"
@@ -4668,7 +4649,7 @@ msgstr "Chyba pri zatváraní pozvánky:"
 
 #: templates/wireguard/peer_list/script_wireguard_status_update.html:24
 msgid "Throughput discarded due to counter reset"
-msgstr ""
+msgstr "Priepustnosť zahodená z dôvodu vynulovania počítadla"
 
 #: templates/wireguard/peer_list/script_wireguard_status_update.html:60
 msgid ""
@@ -4691,26 +4672,20 @@ msgstr ""
 "súbor je zastaraný."
 
 #: templates/wireguard/peer_list/script_wireguard_status_update.html:139
-#, fuzzy
-#| msgid "Certificates unavailable or expiring soon"
 msgid "Status unavailable. Retrying..."
-msgstr "Certifikáty nedostupné alebo čoskoro vyprší ich platnosť"
+msgstr "Stav nie je dostupný. Opakuje sa pokus..."
 
 #: templates/wireguard/peer_list/toolbar.html:11
-#, fuzzy
-#| msgid "Latest Handshake"
 msgid "Latest Handshake >= 10 min"
-msgstr "Posledný handshake"
+msgstr "Posledný handshake >= 10 min"
 
 #: templates/wireguard/peer_list/toolbar.html:19
 msgid "Grid"
-msgstr ""
+msgstr "Mriežka"
 
 #: templates/wireguard/peer_list/toolbar.html:20
-#, fuzzy
-#| msgid "List URL"
 msgid "List"
-msgstr "URL zoznamu"
+msgstr "Zoznam"
 
 #: templates/wireguard/server_detail.html:17
 #: templates/wireguard/wireguard_manage_peer.html:138 wireguard/forms.py:21
@@ -4753,14 +4728,12 @@ msgid "Instance Traffic"
 msgstr "Komunikácia inštancie"
 
 #: templates/wireguard/traffic_history.html:4
-#, fuzzy
-#| msgid "Transfer"
 msgid "Transmitted"
-msgstr "Prenos"
+msgstr "Odoslané"
 
 #: templates/wireguard/traffic_history.html:5
 msgid "Received"
-msgstr ""
+msgstr "Prijaté"
 
 #: templates/wireguard/traffic_history.html:7
 msgid "Peer Traffic"
@@ -4772,28 +4745,28 @@ msgstr "Žiadna história komunikácie, počkajte niekoľko minút"
 
 #: templates/wireguard/traffic_history.html:15 wgrrd/views.py:62
 msgid "Traffic history unavailable"
-msgstr ""
+msgstr "História prenosu nie je dostupná"
 
 #: templates/wireguard/traffic_history.html:17
 #: templates/wireguard/traffic_history.html:48
 msgid "No data"
-msgstr ""
+msgstr "Žiadne údaje"
 
 #: templates/wireguard/traffic_history.html:21
 msgid "Chart type"
-msgstr ""
+msgstr "Typ grafu"
 
 #: templates/wireguard/traffic_history.html:26
-#, fuzzy
-#| msgid "Add Interval"
 msgid "Graph interval"
-msgstr "Pridať interval"
+msgstr "Interval grafu"
 
 #: templates/wireguard/traffic_history.html:49
 msgid ""
 "Handshake in the last 5 minutes at each sample. Consolidated intervals show "
 "the average."
 msgstr ""
+"Handshake za posledných 5 minút pri každej vzorke. Zlúčené intervaly "
+"zobrazujú priemer."
 
 #: templates/wireguard/wireguard_manage_ip.html:9
 msgid "Enter Allowed IP"
@@ -4812,14 +4785,12 @@ msgstr "Prosím napíšte \\\"delete\\\" pre odstránenie tejto IP adresy."
 
 #: templates/wireguard/wireguard_manage_peer.html:15
 msgid "Name and Icon"
-msgstr ""
+msgstr "Názov a ikona"
 
 #: templates/wireguard/wireguard_manage_peer.html:19
 #: wireguard_peer/views.py:261
-#, fuzzy
-#| msgid "Edit Peer Name"
 msgid "Edit Peer Name and Icon"
-msgstr "Upraviť Názov Peera"
+msgstr "Upraviť názov a ikonu peera"
 
 #: templates/wireguard/wireguard_manage_peer.html:26
 msgid "Peer State"
@@ -5141,23 +5112,19 @@ msgstr "Vytvoriť peer"
 
 #: templates/wireguard/wireguard_peer_list.html:48
 msgid "Peer order saved"
-msgstr ""
+msgstr "Poradie peerov uložené"
 
 #: templates/wireguard/wireguard_peer_list.html:48
 msgid "Could not save the peer order. Please try again."
-msgstr ""
+msgstr "Poradie peerov sa nepodarilo uložiť. Skúste to znova."
 
 #: templates/wireguard/wireguard_peer_list.html:55
-#, fuzzy
-#| msgid "No matching sessions"
 msgid "No matching peers"
-msgstr "Žiadne zodpovedajúce relácie"
+msgstr "Žiadne zodpovedajúce peery"
 
 #: templates/wireguard/wireguard_peer_list.html:55
-#, fuzzy
-#| msgid "No speed profiles found."
 msgid "No peers found"
-msgstr "Nenašli sa žiadne rýchlostné profily."
+msgstr "Nenašli sa žiadne peery"
 
 #: templates/wireguard/wireguard_peer_list.html:66
 msgid "No WireGuard Instances Found"
@@ -5619,13 +5586,11 @@ msgstr "Nastavenia e-mailu|Nastavenia boli úspešne uložené."
 
 #: vpn_invite_public/views.py:41
 msgid "Invalid password. Please try again."
-msgstr ""
+msgstr "Neplatné heslo. Skúste to znova."
 
 #: wgrrd/views.py:55
-#, fuzzy
-#| msgid "Invalid command"
 msgid "Invalid period"
-msgstr "Neplatný príkaz"
+msgstr "Neplatné obdobie"
 
 #: wireguard/forms.py:19
 msgid "Instance ID"
@@ -5724,14 +5689,13 @@ msgid "New WireGuard Instance"
 msgstr "Nová WireGuard inštancia"
 
 #: wireguard/views.py:179
-#, fuzzy, python-format
-#| msgid "Please type \\\"delete\\\" to remove peer configuration."
+#, python-format
 msgid "Please type delete wg%(id)s to remove the configuration."
-msgstr "Prosím napíšte \\\"delete\\\" pre odstránenie konfigurácie peer."
+msgstr "Na odstránenie konfigurácie zadajte delete wg%(id)s."
 
 #: wireguard_peer/forms.py:40
 msgid "Icon"
-msgstr ""
+msgstr "Ikona"
 
 #: wireguard_peer/forms.py:93 wireguard_peer/forms.py:104
 msgid "Enter the endpoint as host:port, e.g. vpn.example.com:51820"
@@ -5875,670 +5839,600 @@ msgstr ""
 "peer."
 
 #: wireguard_peer/icons.py:5
-#, fuzzy
-#| msgid "Services"
 msgid "Devices"
-msgstr "Služby"
+msgstr "Zariadenia"
 
 #: wireguard_peer/icons.py:6
 msgid "Desktop"
-msgstr ""
+msgstr "Stolný počítač"
 
 #: wireguard_peer/icons.py:7
 msgid "Laptop"
-msgstr ""
+msgstr "Notebook"
 
 #: wireguard_peer/icons.py:8
 msgid "Mobile phone"
-msgstr ""
+msgstr "Mobilný telefón"
 
 #: wireguard_peer/icons.py:9
-#, fuzzy
-#| msgid "Enabled"
 msgid "Tablet"
-msgstr "Povolené"
+msgstr "Tablet"
 
 #: wireguard_peer/icons.py:10
 msgid "TV"
-msgstr ""
+msgstr "Televízor"
 
 #: wireguard_peer/icons.py:11
 msgid "Smartwatch"
-msgstr ""
+msgstr "Inteligentné hodinky"
 
 #: wireguard_peer/icons.py:12
-#, fuzzy
-#| msgid "Console"
 msgid "Game console"
-msgstr "Konzola"
+msgstr "Herná konzola"
 
 #: wireguard_peer/icons.py:13
 msgid "iMac"
-msgstr ""
+msgstr "iMac"
 
 #: wireguard_peer/icons.py:14
 msgid "Multiple devices"
-msgstr ""
+msgstr "Viacero zariadení"
 
 #: wireguard_peer/icons.py:16
 msgid "Infrastructure"
-msgstr ""
+msgstr "Infraštruktúra"
 
 #: wireguard_peer/icons.py:18
-#, fuzzy
-#| msgid "Server"
 msgid "Server rack"
-msgstr "Server"
+msgstr "Serverový rack"
 
 #: wireguard_peer/icons.py:19
 msgid "Database"
-msgstr ""
+msgstr "Databáza"
 
 #: wireguard_peer/icons.py:20
 msgid "Cloud"
-msgstr ""
+msgstr "Cloud"
 
 #: wireguard_peer/icons.py:21
-#, fuzzy
-#| msgid "Client Routing"
 msgid "Cloud computing"
-msgstr "Smerovanie klienta"
+msgstr "Cloud computing"
 
 #: wireguard_peer/icons.py:22
 msgid "Processor"
-msgstr ""
+msgstr "Procesor"
 
 #: wireguard_peer/icons.py:23
 msgid "Container"
-msgstr ""
+msgstr "Kontajner"
 
 #: wireguard_peer/icons.py:24
 msgid "Docker"
-msgstr ""
+msgstr "Docker"
 
 #: wireguard_peer/icons.py:25
 msgid "Terminal"
-msgstr ""
+msgstr "Terminál"
 
 #: wireguard_peer/icons.py:27
 msgid "Networking"
-msgstr ""
+msgstr "Sieťové prvky"
 
 #: wireguard_peer/icons.py:28
-#, fuzzy
-#| msgid "Routes"
 msgid "Router"
-msgstr "Trasy"
+msgstr "Smerovač"
 
 #: wireguard_peer/icons.py:29
-#, fuzzy
-#| msgid "Access Policies"
 msgid "Access point"
-msgstr "Politiky prístupu"
+msgstr "Prístupový bod"
 
 #: wireguard_peer/icons.py:30
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #: wireguard_peer/icons.py:31
-#, fuzzy
-#| msgid "Internal Network"
 msgid "Network"
-msgstr "Interná Sieť"
+msgstr "Sieť"
 
 #: wireguard_peer/icons.py:32
-#, fuzzy
-#| msgid "Interface"
 msgid "Internet"
-msgstr "Rozhranie"
+msgstr "Internet"
 
 #: wireguard_peer/icons.py:33
 msgid "Globe"
-msgstr ""
+msgstr "Glóbus"
 
 #: wireguard_peer/icons.py:34
 msgid "Antenna"
-msgstr ""
+msgstr "Anténa"
 
 #: wireguard_peer/icons.py:35
 msgid "Satellite"
-msgstr ""
+msgstr "Satelit"
 
 #: wireguard_peer/icons.py:36
 msgid "Plug"
-msgstr ""
+msgstr "Zástrčka"
 
 #: wireguard_peer/icons.py:38
 msgid "Operating systems"
-msgstr ""
+msgstr "Operačné systémy"
 
 #: wireguard_peer/icons.py:39
 msgid "Windows"
-msgstr ""
+msgstr "Windows"
 
 #: wireguard_peer/icons.py:40
-#, fuzzy
-#| msgid "Apply"
 msgid "Apple"
-msgstr "Aplikovať"
+msgstr "Apple"
 
 #: wireguard_peer/icons.py:41
 msgid "Android"
-msgstr ""
+msgstr "Android"
 
 #: wireguard_peer/icons.py:42
 msgid "Ubuntu"
-msgstr ""
+msgstr "Ubuntu"
 
 #: wireguard_peer/icons.py:43
 msgid "Debian"
-msgstr ""
+msgstr "Debian"
 
 #: wireguard_peer/icons.py:44
 msgid "Red Hat"
-msgstr ""
+msgstr "Red Hat"
 
 #: wireguard_peer/icons.py:46
-#, fuzzy
-#| msgid "Schedule Visualization"
 msgid "Storage and virtualization"
-msgstr "Vizualizácia plánovania"
+msgstr "Úložisko a virtualizácia"
 
 #: wireguard_peer/icons.py:47
-#, fuzzy
-#| msgid "Destination"
 msgid "Workstation"
-msgstr "Cieľ"
+msgstr "Pracovná stanica"
 
 #: wireguard_peer/icons.py:48
 msgid "Remote desktop"
-msgstr ""
+msgstr "Vzdialená plocha"
 
 #: wireguard_peer/icons.py:49
 msgid "Virtual machine"
-msgstr ""
+msgstr "Virtuálny počítač"
 
 #: wireguard_peer/icons.py:50
 msgid "Storage"
-msgstr ""
+msgstr "Úložisko"
 
 #: wireguard_peer/icons.py:51
-#, fuzzy
-#| msgid "Back"
 msgid "Backup"
-msgstr "Späť"
+msgstr "Záloha"
 
 #: wireguard_peer/icons.py:52
-#, fuzzy
-#| msgid "Manage Cluster"
 msgid "Managed server"
-msgstr "Spravovať cluster"
+msgstr "Spravovaný server"
 
 #: wireguard_peer/icons.py:53
 msgid "Compute node"
-msgstr ""
+msgstr "Výpočtový uzol"
 
 #: wireguard_peer/icons.py:55
-#, fuzzy
-#| msgid "Internal Network"
 msgid "Virtual network"
-msgstr "Interná Sieť"
+msgstr "Virtuálna sieť"
 
 #: wireguard_peer/icons.py:57
 msgid "Connectivity"
-msgstr ""
+msgstr "Konektivita"
 
 #: wireguard_peer/icons.py:58
 msgid "Wired connection"
-msgstr ""
+msgstr "Káblové pripojenie"
 
 #: wireguard_peer/icons.py:59
 msgid "Network switch"
-msgstr ""
+msgstr "Sieťový prepínač"
 
 #: wireguard_peer/icons.py:60
 msgid "Mesh"
-msgstr ""
+msgstr "Mesh"
 
 #: wireguard_peer/icons.py:61
 msgid "Network hierarchy"
-msgstr ""
+msgstr "Hierarchia siete"
 
 #: wireguard_peer/icons.py:62
 msgid "Cloud gateway"
-msgstr ""
+msgstr "Cloudová brána"
 
 #: wireguard_peer/icons.py:63
 msgid "Home network"
-msgstr ""
+msgstr "Domáca sieť"
 
 #: wireguard_peer/icons.py:64
 msgid "Mobile network"
-msgstr ""
+msgstr "Mobilná sieť"
 
 #: wireguard_peer/icons.py:65
 msgid "Broadcast"
-msgstr ""
+msgstr "Vysielanie"
 
 #: wireguard_peer/icons.py:66
 msgid "Tunnel"
-msgstr ""
+msgstr "Tunel"
 
 #: wireguard_peer/icons.py:68 wireguard_peer/icons.py:71
 msgid "Security"
-msgstr ""
+msgstr "Zabezpečenie"
 
 #: wireguard_peer/icons.py:69
-#, fuzzy
-#| msgid "Firewall Chain"
 msgid "Firewall"
-msgstr "Firewall reťazec"
+msgstr "Firewall"
 
 #: wireguard_peer/icons.py:70
 msgid "OpenVPN"
-msgstr ""
+msgstr "OpenVPN"
 
 #: wireguard_peer/icons.py:72
 msgid "Shield"
-msgstr ""
+msgstr "Štít"
 
 #: wireguard_peer/icons.py:73
-#, fuzzy
-#| msgid "IP Lock"
 msgid "Lock"
-msgstr "IP zámok"
+msgstr "Zámok"
 
 #: wireguard_peer/icons.py:74
-#, fuzzy
-#| msgid "Keys"
 msgid "Key"
-msgstr "Kľúče"
+msgstr "Kľúč"
 
 #: wireguard_peer/icons.py:75
 msgid "Fingerprint"
-msgstr ""
+msgstr "Odtlačok prsta"
 
 #: wireguard_peer/icons.py:76
-#, fuzzy
-#| msgid "Private Key"
 msgid "Private cloud"
-msgstr "Súkromný kľúč"
+msgstr "Privátny cloud"
 
 #: wireguard_peer/icons.py:77
-#, fuzzy
-#| msgid "Protected"
 msgid "Protected home"
-msgstr "Chránené"
+msgstr "Chránený domov"
 
 #: wireguard_peer/icons.py:79
-#, fuzzy
-#| msgid "Reload Wireguard service"
 msgid "Cloud and services"
-msgstr "Znovu načítať službu WireGuard"
+msgstr "Cloud a služby"
 
 #: wireguard_peer/icons.py:80
 msgid "AWS"
-msgstr ""
+msgstr "AWS"
 
 #: wireguard_peer/icons.py:81
 msgid "Azure"
-msgstr ""
+msgstr "Azure"
 
 #: wireguard_peer/icons.py:82
 msgid "Cloudflare"
-msgstr ""
+msgstr "Cloudflare"
 
 #: wireguard_peer/icons.py:83
 msgid "Vercel"
-msgstr ""
+msgstr "Vercel"
 
 #: wireguard_peer/icons.py:84
 msgid "GitHub"
-msgstr ""
+msgstr "GitHub"
 
 #: wireguard_peer/icons.py:85
 msgid "GitLab"
-msgstr ""
+msgstr "GitLab"
 
 #: wireguard_peer/icons.py:86
 msgid "Bitbucket"
-msgstr ""
+msgstr "Bitbucket"
 
 #: wireguard_peer/icons.py:87
 msgid "Chrome"
-msgstr ""
+msgstr "Chrome"
 
 #: wireguard_peer/icons.py:88
 msgid "Firefox"
-msgstr ""
+msgstr "Firefox"
 
 #: wireguard_peer/icons.py:90 wireguard_peer/icons.py:93
 msgid "Development"
-msgstr ""
+msgstr "Vývoj"
 
 #: wireguard_peer/icons.py:91
 msgid "Developer"
-msgstr ""
+msgstr "Vývojár"
 
 #: wireguard_peer/icons.py:92
 msgid "Git"
-msgstr ""
+msgstr "Git"
 
 #: wireguard_peer/icons.py:94
 msgid "Laboratory"
-msgstr ""
+msgstr "Laboratórium"
 
 #: wireguard_peer/icons.py:95
-#, fuzzy
-#| msgid "Settings"
 msgid "Testing"
-msgstr "Nastavenia"
+msgstr "Testovanie"
 
 #: wireguard_peer/icons.py:96
-#, fuzzy
-#| msgid "Debugging Analyst"
 msgid "Debugging"
-msgstr "Analytik ladenia"
+msgstr "Ladenie"
 
 #: wireguard_peer/icons.py:97
-#, fuzzy
-#| msgid "Location"
 msgid "Production"
-msgstr "Umiestnenie"
+msgstr "Produkcia"
 
 #: wireguard_peer/icons.py:98
 msgid "Monitoring"
-msgstr ""
+msgstr "Monitorovanie"
 
 #: wireguard_peer/icons.py:99
-#, fuzzy
-#| msgid "Authentication"
 msgid "Automation"
-msgstr "Autentifikácia"
+msgstr "Automatizácia"
 
 #: wireguard_peer/icons.py:101
 msgid "People"
-msgstr ""
+msgstr "Ľudia"
 
 #: wireguard_peer/icons.py:103
 msgid "Team"
-msgstr ""
+msgstr "Tím"
 
 #: wireguard_peer/icons.py:105
-#, fuzzy
-#| msgid "Worker"
 msgid "Work"
-msgstr "Worker"
+msgstr "Práca"
 
 #: wireguard_peer/icons.py:106
 msgid "Technician"
-msgstr ""
+msgstr "Technik"
 
 #: wireguard_peer/icons.py:107
 msgid "VIP"
-msgstr ""
+msgstr "VIP"
 
 #: wireguard_peer/icons.py:108
 msgid "Friends"
-msgstr ""
+msgstr "Priatelia"
 
 #: wireguard_peer/icons.py:109
-#, fuzzy
-#| msgid "Synchronization"
 msgid "Organization"
-msgstr "Synchronizácia"
+msgstr "Organizácia"
 
 #: wireguard_peer/icons.py:110
 msgid "Headset"
-msgstr ""
+msgstr "Slúchadlá"
 
 #: wireguard_peer/icons.py:112
-#, fuzzy
-#| msgid "Location"
 msgid "Locations"
-msgstr "Umiestnenie"
+msgstr "Lokality"
 
 #: wireguard_peer/icons.py:113
 msgid "Home"
-msgstr ""
+msgstr "Domov"
 
 #: wireguard_peer/icons.py:114
 msgid "Remote home"
-msgstr ""
+msgstr "Vzdialený domov"
 
 #: wireguard_peer/icons.py:115
 msgid "Office"
-msgstr ""
+msgstr "Kancelária"
 
 #: wireguard_peer/icons.py:116
-#, fuzzy
-#| msgid "Factors"
 msgid "Factory"
-msgstr "Faktory"
+msgstr "Továreň"
 
 #: wireguard_peer/icons.py:117
 msgid "Store"
-msgstr ""
+msgstr "Obchod"
 
 #: wireguard_peer/icons.py:118
 msgid "Warehouse"
-msgstr ""
+msgstr "Sklad"
 
 #: wireguard_peer/icons.py:120
 msgid "Headquarters"
-msgstr ""
+msgstr "Centrála"
 
 #: wireguard_peer/icons.py:121
 msgid "Bank"
-msgstr ""
+msgstr "Banka"
 
 #: wireguard_peer/icons.py:123
 msgid "Sites and facilities"
-msgstr ""
+msgstr "Miesta a zariadenia"
 
 #: wireguard_peer/icons.py:124
 msgid "Hospital"
-msgstr ""
+msgstr "Nemocnica"
 
 #: wireguard_peer/icons.py:125
 msgid "School"
-msgstr ""
+msgstr "Škola"
 
 #: wireguard_peer/icons.py:126
 msgid "Hotel"
-msgstr ""
+msgstr "Hotel"
 
 #: wireguard_peer/icons.py:127
-#, fuzzy
-#| msgid "Restart Mode"
 msgid "Restaurant"
-msgstr "Režim reštartu"
+msgstr "Reštaurácia"
 
 #: wireguard_peer/icons.py:128
 msgid "Cafe"
-msgstr ""
+msgstr "Kaviareň"
 
 #: wireguard_peer/icons.py:129
 msgid "Shopping"
-msgstr ""
+msgstr "Nakupovanie"
 
 #: wireguard_peer/icons.py:130
 msgid "Stadium"
-msgstr ""
+msgstr "Štadión"
 
 #: wireguard_peer/icons.py:131
 msgid "Community"
-msgstr ""
+msgstr "Komunita"
 
 #: wireguard_peer/icons.py:132
 msgid "Airport"
-msgstr ""
+msgstr "Letisko"
 
 #: wireguard_peer/icons.py:134
 msgid "Peripherals"
-msgstr ""
+msgstr "Periférie"
 
 #: wireguard_peer/icons.py:135
 msgid "Camera"
-msgstr ""
+msgstr "Fotoaparát"
 
 #: wireguard_peer/icons.py:136
 msgid "Video camera"
-msgstr ""
+msgstr "Videokamera"
 
 #: wireguard_peer/icons.py:137
 msgid "Printer"
-msgstr ""
+msgstr "Tlačiareň"
 
 #: wireguard_peer/icons.py:138
 msgid "Phone"
-msgstr ""
+msgstr "Telefón"
 
 #: wireguard_peer/icons.py:139
 msgid "Webcam"
-msgstr ""
+msgstr "Webkamera"
 
 #: wireguard_peer/icons.py:140
 msgid "Speaker"
-msgstr ""
+msgstr "Reproduktor"
 
 #: wireguard_peer/icons.py:141
 msgid "Projector"
-msgstr ""
+msgstr "Projektor"
 
 #: wireguard_peer/icons.py:142
 msgid "USB drive"
-msgstr ""
+msgstr "USB kľúč"
 
 #: wireguard_peer/icons.py:143
-#, fuzzy
-#| msgid "Memory usage"
 msgid "Memory card"
-msgstr "Využitie pamäte"
+msgstr "Pamäťová karta"
 
 #: wireguard_peer/icons.py:145
 msgid "Smart home and industry"
-msgstr ""
+msgstr "Inteligentná domácnosť a priemysel"
 
 #: wireguard_peer/icons.py:146
 msgid "Surveillance camera"
-msgstr ""
+msgstr "Bezpečnostná kamera"
 
 #: wireguard_peer/icons.py:147
 msgid "Light bulb"
-msgstr ""
+msgstr "Žiarovka"
 
 #: wireguard_peer/icons.py:148
 msgid "Alarm"
-msgstr ""
+msgstr "Alarm"
 
 #: wireguard_peer/icons.py:149
 msgid "Smart lock"
-msgstr ""
+msgstr "Inteligentný zámok"
 
 #: wireguard_peer/icons.py:150
 msgid "Temperature sensor"
-msgstr ""
+msgstr "Teplotný senzor"
 
 #: wireguard_peer/icons.py:151
 msgid "Robot"
-msgstr ""
+msgstr "Robot"
 
 #: wireguard_peer/icons.py:152
 msgid "Machinery"
-msgstr ""
+msgstr "Stroje"
 
 #: wireguard_peer/icons.py:153
 msgid "Tools"
-msgstr ""
+msgstr "Nástroje"
 
 #: wireguard_peer/icons.py:154
 msgid "Motor"
-msgstr ""
+msgstr "Motor"
 
 #: wireguard_peer/icons.py:156
 msgid "Vehicles"
-msgstr ""
+msgstr "Vozidlá"
 
 #: wireguard_peer/icons.py:157
-#, fuzzy
-#| msgid "Clear"
 msgid "Car"
-msgstr "Vymazať"
+msgstr "Auto"
 
 #: wireguard_peer/icons.py:158
 msgid "Truck"
-msgstr ""
+msgstr "Nákladné auto"
 
 #: wireguard_peer/icons.py:159
 msgid "Motorcycle"
-msgstr ""
+msgstr "Motocykel"
 
 #: wireguard_peer/icons.py:160
 msgid "Bus"
-msgstr ""
+msgstr "Autobus"
 
 #: wireguard_peer/icons.py:161
 msgid "Airplane"
-msgstr ""
+msgstr "Lietadlo"
 
 #: wireguard_peer/icons.py:162
 msgid "Ship"
-msgstr ""
+msgstr "Loď"
 
 #: wireguard_peer/icons.py:163
 msgid "Train"
-msgstr ""
+msgstr "Vlak"
 
 #: wireguard_peer/icons.py:164
 msgid "Ambulance"
-msgstr ""
+msgstr "Sanitka"
 
 #: wireguard_peer/icons.py:165
 msgid "Bicycle"
-msgstr ""
+msgstr "Bicykel"
 
 #: wireguard_peer/icons.py:167
-#, fuzzy
-#| msgid "Workers"
 msgid "Markers"
-msgstr "Workery"
+msgstr "Značky"
 
 #: wireguard_peer/icons.py:168
-#, fuzzy
-#| msgid "Started"
 msgid "Star"
-msgstr "Začiatok"
+msgstr "Hviezda"
 
 #: wireguard_peer/icons.py:169
 msgid "Heart"
-msgstr ""
+msgstr "Srdce"
 
 #: wireguard_peer/icons.py:170
 msgid "Flag"
-msgstr ""
+msgstr "Vlajka"
 
 #: wireguard_peer/icons.py:171
 msgid "Bookmark"
-msgstr ""
+msgstr "Záložka"
 
 #: wireguard_peer/icons.py:172
-#, fuzzy
-#| msgid "Target"
 msgid "Tag"
-msgstr "Cieľ"
+msgstr "Štítok"
 
 #: wireguard_peer/icons.py:173
 msgid "Lightning"
-msgstr ""
+msgstr "Blesk"
 
 #: wireguard_peer/icons.py:174
 msgid "Crown"
-msgstr ""
+msgstr "Koruna"
 
 #: wireguard_peer/icons.py:175
 msgid "Diamond"
-msgstr ""
+msgstr "Diamant"
 
 #: wireguard_peer/views.py:34
 #, python-format
@@ -6859,145 +6753,3 @@ msgid "No interfaces found|No WireGuard interfaces were found to process."
 msgstr ""
 "Neboli nájdené rozhrania|Neboli nájdené žiadne WireGuard rozhrania na "
 "spracovanie."
-
-#~ msgid "Peer Configuration"
-#~ msgstr "Konfigurácia peer"
-
-#~ msgid ""
-#~ "Please report worker_config_version, worker_dns_version and "
-#~ "worker_version in the API request."
-#~ msgstr ""
-#~ "Prosím, uveďte worker_config_version, worker_dns_version a worker_version "
-#~ "v požiadavke API."
-
-#~ msgid ""
-#~ "\n"
-#~ "        <h5>Worker Configuration</h5>\n"
-#~ "        <p>Configure a cluster worker node that will synchronize with "
-#~ "this primary instance.</p>\n"
-#~ "        \n"
-#~ "        <h5>Name</h5>\n"
-#~ "        <p>A unique name to identify this worker.</p>\n"
-#~ "        \n"
-#~ "        <h5>IP Address</h5>\n"
-#~ "        <p>The IP address of the worker node. Leave empty if IP lock is "
-#~ "disabled.</p>\n"
-#~ "        \n"
-#~ "        <h5>IP Lock</h5>\n"
-#~ "        <p>When enabled, the worker can only connect from the specified "
-#~ "IP address.</p>\n"
-#~ "        \n"
-#~ "        <h5>Location Information</h5>\n"
-#~ "        <p>Optional location details for this worker (country, city, "
-#~ "hostname).</p>\n"
-#~ "        "
-#~ msgstr ""
-#~ "\n"
-#~ "        <h5>Konfigurácia workera</h5>\n"
-#~ "        <p>Nakonfigurujte worker uzol clustra, ktorý sa bude "
-#~ "synchronizovať s touto primárnou inštanciou.</p>\n"
-#~ "        \n"
-#~ "        <h5>Názov</h5>\n"
-#~ "        <p>Jedinečný názov na identifikáciu tohto workera.</p>\n"
-#~ "        \n"
-#~ "        <h5>IP adresa</h5>\n"
-#~ "        <p>IP adresa worker uzla. Ak je IP zámok zakázaný, nechajte "
-#~ "prázdne.</p>\n"
-#~ "        \n"
-#~ "        <h5>IP zámok</h5>\n"
-#~ "        <p>Keď je povolený, worker sa môže pripojiť iba zo špecifikovanej "
-#~ "IP adresy.</p>\n"
-#~ "        \n"
-#~ "        <h5>Informácie o umiestnení</h5>\n"
-#~ "        <p>Voliteľné podrobnosti o umiestnení pre tohto workera (krajina, "
-#~ "mesto, názov hostiteľa).</p>\n"
-#~ "        "
-
-#~ msgid ""
-#~ "\n"
-#~ "        <h5>Cluster Mode</h5>\n"
-#~ "        <p>Configure how the cluster operates and synchronizes "
-#~ "configurations between nodes.</p>\n"
-#~ "        \n"
-#~ "        <h5>Sync Intervals</h5>\n"
-#~ "        <p>Configure how frequently statistics and cache data are "
-#~ "synchronized between cluster nodes.</p>\n"
-#~ "        \n"
-#~ "        <h5>Restart Mode</h5>\n"
-#~ "        <p>Choose whether WireGuard services should be automatically "
-#~ "restarted when configurations change, or if manual intervention is "
-#~ "required.</p>\n"
-#~ "        \n"
-#~ "        <h5>Worker Display</h5>\n"
-#~ "        <p>Select how workers should be identified in the interface - by "
-#~ "name, server address, location, or a combination.</p>\n"
-#~ "        "
-#~ msgstr ""
-#~ "\n"
-#~ "        <h5>Režim clustra</h5>\n"
-#~ "        <p>Nakonfigurujte, ako cluster funguje a ako sa synchronizujú "
-#~ "konfigurácie medzi uzlami.</p>\n"
-#~ "        \n"
-#~ "        <h5>Intervaly synchronizácie</h5>\n"
-#~ "        <p>Nakonfigurujte, ako často sa synchronizujú štatistiky a údaje "
-#~ "vyrovnávacej pamäte medzi uzlami clustra.</p>\n"
-#~ "        \n"
-#~ "        <h5>Režim reštartu</h5>\n"
-#~ "        <p>Vyberte, či sa majú služby WireGuard automaticky reštartovať "
-#~ "pri zmene konfigurácie, alebo či je potrebný manuálny zásah.</p>\n"
-#~ "        \n"
-#~ "        <h5>Zobrazenie workera</h5>\n"
-#~ "        <p>Vyberte, ako sa majú workery identifikovať v rozhraní – podľa "
-#~ "názvu, adresy servera, umiestnenia alebo ich kombinácie.</p>\n"
-#~ "        "
-
-#~ msgid "Config Version"
-#~ msgstr "Verzia konfigurácie"
-
-#~ msgid "Configuration sync in progress"
-#~ msgstr "Synchronizácia konfigurácie prebieha"
-
-#~ msgid "Last seen more than 10 minutes ago or never seen."
-#~ msgstr "Naposledy videný pred viac ako 10 minútami alebo nikdy videný."
-
-#~ msgid "DNS Version"
-#~ msgstr "Verzia DNS"
-
-#~ msgid "Cache Enabled"
-#~ msgstr "Vyrovnávacia pamäť povolená"
-
-#~ msgid "Cluster Feature – Testing Phase"
-#~ msgstr "Funkcia klastra – testovacia fáza"
-
-#~ msgid "The cluster functionality is currently released as experimental."
-#~ msgstr "Funkcia klastra je v súčasnosti vydaná ako experimentálna."
-
-#~ msgid "At this stage, only core features are implemented:"
-#~ msgstr "V tejto fáze sú implementované iba základné funkcie:"
-
-#~ msgid "Configuration synchronization service"
-#~ msgstr "Služba synchronizácie konfigurácie"
-
-#~ msgid "Primary node mirroring (WireGuard and firewall rules)"
-#~ msgstr "Zrkadlenie primárneho uzla (WireGuard a pravidlá firewallu)"
-
-#~ msgid "DNS rules mirroring"
-#~ msgstr "Zrkadlenie pravidiel DNS"
-
-#~ msgid ""
-#~ "Server selection dropdown before downloading peer configs or VPN invites"
-#~ msgstr ""
-#~ "Rozbaľovací zoznam výberu servera pred stiahnutím konfigurácií peerov "
-#~ "alebo pozvánok VPN"
-
-#~ msgid "For more information, please visit:"
-#~ msgstr "Pre viac informácií navštívte prosím:"
-
-#~ msgid "I Understand"
-#~ msgstr "Rozumiem"
-
-#~ msgid "HTTP challenge"
-#~ msgstr "HTTP výzva"
-
-#~ msgid "DNS challenge"
-#~ msgstr "DNS výzva"
