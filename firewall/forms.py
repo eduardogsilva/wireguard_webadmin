@@ -42,7 +42,7 @@ class RedirectRuleForm(forms.ModelForm):
             raise forms.ValidationError(_("Port is required."))
 
         if port == 8000 and protocol == 'tcp':
-            raise forms.ValidationError(_("Port 8000 (tcp) is reserved for wireguard-webadmin."))
+            raise forms.ValidationError(_("Port 8000 (tcp) is reserved for WireGuard WebAdmin."))
         
         if protocol == 'udp':
             if WireGuardInstance.objects.filter(listen_port=port).exists():

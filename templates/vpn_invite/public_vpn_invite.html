@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, noarchive">
     <meta name="referrer" content="same-origin">
-    <title>{% trans 'VPN Invite' %} | wireguard_webadmin</title>
+    <title>{% trans 'VPN Invite' %} | WireGuard WebAdmin</title>
     {% include 'template_parts/dark_mode_active_sync.html' %}
     <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
@@ -20,7 +20,7 @@
     <header>
         <div class="invite-mark"><i class="ti ti-shield-lock"></i></div>
         <div>
-            <div class="invite-brand">wireguard_webadmin</div>
+            <div class="invite-brand">WireGuard WebAdmin</div>
             <h1>{% if authenticated %}{% trans 'Config' %} VPN{% else %}{% trans 'VPN Invite' %}{% endif %}</h1>
         </div>
     </header>
