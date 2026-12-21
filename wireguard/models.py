@@ -205,6 +205,7 @@ class WireGuardInstance(models.Model):
 
 class Peer(models.Model):
     name = models.CharField(max_length=100, blank=True, null=True)
+    icon = models.CharField(max_length=64, blank=True, default='')
     public_key = models.CharField(max_length=100)
     pre_shared_key = models.CharField(max_length=100)
     private_key = models.CharField(max_length=100, blank=True, null=True)
@@ -238,6 +239,14 @@ class Peer(models.Model):
             return self.name
         else:
             return self.public_key[:16] + "..."
+
+    @property
+    def automatic_icon(self):
+        return 'server' if self.endpoint else 'device-desktop'
+
+    @property
+    def display_icon(self):
+        return self.icon or self.automatic_icon
 
     @property
     def endpoint_worker(self):

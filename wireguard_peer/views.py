@@ -258,7 +258,7 @@ def view_wireguard_peer_edit_field(request):
 
     page_title = _('Edit Peer')
     if group == 'name':
-        page_title = _('Edit Peer Name')
+        page_title = _('Edit Peer Name and Icon')
     elif group == 'keepalive':
         page_title = _('Edit Keepalive')
     elif group == 'keys':

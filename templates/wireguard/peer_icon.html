@@ -1,0 +1,40 @@
+{% load i18n %}
+<fieldset class="peer-icon-picker mb-3">
+    <legend class="form-label">{{ field.label }}</legend>
+    <div class="peer-icon-panel">
+        <div class="peer-icon-header">
+            <div class="peer-icon-preview" aria-live="polite">
+                <i class="ti ti-{{ form.instance.display_icon }}" aria-hidden="true"></i>
+                <span></span>
+            </div>
+            <label class="peer-icon-auto">
+                <input type="radio" name="{{ field.html_name }}" value="" data-icon="{{ form.instance.automatic_icon }}"
+                       {% if not field.value %}checked{% endif %}>
+                {% trans 'Automatic' %}
+            </label>
+        </div>
+        <label class="peer-icon-search">
+            <i class="ti ti-search" aria-hidden="true"></i>
+            <input type="search" class="form-control" placeholder="{% trans 'Search icons' %}"
+                   aria-label="{% trans 'Search icons' %}" autocomplete="off">
+        </label>
+        <div class="peer-icon-catalog">
+            {% for category, icons in form.icon_groups %}
+                <section>
+                    <h3>{{ category }}</h3>
+                    <div class="peer-icon-grid">
+                        {% for icon, label, keywords in icons %}
+                            <label class="position-relative" data-keywords="{{ keywords }}">
+                                <input type="radio" name="{{ field.html_name }}" value="{{ icon }}" aria-label="{{ label }}"
+                                       class="visually-hidden" {% if field.value == icon %}checked{% endif %}>
+                                <i class="ti ti-{{ icon }}" aria-hidden="true"></i>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endfor %}
+            <div class="text-center text-body-secondary py-4" role="status" hidden>{% trans 'No icons found' %}</div>
+        </div>
+    </div>
+    {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+</fieldset>

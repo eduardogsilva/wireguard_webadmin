@@ -12,11 +12,11 @@
             <div class="row">
                 <div class="col-lg-6">
                     <div class="mb-3 border-bottom pb-3">
-                        <h2 class="h6 mb-1">{% trans 'Name' %}</h2>
+                        <h2 class="h6 mb-1">{% trans 'Name and Icon' %}</h2>
                         <div class="d-flex justify-content-between align-items-center">
-                            <span>{{ current_peer.name|default:"-" }}</span>
+                            <span><i class="ti ti-{{ current_peer.display_icon }} me-1 text-primary" aria-hidden="true"></i> {{ current_peer.name|default:"-" }}</span>
                             <a href="{% url 'wireguard_peer_edit_field' %}?peer={{ current_peer.uuid }}&group=name"
-                               class="btn btn-sm btn-outline-secondary">
+                               class="btn btn-sm btn-outline-secondary" aria-label="{% trans 'Edit Peer Name and Icon' %}">
                                 <i class="ti ti-pencil"></i>
                             </a>
                         </div>

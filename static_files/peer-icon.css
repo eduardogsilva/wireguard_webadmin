@@ -1,0 +1,104 @@
+.peer-icon-panel {
+    --selected: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    background: var(--surface);
+    overflow: hidden;
+}
+.peer-icon-header,
+.peer-icon-preview,
+.peer-icon-auto {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+.peer-icon-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: .85rem 1rem;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--line);
+}
+.peer-icon-preview {
+    font-size: .94rem;
+    font-weight: 600;
+}
+.peer-icon-preview i {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.5rem;
+    border-radius: .75rem;
+    background: var(--selected);
+    color: var(--accent);
+}
+.peer-icon-auto {
+    cursor: pointer;
+    font-size: .85rem;
+    font-weight: 500;
+    padding: .45rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    background: var(--surface);
+}
+.peer-icon-auto input {
+    accent-color: var(--accent);
+}
+.peer-icon-auto:has(:checked),
+.peer-icon-grid label:has(:checked) {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--selected);
+}
+.peer-icon-search {
+    display: block;
+    position: relative;
+    margin: 1rem 1rem .5rem;
+}
+.peer-icon-search i {
+    position: absolute;
+    top: 50%;
+    left: .8rem;
+    transform: translateY(-50%);
+    color: var(--bs-secondary-color);
+    pointer-events: none;
+}
+.peer-icon-search input {
+    padding-left: 2.35rem;
+}
+.peer-icon-catalog {
+    padding: 0 1rem 1rem;
+    max-height: clamp(13rem, 36vh, 23rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+.peer-icon-catalog section h3 {
+    margin: .65rem 0 .45rem;
+    font-size: .8rem;
+    color: var(--bs-secondary-color);
+    font-weight: 600;
+}
+.peer-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(2.8rem, (100% - 3.2rem) / 9), 1fr));
+    gap: .4rem;
+}
+.peer-icon-grid label {
+    display: grid;
+    place-items: center;
+    height: 2.8rem;
+    border-radius: .65rem;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 1.4rem;
+}
+.peer-icon-grid label:hover,
+.peer-icon-auto:hover {
+    color: var(--accent);
+    background: var(--selected);
+}
+.peer-icon-grid label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}

@@ -10,7 +10,7 @@
                 </button>
             {% endif %}
             <span class="peer-avatar" aria-hidden="true">
-                <i class="ti {% if peer.endpoint %}ti-server{% else %}ti-device-desktop{% endif %}"></i>
+                <i class="ti ti-{{ peer.display_icon }}"></i>
             </span>
             <div class="peer-heading">
                 <h2 id="peer-name-{{ peer.public_key }}">

@@ -55,6 +55,7 @@
         // Find the peer element by its data-uuid attribute
         var peerElem = document.querySelector('[data-uuid="' + uuid + '"]');
         if (peerElem) {
+            $('#peerPreviewIcon').attr('class', peerElem.querySelector('.peer-avatar i').className + ' me-1 text-primary');
             $('#peerPreviewModalLabel').text(peerElem.querySelector('.peer-name').textContent);
             updatePeerPreview(peerElem);
             $('#editPeerButton').attr('href', '/peer/manage/?peer=' + uuid);

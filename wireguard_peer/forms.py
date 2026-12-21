@@ -17,6 +17,7 @@ from scheduler.models import PeerScheduling
 from speed_profiles.models import SpeedProfile
 from wireguard.models import NETMASK_CHOICES, Peer, PeerAllowedIP
 from wireguard_peer.functions import find_network_in_other_instance
+from wireguard_peer.icons import PEER_ICON_GROUPS, PEER_ICONS
 
 
 class PeerModelForm(forms.ModelForm):
@@ -32,12 +33,23 @@ class PeerModelForm(forms.ModelForm):
             )
         )
 
+
 class PeerNameForm(PeerModelForm):
+    icon_groups = PEER_ICON_GROUPS
     name = forms.CharField(label=_('Name'), required=False)
+    icon = forms.ChoiceField(label=_('Icon'), choices=PEER_ICONS, required=False)
 
     class Meta:
         model = Peer
-        fields = ['name']
+        fields = ['name', 'icon']
+
+    class Media:
+        css = {'all': ('peer-icon.css',)}
+        js = ('peer-icon.js',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.helper.layout[1] = Field('icon', template='wireguard/peer_icon.html')
 
 
 class PeerKeepaliveForm(PeerModelForm):
