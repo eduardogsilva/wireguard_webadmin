@@ -1,0 +1,22 @@
+{% load i18n %}
+{% if outdated_workers %}
+<div class="alert alert-danger" role="alert">
+    <h4 class="alert-heading"><i class="ti ti-alert-triangle"></i> {% trans 'Outdated cluster nodes' %}</h4>
+    <p>{% trans 'Some features may not work correctly on the nodes below until they are updated to the latest version.' %}</p>
+    <p>
+        {% for worker in outdated_workers %}<a href="/cluster/worker/view/?uuid={{ worker.uuid }}" class="alert-link">{{ worker.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+    </p>
+</div>
+{% endif %}
+{% if newer_workers %}
+<div class="alert alert-danger" role="alert">
+    <h4 class="alert-heading"><i class="ti ti-alert-triangle"></i> {% trans 'WireGuard WebAdmin may be outdated' %}</h4>
+    <p>{% trans 'The cluster nodes below run a newer version than this server. Some features may not work correctly until WireGuard WebAdmin is upgraded to the latest version.' %}</p>
+    <p>
+        {% for worker in newer_workers %}<a href="/cluster/worker/view/?uuid={{ worker.uuid }}" class="alert-link">{{ worker.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+    </p>
+    <a href="https://wireguard-webadmin.com/deployment/" class="btn btn-danger" target="_blank" rel="noopener noreferrer">
+        <i class="ti ti-book"></i> {% trans 'Update Instructions' %}
+    </a>
+</div>
+{% endif %}

@@ -93,7 +93,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'wireguard.context_processors.pending_changes_warning',
-                'cluster.context_processors.outdated_workers_warning',
+                'cluster.context_processors.worker_versions_warning',
             ],
         },
     },

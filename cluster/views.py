@@ -42,7 +42,8 @@ def describe_worker(worker):
     worker.status = worker_status
     worker.services = sorted((worker_status.services_status or {}).items()) if worker_status else []
     worker.runs_gateway = any(service == 'caddy' for service, state in worker.services)
-    worker.outdated = bool(worker_status and worker_status.worker_version != settings.CLUSTER_WORKER_CURRENT_VERSION)
+    worker.outdated = bool(worker_status and worker_status.worker_version < settings.CLUSTER_WORKER_CURRENT_VERSION)
+    worker.newer = bool(worker_status and worker_status.worker_version > settings.CLUSTER_WORKER_CURRENT_VERSION)
     # WireGuard instances that run only on this worker (distributed cluster mode)
     worker.hosted_instances = (
         list(worker.wireguard_instances.order_by('instance_id')) if ClusterSettings.is_distributed() else []

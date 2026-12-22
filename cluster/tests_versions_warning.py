@@ -5,10 +5,11 @@ from cluster.models import ClusterSettings, Worker, WorkerStatus
 from user_manager.models import UserAcl
 
 WARNING_TITLE = 'Outdated cluster nodes'
+SERVER_WARNING_TITLE = 'WireGuard WebAdmin may be outdated'
 
 
 @override_settings(CLUSTER_WORKER_CURRENT_VERSION=17)
-class OutdatedWorkersWarningTests(TestCase):
+class WorkerVersionsWarningTests(TestCase):
     def setUp(self):
         user = User.objects.create_user(username='cluster-admin')
         self.user_acl = UserAcl.objects.create(user=user, user_level=50)
@@ -23,7 +24,9 @@ class OutdatedWorkersWarningTests(TestCase):
         return worker
 
     def assert_no_warning(self, url='/user/list/'):
-        self.assertNotContains(self.client.get(url), WARNING_TITLE)
+        response = self.client.get(url)
+        self.assertNotContains(response, WARNING_TITLE)
+        self.assertNotContains(response, SERVER_WARNING_TITLE)
 
     def test_every_page_lists_only_the_outdated_workers(self):
         for url in ('/user/list/', '/server/list/', '/app_gateway/'):
@@ -33,6 +36,28 @@ class OutdatedWorkersWarningTests(TestCase):
                 self.assertContains(response, f'/cluster/worker/view/?uuid={self.outdated_worker.uuid}')
                 self.assertNotContains(response, f'/cluster/worker/view/?uuid={self.current_worker.uuid}')
 
+    def test_newer_worker_recommends_upgrading_the_server(self):
+        WorkerStatus.objects.filter(worker=self.outdated_worker).update(worker_version=18)
+        response = self.client.get('/user/list/')
+        self.assertContains(response, SERVER_WARNING_TITLE)
+        self.assertContains(response, f'/cluster/worker/view/?uuid={self.outdated_worker.uuid}')
+        self.assertNotContains(response, f'/cluster/worker/view/?uuid={self.current_worker.uuid}')
+        self.assertNotContains(response, WARNING_TITLE)
+
+    def test_older_and_newer_workers_show_both_warnings(self):
+        self.create_worker('node-newer', 18)
+        response = self.client.get('/user/list/')
+        self.assertContains(response, WARNING_TITLE)
+        self.assertContains(response, SERVER_WARNING_TITLE)
+
+    def test_cluster_pages_do_not_call_a_newer_worker_outdated(self):
+        WorkerStatus.objects.filter(worker=self.outdated_worker).update(worker_version=18)
+        for url in ('/cluster/', f'/cluster/worker/view/?uuid={self.outdated_worker.uuid}'):
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 200)
+                self.assertNotContains(response, 'The worker is outdated')
+
     def test_warning_ends_when_the_worker_is_updated(self):
         WorkerStatus.objects.filter(worker=self.outdated_worker).update(worker_version=17)
         self.assert_no_warning()
@@ -40,6 +65,8 @@ class OutdatedWorkersWarningTests(TestCase):
     def test_disabled_and_never_connected_workers_are_ignored(self):
         Worker.objects.filter(pk=self.outdated_worker.pk).update(enabled=False)
         Worker.objects.create(name='node-new')
+        self.assert_no_warning()
+        WorkerStatus.objects.filter(worker=self.outdated_worker).update(worker_version=18)
         self.assert_no_warning()
 
     def test_no_warning_with_the_cluster_disabled(self):

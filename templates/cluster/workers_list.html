@@ -163,8 +163,8 @@
                         </td>
                         <td class="text-nowrap">
                             {% if worker.status %}
-                                <span class="badge {% if worker.outdated %}text-bg-warning{% else %}text-bg-light{% endif %}"
-                                      {% if worker.outdated %}title="{% trans 'The worker is outdated. Please update it to the latest version.' %}"{% endif %}>
+                                <span class="badge {% if worker.outdated or worker.newer %}text-bg-warning{% else %}text-bg-light{% endif %}"
+                                      {% if worker.outdated %}title="{% trans 'The worker is outdated. Please update it to the latest version.' %}"{% elif worker.newer %}title="{% trans 'The worker is newer than this server. Please upgrade WireGuard WebAdmin.' %}"{% endif %}>
                                     v{{ worker.status.worker_version }}
                                 </span>
                             {% else %}
