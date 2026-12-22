@@ -1,0 +1,10 @@
+{% load i18n %}
+{% if outdated_workers %}
+<div class="alert alert-danger" role="alert">
+    <h4 class="alert-heading"><i class="ti ti-alert-triangle"></i> {% trans 'Outdated cluster nodes' %}</h4>
+    <p>{% trans 'Some features may not work correctly on the nodes below until they are updated to the latest version.' %}</p>
+    <p>
+        {% for worker in outdated_workers %}<a href="/cluster/worker/view/?uuid={{ worker.uuid }}" class="alert-link">{{ worker.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+    </p>
+</div>
+{% endif %}

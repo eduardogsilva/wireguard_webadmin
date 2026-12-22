@@ -93,6 +93,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'wireguard.context_processors.pending_changes_warning',
+                'cluster.context_processors.outdated_workers_warning',
             ],
         },
     },
@@ -181,7 +182,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 WIREGUARD_WEBADMIN_VERSION = 9983
 
-CLUSTER_WORKER_CURRENT_VERSION = 16
+CLUSTER_WORKER_CURRENT_VERSION = 17
 CLUSTER_WORKER_MINIMUM_VERSION = 16
 
 CADDY_ENABLED = os.getenv("CADDY_ENABLED", "false").lower() == "true"

@@ -13,6 +13,7 @@
         {% include 'template_parts/base_navbar.html' %}
         <main>
             {% include 'template_parts/base_content_header.html' %}
+            {% include 'template_parts/base_outdated_workers_warning.html' %}
             {% include 'template_parts/base_pending_changes_warning.html' %}
             {% block content %}{% endblock %}
         </main>
