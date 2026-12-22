@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:11-0300\n"
+"POT-Creation-Date: 2026-12-22 12:59-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -69,9 +69,9 @@ msgid ""
 msgstr ""
 "Naozaj chcete regenerovať token? Starý token okamžite prestane fungovať."
 
-#: api_v2/forms.py:64 app_gateway/forms.py:81 app_gateway/forms.py:207
-#: app_gateway/forms.py:252 app_gateway/forms.py:270 app_gateway/forms.py:349
-#: app_gateway/forms.py:484 app_gateway/forms.py:592 app_gateway/forms.py:682
+#: api_v2/forms.py:64 app_gateway/forms.py:82 app_gateway/forms.py:208
+#: app_gateway/forms.py:253 app_gateway/forms.py:271 app_gateway/forms.py:350
+#: app_gateway/forms.py:485 app_gateway/forms.py:600 app_gateway/forms.py:690
 #: cluster/forms.py:66 cluster/forms.py:115 dns/forms.py:31 dns/forms.py:72
 #: dns/forms.py:135 gatekeeper/forms.py:80 gatekeeper/forms.py:164
 #: gatekeeper/forms.py:227 gatekeeper/forms.py:338 gatekeeper/forms.py:368
@@ -87,8 +87,8 @@ msgstr ""
 msgid "Save"
 msgstr "Uložiť"
 
-#: api_v2/models.py:10 app_gateway/forms.py:27 app_gateway/forms.py:221
-#: app_gateway/forms.py:628 cluster/forms.py:19 dns/forms.py:118
+#: api_v2/models.py:10 app_gateway/forms.py:28 app_gateway/forms.py:222
+#: app_gateway/forms.py:636 cluster/forms.py:19 dns/forms.py:118
 #: gatekeeper/forms.py:188 routing_templates/forms.py:28
 #: speed_profiles/forms.py:14 templates/api_v2/api_documentation.html:47
 #: templates/api_v2/list.html:9 templates/app_gateway/app_gateway_list.html:76
@@ -238,39 +238,39 @@ msgstr "Konfigurácia brány bola aplikovaná automaticky."
 msgid "API Token"
 msgstr "API token"
 
-#: app_gateway/forms.py:28 templates/app_gateway/app_gateway_list.html:77
+#: app_gateway/forms.py:29 templates/app_gateway/app_gateway_list.html:77
 #: templates/app_gateway/application_details.html:37
 msgid "Upstream"
 msgstr "Upstream"
 
-#: app_gateway/forms.py:29
+#: app_gateway/forms.py:30
 msgid "Allow invalid/self-signed certificate"
 msgstr "Povoliť neplatný/samopodpísaný certifikát"
 
-#: app_gateway/forms.py:30
+#: app_gateway/forms.py:31
 msgid "Send the upstream address as Host"
 msgstr "Odoslať adresu upstreamu ako Host"
 
-#: app_gateway/forms.py:31
+#: app_gateway/forms.py:32
 msgid "Serve on the primary server"
 msgstr "Publikovať na primárnom serveri"
 
-#: app_gateway/forms.py:32
+#: app_gateway/forms.py:33
 msgid "Serve on all cluster workers"
 msgstr "Publikovať na všetkých workeroch clustra"
 
-#: app_gateway/forms.py:33
+#: app_gateway/forms.py:34
 msgid "Cluster workers"
 msgstr "Workery clustra"
 
-#: app_gateway/forms.py:45
+#: app_gateway/forms.py:46
 msgid ""
 "Select specific workers, or leave empty when serving on all cluster workers."
 msgstr ""
 "Vyberte konkrétne workery alebo nechajte prázdne pri publikovaní na všetkých "
 "workeroch clustra."
 
-#: app_gateway/forms.py:50
+#: app_gateway/forms.py:51
 msgid ""
 "WireGuard is disabled on the primary server in the cluster settings, so it "
 "does not publish applications until it is enabled again."
@@ -278,19 +278,19 @@ msgstr ""
 "WireGuard je v nastaveniach clustra na primárnom serveri vypnutý, preto "
 "nepublikuje aplikácie, kým ho znova nezapnete."
 
-#: app_gateway/forms.py:54 cluster/views.py:70
+#: app_gateway/forms.py:55 cluster/views.py:70
 #: templates/template_parts/base_sidebar.html:46
 #: templates/template_parts/base_sidebar.html:47 wireguard_peer/icons.py:54
 msgid "Cluster"
 msgstr "Cluster"
 
-#: app_gateway/forms.py:54
+#: app_gateway/forms.py:55
 msgid "Servers that publish this application."
 msgstr "Servery, ktoré publikujú túto aplikáciu."
 
-#: app_gateway/forms.py:82 app_gateway/forms.py:208 app_gateway/forms.py:253
-#: app_gateway/forms.py:271 app_gateway/forms.py:350 app_gateway/forms.py:485
-#: app_gateway/forms.py:593 app_gateway/forms.py:683 gatekeeper/forms.py:81
+#: app_gateway/forms.py:83 app_gateway/forms.py:209 app_gateway/forms.py:254
+#: app_gateway/forms.py:272 app_gateway/forms.py:351 app_gateway/forms.py:486
+#: app_gateway/forms.py:601 app_gateway/forms.py:691 gatekeeper/forms.py:81
 #: gatekeeper/forms.py:165 gatekeeper/forms.py:228 gatekeeper/forms.py:339
 #: gatekeeper/forms.py:369 gatekeeper/forms.py:400 scheduler/forms.py:103
 #: templates/app_gateway/access_policy_type_select.html:47
@@ -301,20 +301,20 @@ msgstr "Servery, ktoré publikujú túto aplikáciu."
 msgid "Cancel"
 msgstr "Zrušiť"
 
-#: app_gateway/forms.py:95
+#: app_gateway/forms.py:96
 msgid "This upstream is reserved by the system."
 msgstr "Tento upstream je vyhradený systémom."
 
-#: app_gateway/forms.py:98
+#: app_gateway/forms.py:99
 msgid "Upstream URL cannot contain spaces."
 msgstr "URL adresa upstream nemôže obsahovať medzery."
 
-#: app_gateway/forms.py:104
+#: app_gateway/forms.py:105
 msgid "Enter a valid upstream URL starting with http:// or https://"
 msgstr ""
 "Zadajte platnú URL adresu upstream začínajúcu na http:// alebo https://"
 
-#: app_gateway/forms.py:106
+#: app_gateway/forms.py:107
 msgid ""
 "Upstream must be a bare host address with no path, query or fragment. Use "
 "http://host or http://host:port"
@@ -322,20 +322,20 @@ msgstr ""
 "Upstream musí byť jednoduchá adresa hostiteľa bez cesty, parametra alebo "
 "fragmentu. Použite http://host alebo http://host:port"
 
-#: app_gateway/forms.py:108
+#: app_gateway/forms.py:109
 msgid "This option is only available for https:// upstreams."
 msgstr "Táto možnosť je dostupná iba pre upstreamy https://."
 
-#: app_gateway/forms.py:114
+#: app_gateway/forms.py:115
 msgid "Leave this empty when the application is served on all cluster workers."
 msgstr ""
 "Nechajte prázdne, ak sa aplikácia publikuje na všetkých workeroch clustra."
 
-#: app_gateway/forms.py:116
+#: app_gateway/forms.py:117
 msgid "Select at least one server to publish this application."
 msgstr "Vyberte aspoň jeden server na publikovanie tejto aplikácie."
 
-#: app_gateway/forms.py:122
+#: app_gateway/forms.py:123
 #, python-format
 msgid ""
 "Applications served by cluster workers require DNS validation or self-signed "
@@ -345,7 +345,7 @@ msgstr ""
 "samopodpísané certifikáty. Najprv zmeňte certifikát týchto hostiteľov: "
 "%(hosts)s"
 
-#: app_gateway/forms.py:134 cluster/forms.py:25 dns/forms.py:59
+#: app_gateway/forms.py:135 cluster/forms.py:25 dns/forms.py:59
 #: templates/app_gateway/app_gateway_list.html:119
 #: templates/app_gateway/application_details.html:90
 #: templates/cluster/worker_details.html:37
@@ -354,31 +354,31 @@ msgstr ""
 msgid "Hostname"
 msgstr "Názov hostiteľa"
 
-#: app_gateway/forms.py:135 templates/app_gateway/app_gateway_list.html:121
+#: app_gateway/forms.py:136 templates/app_gateway/app_gateway_list.html:121
 #: templates/app_gateway/application_details.html:91
 msgid "Certificate"
 msgstr "Certifikát"
 
-#: app_gateway/forms.py:136 templates/app_gateway/dns_credential_form.html:7
+#: app_gateway/forms.py:137 templates/app_gateway/dns_credential_form.html:7
 #: templates/app_gateway/host_certificate.html:13
 msgid "DNS Credential"
 msgstr "Poverenie DNS"
 
-#: app_gateway/forms.py:137
+#: app_gateway/forms.py:138
 msgid ""
 "Use a self-signed certificate if the trusted certificate cannot be issued"
 msgstr ""
 "Použiť samopodpísaný certifikát, ak dôveryhodný certifikát nie je možné vydať"
 
-#: app_gateway/forms.py:148
+#: app_gateway/forms.py:149
 msgid "Hostname contains invalid characters."
 msgstr "Názov hostiteľa obsahuje neplatné znaky."
 
-#: app_gateway/forms.py:152
+#: app_gateway/forms.py:153
 msgid "This hostname is already used by WireGuard WebAdmin."
 msgstr "Tento hostname už používa WireGuard WebAdmin."
 
-#: app_gateway/forms.py:157
+#: app_gateway/forms.py:158
 msgid ""
 "This application is served by cluster workers. Use DNS validation or a self-"
 "signed certificate."
@@ -386,15 +386,15 @@ msgstr ""
 "Túto aplikáciu publikujú workery clustra. Použite overenie cez DNS alebo "
 "samopodpísaný certifikát."
 
-#: app_gateway/forms.py:161
+#: app_gateway/forms.py:162
 msgid "IP addresses can only use a self-signed certificate."
 msgstr "IP adresy môžu používať iba samopodpísaný certifikát."
 
-#: app_gateway/forms.py:165
+#: app_gateway/forms.py:166
 msgid "Select a DNS credential to use the DNS validation."
 msgstr "Vyberte poverenie DNS na použitie overenia cez DNS."
 
-#: app_gateway/forms.py:168
+#: app_gateway/forms.py:169
 msgid ""
 "The challenge record of this hostname in the delegation domain exceeds the "
 "DNS name limit."
@@ -402,37 +402,37 @@ msgstr ""
 "Záznam výzvy tohto názvu hostiteľa v delegačnej doméne prekračuje maximálnu "
 "dĺžku názvu DNS."
 
-#: app_gateway/forms.py:171
+#: app_gateway/forms.py:172
 msgid "A DNS credential can only be used with the DNS validation."
 msgstr "Poverenie DNS je možné použiť iba s overením cez DNS."
 
-#: app_gateway/forms.py:222 templates/app_gateway/app_gateway_list.html:161
+#: app_gateway/forms.py:223 templates/app_gateway/app_gateway_list.html:161
 msgid "Policy Type"
 msgstr "Typ politiky"
 
-#: app_gateway/forms.py:223
+#: app_gateway/forms.py:224
 msgid "Allowed Groups"
 msgstr "Povolené skupiny"
 
-#: app_gateway/forms.py:224 templates/gatekeeper/gatekeeper_list.html:21
+#: app_gateway/forms.py:225 templates/gatekeeper/gatekeeper_list.html:21
 msgid "Authentication Methods"
 msgstr "Metódy autentifikácie"
 
-#: app_gateway/forms.py:304
+#: app_gateway/forms.py:305
 msgid "Cannot select more than one Local Password authentication method."
 msgstr "Nemožno vybrať viac ako jednu metódu autentifikácie lokálnym heslom."
 
-#: app_gateway/forms.py:308
+#: app_gateway/forms.py:309
 msgid ""
 "Cannot select more than one OpenID Connect (OIDC) authentication method."
 msgstr ""
 "Nemožno vybrať viac ako jednu metódu autentifikácie OpenID Connect (OIDC)."
 
-#: app_gateway/forms.py:312
+#: app_gateway/forms.py:313
 msgid "Cannot select more than one TOTP authentication method."
 msgstr "Nemožno vybrať viac ako jednu metódu autentifikácie TOTP."
 
-#: app_gateway/forms.py:316
+#: app_gateway/forms.py:317
 msgid ""
 "Cannot select both Local Password and OpenID Connect (OIDC) authentication "
 "methods."
@@ -440,7 +440,7 @@ msgstr ""
 "Nemožno vybrať súčasne metódy autentifikácie lokálnym heslom a OpenID "
 "Connect (OIDC)."
 
-#: app_gateway/forms.py:320
+#: app_gateway/forms.py:321
 msgid ""
 "At least one user group must be selected when using Local Password "
 "authentication."
@@ -448,45 +448,45 @@ msgstr ""
 "Pri použití autentifikácie lokálnym heslom musí byť vybraná aspoň jedna "
 "skupina používateľov."
 
-#: app_gateway/forms.py:324
+#: app_gateway/forms.py:325
 msgid "User groups can only be used with Local Password authentication."
 msgstr ""
 "Skupiny používateľov možno použiť len s autentifikáciou lokálnym heslom."
 
-#: app_gateway/forms.py:334 templates/app_gateway/app_gateway_list.html:80
+#: app_gateway/forms.py:335 templates/app_gateway/app_gateway_list.html:80
 #: templates/app_gateway/application_details.html:40
 #: templates/firewall/firewall_nav_tabs.html:15
 msgid "Default Policy"
 msgstr "Predvolená politika"
 
-#: app_gateway/forms.py:364
+#: app_gateway/forms.py:365
 msgid "Session duration"
 msgstr "Trvanie relácie"
 
-#: app_gateway/forms.py:365
+#: app_gateway/forms.py:366
 msgid ""
 "Counted from the login. After it a new login is required, even while in use."
 msgstr ""
 "Počíta sa od prihlásenia. Po jeho uplynutí je potrebné nové prihlásenie, aj "
 "počas používania."
 
-#: app_gateway/forms.py:368 app_gateway/forms.py:375
+#: app_gateway/forms.py:369 app_gateway/forms.py:376
 msgid "Unit"
 msgstr "Jednotka"
 
-#: app_gateway/forms.py:368 app_gateway/forms.py:375
+#: app_gateway/forms.py:369 app_gateway/forms.py:376
 msgid "Hour(s)"
 msgstr "Hodina(y)"
 
-#: app_gateway/forms.py:368
+#: app_gateway/forms.py:369
 msgid "Day(s)"
 msgstr "Deň(dni)"
 
-#: app_gateway/forms.py:371
+#: app_gateway/forms.py:372
 msgid "Idle timeout"
 msgstr "Časový limit nečinnosti"
 
-#: app_gateway/forms.py:372
+#: app_gateway/forms.py:373
 msgid ""
 "Ends the session after this time without use. Minimum of 10 minutes, or 0 to "
 "disable."
@@ -494,62 +494,62 @@ msgstr ""
 "Ukončí reláciu po tomto čase bez používania. Minimálne 10 minút alebo 0 na "
 "vypnutie."
 
-#: app_gateway/forms.py:375
+#: app_gateway/forms.py:376
 msgid "Minute(s)"
 msgstr "Minúta(y)"
 
-#: app_gateway/forms.py:387
+#: app_gateway/forms.py:388
 msgid "Persistent session cookie"
 msgstr "Trvalý súbor cookie relácie"
 
-#: app_gateway/forms.py:388
+#: app_gateway/forms.py:389
 msgid "Login rate limit (attempts per minute)"
 msgstr "Limit prihlásení (pokusy za minútu)"
 
-#: app_gateway/forms.py:389
+#: app_gateway/forms.py:390
 msgid "Failed attempts per hour, per IP"
 msgstr "Neúspešné pokusy za hodinu na jednu IP"
 
-#: app_gateway/forms.py:390
+#: app_gateway/forms.py:391
 msgid "Proof of work difficulty"
 msgstr "Náročnosť proof of work"
 
-#: app_gateway/forms.py:391
+#: app_gateway/forms.py:392
 msgid "Double the difficulty after each failed attempt"
 msgstr "Zdvojnásobiť náročnosť po každom neúspešnom pokuse"
 
-#: app_gateway/forms.py:392
+#: app_gateway/forms.py:393
 msgid "Block IPs that request a honeypot path"
 msgstr "Blokovať IP, ktoré si vyžiadajú cestu honeypot"
 
-#: app_gateway/forms.py:393
+#: app_gateway/forms.py:394
 msgid "Block duration (minutes)"
 msgstr "Trvanie blokovania (minúty)"
 
-#: app_gateway/forms.py:394
+#: app_gateway/forms.py:395
 msgid "Honeypot paths"
 msgstr "Cesty honeypot"
 
-#: app_gateway/forms.py:395
+#: app_gateway/forms.py:396
 msgid "Scanner blocking exempt networks"
 msgstr "Siete vyňaté z blokovania skenerov"
 
-#: app_gateway/forms.py:398
+#: app_gateway/forms.py:399
 msgid "Counts every login attempt, right or wrong."
 msgstr "Počíta každý pokus o prihlásenie, správny aj nesprávny."
 
-#: app_gateway/forms.py:399
+#: app_gateway/forms.py:400
 msgid "Counts only wrong passwords and codes. Use 0 for no limit."
 msgstr "Počíta len nesprávne heslá a kódy. Pre neobmedzený počet použite 0."
 
-#: app_gateway/forms.py:400
+#: app_gateway/forms.py:401
 msgid ""
 "Keeps the user logged in after closing the browser, until the session ends."
 msgstr ""
 "Používateľ zostane prihlásený aj po zatvorení prehliadača, až do konca "
 "relácie."
 
-#: app_gateway/forms.py:401
+#: app_gateway/forms.py:402
 msgid ""
 "How long the visitor waits, on a recent computer. Phones and older computers "
 "can take several times longer."
@@ -557,7 +557,7 @@ msgstr ""
 "Ako dlho návštevník čaká na novšom počítači. Telefóny a staršie počítače "
 "môžu potrebovať niekoľkonásobne viac času."
 
-#: app_gateway/forms.py:402
+#: app_gateway/forms.py:403
 msgid ""
 "Applies only to the IP that failed, up to the Very high level. It returns to "
 "normal after 15 minutes without failures."
@@ -565,12 +565,15 @@ msgstr ""
 "Platí len pre IP s neúspešným pokusom, najviac po úroveň Veľmi vysoká. Po 15 "
 "minútach bez neúspechu sa vráti do normálu."
 
-#: app_gateway/forms.py:403
-msgid "One path per line. Use only paths that do not exist in the application."
-msgstr ""
-"Jedna cesta na riadok. Používajte len cesty, ktoré v aplikácii neexistujú."
-
 #: app_gateway/forms.py:404
+msgid ""
+"One path per line. End with /* to include everything below it. Use only "
+"paths that do not exist in the application."
+msgstr ""
+"Jedna cesta na riadok. Zakončením /* zahrniete všetko pod ňou. Používajte "
+"len cesty, ktoré v aplikácii neexistujú."
+
+#: app_gateway/forms.py:405
 msgid ""
 "One network per line, in CIDR notation. Applies to all applications. The "
 "brute force protection still applies to these networks."
@@ -578,15 +581,15 @@ msgstr ""
 "Jedna sieť na riadok v notácii CIDR. Platí pre všetky aplikácie. Ochrana "
 "pred útokmi brute force platí aj pre tieto siete."
 
-#: app_gateway/forms.py:432 templates/app_gateway/security_policy_form.html:12
+#: app_gateway/forms.py:433 templates/app_gateway/security_policy_form.html:12
 msgid "Session"
 msgstr "Relácia"
 
-#: app_gateway/forms.py:448 templates/app_gateway/security_policy_form.html:15
+#: app_gateway/forms.py:449 templates/app_gateway/security_policy_form.html:15
 msgid "Brute force protection"
 msgstr "Ochrana pred útokmi brute force"
 
-#: app_gateway/forms.py:449
+#: app_gateway/forms.py:450
 msgid ""
 "Limits for each IP address. When one is reached, new logins from that IP are "
 "refused until the period ends."
@@ -594,11 +597,11 @@ msgstr ""
 "Limity pre každú IP adresu. Po dosiahnutí niektorého z nich sa nové "
 "prihlásenia z tejto IP odmietajú až do konca obdobia."
 
-#: app_gateway/forms.py:457 templates/app_gateway/security_policy_form.html:17
+#: app_gateway/forms.py:458 templates/app_gateway/security_policy_form.html:17
 msgid "Proof of work (Browser verification)"
 msgstr "Proof of work (Overenie prehliadača)"
 
-#: app_gateway/forms.py:458
+#: app_gateway/forms.py:459
 msgid ""
 "Protects the login against bots. Before the login form opens, the visitor's "
 "browser has to solve a math problem. It is automatic: the visitor only sees "
@@ -608,11 +611,11 @@ msgstr ""
 "prehliadač návštevníka vyriešiť matematickú úlohu. Prebieha to automaticky: "
 "návštevník vidí len obrazovku čakania."
 
-#: app_gateway/forms.py:469 templates/app_gateway/security_policy_form.html:21
+#: app_gateway/forms.py:470 templates/app_gateway/security_policy_form.html:21
 msgid "Scanner blocking"
 msgstr "Blokovanie skenerov"
 
-#: app_gateway/forms.py:470
+#: app_gateway/forms.py:471
 msgid ""
 "Bots scan sites looking for exposed files. An IP that asks for one of the "
 "paths below loses access to the whole application for a while."
@@ -620,70 +623,70 @@ msgstr ""
 "Boty prehľadávajú stránky a hľadajú odhalené súbory. IP, ktorá si vyžiada "
 "niektorú z ciest nižšie, stratí na istý čas prístup k celej aplikácii."
 
-#: app_gateway/forms.py:523
+#: app_gateway/forms.py:531
 msgid "Use at least 10 minutes, or 0 to disable."
 msgstr "Použite aspoň 10 minút alebo 0 na vypnutie."
 
-#: app_gateway/forms.py:525
+#: app_gateway/forms.py:533
 msgid "The idle timeout must be shorter than the session duration."
 msgstr "Časový limit nečinnosti musí byť kratší ako trvanie relácie."
 
-#: app_gateway/forms.py:534
+#: app_gateway/forms.py:542
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Neplatná cesta: %(path)s"
 
-#: app_gateway/forms.py:537
+#: app_gateway/forms.py:545
 msgid "Enter at least one path."
 msgstr "Zadajte aspoň jednu cestu."
 
-#: app_gateway/forms.py:549
+#: app_gateway/forms.py:557
 #, python-format
 msgid "Invalid network: %(network)s"
 msgstr "Neplatná sieť: %(network)s"
 
-#: app_gateway/forms.py:564 templates/app_gateway/application_details.html:161
+#: app_gateway/forms.py:572 templates/app_gateway/application_details.html:161
 msgid "Route Name"
 msgstr "Názov trasy"
 
-#: app_gateway/forms.py:565 templates/app_gateway/application_details.html:162
+#: app_gateway/forms.py:573 templates/app_gateway/application_details.html:162
 msgid "Path Prefix"
 msgstr "Prefix cesty"
 
-#: app_gateway/forms.py:566 templates/app_gateway/application_details.html:163
+#: app_gateway/forms.py:574 templates/app_gateway/application_details.html:163
 msgid "Policy"
 msgstr "Politika"
 
-#: app_gateway/forms.py:567 templates/app_gateway/application_details.html:164
+#: app_gateway/forms.py:575 templates/app_gateway/application_details.html:164
 msgid "Order"
 msgstr "Poradie"
 
-#: app_gateway/forms.py:608
+#: app_gateway/forms.py:616
 msgid "Path prefix must start with /."
 msgstr "Predpona cesty musí začínať znakom /."
 
-#: app_gateway/forms.py:610
+#: app_gateway/forms.py:618
 msgid "Path prefix cannot contain spaces."
 msgstr "Predpona cesty nemôže obsahovať medzery."
 
-#: app_gateway/forms.py:612
+#: app_gateway/forms.py:620
 msgid "Path prefix contains invalid characters."
 msgstr "Predpona cesty obsahuje neplatné znaky."
 
-#: app_gateway/forms.py:617
+#: app_gateway/forms.py:625
 msgid "This path prefix is reserved by the system."
 msgstr "Táto predpona cesty je vyhradená systémom."
 
-#: app_gateway/forms.py:629 templates/app_gateway/app_gateway_list.html:208
+#: app_gateway/forms.py:637 templates/app_gateway/app_gateway_list.html:208
 msgid "Provider"
 msgstr "Poskytovateľ"
 
-#: app_gateway/forms.py:630 templates/app_gateway/app_gateway_list.html:209
+#: app_gateway/forms.py:638 templates/app_gateway/app_gateway_list.html:209
 #: templates/app_gateway/dns_credential_form.html:14
 msgid "Delegation domain"
 msgstr "Delegačná doména"
 
-#: app_gateway/forms.py:634
+#: app_gateway/forms.py:642
 msgid ""
 "Optional. Zone managed by this credential that receives the challenge "
 "records of other domains, e.g. acme.example.net. Each host then needs a "
@@ -693,18 +696,18 @@ msgstr ""
 "iných domén, napr. acme.example.net. Každý hostiteľ potom potrebuje záznam "
 "CNAME, ktorý odkazuje na túto zónu."
 
-#: app_gateway/forms.py:654
+#: app_gateway/forms.py:662
 #, python-format
 msgid "Leave blank to keep the current value (ending in %(suffix)s)."
 msgstr ""
 "Ponechajte prázdne, ak chcete zachovať aktuálnu hodnotu (končí na "
 "%(suffix)s)."
 
-#: app_gateway/forms.py:697
+#: app_gateway/forms.py:705
 msgid "Enter a valid domain, e.g. acme.example.net"
 msgstr "Zadajte platnú doménu, napr. acme.example.net"
 
-#: app_gateway/forms.py:705
+#: app_gateway/forms.py:713
 #, python-format
 msgid ""
 "The challenge record of these hosts would exceed the DNS name limit: "
@@ -713,15 +716,15 @@ msgstr ""
 "Záznam výzvy týchto hostiteľov by prekročil maximálnu dĺžku názvu DNS: "
 "%(hosts)s"
 
-#: app_gateway/forms.py:726
+#: app_gateway/forms.py:734
 msgid "This field is required."
 msgstr "Toto pole je povinné."
 
-#: app_gateway/forms.py:728
+#: app_gateway/forms.py:736
 msgid "This field contains invalid characters."
 msgstr "Toto pole obsahuje neplatné znaky."
 
-#: app_gateway/forms.py:730
+#: app_gateway/forms.py:738
 msgid "The value does not match the expected format for this provider."
 msgstr "Hodnota nezodpovedá očakávanému formátu pre tohto poskytovateľa."
 

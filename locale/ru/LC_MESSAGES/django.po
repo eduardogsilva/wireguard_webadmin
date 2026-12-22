@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:11-0300\n"
+"POT-Creation-Date: 2026-12-22 12:59-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,9 +71,9 @@ msgstr ""
 "Вы уверены, что хотите перевыпустить токен? Старый токен сразу перестанет "
 "работать."
 
-#: api_v2/forms.py:64 app_gateway/forms.py:81 app_gateway/forms.py:207
-#: app_gateway/forms.py:252 app_gateway/forms.py:270 app_gateway/forms.py:349
-#: app_gateway/forms.py:484 app_gateway/forms.py:592 app_gateway/forms.py:682
+#: api_v2/forms.py:64 app_gateway/forms.py:82 app_gateway/forms.py:208
+#: app_gateway/forms.py:253 app_gateway/forms.py:271 app_gateway/forms.py:350
+#: app_gateway/forms.py:485 app_gateway/forms.py:600 app_gateway/forms.py:690
 #: cluster/forms.py:66 cluster/forms.py:115 dns/forms.py:31 dns/forms.py:72
 #: dns/forms.py:135 gatekeeper/forms.py:80 gatekeeper/forms.py:164
 #: gatekeeper/forms.py:227 gatekeeper/forms.py:338 gatekeeper/forms.py:368
@@ -89,8 +89,8 @@ msgstr ""
 msgid "Save"
 msgstr "Сохранить"
 
-#: api_v2/models.py:10 app_gateway/forms.py:27 app_gateway/forms.py:221
-#: app_gateway/forms.py:628 cluster/forms.py:19 dns/forms.py:118
+#: api_v2/models.py:10 app_gateway/forms.py:28 app_gateway/forms.py:222
+#: app_gateway/forms.py:636 cluster/forms.py:19 dns/forms.py:118
 #: gatekeeper/forms.py:188 routing_templates/forms.py:28
 #: speed_profiles/forms.py:14 templates/api_v2/api_documentation.html:47
 #: templates/api_v2/list.html:9 templates/app_gateway/app_gateway_list.html:76
@@ -241,39 +241,39 @@ msgstr "Конфигурация шлюза применена автомати�
 msgid "API Token"
 msgstr "API-токен"
 
-#: app_gateway/forms.py:28 templates/app_gateway/app_gateway_list.html:77
+#: app_gateway/forms.py:29 templates/app_gateway/app_gateway_list.html:77
 #: templates/app_gateway/application_details.html:37
 msgid "Upstream"
 msgstr "Upstream"
 
-#: app_gateway/forms.py:29
+#: app_gateway/forms.py:30
 msgid "Allow invalid/self-signed certificate"
 msgstr "Разрешить недействительный/самоподписанный сертификат"
 
-#: app_gateway/forms.py:30
+#: app_gateway/forms.py:31
 msgid "Send the upstream address as Host"
 msgstr "Отправлять адрес upstream как Host"
 
-#: app_gateway/forms.py:31
+#: app_gateway/forms.py:32
 msgid "Serve on the primary server"
 msgstr "Публиковать на основном сервере"
 
-#: app_gateway/forms.py:32
+#: app_gateway/forms.py:33
 msgid "Serve on all cluster workers"
 msgstr "Публиковать на всех воркерах кластера"
 
-#: app_gateway/forms.py:33
+#: app_gateway/forms.py:34
 msgid "Cluster workers"
 msgstr "Воркеры кластера"
 
-#: app_gateway/forms.py:45
+#: app_gateway/forms.py:46
 msgid ""
 "Select specific workers, or leave empty when serving on all cluster workers."
 msgstr ""
 "Выберите конкретные воркеры или оставьте пустым для публикации на всех "
 "воркерах кластера."
 
-#: app_gateway/forms.py:50
+#: app_gateway/forms.py:51
 msgid ""
 "WireGuard is disabled on the primary server in the cluster settings, so it "
 "does not publish applications until it is enabled again."
@@ -281,19 +281,19 @@ msgstr ""
 "WireGuard отключён на основном сервере в настройках кластера, поэтому он не "
 "публикует приложения, пока не будет снова включён."
 
-#: app_gateway/forms.py:54 cluster/views.py:70
+#: app_gateway/forms.py:55 cluster/views.py:70
 #: templates/template_parts/base_sidebar.html:46
 #: templates/template_parts/base_sidebar.html:47 wireguard_peer/icons.py:54
 msgid "Cluster"
 msgstr "Кластер"
 
-#: app_gateway/forms.py:54
+#: app_gateway/forms.py:55
 msgid "Servers that publish this application."
 msgstr "Серверы, публикующие это приложение."
 
-#: app_gateway/forms.py:82 app_gateway/forms.py:208 app_gateway/forms.py:253
-#: app_gateway/forms.py:271 app_gateway/forms.py:350 app_gateway/forms.py:485
-#: app_gateway/forms.py:593 app_gateway/forms.py:683 gatekeeper/forms.py:81
+#: app_gateway/forms.py:83 app_gateway/forms.py:209 app_gateway/forms.py:254
+#: app_gateway/forms.py:272 app_gateway/forms.py:351 app_gateway/forms.py:486
+#: app_gateway/forms.py:601 app_gateway/forms.py:691 gatekeeper/forms.py:81
 #: gatekeeper/forms.py:165 gatekeeper/forms.py:228 gatekeeper/forms.py:339
 #: gatekeeper/forms.py:369 gatekeeper/forms.py:400 scheduler/forms.py:103
 #: templates/app_gateway/access_policy_type_select.html:47
@@ -304,19 +304,19 @@ msgstr "Серверы, публикующие это приложение."
 msgid "Cancel"
 msgstr "Отмена"
 
-#: app_gateway/forms.py:95
+#: app_gateway/forms.py:96
 msgid "This upstream is reserved by the system."
 msgstr "Этот upstream зарезервирован системой."
 
-#: app_gateway/forms.py:98
+#: app_gateway/forms.py:99
 msgid "Upstream URL cannot contain spaces."
 msgstr "URL upstream не может содержать пробелы."
 
-#: app_gateway/forms.py:104
+#: app_gateway/forms.py:105
 msgid "Enter a valid upstream URL starting with http:// or https://"
 msgstr "Введите корректный URL upstream, начинающийся с http:// или https://"
 
-#: app_gateway/forms.py:106
+#: app_gateway/forms.py:107
 msgid ""
 "Upstream must be a bare host address with no path, query or fragment. Use "
 "http://host or http://host:port"
@@ -324,20 +324,20 @@ msgstr ""
 "Upstream должен быть только адресом хоста, без пути, запроса или фрагмента. "
 "Используйте http://host или http://host:port"
 
-#: app_gateway/forms.py:108
+#: app_gateway/forms.py:109
 msgid "This option is only available for https:// upstreams."
 msgstr "Этот параметр доступен только для upstream с https://."
 
-#: app_gateway/forms.py:114
+#: app_gateway/forms.py:115
 msgid "Leave this empty when the application is served on all cluster workers."
 msgstr ""
 "Оставьте пустым, если приложение публикуется на всех воркерах кластера."
 
-#: app_gateway/forms.py:116
+#: app_gateway/forms.py:117
 msgid "Select at least one server to publish this application."
 msgstr "Выберите хотя бы один сервер для публикации этого приложения."
 
-#: app_gateway/forms.py:122
+#: app_gateway/forms.py:123
 #, python-format
 msgid ""
 "Applications served by cluster workers require DNS validation or self-signed "
@@ -347,7 +347,7 @@ msgstr ""
 "самоподписанные сертификаты. Сначала измените сертификат этих хостов: "
 "%(hosts)s"
 
-#: app_gateway/forms.py:134 cluster/forms.py:25 dns/forms.py:59
+#: app_gateway/forms.py:135 cluster/forms.py:25 dns/forms.py:59
 #: templates/app_gateway/app_gateway_list.html:119
 #: templates/app_gateway/application_details.html:90
 #: templates/cluster/worker_details.html:37
@@ -356,31 +356,31 @@ msgstr ""
 msgid "Hostname"
 msgstr "Имя хоста"
 
-#: app_gateway/forms.py:135 templates/app_gateway/app_gateway_list.html:121
+#: app_gateway/forms.py:136 templates/app_gateway/app_gateway_list.html:121
 #: templates/app_gateway/application_details.html:91
 msgid "Certificate"
 msgstr "Сертификат"
 
-#: app_gateway/forms.py:136 templates/app_gateway/dns_credential_form.html:7
+#: app_gateway/forms.py:137 templates/app_gateway/dns_credential_form.html:7
 #: templates/app_gateway/host_certificate.html:13
 msgid "DNS Credential"
 msgstr "Учётные данные DNS"
 
-#: app_gateway/forms.py:137
+#: app_gateway/forms.py:138
 msgid ""
 "Use a self-signed certificate if the trusted certificate cannot be issued"
 msgstr ""
 "Использовать самоподписанный сертификат, если не удаётся выпустить доверенный"
 
-#: app_gateway/forms.py:148
+#: app_gateway/forms.py:149
 msgid "Hostname contains invalid characters."
 msgstr "Имя хоста содержит недопустимые символы."
 
-#: app_gateway/forms.py:152
+#: app_gateway/forms.py:153
 msgid "This hostname is already used by WireGuard WebAdmin."
 msgstr "Это имя хоста уже используется WireGuard WebAdmin."
 
-#: app_gateway/forms.py:157
+#: app_gateway/forms.py:158
 msgid ""
 "This application is served by cluster workers. Use DNS validation or a self-"
 "signed certificate."
@@ -388,15 +388,15 @@ msgstr ""
 "Это приложение публикуется воркерами кластера. Используйте DNS-проверку или "
 "самоподписанный сертификат."
 
-#: app_gateway/forms.py:161
+#: app_gateway/forms.py:162
 msgid "IP addresses can only use a self-signed certificate."
 msgstr "Для IP-адресов можно использовать только самоподписанный сертификат."
 
-#: app_gateway/forms.py:165
+#: app_gateway/forms.py:166
 msgid "Select a DNS credential to use the DNS validation."
 msgstr "Выберите учётные данные DNS для DNS-проверки."
 
-#: app_gateway/forms.py:168
+#: app_gateway/forms.py:169
 msgid ""
 "The challenge record of this hostname in the delegation domain exceeds the "
 "DNS name limit."
@@ -404,38 +404,38 @@ msgstr ""
 "Запись проверки для этого имени хоста в домене делегирования превышает "
 "ограничение длины имени DNS."
 
-#: app_gateway/forms.py:171
+#: app_gateway/forms.py:172
 msgid "A DNS credential can only be used with the DNS validation."
 msgstr "Учётные данные DNS можно использовать только с DNS-проверкой."
 
-#: app_gateway/forms.py:222 templates/app_gateway/app_gateway_list.html:161
+#: app_gateway/forms.py:223 templates/app_gateway/app_gateway_list.html:161
 msgid "Policy Type"
 msgstr "Тип политики"
 
-#: app_gateway/forms.py:223
+#: app_gateway/forms.py:224
 msgid "Allowed Groups"
 msgstr "Разрешённые группы"
 
-#: app_gateway/forms.py:224 templates/gatekeeper/gatekeeper_list.html:21
+#: app_gateway/forms.py:225 templates/gatekeeper/gatekeeper_list.html:21
 msgid "Authentication Methods"
 msgstr "Методы аутентификации"
 
-#: app_gateway/forms.py:304
+#: app_gateway/forms.py:305
 msgid "Cannot select more than one Local Password authentication method."
 msgstr ""
 "Нельзя выбрать более одного метода аутентификации по локальному паролю."
 
-#: app_gateway/forms.py:308
+#: app_gateway/forms.py:309
 msgid ""
 "Cannot select more than one OpenID Connect (OIDC) authentication method."
 msgstr ""
 "Нельзя выбрать более одного метода аутентификации OpenID Connect (OIDC)."
 
-#: app_gateway/forms.py:312
+#: app_gateway/forms.py:313
 msgid "Cannot select more than one TOTP authentication method."
 msgstr "Нельзя выбрать более одного метода аутентификации TOTP."
 
-#: app_gateway/forms.py:316
+#: app_gateway/forms.py:317
 msgid ""
 "Cannot select both Local Password and OpenID Connect (OIDC) authentication "
 "methods."
@@ -443,7 +443,7 @@ msgstr ""
 "Нельзя одновременно выбрать аутентификацию по локальному паролю и OpenID "
 "Connect (OIDC)."
 
-#: app_gateway/forms.py:320
+#: app_gateway/forms.py:321
 msgid ""
 "At least one user group must be selected when using Local Password "
 "authentication."
@@ -451,46 +451,46 @@ msgstr ""
 "При аутентификации по локальному паролю нужно выбрать хотя бы одну группу "
 "пользователей."
 
-#: app_gateway/forms.py:324
+#: app_gateway/forms.py:325
 msgid "User groups can only be used with Local Password authentication."
 msgstr ""
 "Группы пользователей можно использовать только с аутентификацией по "
 "локальному паролю."
 
-#: app_gateway/forms.py:334 templates/app_gateway/app_gateway_list.html:80
+#: app_gateway/forms.py:335 templates/app_gateway/app_gateway_list.html:80
 #: templates/app_gateway/application_details.html:40
 #: templates/firewall/firewall_nav_tabs.html:15
 msgid "Default Policy"
 msgstr "Политика по умолчанию"
 
-#: app_gateway/forms.py:364
+#: app_gateway/forms.py:365
 msgid "Session duration"
 msgstr "Длительность сессии"
 
-#: app_gateway/forms.py:365
+#: app_gateway/forms.py:366
 msgid ""
 "Counted from the login. After it a new login is required, even while in use."
 msgstr ""
 "Отсчитывается от входа. После неё требуется новый вход, даже во время "
 "использования."
 
-#: app_gateway/forms.py:368 app_gateway/forms.py:375
+#: app_gateway/forms.py:369 app_gateway/forms.py:376
 msgid "Unit"
 msgstr "Единица"
 
-#: app_gateway/forms.py:368 app_gateway/forms.py:375
+#: app_gateway/forms.py:369 app_gateway/forms.py:376
 msgid "Hour(s)"
 msgstr "Ч."
 
-#: app_gateway/forms.py:368
+#: app_gateway/forms.py:369
 msgid "Day(s)"
 msgstr "Дн."
 
-#: app_gateway/forms.py:371
+#: app_gateway/forms.py:372
 msgid "Idle timeout"
 msgstr "Тайм-аут бездействия"
 
-#: app_gateway/forms.py:372
+#: app_gateway/forms.py:373
 msgid ""
 "Ends the session after this time without use. Minimum of 10 minutes, or 0 to "
 "disable."
@@ -498,62 +498,62 @@ msgstr ""
 "Завершает сессию после указанного времени без использования. Минимум 10 "
 "минут или 0, чтобы отключить."
 
-#: app_gateway/forms.py:375
+#: app_gateway/forms.py:376
 msgid "Minute(s)"
 msgstr "Мин."
 
-#: app_gateway/forms.py:387
+#: app_gateway/forms.py:388
 msgid "Persistent session cookie"
 msgstr "Постоянный cookie сессии"
 
-#: app_gateway/forms.py:388
+#: app_gateway/forms.py:389
 msgid "Login rate limit (attempts per minute)"
 msgstr "Ограничение входов (попыток в минуту)"
 
-#: app_gateway/forms.py:389
+#: app_gateway/forms.py:390
 msgid "Failed attempts per hour, per IP"
 msgstr "Неудачных попыток в час с одного IP"
 
-#: app_gateway/forms.py:390
+#: app_gateway/forms.py:391
 msgid "Proof of work difficulty"
 msgstr "Сложность proof of work"
 
-#: app_gateway/forms.py:391
+#: app_gateway/forms.py:392
 msgid "Double the difficulty after each failed attempt"
 msgstr "Удваивать сложность после каждой неудачной попытки"
 
-#: app_gateway/forms.py:392
+#: app_gateway/forms.py:393
 msgid "Block IPs that request a honeypot path"
 msgstr "Блокировать IP, запросившие путь honeypot"
 
-#: app_gateway/forms.py:393
+#: app_gateway/forms.py:394
 msgid "Block duration (minutes)"
 msgstr "Длительность блокировки (минуты)"
 
-#: app_gateway/forms.py:394
+#: app_gateway/forms.py:395
 msgid "Honeypot paths"
 msgstr "Пути honeypot"
 
-#: app_gateway/forms.py:395
+#: app_gateway/forms.py:396
 msgid "Scanner blocking exempt networks"
 msgstr "Сети, исключённые из блокировки сканеров"
 
-#: app_gateway/forms.py:398
+#: app_gateway/forms.py:399
 msgid "Counts every login attempt, right or wrong."
 msgstr "Учитывает каждую попытку входа, верную или нет."
 
-#: app_gateway/forms.py:399
+#: app_gateway/forms.py:400
 msgid "Counts only wrong passwords and codes. Use 0 for no limit."
 msgstr ""
 "Учитывает только неверные пароли и коды. Укажите 0, чтобы не ограничивать."
 
-#: app_gateway/forms.py:400
+#: app_gateway/forms.py:401
 msgid ""
 "Keeps the user logged in after closing the browser, until the session ends."
 msgstr ""
 "Пользователь остаётся в системе после закрытия браузера до окончания сессии."
 
-#: app_gateway/forms.py:401
+#: app_gateway/forms.py:402
 msgid ""
 "How long the visitor waits, on a recent computer. Phones and older computers "
 "can take several times longer."
@@ -561,7 +561,7 @@ msgstr ""
 "Сколько посетитель ждёт на современном компьютере. На телефонах и старых "
 "компьютерах может потребоваться в несколько раз больше времени."
 
-#: app_gateway/forms.py:402
+#: app_gateway/forms.py:403
 msgid ""
 "Applies only to the IP that failed, up to the Very high level. It returns to "
 "normal after 15 minutes without failures."
@@ -569,12 +569,15 @@ msgstr ""
 "Действует только для IP с неудачной попыткой, не выше уровня «Очень "
 "высокая». Возвращается к обычному значению через 15 минут без ошибок."
 
-#: app_gateway/forms.py:403
-msgid "One path per line. Use only paths that do not exist in the application."
-msgstr ""
-"По одному пути в строке. Используйте только пути, которых нет в приложении."
-
 #: app_gateway/forms.py:404
+msgid ""
+"One path per line. End with /* to include everything below it. Use only "
+"paths that do not exist in the application."
+msgstr ""
+"По одному пути в строке. Добавьте /* в конце, чтобы включить всё, что "
+"находится ниже. Используйте только пути, которых нет в приложении."
+
+#: app_gateway/forms.py:405
 msgid ""
 "One network per line, in CIDR notation. Applies to all applications. The "
 "brute force protection still applies to these networks."
@@ -582,15 +585,15 @@ msgstr ""
 "По одной сети в строке, в нотации CIDR. Действует для всех приложений. "
 "Защита от перебора паролей по-прежнему распространяется на эти сети."
 
-#: app_gateway/forms.py:432 templates/app_gateway/security_policy_form.html:12
+#: app_gateway/forms.py:433 templates/app_gateway/security_policy_form.html:12
 msgid "Session"
 msgstr "Сессия"
 
-#: app_gateway/forms.py:448 templates/app_gateway/security_policy_form.html:15
+#: app_gateway/forms.py:449 templates/app_gateway/security_policy_form.html:15
 msgid "Brute force protection"
 msgstr "Защита от перебора паролей"
 
-#: app_gateway/forms.py:449
+#: app_gateway/forms.py:450
 msgid ""
 "Limits for each IP address. When one is reached, new logins from that IP are "
 "refused until the period ends."
@@ -598,11 +601,11 @@ msgstr ""
 "Ограничения для каждого IP-адреса. При достижении одного из них новые входы "
 "с этого IP отклоняются до конца периода."
 
-#: app_gateway/forms.py:457 templates/app_gateway/security_policy_form.html:17
+#: app_gateway/forms.py:458 templates/app_gateway/security_policy_form.html:17
 msgid "Proof of work (Browser verification)"
 msgstr "Proof of work (Проверка браузера)"
 
-#: app_gateway/forms.py:458
+#: app_gateway/forms.py:459
 msgid ""
 "Protects the login against bots. Before the login form opens, the visitor's "
 "browser has to solve a math problem. It is automatic: the visitor only sees "
@@ -612,11 +615,11 @@ msgstr ""
 "должен решить математическую задачу. Это происходит автоматически: "
 "посетитель видит только экран ожидания."
 
-#: app_gateway/forms.py:469 templates/app_gateway/security_policy_form.html:21
+#: app_gateway/forms.py:470 templates/app_gateway/security_policy_form.html:21
 msgid "Scanner blocking"
 msgstr "Блокировка сканеров"
 
-#: app_gateway/forms.py:470
+#: app_gateway/forms.py:471
 msgid ""
 "Bots scan sites looking for exposed files. An IP that asks for one of the "
 "paths below loses access to the whole application for a while."
@@ -624,70 +627,70 @@ msgstr ""
 "Боты сканируют сайты в поисках открытых файлов. IP, запросивший один из "
 "путей ниже, на время теряет доступ ко всему приложению."
 
-#: app_gateway/forms.py:523
+#: app_gateway/forms.py:531
 msgid "Use at least 10 minutes, or 0 to disable."
 msgstr "Укажите не менее 10 минут или 0, чтобы отключить."
 
-#: app_gateway/forms.py:525
+#: app_gateway/forms.py:533
 msgid "The idle timeout must be shorter than the session duration."
 msgstr "Тайм-аут бездействия должен быть меньше длительности сессии."
 
-#: app_gateway/forms.py:534
+#: app_gateway/forms.py:542
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Неверный путь: %(path)s"
 
-#: app_gateway/forms.py:537
+#: app_gateway/forms.py:545
 msgid "Enter at least one path."
 msgstr "Укажите хотя бы один путь."
 
-#: app_gateway/forms.py:549
+#: app_gateway/forms.py:557
 #, python-format
 msgid "Invalid network: %(network)s"
 msgstr "Неверная сеть: %(network)s"
 
-#: app_gateway/forms.py:564 templates/app_gateway/application_details.html:161
+#: app_gateway/forms.py:572 templates/app_gateway/application_details.html:161
 msgid "Route Name"
 msgstr "Имя маршрута"
 
-#: app_gateway/forms.py:565 templates/app_gateway/application_details.html:162
+#: app_gateway/forms.py:573 templates/app_gateway/application_details.html:162
 msgid "Path Prefix"
 msgstr "Префикс пути"
 
-#: app_gateway/forms.py:566 templates/app_gateway/application_details.html:163
+#: app_gateway/forms.py:574 templates/app_gateway/application_details.html:163
 msgid "Policy"
 msgstr "Политика"
 
-#: app_gateway/forms.py:567 templates/app_gateway/application_details.html:164
+#: app_gateway/forms.py:575 templates/app_gateway/application_details.html:164
 msgid "Order"
 msgstr "Порядок"
 
-#: app_gateway/forms.py:608
+#: app_gateway/forms.py:616
 msgid "Path prefix must start with /."
 msgstr "Префикс пути должен начинаться с /."
 
-#: app_gateway/forms.py:610
+#: app_gateway/forms.py:618
 msgid "Path prefix cannot contain spaces."
 msgstr "Префикс пути не может содержать пробелы."
 
-#: app_gateway/forms.py:612
+#: app_gateway/forms.py:620
 msgid "Path prefix contains invalid characters."
 msgstr "Префикс пути содержит недопустимые символы."
 
-#: app_gateway/forms.py:617
+#: app_gateway/forms.py:625
 msgid "This path prefix is reserved by the system."
 msgstr "Этот префикс пути зарезервирован системой."
 
-#: app_gateway/forms.py:629 templates/app_gateway/app_gateway_list.html:208
+#: app_gateway/forms.py:637 templates/app_gateway/app_gateway_list.html:208
 msgid "Provider"
 msgstr "Провайдер"
 
-#: app_gateway/forms.py:630 templates/app_gateway/app_gateway_list.html:209
+#: app_gateway/forms.py:638 templates/app_gateway/app_gateway_list.html:209
 #: templates/app_gateway/dns_credential_form.html:14
 msgid "Delegation domain"
 msgstr "Домен делегирования"
 
-#: app_gateway/forms.py:634
+#: app_gateway/forms.py:642
 msgid ""
 "Optional. Zone managed by this credential that receives the challenge "
 "records of other domains, e.g. acme.example.net. Each host then needs a "
@@ -697,18 +700,18 @@ msgstr ""
 "записи проверки других доменов, например acme.example.net. Тогда каждому "
 "хосту нужна запись CNAME, указывающая на эту зону."
 
-#: app_gateway/forms.py:654
+#: app_gateway/forms.py:662
 #, python-format
 msgid "Leave blank to keep the current value (ending in %(suffix)s)."
 msgstr ""
 "Оставьте пустым, чтобы сохранить текущее значение (оканчивается на "
 "%(suffix)s)."
 
-#: app_gateway/forms.py:697
+#: app_gateway/forms.py:705
 msgid "Enter a valid domain, e.g. acme.example.net"
 msgstr "Введите корректный домен, например acme.example.net"
 
-#: app_gateway/forms.py:705
+#: app_gateway/forms.py:713
 #, python-format
 msgid ""
 "The challenge record of these hosts would exceed the DNS name limit: "
@@ -717,15 +720,15 @@ msgstr ""
 "Запись проверки этих хостов превысила бы ограничение длины имени DNS: "
 "%(hosts)s"
 
-#: app_gateway/forms.py:726
+#: app_gateway/forms.py:734
 msgid "This field is required."
 msgstr "Это поле обязательно."
 
-#: app_gateway/forms.py:728
+#: app_gateway/forms.py:736
 msgid "This field contains invalid characters."
 msgstr "Это поле содержит недопустимые символы."
 
-#: app_gateway/forms.py:730
+#: app_gateway/forms.py:738
 msgid "The value does not match the expected format for this provider."
 msgstr "Значение не соответствует формату, ожидаемому этим провайдером."
 

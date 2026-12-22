@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:11-0300\n"
+"POT-Creation-Date: 2026-12-22 12:59-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -69,9 +69,9 @@ msgstr ""
 "Sind Sie sicher, dass Sie das Token neu generieren möchten? Das alte Token "
 "wird sofort ungültig."
 
-#: api_v2/forms.py:64 app_gateway/forms.py:81 app_gateway/forms.py:207
-#: app_gateway/forms.py:252 app_gateway/forms.py:270 app_gateway/forms.py:349
-#: app_gateway/forms.py:484 app_gateway/forms.py:592 app_gateway/forms.py:682
+#: api_v2/forms.py:64 app_gateway/forms.py:82 app_gateway/forms.py:208
+#: app_gateway/forms.py:253 app_gateway/forms.py:271 app_gateway/forms.py:350
+#: app_gateway/forms.py:485 app_gateway/forms.py:600 app_gateway/forms.py:690
 #: cluster/forms.py:66 cluster/forms.py:115 dns/forms.py:31 dns/forms.py:72
 #: dns/forms.py:135 gatekeeper/forms.py:80 gatekeeper/forms.py:164
 #: gatekeeper/forms.py:227 gatekeeper/forms.py:338 gatekeeper/forms.py:368
@@ -87,8 +87,8 @@ msgstr ""
 msgid "Save"
 msgstr "Speichern"
 
-#: api_v2/models.py:10 app_gateway/forms.py:27 app_gateway/forms.py:221
-#: app_gateway/forms.py:628 cluster/forms.py:19 dns/forms.py:118
+#: api_v2/models.py:10 app_gateway/forms.py:28 app_gateway/forms.py:222
+#: app_gateway/forms.py:636 cluster/forms.py:19 dns/forms.py:118
 #: gatekeeper/forms.py:188 routing_templates/forms.py:28
 #: speed_profiles/forms.py:14 templates/api_v2/api_documentation.html:47
 #: templates/api_v2/list.html:9 templates/app_gateway/app_gateway_list.html:76
@@ -240,39 +240,39 @@ msgstr "Gateway-Konfiguration automatisch angewendet."
 msgid "API Token"
 msgstr "API-Token"
 
-#: app_gateway/forms.py:28 templates/app_gateway/app_gateway_list.html:77
+#: app_gateway/forms.py:29 templates/app_gateway/app_gateway_list.html:77
 #: templates/app_gateway/application_details.html:37
 msgid "Upstream"
 msgstr "Upstream"
 
-#: app_gateway/forms.py:29
+#: app_gateway/forms.py:30
 msgid "Allow invalid/self-signed certificate"
 msgstr "Ungültiges/selbstsigniertes Zertifikat zulassen"
 
-#: app_gateway/forms.py:30
+#: app_gateway/forms.py:31
 msgid "Send the upstream address as Host"
 msgstr "Upstream-Adresse als Host senden"
 
-#: app_gateway/forms.py:31
+#: app_gateway/forms.py:32
 msgid "Serve on the primary server"
 msgstr "Auf dem primären Server veröffentlichen"
 
-#: app_gateway/forms.py:32
+#: app_gateway/forms.py:33
 msgid "Serve on all cluster workers"
 msgstr "Auf allen Workern des Clusters veröffentlichen"
 
-#: app_gateway/forms.py:33
+#: app_gateway/forms.py:34
 msgid "Cluster workers"
 msgstr "Cluster-Worker"
 
-#: app_gateway/forms.py:45
+#: app_gateway/forms.py:46
 msgid ""
 "Select specific workers, or leave empty when serving on all cluster workers."
 msgstr ""
 "Wählen Sie bestimmte Worker aus oder lassen Sie das Feld leer, wenn auf "
 "allen Workern des Clusters veröffentlicht wird."
 
-#: app_gateway/forms.py:50
+#: app_gateway/forms.py:51
 msgid ""
 "WireGuard is disabled on the primary server in the cluster settings, so it "
 "does not publish applications until it is enabled again."
@@ -281,19 +281,19 @@ msgstr ""
 "deaktiviert, daher veröffentlicht er keine Anwendungen, bis es wieder "
 "aktiviert wird."
 
-#: app_gateway/forms.py:54 cluster/views.py:70
+#: app_gateway/forms.py:55 cluster/views.py:70
 #: templates/template_parts/base_sidebar.html:46
 #: templates/template_parts/base_sidebar.html:47 wireguard_peer/icons.py:54
 msgid "Cluster"
 msgstr "Cluster"
 
-#: app_gateway/forms.py:54
+#: app_gateway/forms.py:55
 msgid "Servers that publish this application."
 msgstr "Server, die diese Anwendung veröffentlichen."
 
-#: app_gateway/forms.py:82 app_gateway/forms.py:208 app_gateway/forms.py:253
-#: app_gateway/forms.py:271 app_gateway/forms.py:350 app_gateway/forms.py:485
-#: app_gateway/forms.py:593 app_gateway/forms.py:683 gatekeeper/forms.py:81
+#: app_gateway/forms.py:83 app_gateway/forms.py:209 app_gateway/forms.py:254
+#: app_gateway/forms.py:272 app_gateway/forms.py:351 app_gateway/forms.py:486
+#: app_gateway/forms.py:601 app_gateway/forms.py:691 gatekeeper/forms.py:81
 #: gatekeeper/forms.py:165 gatekeeper/forms.py:228 gatekeeper/forms.py:339
 #: gatekeeper/forms.py:369 gatekeeper/forms.py:400 scheduler/forms.py:103
 #: templates/app_gateway/access_policy_type_select.html:47
@@ -304,21 +304,21 @@ msgstr "Server, die diese Anwendung veröffentlichen."
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: app_gateway/forms.py:95
+#: app_gateway/forms.py:96
 msgid "This upstream is reserved by the system."
 msgstr "Dieser Upstream ist vom System reserviert."
 
-#: app_gateway/forms.py:98
+#: app_gateway/forms.py:99
 msgid "Upstream URL cannot contain spaces."
 msgstr "Upstream-URL darf keine Leerzeichen enthalten."
 
-#: app_gateway/forms.py:104
+#: app_gateway/forms.py:105
 msgid "Enter a valid upstream URL starting with http:// or https://"
 msgstr ""
 "Geben Sie eine gültige Upstream-URL ein, die mit http:// oder https:// "
 "beginnt."
 
-#: app_gateway/forms.py:106
+#: app_gateway/forms.py:107
 msgid ""
 "Upstream must be a bare host address with no path, query or fragment. Use "
 "http://host or http://host:port"
@@ -326,23 +326,23 @@ msgstr ""
 "Der Upstream muss eine reine Hostadresse ohne Pfad, Query oder Fragment "
 "sein. Verwenden Sie http://host oder http://host:port"
 
-#: app_gateway/forms.py:108
+#: app_gateway/forms.py:109
 msgid "This option is only available for https:// upstreams."
 msgstr "Diese Option ist nur für https://-Upstreams verfügbar."
 
-#: app_gateway/forms.py:114
+#: app_gateway/forms.py:115
 msgid "Leave this empty when the application is served on all cluster workers."
 msgstr ""
 "Leer lassen, wenn die Anwendung auf allen Workern des Clusters "
 "veröffentlicht wird."
 
-#: app_gateway/forms.py:116
+#: app_gateway/forms.py:117
 msgid "Select at least one server to publish this application."
 msgstr ""
 "Wählen Sie mindestens einen Server aus, um diese Anwendung zu "
 "veröffentlichen."
 
-#: app_gateway/forms.py:122
+#: app_gateway/forms.py:123
 #, python-format
 msgid ""
 "Applications served by cluster workers require DNS validation or self-signed "
@@ -352,7 +352,7 @@ msgstr ""
 "oder selbstsignierte Zertifikate. Ändern Sie zuerst das Zertifikat dieser "
 "Hosts: %(hosts)s"
 
-#: app_gateway/forms.py:134 cluster/forms.py:25 dns/forms.py:59
+#: app_gateway/forms.py:135 cluster/forms.py:25 dns/forms.py:59
 #: templates/app_gateway/app_gateway_list.html:119
 #: templates/app_gateway/application_details.html:90
 #: templates/cluster/worker_details.html:37
@@ -361,32 +361,32 @@ msgstr ""
 msgid "Hostname"
 msgstr "Hostname"
 
-#: app_gateway/forms.py:135 templates/app_gateway/app_gateway_list.html:121
+#: app_gateway/forms.py:136 templates/app_gateway/app_gateway_list.html:121
 #: templates/app_gateway/application_details.html:91
 msgid "Certificate"
 msgstr "Zertifikat"
 
-#: app_gateway/forms.py:136 templates/app_gateway/dns_credential_form.html:7
+#: app_gateway/forms.py:137 templates/app_gateway/dns_credential_form.html:7
 #: templates/app_gateway/host_certificate.html:13
 msgid "DNS Credential"
 msgstr "DNS-Zugangsdaten"
 
-#: app_gateway/forms.py:137
+#: app_gateway/forms.py:138
 msgid ""
 "Use a self-signed certificate if the trusted certificate cannot be issued"
 msgstr ""
 "Ein selbstsigniertes Zertifikat verwenden, wenn das vertrauenswürdige "
 "Zertifikat nicht ausgestellt werden kann"
 
-#: app_gateway/forms.py:148
+#: app_gateway/forms.py:149
 msgid "Hostname contains invalid characters."
 msgstr "Hostname enthält ungültige Zeichen."
 
-#: app_gateway/forms.py:152
+#: app_gateway/forms.py:153
 msgid "This hostname is already used by WireGuard WebAdmin."
 msgstr "Dieser Hostname wird bereits von WireGuard WebAdmin verwendet."
 
-#: app_gateway/forms.py:157
+#: app_gateway/forms.py:158
 msgid ""
 "This application is served by cluster workers. Use DNS validation or a self-"
 "signed certificate."
@@ -394,15 +394,15 @@ msgstr ""
 "Diese Anwendung wird von Cluster-Workern veröffentlicht. Verwenden Sie DNS-"
 "Validierung oder ein selbstsigniertes Zertifikat."
 
-#: app_gateway/forms.py:161
+#: app_gateway/forms.py:162
 msgid "IP addresses can only use a self-signed certificate."
 msgstr "IP-Adressen können nur ein selbstsigniertes Zertifikat verwenden."
 
-#: app_gateway/forms.py:165
+#: app_gateway/forms.py:166
 msgid "Select a DNS credential to use the DNS validation."
 msgstr "Wählen Sie DNS-Zugangsdaten aus, um die DNS-Validierung zu verwenden."
 
-#: app_gateway/forms.py:168
+#: app_gateway/forms.py:169
 msgid ""
 "The challenge record of this hostname in the delegation domain exceeds the "
 "DNS name limit."
@@ -410,41 +410,41 @@ msgstr ""
 "Der Challenge-Eintrag dieses Hostnamens in der Delegationsdomäne "
 "überschreitet die maximale Länge eines DNS-Namens."
 
-#: app_gateway/forms.py:171
+#: app_gateway/forms.py:172
 msgid "A DNS credential can only be used with the DNS validation."
 msgstr "DNS-Zugangsdaten können nur mit der DNS-Validierung verwendet werden."
 
-#: app_gateway/forms.py:222 templates/app_gateway/app_gateway_list.html:161
+#: app_gateway/forms.py:223 templates/app_gateway/app_gateway_list.html:161
 msgid "Policy Type"
 msgstr "Richtlinientyp"
 
-#: app_gateway/forms.py:223
+#: app_gateway/forms.py:224
 msgid "Allowed Groups"
 msgstr "Erlaubte Gruppen"
 
-#: app_gateway/forms.py:224 templates/gatekeeper/gatekeeper_list.html:21
+#: app_gateway/forms.py:225 templates/gatekeeper/gatekeeper_list.html:21
 msgid "Authentication Methods"
 msgstr "Authentifizierungsmethoden"
 
-#: app_gateway/forms.py:304
+#: app_gateway/forms.py:305
 msgid "Cannot select more than one Local Password authentication method."
 msgstr ""
 "Es kann nicht mehr als eine lokale Passwort-Authentifizierungsmethode "
 "ausgewählt werden."
 
-#: app_gateway/forms.py:308
+#: app_gateway/forms.py:309
 msgid ""
 "Cannot select more than one OpenID Connect (OIDC) authentication method."
 msgstr ""
 "Es kann nicht mehr als eine OpenID Connect (OIDC)-Authentifizierungsmethode "
 "ausgewählt werden."
 
-#: app_gateway/forms.py:312
+#: app_gateway/forms.py:313
 msgid "Cannot select more than one TOTP authentication method."
 msgstr ""
 "Es kann nicht mehr als eine TOTP-Authentifizierungsmethode ausgewählt werden."
 
-#: app_gateway/forms.py:316
+#: app_gateway/forms.py:317
 msgid ""
 "Cannot select both Local Password and OpenID Connect (OIDC) authentication "
 "methods."
@@ -452,7 +452,7 @@ msgstr ""
 "Die Authentifizierungsmethoden \"Lokales Passwort\" und OpenID Connect "
 "(OIDC) können nicht gleichzeitig ausgewählt werden."
 
-#: app_gateway/forms.py:320
+#: app_gateway/forms.py:321
 msgid ""
 "At least one user group must be selected when using Local Password "
 "authentication."
@@ -460,46 +460,46 @@ msgstr ""
 "Bei Verwendung der lokalen Passwort-Authentifizierung muss mindestens eine "
 "Benutzergruppe ausgewählt werden."
 
-#: app_gateway/forms.py:324
+#: app_gateway/forms.py:325
 msgid "User groups can only be used with Local Password authentication."
 msgstr ""
 "Benutzergruppen können nur mit der lokalen Passwort-Authentifizierung "
 "verwendet werden."
 
-#: app_gateway/forms.py:334 templates/app_gateway/app_gateway_list.html:80
+#: app_gateway/forms.py:335 templates/app_gateway/app_gateway_list.html:80
 #: templates/app_gateway/application_details.html:40
 #: templates/firewall/firewall_nav_tabs.html:15
 msgid "Default Policy"
 msgstr "Standard‑Richtlinie"
 
-#: app_gateway/forms.py:364
+#: app_gateway/forms.py:365
 msgid "Session duration"
 msgstr "Sitzungsdauer"
 
-#: app_gateway/forms.py:365
+#: app_gateway/forms.py:366
 msgid ""
 "Counted from the login. After it a new login is required, even while in use."
 msgstr ""
 "Wird ab der Anmeldung gezählt. Danach ist eine neue Anmeldung erforderlich, "
 "auch während der Nutzung."
 
-#: app_gateway/forms.py:368 app_gateway/forms.py:375
+#: app_gateway/forms.py:369 app_gateway/forms.py:376
 msgid "Unit"
 msgstr "Einheit"
 
-#: app_gateway/forms.py:368 app_gateway/forms.py:375
+#: app_gateway/forms.py:369 app_gateway/forms.py:376
 msgid "Hour(s)"
 msgstr "Stunde(n)"
 
-#: app_gateway/forms.py:368
+#: app_gateway/forms.py:369
 msgid "Day(s)"
 msgstr "Tag(e)"
 
-#: app_gateway/forms.py:371
+#: app_gateway/forms.py:372
 msgid "Idle timeout"
 msgstr "Zeitlimit bei Inaktivität"
 
-#: app_gateway/forms.py:372
+#: app_gateway/forms.py:373
 msgid ""
 "Ends the session after this time without use. Minimum of 10 minutes, or 0 to "
 "disable."
@@ -507,62 +507,62 @@ msgstr ""
 "Beendet die Sitzung nach dieser Zeit ohne Nutzung. Mindestens 10 Minuten "
 "oder 0 zum Deaktivieren."
 
-#: app_gateway/forms.py:375
+#: app_gateway/forms.py:376
 msgid "Minute(s)"
 msgstr "Minute(n)"
 
-#: app_gateway/forms.py:387
+#: app_gateway/forms.py:388
 msgid "Persistent session cookie"
 msgstr "Persistentes Sitzungscookie"
 
-#: app_gateway/forms.py:388
+#: app_gateway/forms.py:389
 msgid "Login rate limit (attempts per minute)"
 msgstr "Anmeldelimit (Versuche pro Minute)"
 
-#: app_gateway/forms.py:389
+#: app_gateway/forms.py:390
 msgid "Failed attempts per hour, per IP"
 msgstr "Fehlgeschlagene Versuche pro Stunde und IP"
 
-#: app_gateway/forms.py:390
+#: app_gateway/forms.py:391
 msgid "Proof of work difficulty"
 msgstr "Schwierigkeit des Proof of Work"
 
-#: app_gateway/forms.py:391
+#: app_gateway/forms.py:392
 msgid "Double the difficulty after each failed attempt"
 msgstr "Schwierigkeit nach jedem fehlgeschlagenen Versuch verdoppeln"
 
-#: app_gateway/forms.py:392
+#: app_gateway/forms.py:393
 msgid "Block IPs that request a honeypot path"
 msgstr "IPs sperren, die einen Honeypot-Pfad aufrufen"
 
-#: app_gateway/forms.py:393
+#: app_gateway/forms.py:394
 msgid "Block duration (minutes)"
 msgstr "Dauer der Sperre (Minuten)"
 
-#: app_gateway/forms.py:394
+#: app_gateway/forms.py:395
 msgid "Honeypot paths"
 msgstr "Honeypot-Pfade"
 
-#: app_gateway/forms.py:395
+#: app_gateway/forms.py:396
 msgid "Scanner blocking exempt networks"
 msgstr "Von der Scanner-Sperre ausgenommene Netzwerke"
 
-#: app_gateway/forms.py:398
+#: app_gateway/forms.py:399
 msgid "Counts every login attempt, right or wrong."
 msgstr "Zählt jeden Anmeldeversuch, ob richtig oder falsch."
 
-#: app_gateway/forms.py:399
+#: app_gateway/forms.py:400
 msgid "Counts only wrong passwords and codes. Use 0 for no limit."
 msgstr "Zählt nur falsche Passwörter und Codes. 0 bedeutet kein Limit."
 
-#: app_gateway/forms.py:400
+#: app_gateway/forms.py:401
 msgid ""
 "Keeps the user logged in after closing the browser, until the session ends."
 msgstr ""
 "Der Benutzer bleibt nach dem Schließen des Browsers angemeldet, bis die "
 "Sitzung endet."
 
-#: app_gateway/forms.py:401
+#: app_gateway/forms.py:402
 msgid ""
 "How long the visitor waits, on a recent computer. Phones and older computers "
 "can take several times longer."
@@ -570,7 +570,7 @@ msgstr ""
 "Wartezeit des Besuchers auf einem aktuellen Computer. Smartphones und ältere "
 "Computer können ein Mehrfaches der Zeit benötigen."
 
-#: app_gateway/forms.py:402
+#: app_gateway/forms.py:403
 msgid ""
 "Applies only to the IP that failed, up to the Very high level. It returns to "
 "normal after 15 minutes without failures."
@@ -578,13 +578,15 @@ msgstr ""
 "Gilt nur für die IP mit dem Fehlversuch, höchstens bis zur Stufe Sehr hoch. "
 "Nach 15 Minuten ohne Fehlversuche gilt wieder der normale Wert."
 
-#: app_gateway/forms.py:403
-msgid "One path per line. Use only paths that do not exist in the application."
-msgstr ""
-"Ein Pfad pro Zeile. Verwenden Sie nur Pfade, die in der Anwendung nicht "
-"existieren."
-
 #: app_gateway/forms.py:404
+msgid ""
+"One path per line. End with /* to include everything below it. Use only "
+"paths that do not exist in the application."
+msgstr ""
+"Ein Pfad pro Zeile. Mit /* am Ende wird alles darunter einbezogen. Verwenden "
+"Sie nur Pfade, die in der Anwendung nicht existieren."
+
+#: app_gateway/forms.py:405
 msgid ""
 "One network per line, in CIDR notation. Applies to all applications. The "
 "brute force protection still applies to these networks."
@@ -592,15 +594,15 @@ msgstr ""
 "Ein Netzwerk pro Zeile in CIDR-Notation. Gilt für alle Anwendungen. Der "
 "Brute-Force-Schutz gilt für diese Netzwerke weiterhin."
 
-#: app_gateway/forms.py:432 templates/app_gateway/security_policy_form.html:12
+#: app_gateway/forms.py:433 templates/app_gateway/security_policy_form.html:12
 msgid "Session"
 msgstr "Sitzung"
 
-#: app_gateway/forms.py:448 templates/app_gateway/security_policy_form.html:15
+#: app_gateway/forms.py:449 templates/app_gateway/security_policy_form.html:15
 msgid "Brute force protection"
 msgstr "Brute-Force-Schutz"
 
-#: app_gateway/forms.py:449
+#: app_gateway/forms.py:450
 msgid ""
 "Limits for each IP address. When one is reached, new logins from that IP are "
 "refused until the period ends."
@@ -608,11 +610,11 @@ msgstr ""
 "Limits für jede IP-Adresse. Wird eines erreicht, werden neue Anmeldungen von "
 "dieser IP bis zum Ende des Zeitraums abgelehnt."
 
-#: app_gateway/forms.py:457 templates/app_gateway/security_policy_form.html:17
+#: app_gateway/forms.py:458 templates/app_gateway/security_policy_form.html:17
 msgid "Proof of work (Browser verification)"
 msgstr "Proof of Work (Browserprüfung)"
 
-#: app_gateway/forms.py:458
+#: app_gateway/forms.py:459
 msgid ""
 "Protects the login against bots. Before the login form opens, the visitor's "
 "browser has to solve a math problem. It is automatic: the visitor only sees "
@@ -622,11 +624,11 @@ msgstr ""
 "der Browser des Besuchers eine Rechenaufgabe lösen. Das geschieht "
 "automatisch: Der Besucher sieht nur einen Wartebildschirm."
 
-#: app_gateway/forms.py:469 templates/app_gateway/security_policy_form.html:21
+#: app_gateway/forms.py:470 templates/app_gateway/security_policy_form.html:21
 msgid "Scanner blocking"
 msgstr "Scanner-Sperre"
 
-#: app_gateway/forms.py:470
+#: app_gateway/forms.py:471
 msgid ""
 "Bots scan sites looking for exposed files. An IP that asks for one of the "
 "paths below loses access to the whole application for a while."
@@ -635,70 +637,70 @@ msgstr ""
 "einen der folgenden Pfade aufruft, verliert für eine Weile den Zugriff auf "
 "die gesamte Anwendung."
 
-#: app_gateway/forms.py:523
+#: app_gateway/forms.py:531
 msgid "Use at least 10 minutes, or 0 to disable."
 msgstr "Verwenden Sie mindestens 10 Minuten oder 0 zum Deaktivieren."
 
-#: app_gateway/forms.py:525
+#: app_gateway/forms.py:533
 msgid "The idle timeout must be shorter than the session duration."
 msgstr "Das Zeitlimit bei Inaktivität muss kürzer als die Sitzungsdauer sein."
 
-#: app_gateway/forms.py:534
+#: app_gateway/forms.py:542
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Ungültiger Pfad: %(path)s"
 
-#: app_gateway/forms.py:537
+#: app_gateway/forms.py:545
 msgid "Enter at least one path."
 msgstr "Geben Sie mindestens einen Pfad ein."
 
-#: app_gateway/forms.py:549
+#: app_gateway/forms.py:557
 #, python-format
 msgid "Invalid network: %(network)s"
 msgstr "Ungültiges Netzwerk: %(network)s"
 
-#: app_gateway/forms.py:564 templates/app_gateway/application_details.html:161
+#: app_gateway/forms.py:572 templates/app_gateway/application_details.html:161
 msgid "Route Name"
 msgstr "Routenname"
 
-#: app_gateway/forms.py:565 templates/app_gateway/application_details.html:162
+#: app_gateway/forms.py:573 templates/app_gateway/application_details.html:162
 msgid "Path Prefix"
 msgstr "Pfadpräfix"
 
-#: app_gateway/forms.py:566 templates/app_gateway/application_details.html:163
+#: app_gateway/forms.py:574 templates/app_gateway/application_details.html:163
 msgid "Policy"
 msgstr "Richtlinie"
 
-#: app_gateway/forms.py:567 templates/app_gateway/application_details.html:164
+#: app_gateway/forms.py:575 templates/app_gateway/application_details.html:164
 msgid "Order"
 msgstr "Reihenfolge"
 
-#: app_gateway/forms.py:608
+#: app_gateway/forms.py:616
 msgid "Path prefix must start with /."
 msgstr "Das Pfadpräfix muss mit / beginnen."
 
-#: app_gateway/forms.py:610
+#: app_gateway/forms.py:618
 msgid "Path prefix cannot contain spaces."
 msgstr "Das Pfadpräfix darf keine Leerzeichen enthalten."
 
-#: app_gateway/forms.py:612
+#: app_gateway/forms.py:620
 msgid "Path prefix contains invalid characters."
 msgstr "Das Pfadpräfix enthält ungültige Zeichen."
 
-#: app_gateway/forms.py:617
+#: app_gateway/forms.py:625
 msgid "This path prefix is reserved by the system."
 msgstr "Dieses Pfadpräfix ist vom System reserviert."
 
-#: app_gateway/forms.py:629 templates/app_gateway/app_gateway_list.html:208
+#: app_gateway/forms.py:637 templates/app_gateway/app_gateway_list.html:208
 msgid "Provider"
 msgstr "Anbieter"
 
-#: app_gateway/forms.py:630 templates/app_gateway/app_gateway_list.html:209
+#: app_gateway/forms.py:638 templates/app_gateway/app_gateway_list.html:209
 #: templates/app_gateway/dns_credential_form.html:14
 msgid "Delegation domain"
 msgstr "Delegationsdomäne"
 
-#: app_gateway/forms.py:634
+#: app_gateway/forms.py:642
 msgid ""
 "Optional. Zone managed by this credential that receives the challenge "
 "records of other domains, e.g. acme.example.net. Each host then needs a "
@@ -708,17 +710,17 @@ msgstr ""
 "Einträge anderer Domänen aufnimmt, z. B. acme.example.net. Jeder Host "
 "benötigt dann einen CNAME-Eintrag, der auf diese Zone zeigt."
 
-#: app_gateway/forms.py:654
+#: app_gateway/forms.py:662
 #, python-format
 msgid "Leave blank to keep the current value (ending in %(suffix)s)."
 msgstr ""
 "Leer lassen, um den aktuellen Wert beizubehalten (endet auf %(suffix)s)."
 
-#: app_gateway/forms.py:697
+#: app_gateway/forms.py:705
 msgid "Enter a valid domain, e.g. acme.example.net"
 msgstr "Geben Sie eine gültige Domäne ein, z. B. acme.example.net"
 
-#: app_gateway/forms.py:705
+#: app_gateway/forms.py:713
 #, python-format
 msgid ""
 "The challenge record of these hosts would exceed the DNS name limit: "
@@ -727,15 +729,15 @@ msgstr ""
 "Der Challenge-Eintrag dieser Hosts würde die maximale Länge eines DNS-Namens "
 "überschreiten: %(hosts)s"
 
-#: app_gateway/forms.py:726
+#: app_gateway/forms.py:734
 msgid "This field is required."
 msgstr "Dieses Feld ist erforderlich."
 
-#: app_gateway/forms.py:728
+#: app_gateway/forms.py:736
 msgid "This field contains invalid characters."
 msgstr "Dieses Feld enthält ungültige Zeichen."
 
-#: app_gateway/forms.py:730
+#: app_gateway/forms.py:738
 msgid "The value does not match the expected format for this provider."
 msgstr "Der Wert entspricht nicht dem erwarteten Format für diesen Anbieter."
 
