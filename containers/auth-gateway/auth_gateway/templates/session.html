@@ -2,7 +2,7 @@
 {% block title %}You're signed in — Gatekeeper{% endblock %}
 {% block content %}
     <h1 class="card-title">You're signed in</h1>
-    <p class="card-subtitle">Active session details</p>
+    <p class="card-subtitle">Active session in <strong>{{ application_name }}</strong></p>
     <table class="info-table">
         {% if session.username %}
         <tr>
@@ -35,14 +35,37 @@
         </tr>
         {% endif %}
         <tr>
-            <td>Expires</td>
-            <td>{{ session.expires_at.strftime('%Y-%m-%d %H:%M UTC') }}</td>
+            <td>Signed in</td>
+            <td>{{ details.started_at }}</td>
         </tr>
+        <tr>
+            <td>Expires in</td>
+            <td>{{ details.expires_in }}<br><small>{{ details.expires_at }}</small></td>
+        </tr>
+        {% if details.idle_timeout %}
+        <tr>
+            <td>Idle timeout</td>
+            <td>Ends after {{ details.idle_timeout }} without use</td>
+        </tr>
+        {% endif %}
+        {% if details.client_ip %}
+        <tr>
+            <td>Sign-in IP</td>
+            <td>{{ details.client_ip }}</td>
+        </tr>
+        {% endif %}
+        {% if details.browser %}
+        <tr>
+            <td>Browser</td>
+            <td>{{ details.browser }}</td>
+        </tr>
+        {% endif %}
     </table>
     <hr>
-    <form method="post" action="{{ external_path }}/logout">
+    <form class="stack" method="post" action="{{ external_path }}/logout">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="next" value="/">
+        <a class="btn btn-primary" href="/">Back to the application</a>
         <button class="btn btn-danger" type="submit">Sign out</button>
     </form>
 {% endblock %}

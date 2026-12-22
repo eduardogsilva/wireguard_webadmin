@@ -9,6 +9,7 @@ from auth_gateway.services.password_service import verify_user_password
 from auth_gateway.services.challenge_service import CHALLENGE_COOKIE_NAME, revoke_challenge_cookie
 from auth_gateway.services.policy_engine import evaluate_ip_access, extract_client_ip
 from auth_gateway.services.resolver import normalize_host
+from auth_gateway.services.session_details import describe_session
 from auth_gateway.services.totp_service import verify_totp
 from auth_gateway.web.dependencies import (
     build_challenge_url,
@@ -135,7 +136,15 @@ async def session_page(request: Request):
     session = get_session(request)
     if not session or not session.auth_factors:
         return RedirectResponse(build_external_url(request, "/login"), status_code=303)
-    return _render(request, "session.html", session=session, csrf_token=get_or_create_csrf_token(request))
+    application, security = get_application_security(request)
+    return _render(
+        request,
+        "session.html",
+        session=session,
+        details=describe_session(session, security),
+        application_name=application.name,
+        csrf_token=get_or_create_csrf_token(request),
+    )
 
 
 @router.get("/login", response_class=HTMLResponse)

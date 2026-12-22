@@ -18,6 +18,7 @@ from auth_gateway.config_loader import load_runtime_config
 from auth_gateway.main import app
 from auth_gateway.models.routes import SecurityModel
 from auth_gateway.services import challenge_service, scanner_block
+from auth_gateway.services.session_details import describe_browser, format_duration
 from auth_gateway.settings import settings
 
 PASSWORD = "fixture-password"
@@ -420,6 +421,48 @@ class RestrictionSnapshotTests(GatewayTestCase):
         self.assertEqual(self.check(client), 403)
         self.release("second")
         self.assertEqual(self.published(), [])
+
+
+class SessionPageTests(GatewayTestCase):
+    FIREFOX = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0"
+
+    def session_page(self) -> str:
+        client = self.client()
+        client.headers["user-agent"] = self.FIREFOX
+        self.submit(client)
+        response = client.get("/")
+        self.assertEqual(response.status_code, 200)
+        return response.text
+
+    def test_page_shows_the_session_details(self):
+        self.configure(session_duration_minutes=2 * 1440 + 30)
+        page = self.session_page()
+        for text in ("<strong>wiki</strong>", "alice", "203.0.113.5", "Firefox on Windows", "2 d ", 'href="/"'):
+            self.assertIn(text, page)
+
+    def test_idle_timeout_is_only_shown_when_configured(self):
+        self.assertNotIn("Idle timeout", self.session_page())
+        self.configure(idle_timeout_minutes=90)
+        self.assertIn("Ends after 1 h 30 min without use", self.session_page())
+
+    def test_browsers_and_durations_are_described(self):
+        chrome = "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
+        for user_agent, description in (
+            (self.FIREFOX, "Firefox on Windows"),
+            (f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) {chrome}", "Chrome on Windows"),
+            (f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) {chrome} Edg/140.0", "Edge on Windows"),
+            (f"Mozilla/5.0 (Linux; Android 15) {chrome}", "Chrome on Android"),
+            ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Safari/604.1", "Safari on iPhone"),
+            ("curl/8.7", "curl/8.7"),
+            ("", ""),
+        ):
+            with self.subTest(user_agent=user_agent):
+                self.assertEqual(describe_browser(user_agent), description)
+        for minutes, description in (
+            (-5, "less than 1 min"), (45, "45 min"), (440, "7 h 20 min"), (1440, "1 d"), (4700, "3 d 6 h"),
+        ):
+            with self.subTest(minutes=minutes):
+                self.assertEqual(format_duration(minutes), description)
 
 
 if __name__ == "__main__":
