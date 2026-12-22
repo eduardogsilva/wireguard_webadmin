@@ -1,0 +1,70 @@
+{% load i18n %}
+<p class="text-body-secondary">
+    {% trans 'IPs restricted by the security policy of each application, updated every 30 seconds. Releasing an IP removes its restrictions in that application on every server. Restarting the authentication gateway releases every IP of that server.' %}
+</p>
+{% if gateway_restrictions %}
+    <table id="gateway-restrictions-table" class="table table-striped table-hover w-100">
+        <thead>
+            <tr>
+                <th>{% trans 'IP Address' %}</th>
+                <th>{% trans 'Application' %}</th>
+                <th>{% trans 'Restriction' %}</th>
+                <th>{% trans 'Details' %}</th>
+                <th>{% trans 'Server' %}</th>
+                <th>{% trans 'Started' %}</th>
+                <th>{% trans 'Expires in' %}</th>
+                <th class="no-colvis">{% trans 'Manage' %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for restriction in gateway_restrictions %}
+                <tr>
+                    <td data-order="{{ restriction.client_order }}">{{ restriction.client }}</td>
+                    <td>{{ restriction.application_name }}</td>
+                    <td>
+                        {% if restriction.reason == 'honeypot' %}
+                            <span class="badge text-bg-danger" title="{% trans 'Blocked in the application, including the login page' %}">{% trans 'Honeypot' %}</span>
+                        {% elif restriction.reason == 'brute_force' %}
+                            <span class="badge text-bg-warning" title="{% trans 'Cannot try to log in' %}">{% trans 'Brute force' %}</span>
+                        {% else %}
+                            <span class="badge text-bg-secondary" title="{% trans 'Can still log in, but the browser verification takes longer' %}">{% trans 'Proof of work' %}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if restriction.reason == 'honeypot' %}
+                            <code class="text-break">{{ restriction.path }}</code>
+                        {% elif restriction.reason == 'brute_force' %}
+                            {% blocktrans trimmed with failures=restriction.failures %}Limit of {{ failures }} failed attempts per hour reached{% endblocktrans %}
+                        {% else %}
+                            {% blocktrans trimmed with multiplier=restriction.multiplier|floatformat failures=restriction.failures %}{{ multiplier }}x difficulty after {{ failures }} failed attempts{% endblocktrans %}
+                        {% endif %}
+                    </td>
+                    <td data-order="{{ restriction.server_name|default:'' }}">
+                        {{ restriction.server_name|default:_('Primary Server') }}
+                        {% if restriction.stale %}<br><span class="badge text-bg-secondary" title="{% trans 'Last report' %}: {{ restriction.reported_at|date:'SHORT_DATETIME_FORMAT' }}">{% trans 'Worker offline' %}</span>{% endif %}
+                    </td>
+                    <td data-order="{{ restriction.started_at }}">{{ restriction.started|date:'SHORT_DATETIME_FORMAT' }}</td>
+                    <td data-order="{{ restriction.expires_at }}" title="{{ restriction.expires|date:'SHORT_DATETIME_FORMAT' }}">{{ restriction.expires|timeuntil }}</td>
+                    <td class="text-nowrap">
+                        {% if restriction.releasing %}
+                            <span class="badge text-bg-warning">{% trans 'Releasing' %}</span>
+                        {% else %}
+                            <form method="post" action="{% url 'release_gatekeeper_client' %}" class="d-inline">
+                                {% csrf_token %}
+                                <input type="hidden" name="application" value="{{ restriction.application }}">
+                                <input type="hidden" name="client" value="{{ restriction.client }}">
+                                <button type="submit" class="btn btn-sm btn-primary" title="{% trans 'Release IP' %}">
+                                    <i class="ti ti-lock-open"></i>
+                                </button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">
+        {% trans 'No restricted IPs.' %}
+    </div>
+{% endif %}

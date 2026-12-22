@@ -162,3 +162,26 @@ class RevokedGatewaySession(models.Model):
 
     def __str__(self):
         return f'{self.username or "-"} ({self.session_hash[:12]})'
+
+
+class ReleasedGatewayClient(models.Model):
+    """
+    IP address whose login and scanner restrictions were removed from the WireGuard WebAdmin. Each release has a
+    new uuid, so the gateways apply it only once. Kept until the restriction would have expired.
+    """
+    application_name = models.CharField(max_length=64)
+    # An IPv6 client is restricted by its /64 network
+    client = models.CharField(max_length=64)
+    expires_at = models.DateTimeField()
+
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+    uuid = models.UUIDField(unique=True, default=uuid.uuid4, editable=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['application_name', 'client'], name='unique_released_gateway_client'),
+        ]
+
+    def __str__(self):
+        return f'{self.client} ({self.application_name})'

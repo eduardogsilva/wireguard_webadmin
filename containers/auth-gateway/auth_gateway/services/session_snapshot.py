@@ -1,6 +1,4 @@
-import json
 import logging
-import os
 import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -8,6 +6,7 @@ from pathlib import Path
 from auth_gateway.config_loader import RuntimeConfigStore
 from auth_gateway.models.session import SessionRecord
 from auth_gateway.services.session_service import session_id_hash, session_is_valid
+from auth_gateway.services.state_file import StateFile
 from auth_gateway.storage.sqlite import SQLiteStorage
 
 logger = logging.getLogger("uvicorn.error")
@@ -28,9 +27,8 @@ class SessionSnapshot:
     def __init__(self, storage: SQLiteStorage, config_store: RuntimeConfigStore, path: Path):
         self.storage = storage
         self.config_store = config_store
-        self.path = path
+        self.state_file = StateFile(path)
         self._lock = threading.Lock()
-        self._written = None
 
     @staticmethod
     def _entry(session: SessionRecord, now: datetime) -> dict:
@@ -70,11 +68,4 @@ class SessionSnapshot:
                     continue
                 entries.append(self._entry(session, now))
 
-            content = json.dumps({"sessions": entries}, indent=2, sort_keys=True) + "\n"
-            if content == self._written:
-                return
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            temp_path = self.path.with_name(f"{self.path.name}.tmp")
-            temp_path.write_text(content, encoding="utf-8")
-            os.replace(temp_path, self.path)
-            self._written = content
+            self.state_file.write({"sessions": entries})

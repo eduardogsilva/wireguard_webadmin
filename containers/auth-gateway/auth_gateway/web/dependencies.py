@@ -85,9 +85,10 @@ def is_scanner(request: Request, application_id: str, security: SecurityModel, h
     if is_exempt(get_real_client_ip(request), security.exempt_networks) or get_session(request, host):
         return False
     if opened_bait:
-        block_client(application_id, client, security.scanner_block_minutes)
+        opened_path = normalize_path(path)
+        block_client(application_id, client, security.scanner_block_minutes, opened_path)
         logger.warning("SCANNER blocked %s for %d minutes: opened %s on %s", client, security.scanner_block_minutes,
-                       normalize_path(path), application_id)
+                       opened_path, application_id)
     return True
 
 

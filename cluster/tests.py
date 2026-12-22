@@ -162,6 +162,28 @@ class ClusterApiTests(ClusterTestMixin, TestCase):
         self.client.post('/api/cluster/v2/report/', data=json.dumps({'services': {}}), content_type='application/json', **self.headers)
         self.assertEqual(len(WorkerStatus.objects.get(worker=self.worker).gateway_sessions), 1)
 
+    def test_report_stores_gateway_restrictions(self):
+        restriction = {
+            'application': 'wiki', 'client': '203.0.113.5', 'reason': 'honeypot', 'path': '/info.php',
+            'started_at': '2026-12-22T10:00:00+00:00', 'expires_at': '2026-12-22T11:00:00+00:00',
+        }
+        response = self.client.post(
+            '/api/cluster/v2/report/', data=json.dumps({'gateway_restrictions': [restriction, 'invalid']}),
+            content_type='application/json', **self.headers
+        )
+        self.assertEqual(response.status_code, 200)
+        worker_status = WorkerStatus.objects.get(worker=self.worker)
+        self.assertEqual(worker_status.gateway_restrictions, [restriction])
+        self.assertIsNotNone(worker_status.gateway_restrictions_updated)
+
+        # The list becomes empty when the node releases everyone, but a report without it keeps the last one
+        self.client.post('/api/cluster/v2/report/', data=json.dumps({'services': {}}), content_type='application/json', **self.headers)
+        self.assertEqual(len(WorkerStatus.objects.get(worker=self.worker).gateway_restrictions), 1)
+        self.client.post(
+            '/api/cluster/v2/report/', data=json.dumps({'gateway_restrictions': []}), content_type='application/json', **self.headers
+        )
+        self.assertEqual(WorkerStatus.objects.get(worker=self.worker).gateway_restrictions, [])
+
 
 class ClusterSyncTests(ClusterTestMixin, TestCase):
     def report_sections(self, manifest, overrides=None):
@@ -474,10 +496,12 @@ class AgentGatewaySessionsTests(TestCase):
         self.addCleanup(temp_dir.cleanup)
         self.gateway_dir = temp_dir.name
         self.sessions_file = os.path.join(self.gateway_dir, 'state', 'sessions.json')
+        self.restrictions_file = os.path.join(self.gateway_dir, 'state', 'restrictions.json')
         os.makedirs(os.path.dirname(self.sessions_file))
         for name, value in (
             ('GATEWAY_DIR', self.gateway_dir),
             ('GATEWAY_SESSIONS_FILE', self.sessions_file),
+            ('GATEWAY_RESTRICTIONS_FILE', self.restrictions_file),
             ('gateway_enabled', lambda: True),
             ('wireguard_status', lambda: {}),
         ):
@@ -518,6 +542,17 @@ class AgentGatewaySessionsTests(TestCase):
         self.agent.send_stats()
         self.assertEqual(['gateway_sessions' in report for report in self.reports], [True, True, False])
 
+    def test_restrictions_are_reported_when_they_change_apart_from_the_sessions(self):
+        self.publish([{'id': 'a' * 64}])
+        for restrictions in ([{'client': '203.0.113.5'}], [{'client': '203.0.113.5'}], []):
+            with open(self.restrictions_file, 'w', encoding='utf-8') as restrictions_file:
+                json.dump({'restrictions': restrictions}, restrictions_file)
+            self.agent.send_stats()
+        self.assertEqual(
+            [report.get('gateway_restrictions') for report in self.reports], [[{'client': '203.0.113.5'}], None, []]
+        )
+        self.assertEqual(['gateway_sessions' in report for report in self.reports], [True, False, False])
+
     def test_no_sessions_file_reports_nothing(self):
         self.agent.send_stats()
         self.assertNotIn('gateway_sessions', self.reports[0])
@@ -529,6 +564,12 @@ class AgentGatewaySessionsTests(TestCase):
         self.agent.apply_gateway({'files': dict(files, **{'revoked_sessions.json': '{"sessions": []}'})})
         with open(os.path.join(self.gateway_dir, 'revoked_sessions.json'), encoding='utf-8') as revoked_file:
             self.assertEqual(revoked_file.read(), '{"sessions": []}')
+
+    def test_released_clients_are_written_when_sent(self):
+        files = {name: '{}' for name in self.cluster_worker.GATEWAY_FILES}
+        self.agent.apply_gateway({'files': dict(files, **{'released_clients.json': '{"clients": []}'})})
+        with open(os.path.join(self.gateway_dir, 'released_clients.json'), encoding='utf-8') as released_file:
+            self.assertEqual(released_file.read(), '{"clients": []}')
 
 
 class FakeResponse:

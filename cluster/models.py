@@ -133,6 +133,9 @@ class WorkerStatus(models.Model):
     # Active sessions of the auth-gateway of the worker, as published in its sessions snapshot
     gateway_sessions = models.JSONField(default=list, blank=True)
     gateway_sessions_updated = models.DateTimeField(blank=True, null=True)
+    # IP addresses restricted by the auth-gateway of the worker, as published in its restrictions snapshot
+    gateway_restrictions = models.JSONField(default=list, blank=True)
+    gateway_restrictions_updated = models.DateTimeField(blank=True, null=True)
 
     updated = models.DateTimeField(auto_now=True)
     created = models.DateTimeField(auto_now_add=True)

@@ -13,6 +13,7 @@ from fastapi.templating import Jinja2Templates
 from auth_gateway.config_loader import RuntimeConfigStore
 from auth_gateway.limiter import LoginLimitExceeded, get_real_client_ip
 from auth_gateway.services.oidc_service import OIDCService
+from auth_gateway.services.restriction_snapshot import RestrictionSnapshot
 from auth_gateway.services.session_service import SessionService
 from auth_gateway.services.session_snapshot import SNAPSHOT_INTERVAL_SECONDS, SessionSnapshot
 from auth_gateway.settings import settings
@@ -35,18 +36,23 @@ async def lifespan(app: FastAPI):
     app.state.oidc_service = OIDCService()
     app.state.templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
     app.state.session_snapshot = SessionSnapshot(storage, app.state.config_store, settings.config_dir / "state" / "sessions.json")
-    snapshot_task = asyncio.create_task(_refresh_session_snapshot(app.state.session_snapshot))
+    app.state.restriction_snapshot = RestrictionSnapshot(app.state.config_store, settings.config_dir / "state" / "restrictions.json")
+    snapshot_tasks = [
+        asyncio.create_task(_refresh_snapshot(snapshot))
+        for snapshot in (app.state.session_snapshot, app.state.restriction_snapshot)
+    ]
     yield
-    snapshot_task.cancel()
+    for snapshot_task in snapshot_tasks:
+        snapshot_task.cancel()
 
 
-async def _refresh_session_snapshot(session_snapshot: SessionSnapshot):
-    # Sessions also end without a request (expiration, revocation, changed credentials) and go offline over time
+async def _refresh_snapshot(snapshot: SessionSnapshot | RestrictionSnapshot):
+    # Sessions and restrictions also end without a request (expiration, revocation, release)
     while True:
         try:
-            await asyncio.to_thread(session_snapshot.refresh)
+            await asyncio.to_thread(snapshot.refresh)
         except Exception as error:
-            _access_logger.warning("Session snapshot failed: %s", error)
+            _access_logger.warning("%s failed: %s", type(snapshot).__name__, error)
         await asyncio.sleep(SNAPSHOT_INTERVAL_SECONDS)
 
 

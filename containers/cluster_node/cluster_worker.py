@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 MASTER_SERVER_ADDRESS = os.environ.get('MASTER_SERVER_ADDRESS', '')
 TOKEN = os.environ.get('TOKEN', '')
-WORKER_VERSION = 17
+WORKER_VERSION = 18
 REQUEST_TIMEOUT = 30
 MANIFEST_INTERVAL = 60
 DEFAULT_STATS_INTERVAL = 60
@@ -34,10 +34,11 @@ DNS_MAIN_CONFIG = 'wireguard_webadmin_dns.conf'
 GATEWAY_DIR = '/caddy_json_export'
 CERTIFICATES_DIR = '/caddy_certificates'
 GATEWAY_FILES = ('applications.json', 'auth_policies.json', 'routes.json', 'tls.json')
-# Sessions ended from the WireGuard WebAdmin, sent by primary servers that support it
-GATEWAY_OPTIONAL_FILES = ('revoked_sessions.json',)
-# Active sessions published by the auth-gateway
+# Sessions ended and IP addresses released from the WireGuard WebAdmin, sent by primary servers that support it
+GATEWAY_OPTIONAL_FILES = ('revoked_sessions.json', 'released_clients.json')
+# Active sessions and restricted IP addresses published by the auth-gateway
 GATEWAY_SESSIONS_FILE = os.path.join(GATEWAY_DIR, 'state', 'sessions.json')
+GATEWAY_RESTRICTIONS_FILE = os.path.join(GATEWAY_DIR, 'state', 'restrictions.json')
 CERTIFICATE_FILE_PATTERN = re.compile(r'^[a-f0-9]{64}\.(crt|key)$')
 # Services are checked by opening a TCP connection, which leaves no entry in their access logs
 CADDY_ADMIN_ADDRESS = ('127.0.0.1', 2019)
@@ -250,8 +251,8 @@ class ClusterNodeAgent:
         self.wireguard_active = False
         # Applications left in the gateway directory by an earlier run are only removed when the worker is refused
         self.gateway_active = True
-        # Hash of the last gateway sessions accepted by the primary server: they are only sent when they change
-        self.sent_sessions_hash = None
+        # Hash of the last gateway lists accepted by the primary server: they are only sent when they change
+        self.sent_gateway_hashes = {}
 
     def request(self, method, path, **kwargs):
         try:
@@ -508,33 +509,38 @@ class ClusterNodeAgent:
         return {hostname: inspect_certificate(hostname) for hostname in sorted(hosts)}
 
     @staticmethod
-    def gateway_sessions():
-        """Sessions published by the auth-gateway and their hash, or (None, None) when not available."""
-        content = read_file(GATEWAY_SESSIONS_FILE)
+    def gateway_state(path, key):
+        """List published by the auth-gateway and its hash, or (None, None) when not available."""
+        content = read_file(path)
         if content is None:
             return None, None
         try:
-            sessions = json.loads(content).get('sessions')
+            entries = json.loads(content).get(key)
         except (ValueError, AttributeError):
             return None, None
-        if not isinstance(sessions, list):
+        if not isinstance(entries, list):
             return None, None
-        return sessions, hashlib.sha256(content.encode()).hexdigest()
+        return entries, hashlib.sha256(content.encode()).hexdigest()
 
     def send_stats(self):
         report = {
             'wireguard_status': wireguard_status(),
             'services': self.services_status(),
         }
-        sessions_hash = None
+        gateway_hashes = {}
         if gateway_enabled():
             report['certificates'] = self.certificates_status()
-            sessions, sessions_hash = self.gateway_sessions()
-            if sessions_hash and sessions_hash != self.sent_sessions_hash:
-                report['gateway_sessions'] = sessions
+            for report_key, path, state_key in (
+                ('gateway_sessions', GATEWAY_SESSIONS_FILE, 'sessions'),
+                ('gateway_restrictions', GATEWAY_RESTRICTIONS_FILE, 'restrictions'),
+            ):
+                entries, entries_hash = self.gateway_state(path, state_key)
+                if entries_hash and entries_hash != self.sent_gateway_hashes.get(report_key):
+                    report[report_key] = entries
+                    gateway_hashes[report_key] = entries_hash
         response = self.request('POST', 'report/', json=report)
-        if 'gateway_sessions' in report and response is not None and response.status_code == 200:
-            self.sent_sessions_hash = sessions_hash
+        if response is not None and response.status_code == 200:
+            self.sent_gateway_hashes.update(gateway_hashes)
 
     @staticmethod
     def publish_network_namespace():

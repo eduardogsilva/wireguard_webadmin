@@ -57,6 +57,7 @@ class GatewayTestCase(unittest.TestCase):
 
         limiter._rate_limiter.storage.reset()
         limiter._recent_failures.clear()
+        limiter._limited_clients.clear()
         scanner_block._blocked_clients.clear()
         for name, value in (("config_dir", self.config_dir), ("database_path", self.config_dir / "gateway.sqlite3"),
                             ("secure_cookies", False)):
@@ -328,6 +329,97 @@ class ScannerBlockTests(GatewayTestCase):
         self.assertEqual(self.check(client), 403)
         self.enable(scanner_block_enabled=False)
         self.assertEqual(self.check(client), 302)
+
+
+class RestrictionSnapshotTests(GatewayTestCase):
+    """Restricted clients published for the WireGuard WebAdmin and the ones it releases."""
+
+    def setUp(self):
+        super().setUp()
+        self.configure(
+            failures_per_hour=3, scanner_block_enabled=True, bait_paths=["/info.php"],
+            files={"challenge_max_number": MAX_NUMBER, "challenge_progressive": True, "attempts_per_minute": 100},
+        )
+
+    def fail(self, client: TestClient, times: int) -> None:
+        for _ in range(times):
+            self.submit(client, password="wrong")
+
+    def fail_challenge(self, client: TestClient, times: int) -> None:
+        for _ in range(times):
+            self.verify(client, solve(client.get("/challenge/data").json()))
+            self.submit(client, password="wrong")
+
+    def published(self) -> list[dict]:
+        app.state.restriction_snapshot.refresh()
+        return json.loads((self.config_dir / "state" / "restrictions.json").read_text())["restrictions"]
+
+    def release(self, release_id: str, client="203.0.113.5", application="wiki") -> None:
+        self.write("released_clients.json", {"clients": [{"id": release_id, "application": application, "client": client}]})
+
+    def test_honeypot_block_is_published_with_the_path(self):
+        self.check(self.client(), "/info.php")
+        restriction, = self.published()
+        self.assertEqual(
+            (restriction["application"], restriction["client"], restriction["reason"], restriction["path"]),
+            ("wiki", "203.0.113.5", "honeypot", "/info.php"),
+        )
+        duration = datetime.fromisoformat(restriction["expires_at"]) - datetime.fromisoformat(restriction["started_at"])
+        self.assertAlmostEqual(duration, timedelta(minutes=60), delta=timedelta(seconds=1))
+
+    def test_client_is_published_when_it_reaches_the_hourly_limit(self):
+        client = self.client()
+        self.fail(client, 2)
+        self.assertEqual(self.published(), [])
+        self.fail(client, 1)
+        restriction, = self.published()
+        self.assertEqual((restriction["reason"], restriction["failures"]), ("brute_force", 3))
+
+    def test_increased_challenge_is_published_after_the_second_failure(self):
+        client = self.client("files")
+        self.fail_challenge(client, 1)
+        self.assertEqual(self.published(), [])
+        self.fail_challenge(client, 1)
+        restriction, = self.published()
+        self.assertEqual(
+            (restriction["reason"], restriction["multiplier"], restriction["failures"]), ("proof_of_work", 4, 2),
+        )
+
+    def test_only_the_strongest_restriction_of_a_client_is_published(self):
+        client = self.client()
+        self.fail(client, 3)
+        self.check(client, "/info.php")
+        self.assertEqual([restriction["reason"] for restriction in self.published()], ["honeypot"])
+
+    def test_restrictions_disabled_in_the_policy_are_not_published(self):
+        client = self.client()
+        self.fail(client, 3)
+        self.check(client, "/info.php")
+        self.configure()
+        self.assertEqual(self.published(), [])
+
+    def test_release_removes_every_restriction_of_the_client(self):
+        client = self.client()
+        self.fail(client, 3)
+        self.check(client, "/info.php")
+        other_client = self.client(address="203.0.113.6")
+        self.check(other_client, "/info.php")
+        self.release("first")
+        self.assertEqual([restriction["client"] for restriction in self.published()], ["203.0.113.6"])
+        self.assertEqual(self.check(client), 302)
+        self.assertNotEqual(self.submit(client, password="wrong").status_code, 429)
+        self.assertEqual(self.check(other_client), 403)
+
+    def test_release_is_applied_only_once(self):
+        client = self.client()
+        self.check(client, "/info.php")
+        self.release("first")
+        self.assertEqual(self.published(), [])
+        self.check(client, "/info.php")
+        self.assertEqual(len(self.published()), 1)
+        self.assertEqual(self.check(client), 403)
+        self.release("second")
+        self.assertEqual(self.published(), [])
 
 
 if __name__ == "__main__":

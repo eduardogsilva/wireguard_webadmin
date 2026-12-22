@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from auth_gateway.models.applications import ApplicationsFileModel
 from auth_gateway.models.auth import AuthPoliciesFileModel, OIDCMethodModel, PolicyModel
 from auth_gateway.models.routes import RoutesFileModel
-from auth_gateway.models.runtime import RuntimeConfig
+from auth_gateway.models.runtime import ReleasedClient, RuntimeConfig
 
 logger = logging.getLogger(__name__)
 
@@ -97,6 +97,7 @@ def load_runtime_config(config_dir: Path) -> RuntimeConfig:
         groups=auth.groups,
         policies=auth.policies,
         revoked_sessions=_load_revoked_sessions(config_dir),
+        released_clients=_load_released_clients(config_dir),
     )
 
 
@@ -104,6 +105,11 @@ def _load_revoked_sessions(config_dir: Path) -> set[str]:
     payload = _load_json(config_dir / "revoked_sessions.json") or {}
     sessions = payload.get("sessions", []) if isinstance(payload, dict) else []
     return {value for value in sessions if isinstance(value, str)}
+
+
+def _load_released_clients(config_dir: Path) -> list[ReleasedClient]:
+    payload = _load_json(config_dir / "released_clients.json") or {}
+    return [ReleasedClient.model_validate(entry) for entry in payload.get("clients", [])]
 
 
 class RuntimeConfigStore:
@@ -120,6 +126,7 @@ class RuntimeConfigStore:
             "routes.json",
             "auth_policies.json",
             "revoked_sessions.json",
+            "released_clients.json",
         ):
             path = self.config_dir / filename
             if path.exists():

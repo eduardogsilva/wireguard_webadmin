@@ -40,14 +40,33 @@ def clean_gateway_sessions(sessions):
     return cleaned
 
 
-def load_primary_sessions(export_dir=None):
-    """Sessions published by the auth-gateway of this primary server, or None when it published none."""
+def load_gateway_state(file_name, key, export_dir=None):
+    """List published by the auth-gateway of this primary server, or None when it published none."""
     try:
-        with open(os.path.join(export_dir or get_export_dir(), PRIMARY_SESSIONS_FILE), 'r', encoding='utf-8') as sessions_file:
-            sessions = json.load(sessions_file).get('sessions')
+        with open(os.path.join(export_dir or get_export_dir(), file_name), 'r', encoding='utf-8') as state_file:
+            entries = json.load(state_file).get(key)
     except (OSError, ValueError, AttributeError):
         return None
-    return clean_gateway_sessions(sessions) if isinstance(sessions, list) else None
+    return entries if isinstance(entries, list) else None
+
+
+def write_gateway_file(file_name, data, export_dir=None):
+    """Send data to the auth-gateway of this primary server (workers get the same data by the cluster)."""
+    export_dir = export_dir or get_export_dir()
+    if not os.path.isdir(export_dir):
+        return
+    target = os.path.join(export_dir, file_name)
+    temp_path = f'{target}.tmp'
+    with open(temp_path, 'w', encoding='utf-8') as gateway_file:
+        json.dump(data, gateway_file, indent=2)
+        gateway_file.write('\n')
+    os.replace(temp_path, target)
+
+
+def load_primary_sessions(export_dir=None):
+    """Sessions published by the auth-gateway of this primary server, or None when it published none."""
+    sessions = load_gateway_state(PRIMARY_SESSIONS_FILE, 'sessions', export_dir)
+    return clean_gateway_sessions(sessions) if sessions is not None else None
 
 
 def ip_sort_key(value):
@@ -102,15 +121,7 @@ def build_revoked_sessions_data():
 def write_revoked_sessions(export_dir=None):
     """Publish the revoked sessions to the auth-gateway of this primary server (workers get them by the cluster)."""
     RevokedGatewaySession.objects.filter(expires_at__lte=timezone.now()).delete()
-    export_dir = export_dir or get_export_dir()
-    if not os.path.isdir(export_dir):
-        return
-    target = os.path.join(export_dir, REVOKED_SESSIONS_FILE)
-    temp_path = f'{target}.tmp'
-    with open(temp_path, 'w', encoding='utf-8') as revoked_file:
-        json.dump(build_revoked_sessions_data(), revoked_file, indent=2)
-        revoked_file.write('\n')
-    os.replace(temp_path, target)
+    write_gateway_file(REVOKED_SESSIONS_FILE, build_revoked_sessions_data(), export_dir)
 
 
 def revoke_session(session_hash, export_dir=None):

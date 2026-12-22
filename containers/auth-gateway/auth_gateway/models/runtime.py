@@ -5,6 +5,13 @@ from auth_gateway.models.auth import AuthMethodModel, GroupModel, PolicyModel, U
 from auth_gateway.models.routes import AppRoutesModel
 
 
+class ReleasedClient(BaseModel):
+    """Client whose restrictions in an application were removed from the WireGuard WebAdmin."""
+    id: str
+    application: str
+    client: str
+
+
 class RuntimeConfig(BaseModel):
     applications: dict[str, ApplicationModel] = Field(default_factory=dict)
     routes_by_app: dict[str, AppRoutesModel] = Field(default_factory=dict)
@@ -14,3 +21,4 @@ class RuntimeConfig(BaseModel):
     policies: dict[str, PolicyModel] = Field(default_factory=dict)
     # sha256 of the IDs of sessions ended from the WireGuard WebAdmin
     revoked_sessions: set[str] = Field(default_factory=set)
+    released_clients: list[ReleasedClient] = Field(default_factory=list)

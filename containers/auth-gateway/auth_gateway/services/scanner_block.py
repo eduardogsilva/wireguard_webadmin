@@ -1,10 +1,21 @@
 import ipaddress
 import time
+from dataclasses import dataclass
 
 from auth_gateway.services.resolver import normalize_path
 
-# Clients that opened a bait path, by application, with the end of the block. Lost on restart, kept on config reload.
-_blocked_clients: dict[tuple[str, str], float] = {}
+MAX_BLOCK_PATH_LENGTH = 200
+
+
+@dataclass(frozen=True)
+class ScannerBlock:
+    blocked_at: float
+    blocked_until: float
+    path: str
+
+
+# Clients that opened a bait path, by application. Lost on restart, kept on config reload.
+_blocked_clients: dict[tuple[str, str], ScannerBlock] = {}
 
 
 def is_bait_path(path: str, bait_paths: list[str]) -> bool:
@@ -30,13 +41,23 @@ def is_exempt(client_ip: str, exempt_networks: list[str]) -> bool:
     return any(address in ipaddress.ip_network(network, strict=False) for network in exempt_networks)
 
 
-def block_client(application_id: str, client: str, minutes: int) -> None:
+def block_client(application_id: str, client: str, minutes: int, path: str) -> None:
     now = time.time()
-    for key, blocked_until in list(_blocked_clients.items()):
-        if blocked_until <= now:
-            del _blocked_clients[key]
-    _blocked_clients[(application_id, client)] = now + minutes * 60
+    for key, block in list(_blocked_clients.items()):
+        if block.blocked_until <= now:
+            _blocked_clients.pop(key, None)
+    _blocked_clients[(application_id, client)] = ScannerBlock(now, now + minutes * 60, path[:MAX_BLOCK_PATH_LENGTH])
 
 
 def is_blocked(application_id: str, client: str) -> bool:
-    return _blocked_clients.get((application_id, client), 0) > time.time()
+    block = _blocked_clients.get((application_id, client))
+    return bool(block and block.blocked_until > time.time())
+
+
+def unblock_client(application_id: str, client: str) -> None:
+    _blocked_clients.pop((application_id, client), None)
+
+
+def get_blocked_clients() -> list[tuple[tuple[str, str], ScannerBlock]]:
+    now = time.time()
+    return [(key, block) for key, block in list(_blocked_clients.items()) if block.blocked_until > now]

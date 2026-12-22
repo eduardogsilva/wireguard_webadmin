@@ -2,7 +2,7 @@
 {% load i18n static %}
 
 {% block page_custom_head %}
-{% if active_tab == 'sessions' and gateway_sessions %}
+{% if gateway_sessions or gateway_restrictions %}
     <link rel="stylesheet" href="{% static 'vendor/datatables.net-bs5/dataTables.bootstrap5.min.css' %}">
     <link rel="stylesheet" href="{% static 'vendor/datatables.net-buttons-bs5/buttons.bootstrap5.min.css' %}">
 {% endif %}
@@ -43,6 +43,12 @@
                 <a class="nav-link {% if active_tab == 'sessions' %}active{% endif %}"
                    href="{% url 'gatekeeper_list' %}?tab=sessions" role="tab">
                     {% trans 'Sessions' %}
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_tab == 'restrictions' %}active{% endif %}"
+                   href="{% url 'gatekeeper_list' %}?tab=restrictions" role="tab">
+                    {% trans 'Restricted IPs' %}
                 </a>
             </li>
         </ul>
@@ -392,6 +398,9 @@
                     </div>
                 {% endif %}
 
+            {% elif active_tab == 'restrictions' %}
+                {% include 'gatekeeper/restricted_ips.html' %}
+
             {% endif %}
         </div>
 
@@ -400,7 +409,7 @@
 {% endblock %}
 
 {% block custom_page_scripts %}
-{% if active_tab == 'sessions' and gateway_sessions %}
+{% if gateway_sessions or gateway_restrictions %}
     <script src="{% static 'vendor/datatables.net/dataTables.min.js' %}"></script>
     <script src="{% static 'vendor/datatables.net-bs5/dataTables.bootstrap5.min.js' %}"></script>
     <script src="{% static 'vendor/datatables.net-buttons/dataTables.buttons.min.js' %}"></script>
@@ -408,7 +417,7 @@
     <script src="{% static 'vendor/datatables.net-buttons/buttons.colVis.min.js' %}"></script>
     <script>
         $(function () {
-            $('#gateway-sessions-table').DataTable({
+            const tableOptions = {
                 // Visible columns and sorting chosen by the user are kept in this browser
                 stateSave: true,
                 stateDuration: 0,
@@ -416,13 +425,8 @@
                     data.search.search = '';
                     data.start = 0;
                 },
-                order: [[3, 'desc'], [0, 'asc']],
                 pageLength: 25,
                 autoWidth: false,
-                columnDefs: [
-                    {targets: [4, 5, 6, 7, 8], visible: false},
-                    {targets: 9, orderable: false, searchable: false},
-                ],
                 dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-6'f>>" +
                      "<'row'<'col-sm-12 table-responsive'tr>>" +
                      "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
@@ -431,13 +435,27 @@
                 ],
                 language: {
                     search: '{% trans "Search:"|escapejs %}',
-                    info: '{% trans "Showing _START_ to _END_ of _TOTAL_ sessions"|escapejs %}',
-                    infoEmpty: '{% trans "No sessions to show"|escapejs %}',
-                    infoFiltered: '{% trans "(filtered from _MAX_ sessions)"|escapejs %}',
-                    zeroRecords: '{% trans "No matching sessions"|escapejs %}',
+                    info: '{% trans "Showing _START_ to _END_ of _TOTAL_ entries"|escapejs %}',
+                    infoEmpty: '{% trans "No entries to show"|escapejs %}',
+                    infoFiltered: '{% trans "(filtered from _MAX_ entries)"|escapejs %}',
+                    zeroRecords: '{% trans "No matching entries"|escapejs %}',
                     paginate: {previous: '{% trans "Previous"|escapejs %}', next: '{% trans "Next"|escapejs %}'},
                 },
-            });
+            };
+            $('#gateway-sessions-table').DataTable($.extend({}, tableOptions, {
+                order: [[3, 'desc'], [0, 'asc']],
+                columnDefs: [
+                    {targets: [4, 5, 6, 7, 8], visible: false},
+                    {targets: 9, orderable: false, searchable: false},
+                ],
+            }));
+            $('#gateway-restrictions-table').DataTable($.extend({}, tableOptions, {
+                order: [[5, 'desc']],
+                columnDefs: [
+                    {targets: 5, visible: false},
+                    {targets: 7, orderable: false, searchable: false},
+                ],
+            }));
         });
     </script>
 {% endif %}
