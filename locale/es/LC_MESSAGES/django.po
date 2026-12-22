@@ -2282,21 +2282,17 @@ msgid "Session not found|The session is no longer active."
 msgstr "Sesión no encontrada|La sesión ya no está activa."
 
 #: gatekeeper/views.py:80
-#, fuzzy, python-format
-#| msgid ""
-#| "Session ended|The session of %(user)s ends on its server within a minute."
+#, python-format
 msgid ""
 "IP released|The restrictions of %(client)s in this application end on every "
 "server within a few minutes."
 msgstr ""
-"Sesión finalizada|La sesión de %(user)s finaliza en su servidor en menos de "
-"un minuto."
+"IP liberada|Las restricciones de %(client)s en esta aplicación terminan en "
+"todos los servidores en unos minutos."
 
 #: gatekeeper/views.py:84
-#, fuzzy
-#| msgid "No Routes configured for this application."
 msgid "IP not found|The IP is no longer restricted in this application."
-msgstr "No hay rutas configuradas para esta aplicación."
+msgstr "IP no encontrada|La IP ya no está restringida en esta aplicación."
 
 #: gatekeeper/views.py:97
 msgid "Edit Gatekeeper User"
@@ -3907,6 +3903,8 @@ msgstr "Certificados no disponibles o a punto de vencer"
 msgid ""
 "The worker is newer than this server. Please upgrade WireGuard WebAdmin."
 msgstr ""
+"El worker es más reciente que este servidor. Por favor, actualice WireGuard "
+"WebAdmin."
 
 #: templates/cluster/workers_list.html:175
 #: templates/gatekeeper/restricted_ips.html:12
@@ -4346,7 +4344,7 @@ msgstr "Sesiones"
 
 #: templates/gatekeeper/gatekeeper_list.html:51
 msgid "Restricted IPs"
-msgstr ""
+msgstr "IP restringidas"
 
 #: templates/gatekeeper/gatekeeper_list.html:61
 #: templates/user_manager/peer_group_list.html:12
@@ -4483,28 +4481,20 @@ msgid "Search:"
 msgstr "Buscar:"
 
 #: templates/gatekeeper/gatekeeper_list.html:438
-#, fuzzy
-#| msgid "Showing _START_ to _END_ of _TOTAL_ sessions"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-msgstr "Mostrando _START_ a _END_ de _TOTAL_ sesiones"
+msgstr "Mostrando _START_ a _END_ de _TOTAL_ registros"
 
 #: templates/gatekeeper/gatekeeper_list.html:439
-#, fuzzy
-#| msgid "No sessions to show"
 msgid "No entries to show"
-msgstr "No hay sesiones para mostrar"
+msgstr "No hay registros para mostrar"
 
 #: templates/gatekeeper/gatekeeper_list.html:440
-#, fuzzy
-#| msgid "(filtered from _MAX_ sessions)"
 msgid "(filtered from _MAX_ entries)"
-msgstr "(filtrado de _MAX_ sesiones)"
+msgstr "(filtrado de _MAX_ registros)"
 
 #: templates/gatekeeper/gatekeeper_list.html:441
-#, fuzzy
-#| msgid "No matching peers"
 msgid "No matching entries"
-msgstr "No hay peers coincidentes"
+msgstr "No se encontraron registros"
 
 #: templates/gatekeeper/gatekeeper_list.html:442
 msgid "Previous"
@@ -4521,71 +4511,64 @@ msgid ""
 "every server. Restarting the authentication gateway releases every IP of "
 "that server."
 msgstr ""
+"IP restringidas por la política de seguridad de cada aplicación, "
+"actualizadas cada 30 segundos. Liberar una IP elimina sus restricciones en "
+"esa aplicación en todos los servidores. Reiniciar el gateway de "
+"autenticación libera todas las IP de ese servidor."
 
 #: templates/gatekeeper/restricted_ips.html:11
-#, fuzzy
-#| msgid "Description"
 msgid "Restriction"
-msgstr "Descripción"
+msgstr "Restricción"
 
 #: templates/gatekeeper/restricted_ips.html:15
-#, fuzzy
-#| msgid "Expires on"
 msgid "Expires in"
-msgstr "Caduca el"
+msgstr "Expira en"
 
 #: templates/gatekeeper/restricted_ips.html:26
 msgid "Blocked in the application, including the login page"
-msgstr ""
+msgstr "Bloqueada en la aplicación, incluida la página de inicio de sesión"
 
 #: templates/gatekeeper/restricted_ips.html:26
-#, fuzzy
-#| msgid "Honeypot paths"
 msgid "Honeypot"
-msgstr "Rutas honeypot"
+msgstr "Honeypot"
 
 #: templates/gatekeeper/restricted_ips.html:28
 msgid "Cannot try to log in"
-msgstr ""
+msgstr "No puede intentar iniciar sesión"
 
 #: templates/gatekeeper/restricted_ips.html:28
-#, fuzzy
-#| msgid "Brute force protection"
 msgid "Brute force"
-msgstr "Protección contra fuerza bruta"
+msgstr "Fuerza bruta"
 
 #: templates/gatekeeper/restricted_ips.html:30
 msgid "Can still log in, but the browser verification takes longer"
-msgstr ""
+msgstr "Aún puede iniciar sesión, pero la verificación del navegador tarda más"
 
 #: templates/gatekeeper/restricted_ips.html:30
-#, fuzzy
-#| msgid "Proof of work difficulty"
 msgid "Proof of work"
-msgstr "Dificultad del proof of work"
+msgstr "Proof of work"
 
 #: templates/gatekeeper/restricted_ips.html:37
 #, python-format
 msgid "Limit of %(failures)s failed attempts per hour reached"
-msgstr ""
+msgstr "Límite de %(failures)s intentos fallidos por hora alcanzado"
 
 #: templates/gatekeeper/restricted_ips.html:39
-#, fuzzy, python-format
-#| msgid "Double the difficulty after each failed attempt"
+#, python-format
 msgid "%(multiplier)sx difficulty after %(failures)s failed attempts"
-msgstr "Duplicar la dificultad después de cada intento fallido"
+msgstr "Dificultad %(multiplier)sx tras %(failures)s intentos fallidos"
 
 #: templates/gatekeeper/restricted_ips.html:50
 msgid "Releasing"
-msgstr ""
+msgstr "Liberando"
 
 #: templates/gatekeeper/restricted_ips.html:56
 msgid "Release IP"
-msgstr ""
+msgstr "Liberar IP"
 
 #: templates/gatekeeper/restricted_ips.html:68
 msgid "No restricted IPs."
-msgstr ""
+msgstr "No hay IP restringidas."
 
 #: templates/generic_delete_confirmation.html:14
 #: templates/speed_profiles/speed_profile_delete.html:41
@@ -4832,10 +4815,8 @@ msgstr ""
 "siguientes workers hasta que se actualicen a la última versión."
 
 #: templates/template_parts/base_worker_versions_warning.html:13
-#, fuzzy
-#| msgid "The WireGuard WebAdmin application cannot be deleted."
 msgid "WireGuard WebAdmin may be outdated"
-msgstr "La aplicación WireGuard WebAdmin no se puede eliminar."
+msgstr "WireGuard WebAdmin puede estar desactualizado"
 
 #: templates/template_parts/base_worker_versions_warning.html:14
 msgid ""
@@ -4843,6 +4824,9 @@ msgid ""
 "may not work correctly until WireGuard WebAdmin is upgraded to the latest "
 "version."
 msgstr ""
+"Los siguientes workers del cluster usan una versión más reciente que la de "
+"este servidor. Es posible que algunas funciones no funcionen correctamente "
+"hasta que WireGuard WebAdmin se actualice a la última versión."
 
 #: templates/template_parts/base_worker_versions_warning.html:19
 #: templates/template_parts/update_modal.html:42

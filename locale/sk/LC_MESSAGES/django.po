@@ -2252,21 +2252,17 @@ msgid "Session not found|The session is no longer active."
 msgstr "Relácia sa nenašla|Relácia už nie je aktívna."
 
 #: gatekeeper/views.py:80
-#, fuzzy, python-format
-#| msgid ""
-#| "Session ended|The session of %(user)s ends on its server within a minute."
+#, python-format
 msgid ""
 "IP released|The restrictions of %(client)s in this application end on every "
 "server within a few minutes."
 msgstr ""
-"Relácia ukončená|Relácia používateľa %(user)s sa na jej serveri ukončí do "
-"minúty."
+"IP uvoľnená|Obmedzenia %(client)s v tejto aplikácii sa na všetkých serveroch "
+"skončia do niekoľkých minút."
 
 #: gatekeeper/views.py:84
-#, fuzzy
-#| msgid "No Routes configured for this application."
 msgid "IP not found|The IP is no longer restricted in this application."
-msgstr "Pre túto aplikáciu nie sú konfigurované žiadne trasy."
+msgstr "IP sa nenašla|Táto IP už nie je v tejto aplikácii obmedzená."
 
 #: gatekeeper/views.py:97
 msgid "Edit Gatekeeper User"
@@ -3845,6 +3841,7 @@ msgstr "Certifikáty nedostupné alebo čoskoro vyprší ich platnosť"
 msgid ""
 "The worker is newer than this server. Please upgrade WireGuard WebAdmin."
 msgstr ""
+"Worker je novší ako tento server. Prosím aktualizujte WireGuard WebAdmin."
 
 #: templates/cluster/workers_list.html:175
 #: templates/gatekeeper/restricted_ips.html:12
@@ -4288,7 +4285,7 @@ msgstr "Relácie"
 
 #: templates/gatekeeper/gatekeeper_list.html:51
 msgid "Restricted IPs"
-msgstr ""
+msgstr "Obmedzené IP"
 
 #: templates/gatekeeper/gatekeeper_list.html:61
 #: templates/user_manager/peer_group_list.html:12
@@ -4425,28 +4422,20 @@ msgid "Search:"
 msgstr "Hľadať:"
 
 #: templates/gatekeeper/gatekeeper_list.html:438
-#, fuzzy
-#| msgid "Showing _START_ to _END_ of _TOTAL_ sessions"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-msgstr "Zobrazené _START_ až _END_ z _TOTAL_ relácií"
+msgstr "Záznamy _START_ až _END_ z _TOTAL_"
 
 #: templates/gatekeeper/gatekeeper_list.html:439
-#, fuzzy
-#| msgid "No sessions to show"
 msgid "No entries to show"
-msgstr "Žiadne relácie na zobrazenie"
+msgstr "Žiadne záznamy na zobrazenie"
 
 #: templates/gatekeeper/gatekeeper_list.html:440
-#, fuzzy
-#| msgid "(filtered from _MAX_ sessions)"
 msgid "(filtered from _MAX_ entries)"
-msgstr "(filtrované z _MAX_ relácií)"
+msgstr "(filtrované z _MAX_ záznamov)"
 
 #: templates/gatekeeper/gatekeeper_list.html:441
-#, fuzzy
-#| msgid "No matching peers"
 msgid "No matching entries"
-msgstr "Žiadne zodpovedajúce peery"
+msgstr "Žiadne zodpovedajúce záznamy"
 
 #: templates/gatekeeper/gatekeeper_list.html:442
 msgid "Previous"
@@ -4463,71 +4452,64 @@ msgid ""
 "every server. Restarting the authentication gateway releases every IP of "
 "that server."
 msgstr ""
+"IP adresy obmedzené bezpečnostnou politikou jednotlivých aplikácií, "
+"aktualizované každých 30 sekúnd. Uvoľnenie IP odstráni jej obmedzenia v "
+"danej aplikácii na všetkých serveroch. Reštart autentifikačnej brány uvoľní "
+"všetky IP daného servera."
 
 #: templates/gatekeeper/restricted_ips.html:11
-#, fuzzy
-#| msgid "Description"
 msgid "Restriction"
-msgstr "Popis"
+msgstr "Obmedzenie"
 
 #: templates/gatekeeper/restricted_ips.html:15
-#, fuzzy
-#| msgid "Expires on"
 msgid "Expires in"
-msgstr "Platí do"
+msgstr "Vyprší o"
 
 #: templates/gatekeeper/restricted_ips.html:26
 msgid "Blocked in the application, including the login page"
-msgstr ""
+msgstr "Blokovaná v aplikácii vrátane prihlasovacej stránky"
 
 #: templates/gatekeeper/restricted_ips.html:26
-#, fuzzy
-#| msgid "Honeypot paths"
 msgid "Honeypot"
-msgstr "Cesty honeypot"
+msgstr "Honeypot"
 
 #: templates/gatekeeper/restricted_ips.html:28
 msgid "Cannot try to log in"
-msgstr ""
+msgstr "Nemôže sa pokúsiť prihlásiť"
 
 #: templates/gatekeeper/restricted_ips.html:28
-#, fuzzy
-#| msgid "Brute force protection"
 msgid "Brute force"
-msgstr "Ochrana pred útokmi brute force"
+msgstr "Brute force"
 
 #: templates/gatekeeper/restricted_ips.html:30
 msgid "Can still log in, but the browser verification takes longer"
-msgstr ""
+msgstr "Stále sa môže prihlásiť, ale overenie prehliadača trvá dlhšie"
 
 #: templates/gatekeeper/restricted_ips.html:30
-#, fuzzy
-#| msgid "Proof of work difficulty"
 msgid "Proof of work"
-msgstr "Náročnosť proof of work"
+msgstr "Proof of work"
 
 #: templates/gatekeeper/restricted_ips.html:37
 #, python-format
 msgid "Limit of %(failures)s failed attempts per hour reached"
-msgstr ""
+msgstr "Dosiahnutý limit neúspešných pokusov za hodinu: %(failures)s"
 
 #: templates/gatekeeper/restricted_ips.html:39
-#, fuzzy, python-format
-#| msgid "Double the difficulty after each failed attempt"
+#, python-format
 msgid "%(multiplier)sx difficulty after %(failures)s failed attempts"
-msgstr "Zdvojnásobiť náročnosť po každom neúspešnom pokuse"
+msgstr "Náročnosť %(multiplier)sx, neúspešné pokusy: %(failures)s"
 
 #: templates/gatekeeper/restricted_ips.html:50
 msgid "Releasing"
-msgstr ""
+msgstr "Uvoľňuje sa"
 
 #: templates/gatekeeper/restricted_ips.html:56
 msgid "Release IP"
-msgstr ""
+msgstr "Uvoľniť IP"
 
 #: templates/gatekeeper/restricted_ips.html:68
 msgid "No restricted IPs."
-msgstr ""
+msgstr "Žiadne obmedzené IP."
 
 #: templates/generic_delete_confirmation.html:14
 #: templates/speed_profiles/speed_profile_delete.html:41
@@ -4774,10 +4756,8 @@ msgstr ""
 "neaktualizujú na najnovšiu verziu."
 
 #: templates/template_parts/base_worker_versions_warning.html:13
-#, fuzzy
-#| msgid "The WireGuard WebAdmin application cannot be deleted."
 msgid "WireGuard WebAdmin may be outdated"
-msgstr "Aplikáciu WireGuard WebAdmin nie je možné odstrániť."
+msgstr "WireGuard WebAdmin môže byť zastaraný"
 
 #: templates/template_parts/base_worker_versions_warning.html:14
 msgid ""
@@ -4785,6 +4765,9 @@ msgid ""
 "may not work correctly until WireGuard WebAdmin is upgraded to the latest "
 "version."
 msgstr ""
+"Workery clustra nižšie používajú novšiu verziu ako tento server. Niektoré "
+"funkcie nemusia fungovať správne, kým sa WireGuard WebAdmin neaktualizuje na "
+"najnovšiu verziu."
 
 #: templates/template_parts/base_worker_versions_warning.html:19
 #: templates/template_parts/update_modal.html:42

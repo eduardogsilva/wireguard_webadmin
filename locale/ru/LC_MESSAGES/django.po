@@ -2267,21 +2267,17 @@ msgid "Session not found|The session is no longer active."
 msgstr "Сессия не найдена|Сессия больше не активна."
 
 #: gatekeeper/views.py:80
-#, fuzzy, python-format
-#| msgid ""
-#| "Session ended|The session of %(user)s ends on its server within a minute."
+#, python-format
 msgid ""
 "IP released|The restrictions of %(client)s in this application end on every "
 "server within a few minutes."
 msgstr ""
-"Сессия завершена|Сессия пользователя %(user)s завершится на его сервере в "
-"течение минуты."
+"IP разблокирован|Ограничения для %(client)s в этом приложении будут сняты на "
+"всех серверах в течение нескольких минут."
 
 #: gatekeeper/views.py:84
-#, fuzzy
-#| msgid "No Routes configured for this application."
 msgid "IP not found|The IP is no longer restricted in this application."
-msgstr "Для этого приложения не настроены маршруты."
+msgstr "IP не найден|Этот IP больше не ограничен в этом приложении."
 
 #: gatekeeper/views.py:97
 msgid "Edit Gatekeeper User"
@@ -3868,7 +3864,7 @@ msgstr "Сертификаты недоступны или скоро истек
 #: templates/cluster/workers_list.html:167
 msgid ""
 "The worker is newer than this server. Please upgrade WireGuard WebAdmin."
-msgstr ""
+msgstr "Воркер новее этого сервера. Обновите WireGuard WebAdmin."
 
 #: templates/cluster/workers_list.html:175
 #: templates/gatekeeper/restricted_ips.html:12
@@ -4313,7 +4309,7 @@ msgstr "Сессии"
 
 #: templates/gatekeeper/gatekeeper_list.html:51
 msgid "Restricted IPs"
-msgstr ""
+msgstr "Ограниченные IP"
 
 #: templates/gatekeeper/gatekeeper_list.html:61
 #: templates/user_manager/peer_group_list.html:12
@@ -4450,28 +4446,20 @@ msgid "Search:"
 msgstr "Поиск:"
 
 #: templates/gatekeeper/gatekeeper_list.html:438
-#, fuzzy
-#| msgid "Showing _START_ to _END_ of _TOTAL_ sessions"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-msgstr "Показаны сессии с _START_ по _END_ из _TOTAL_"
+msgstr "Записи с _START_ по _END_ из _TOTAL_"
 
 #: templates/gatekeeper/gatekeeper_list.html:439
-#, fuzzy
-#| msgid "No sessions to show"
 msgid "No entries to show"
-msgstr "Нет сессий для отображения"
+msgstr "Нет записей для отображения"
 
 #: templates/gatekeeper/gatekeeper_list.html:440
-#, fuzzy
-#| msgid "(filtered from _MAX_ sessions)"
 msgid "(filtered from _MAX_ entries)"
-msgstr "(отфильтровано из _MAX_ сессий)"
+msgstr "(отфильтровано из _MAX_ записей)"
 
 #: templates/gatekeeper/gatekeeper_list.html:441
-#, fuzzy
-#| msgid "No matching peers"
 msgid "No matching entries"
-msgstr "Нет подходящих пиров"
+msgstr "Подходящих записей не найдено"
 
 #: templates/gatekeeper/gatekeeper_list.html:442
 msgid "Previous"
@@ -4488,71 +4476,64 @@ msgid ""
 "every server. Restarting the authentication gateway releases every IP of "
 "that server."
 msgstr ""
+"IP-адреса, ограниченные политикой безопасности каждого приложения; список "
+"обновляется каждые 30 секунд. Разблокировка IP снимает его ограничения в "
+"этом приложении на всех серверах. Перезапуск шлюза аутентификации "
+"разблокирует все IP этого сервера."
 
 #: templates/gatekeeper/restricted_ips.html:11
-#, fuzzy
-#| msgid "Description"
 msgid "Restriction"
-msgstr "Описание"
+msgstr "Ограничение"
 
 #: templates/gatekeeper/restricted_ips.html:15
-#, fuzzy
-#| msgid "Expires on"
 msgid "Expires in"
-msgstr "Истекает"
+msgstr "Истекает через"
 
 #: templates/gatekeeper/restricted_ips.html:26
 msgid "Blocked in the application, including the login page"
-msgstr ""
+msgstr "Заблокирован в приложении, включая страницу входа"
 
 #: templates/gatekeeper/restricted_ips.html:26
-#, fuzzy
-#| msgid "Honeypot paths"
 msgid "Honeypot"
-msgstr "Пути honeypot"
+msgstr "Honeypot"
 
 #: templates/gatekeeper/restricted_ips.html:28
 msgid "Cannot try to log in"
-msgstr ""
+msgstr "Не может пытаться войти"
 
 #: templates/gatekeeper/restricted_ips.html:28
-#, fuzzy
-#| msgid "Brute force protection"
 msgid "Brute force"
-msgstr "Защита от перебора паролей"
+msgstr "Перебор паролей"
 
 #: templates/gatekeeper/restricted_ips.html:30
 msgid "Can still log in, but the browser verification takes longer"
-msgstr ""
+msgstr "Вход всё ещё возможен, но проверка браузера занимает больше времени"
 
 #: templates/gatekeeper/restricted_ips.html:30
-#, fuzzy
-#| msgid "Proof of work difficulty"
 msgid "Proof of work"
-msgstr "Сложность proof of work"
+msgstr "Proof of work"
 
 #: templates/gatekeeper/restricted_ips.html:37
 #, python-format
 msgid "Limit of %(failures)s failed attempts per hour reached"
-msgstr ""
+msgstr "Достигнут лимит неудачных попыток в час: %(failures)s"
 
 #: templates/gatekeeper/restricted_ips.html:39
-#, fuzzy, python-format
-#| msgid "Double the difficulty after each failed attempt"
+#, python-format
 msgid "%(multiplier)sx difficulty after %(failures)s failed attempts"
-msgstr "Удваивать сложность после каждой неудачной попытки"
+msgstr "Сложность %(multiplier)sx, неудачных попыток: %(failures)s"
 
 #: templates/gatekeeper/restricted_ips.html:50
 msgid "Releasing"
-msgstr ""
+msgstr "Разблокируется"
 
 #: templates/gatekeeper/restricted_ips.html:56
 msgid "Release IP"
-msgstr ""
+msgstr "Разблокировать IP"
 
 #: templates/gatekeeper/restricted_ips.html:68
 msgid "No restricted IPs."
-msgstr ""
+msgstr "Нет ограниченных IP."
 
 #: templates/generic_delete_confirmation.html:14
 #: templates/speed_profiles/speed_profile_delete.html:41
@@ -4799,10 +4780,8 @@ msgstr ""
 "пока они не будут обновлены до последней версии."
 
 #: templates/template_parts/base_worker_versions_warning.html:13
-#, fuzzy
-#| msgid "The WireGuard WebAdmin application cannot be deleted."
 msgid "WireGuard WebAdmin may be outdated"
-msgstr "Приложение WireGuard WebAdmin нельзя удалить."
+msgstr "WireGuard WebAdmin может быть устаревшим"
 
 #: templates/template_parts/base_worker_versions_warning.html:14
 msgid ""
@@ -4810,6 +4789,9 @@ msgid ""
 "may not work correctly until WireGuard WebAdmin is upgraded to the latest "
 "version."
 msgstr ""
+"Указанные ниже воркеры кластера используют более новую версию, чем этот "
+"сервер. Некоторые функции могут работать неправильно, пока WireGuard "
+"WebAdmin не будет обновлён до последней версии."
 
 #: templates/template_parts/base_worker_versions_warning.html:19
 #: templates/template_parts/update_modal.html:42
