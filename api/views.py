@@ -726,39 +726,35 @@ def cron_update_peer_latest_handshake(request):
     else:
         return HttpResponseForbidden()
 
-    command = "wg show all latest-handshakes | expand | tr -s ' '"
-    process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    stdout, stderr = process.communicate()
+    # Same data as the peer list, so peers connected to the cluster workers are included
+    wireguard_status = func_get_wireguard_status()
+    if wireguard_status['status'] != 'success':
+        return JsonResponse({'status': 'error', 'message': wireguard_status['message']}, status=400)
 
-    if process.returncode != 0:
-        return JsonResponse({'error': stderr}, status=400)
-    #debug_information = []
-    for line in stdout.strip().split('\n'):
-        parts = line.split()
-        if len(parts) < 3:
+    latest_handshakes = {}
+    for interface, peers in wireguard_status.items():
+        if not interface.startswith('wg') or not isinstance(peers, dict):
             continue
-        interface, peer_public_key, latest_handshake = parts[0], parts[1], parts[2]
-        latest_handshake_timestamp = int(latest_handshake)
+        for public_key, peer_info in peers.items():
+            latest_handshakes[public_key] = max(
+                _latest_handshake_as_int(peer_info), latest_handshakes.get(public_key, 0)
+            )
 
-        if latest_handshake_timestamp > 0:
-            last_handshake_time = datetime.datetime.fromtimestamp(latest_handshake_timestamp, tz=pytz.utc)
-            #debug_information.append(f'Last handshake for {peer_public_key} is {last_handshake_time}')
-            peer = Peer.objects.filter(public_key=peer_public_key).first()
-            if peer:
-                #debug_information.append(f'Peer found: {peer.public_key}')
-                peer_status, created = PeerStatus.objects.get_or_create(
-                    peer=peer,
-                    defaults={'last_handshake': last_handshake_time}
-                )
-                if not created:
-                    if peer_status.last_handshake != last_handshake_time:
-                        #debug_information.append(f'Updating last_handshake for {peer.public_key} to {last_handshake_time}')
-                        peer_status.last_handshake = last_handshake_time
-                        peer_status.save()
-                    #else:
-                    #    debug_information.append(f'No changes for {peer.public_key}')
+    updated_records = 0
+    for peer in Peer.objects.select_related('peerstatus'):
+        latest_handshake = latest_handshakes.get(peer.public_key, 0)
+        if not latest_handshake:
+            continue
+        last_handshake_time = datetime.datetime.fromtimestamp(latest_handshake, tz=pytz.utc)
+        peer_status = getattr(peer, 'peerstatus', None) or PeerStatus(peer=peer)
+        # The server where the peer connected last may be offline, leaving only an older handshake
+        if peer_status.last_handshake and peer_status.last_handshake >= last_handshake_time:
+            continue
+        peer_status.last_handshake = last_handshake_time
+        peer_status.save()
+        updated_records += 1
 
-    return JsonResponse({'status': 'success'})
+    return JsonResponse({'status': 'success', 'updated_records': updated_records})
 
 
 def cron_check_updates(request):
