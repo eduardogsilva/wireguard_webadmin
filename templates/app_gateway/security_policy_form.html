@@ -1,0 +1,48 @@
+{% extends 'generic_form.html' %}
+{% load i18n %}
+
+{% block form_help %}
+    <aside class="col-lg-6">
+        <div class="form-guide">
+            {% if application %}
+            <p>{% trans 'These settings replace the global ones for this application. Later changes to the global settings do not affect it.' %}</p>
+            {% else %}
+            <p>{% trans 'These settings apply to every application that does not have its own.' %}</p>
+            {% endif %}
+            <h5>{% trans 'Session' %}</h5>
+            <p>{% trans 'Changes to the duration apply to new logins. For long sessions, set an idle timeout so that forgotten sessions do not stay open.' %}</p>
+            <p>{% trans 'Pages that update themselves count as use, so an open tab can keep the session active.' %}</p>
+            <h5>{% trans 'Brute force protection' %}</h5>
+            <p>{% trans 'The limits stop someone who tries many passwords from the same IP address. Correct logins do not count as failed attempts, so many people can log in from the same office.' %}</p>
+            <h5>{% trans 'Proof of work (Browser verification)' %}</h5>
+            <p>{% trans 'Each wrong password or code requires solving a new problem. A person who mistypes waits a moment more, but a bot trying 1,000 passwords has to solve 1,000 problems.' %}</p>
+            <p>{% trans 'Use Normal in most cases, High if the login is under attack, and Low if many users have old devices. Very high can take a minute or more on some phones. Everything runs on this server and in the browser, without external services.' %}</p>
+            <p>{% trans 'When disabled, the login form opens right away and only the brute force protection applies.' %}</p>
+            <h5>{% trans 'Scanner blocking' %}</h5>
+            <p>{% trans 'It also works on public routes. While it is enabled, every request to the application is checked by the auth gateway first, so a public application becomes a little slower and stops if the auth gateway stops.' %}</p>
+            <p>{% trans 'Logged in users are not blocked. In a public application anyone who requests a honeypot path is blocked, along with others who share the same IP address.' %}</p>
+            <h5>{% trans 'Behind a CDN or another proxy' %}</h5>
+            <p>{% trans 'All visitors may appear with the same IP address, so one attacker can cause everyone to be refused. In this case, set the failed attempts per hour to 0 and leave the scanner blocking disabled.' %}</p>
+        </div>
+    </aside>
+{% endblock %}
+
+{% block custom_page_scripts %}
+<script>
+    $(document).ready(function () {
+        function toggleScannerBlockFields() {
+            $('.scanner-block-group').toggle($('#id_scanner_block_enabled').is(':checked'));
+        }
+
+        function toggleChallengeFields() {
+            var difficulty = $('#id_challenge_difficulty').val();
+            $('.challenge-progressive-group').toggle(difficulty !== 'disabled' && difficulty !== 'very_high');
+        }
+
+        $('#id_scanner_block_enabled').change(toggleScannerBlockFields);
+        $('#id_challenge_difficulty').change(toggleChallengeFields);
+        toggleScannerBlockFields();
+        toggleChallengeFields();
+    });
+</script>
+{% endblock %}

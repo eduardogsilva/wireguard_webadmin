@@ -1,9 +1,26 @@
 import ipaddress
+import math
+import time
 
 from fastapi import Request
-from slowapi import Limiter
+from limits import RateLimitItemPerHour, RateLimitItemPerMinute
+from limits.storage import MemoryStorage
+from limits.strategies import MovingWindowRateLimiter
 
-AUTH_RATE_LIMIT = "5/minute"
+from auth_gateway.models.routes import SecurityModel
+
+CHALLENGE_MAX_NUMBER_CEILING = 7_000_000
+FAILURE_MEMORY_SECONDS = 900  # 15 minutes
+
+_rate_limiter = MovingWindowRateLimiter(MemoryStorage())
+# Consecutive login failures by application and client, with the time of the last one
+_recent_failures: dict[tuple[str, str], tuple[int, float]] = {}
+
+
+class LoginLimitExceeded(Exception):
+    def __init__(self, retry_after: int):
+        super().__init__("Login limit exceeded")
+        self.retry_after = retry_after
 
 
 def _is_trusted_proxy(peer: str) -> bool:
@@ -37,4 +54,44 @@ def get_rate_limit_key(request: Request) -> str:
     return str(address)
 
 
-limiter = Limiter(key_func=get_rate_limit_key)
+def _limit_exceeded(limit, *identifiers: str) -> LoginLimitExceeded:
+    reset_time = _rate_limiter.get_window_stats(limit, *identifiers).reset_time
+    return LoginLimitExceeded(max(1, math.ceil(reset_time - time.time())))
+
+
+def check_login_limits(request: Request, application_id: str, security: SecurityModel, step: str) -> None:
+    """Count a login attempt and refuse it when the client reached one of the limits of the application."""
+    client = get_rate_limit_key(request)
+    if security.failures_per_hour:
+        failure_limit = RateLimitItemPerHour(security.failures_per_hour)
+        if not _rate_limiter.test(failure_limit, application_id, client):
+            raise _limit_exceeded(failure_limit, application_id, client)
+    attempt_limit = RateLimitItemPerMinute(security.attempts_per_minute)
+    if not _rate_limiter.hit(attempt_limit, application_id, step, client):
+        raise _limit_exceeded(attempt_limit, application_id, step, client)
+
+
+def record_login_failure(request: Request, application_id: str, security: SecurityModel) -> None:
+    """Count a wrong password or code for the hourly limit and for the difficulty of the next challenge."""
+    client = get_rate_limit_key(request)
+    if security.failures_per_hour:
+        _rate_limiter.hit(RateLimitItemPerHour(security.failures_per_hour), application_id, client)
+
+    now = time.time()
+    for key, (failures, failed_at) in list(_recent_failures.items()):
+        if now - failed_at > FAILURE_MEMORY_SECONDS:
+            del _recent_failures[key]
+    failures, failed_at = _recent_failures.get((application_id, client), (0, now))
+    _recent_failures[(application_id, client)] = (failures + 1, now)
+
+
+def get_challenge_max_number(request: Request, application_id: str, security: SecurityModel) -> int:
+    """Size of the proof of work for the client: doubled by each recent failure, up to the ceiling."""
+    max_number = security.challenge_max_number
+    if not max_number or not security.challenge_progressive:
+        return max_number
+    failures, failed_at = _recent_failures.get((application_id, get_rate_limit_key(request)), (0, 0))
+    if time.time() - failed_at > FAILURE_MEMORY_SECONDS:
+        return max_number
+    # The exponent is limited because the ceiling is always reached before it
+    return max(max_number, min(max_number * 2 ** min(failures, 10), CHALLENGE_MAX_NUMBER_CEILING))

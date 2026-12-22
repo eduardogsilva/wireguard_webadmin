@@ -7,7 +7,7 @@ from gatekeeper.models import (
 
 
 class AuthMethodAdmin(admin.ModelAdmin):
-    list_display = ('name', 'display_name', 'auth_type', 'session_expiration_minutes', 'created', 'updated')
+    list_display = ('name', 'display_name', 'auth_type', 'created', 'updated')
     search_fields = ('name', 'display_name', 'auth_type')
     list_filter = ('auth_type',)
 

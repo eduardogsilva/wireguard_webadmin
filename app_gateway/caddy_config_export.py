@@ -8,7 +8,7 @@ from django.contrib import messages
 from django.utils.translation import gettext as _
 
 from app_gateway.models import (
-    AccessPolicy, Application, ApplicationHost, ApplicationPolicy, RESERVED_APP_NAME
+    AccessPolicy, Application, ApplicationHost, ApplicationPolicy, RESERVED_APP_NAME, get_security_policy
 )
 from cluster.models import Worker
 from gatekeeper.models import (
@@ -19,6 +19,15 @@ POLICY_TYPE_MAP = {
     'public': 'bypass',
     'protected': 'protected',
     'deny': 'deny',
+}
+
+# Size of the proof of work: the browser tests up to this many numbers. 0 disables the browser verification.
+CHALLENGE_MAX_NUMBERS = {
+    'disabled': 0,
+    'low': 300_000,
+    'normal': 1_000_000,
+    'high': 3_000_000,
+    'very_high': 7_000_000,
 }
 
 # Written by the Caddy container of the primary server, read-only for Django
@@ -73,14 +82,10 @@ def build_applications_data(worker=None):
 def _build_auth_method_entry(method):
     entry = {'type': method.auth_type}
 
-    if method.auth_type == 'local_password':
-        entry['session_expiration_minutes'] = method.session_expiration_minutes
-
-    elif method.auth_type == 'totp':
+    if method.auth_type == 'totp':
         entry['totp_secret'] = method.totp_secret
 
     elif method.auth_type == 'oidc':
-        entry['session_expiration_minutes'] = method.session_expiration_minutes
         entry['provider'] = method.oidc_provider
         entry['client_id'] = method.oidc_client_id
         entry['client_secret'] = method.oidc_client_secret
@@ -141,7 +146,25 @@ def build_auth_policies_data(worker=None):
     }
 
 
+def _build_security_entry(application, exempt_networks):
+    security_policy = get_security_policy(application)
+    return {
+        'session_duration_minutes': security_policy.session_duration_minutes,
+        'idle_timeout_minutes': security_policy.idle_timeout_minutes,
+        'persistent_session': security_policy.persistent_session,
+        'attempts_per_minute': security_policy.attempts_per_minute,
+        'failures_per_hour': security_policy.failures_per_hour,
+        'challenge_max_number': CHALLENGE_MAX_NUMBERS[security_policy.challenge_difficulty],
+        'challenge_progressive': security_policy.challenge_progressive,
+        'scanner_block_enabled': security_policy.scanner_block_enabled,
+        'scanner_block_minutes': security_policy.scanner_block_minutes,
+        'bait_paths': security_policy.bait_paths.splitlines(),
+        'exempt_networks': exempt_networks,
+    }
+
+
 def build_routes_data(worker=None):
+    exempt_networks = get_security_policy().exempt_networks.splitlines()
     entries = {}
     for app in get_served_applications(worker):
         try:
@@ -158,7 +181,7 @@ def build_routes_data(worker=None):
                 'policy': route.policy.name,
             })
 
-        entry = {'routes': routes}
+        entry = {'routes': routes, 'security': _build_security_entry(app, exempt_networks)}
         if default_policy:
             entry['default_policy'] = default_policy
 

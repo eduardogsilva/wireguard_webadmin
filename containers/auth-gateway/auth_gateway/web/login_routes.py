@@ -1,4 +1,5 @@
 import logging
+from datetime import UTC, datetime
 
 from auth_gateway.models.auth import OIDCMethodModel
 
@@ -14,7 +15,7 @@ from auth_gateway.web.dependencies import (
     build_external_url,
     challenge_is_valid,
     factor_method_metadata,
-    get_effective_expiration,
+    get_application_security,
     get_effective_policy,
     get_oidc_method,
     get_or_create_csrf_token,
@@ -28,7 +29,7 @@ from auth_gateway.web.dependencies import (
     session_is_allowed,
     validate_csrf,
 )
-from auth_gateway.limiter import AUTH_RATE_LIMIT, get_real_client_ip, limiter
+from auth_gateway.limiter import check_login_limits, get_real_client_ip, record_login_failure
 from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
@@ -56,10 +57,15 @@ def _render(request: Request, template_name: str, status_code: int = 200, **cont
 
 def _redirect_with_cookie(request: Request, destination: str, session) -> RedirectResponse:
     request.app.state.session_snapshot.refresh()
+    application, security = get_application_security(request)
+    max_age = None
+    if security.persistent_session:
+        max_age = int((session.expires_at - datetime.now(UTC)).total_seconds())
     response = RedirectResponse(destination, status_code=303)
     response.set_cookie(
         key=request.app.state.settings.cookie_name,
         value=session.session_id,
+        max_age=max_age,
         httponly=True,
         secure=request.app.state.settings.secure_cookies,
         samesite="strict",
@@ -88,8 +94,14 @@ def _failed_login_redirect(request: Request, login_route: str, next_path: str, e
     After a failed attempt the challenge must be solved again: the current challenge cookie is revoked and the
     browser goes through the challenge back to the form, which shows the error.
     """
+    application, security = get_application_security(request)
+    record_login_failure(request, application.id, security)
     revoke_challenge_cookie(request.cookies.get(CHALLENGE_COOKIE_NAME))
-    response = RedirectResponse(build_challenge_url(request, login_route, next_path, error=error), status_code=303)
+    if security.challenge_max_number:
+        destination = build_challenge_url(request, login_route, next_path, error=error)
+    else:
+        destination = build_external_url(request, login_route, next=next_path, error=error)
+    response = RedirectResponse(destination, status_code=303)
     response.delete_cookie(CHALLENGE_COOKIE_NAME, path="/")
     if username:
         # Kept out of the URL so the username does not end up in logs and browser history
@@ -202,7 +214,6 @@ async def login_password_page(request: Request, next: str = "/"):
 
 
 @router.post("/login/password")
-@limiter.limit(AUTH_RATE_LIMIT)
 async def login_password_submit(
     request: Request,
     next: str = Form("/"),
@@ -210,6 +221,8 @@ async def login_password_submit(
     password: str = Form(...),
     csrf_token: str = Form(...),
 ):
+    application, security = get_application_security(request)
+    check_login_limits(request, application.id, security, "password")
     if not challenge_is_valid(request):
         return RedirectResponse(build_challenge_url(request, "/login/password", next), status_code=303)
     runtime_config = get_runtime_config(request)
@@ -222,10 +235,10 @@ async def login_password_submit(
     user = verify_user_password(username, password, runtime_config.users)
 
     if not user:
-        logger.warning("AUTH password failed for '%s' (policy: %s)", username, context.policy_name)
+        logger.warning("AUTH password failed for '%s' from %s (policy: %s)", username, get_real_client_ip(request), context.policy_name)
         return _failed_login_redirect(request, "/login/password", next, "invalid_password", username=username)
     if effective_policy.allowed_users and username not in effective_policy.allowed_users:
-        logger.warning("AUTH password denied for '%s' — not in allowed_users (policy: %s)", username, context.policy_name)
+        logger.warning("AUTH password denied for '%s' from %s: not in allowed_users (policy: %s)", username, get_real_client_ip(request), context.policy_name)
         return _render(
             request,
             "login_password.html",
@@ -247,13 +260,13 @@ async def login_password_submit(
         email=user.email or None,
         groups=groups,
         factors=["password"],
-        expires_in_minutes=get_effective_expiration(request, effective_policy, ["password"]),
+        expires_in_minutes=security.session_duration_minutes,
     )
 
     if effective_policy.totp_method_names:
-        logger.info("AUTH password ok for '%s' → totp required (policy: %s)", username, context.policy_name)
+        logger.info("AUTH password ok for '%s' from %s, totp required (policy: %s)", username, get_real_client_ip(request), context.policy_name)
         return _redirect_with_cookie(request, build_external_url(request, "/login/totp", next=context.path), session)
-    logger.info("AUTH login ok for '%s' (policy: %s)", username, context.policy_name)
+    logger.info("AUTH login ok for '%s' from %s (policy: %s)", username, get_real_client_ip(request), context.policy_name)
     return _redirect_with_cookie(request, context.path, session)
 
 
@@ -281,8 +294,9 @@ async def login_totp_page(request: Request, next: str = "/"):
 
 
 @router.post("/login/totp")
-@limiter.limit(AUTH_RATE_LIMIT)
 async def login_totp_submit(request: Request, next: str = Form("/"), token: str = Form(...), csrf_token: str = Form(...)):
+    application, security = get_application_security(request)
+    check_login_limits(request, application.id, security, "totp")
     if not challenge_is_valid(request):
         return RedirectResponse(build_challenge_url(request, "/login/totp", next), status_code=303)
     runtime_config = get_runtime_config(request)
@@ -310,7 +324,7 @@ async def login_totp_submit(request: Request, next: str = Form("/"), token: str 
             secret = user.totp_secret
 
     if not verify_totp(secret, token):
-        logger.warning("AUTH totp failed for '%s' (policy: %s)", session.username if session else "?", context.policy_name)
+        logger.warning("AUTH totp failed for '%s' from %s (policy: %s)", session.username if session else "?", get_real_client_ip(request), context.policy_name)
         return _failed_login_redirect(request, "/login/totp", next, "invalid_totp")
 
     session_service = request.app.state.session_service
@@ -319,15 +333,16 @@ async def login_totp_submit(request: Request, next: str = Form("/"), token: str 
         add_factors=["totp"],
         # Without a password or OIDC step (TOTP only), the session starts here
         metadata={**({} if session else login_metadata(request)), **factor_method_metadata(session, "totp", method_name)},
-        expires_in_minutes=get_effective_expiration(request, effective_policy, ["totp"]),
+        expires_in_minutes=security.session_duration_minutes,
     )
-    logger.info("AUTH login ok for '%s' via password+totp (policy: %s)", refreshed_session.username, context.policy_name)
+    logger.info("AUTH login ok for '%s' from %s via password+totp (policy: %s)", refreshed_session.username, get_real_client_ip(request), context.policy_name)
     return _redirect_with_cookie(request, context.path, refreshed_session)
 
 
 @router.get("/login/oidc/start")
-@limiter.limit(AUTH_RATE_LIMIT)
 async def login_oidc_start(request: Request, next: str = "/"):
+    application, security = get_application_security(request)
+    check_login_limits(request, application.id, security, "oidc_start")
     runtime_config = get_runtime_config(request)
     context = resolve_context_from_request(request, runtime_config, next)
     effective_policy = get_effective_policy(runtime_config, context.policy_name)
@@ -348,8 +363,9 @@ async def login_oidc_start(request: Request, next: str = "/"):
 
 
 @router.get("/login/oidc/callback")
-@limiter.limit(AUTH_RATE_LIMIT)
 async def login_oidc_callback(request: Request, state: str):
+    application, security = get_application_security(request)
+    check_login_limits(request, application.id, security, "oidc_callback")
     runtime_config = get_runtime_config(request)
     oidc_state = request.app.state.session_service.consume_oidc_state(state)
     if not oidc_state:
@@ -376,7 +392,7 @@ async def login_oidc_callback(request: Request, state: str):
         subject=identity.subject,
         metadata={"oidc_claims": identity.claims, **factor_method_metadata(None, "oidc", oidc_state.method_name)},
         factors=["oidc"],
-        expires_in_minutes=get_effective_expiration(request, effective_policy, ["oidc"]),
+        expires_in_minutes=security.session_duration_minutes,
     )
     if effective_policy.totp_method_names:
         return _redirect_with_cookie(request, build_external_url(request, "/login/totp", next=oidc_state.next_url), session)

@@ -50,7 +50,7 @@ def create_auth_gateway_scenario():
     ip_allowlist = AuthMethod.objects.create(display_name='IP Allowlist', auth_type='ip_address')
     ip_empty = AuthMethod.objects.create(display_name='IP Empty', auth_type='ip_address')
     oidc_company = AuthMethod.objects.create(
-        display_name='OIDC Company', auth_type='oidc', session_expiration_minutes=2880,
+        display_name='OIDC Company', auth_type='oidc',
         oidc_provider='https://idp.example.test', oidc_client_id='fixture-client', oidc_client_secret='fixture-client-secret',
     )
 

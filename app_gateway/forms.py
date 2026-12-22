@@ -1,3 +1,4 @@
+import ipaddress
 import re
 from urllib.parse import urlparse
 
@@ -10,7 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from app_gateway.dns_providers import DNS_PROVIDERS
 from app_gateway.models import (
     Application, ApplicationHost, AccessPolicy, ApplicationPolicy, ApplicationRoute, DnsChallengeCredential,
-    acme_challenge_base,
+    SecurityPolicy, acme_challenge_base,
 )
 from app_gateway.setup_defaults import is_ip_address
 from cluster.models import ClusterSettings, Worker
@@ -352,6 +353,207 @@ class ApplicationPolicyForm(forms.ModelForm):
                 css_class='row'
             )
         )
+
+
+class SecurityPolicyForm(forms.ModelForm):
+    UNIT_MINUTES = {'minutes': 1, 'hours': 60, 'days': 1440}
+    SCANNER_BLOCK_FIELDS = ('scanner_block_minutes', 'bait_paths')
+    MINIMUM_IDLE_TIMEOUT = 10
+
+    session_duration_value = forms.IntegerField(
+        label=_('Session duration'), min_value=1,
+        help_text=_('Counted from the login. After it a new login is required, even while in use.')
+    )
+    session_duration_unit = forms.ChoiceField(
+        label=_('Unit'), choices=[('hours', _('Hour(s)')), ('days', _('Day(s)'))]
+    )
+    idle_timeout_value = forms.IntegerField(
+        label=_('Idle timeout'), min_value=0,
+        help_text=_('Ends the session after this time without use. Minimum of 10 minutes, or 0 to disable.')
+    )
+    idle_timeout_unit = forms.ChoiceField(
+        label=_('Unit'), choices=[('minutes', _('Minute(s)')), ('hours', _('Hour(s)'))]
+    )
+
+    class Meta:
+        model = SecurityPolicy
+        fields = [
+            'persistent_session',
+            'attempts_per_minute', 'failures_per_hour',
+            'challenge_difficulty', 'challenge_progressive',
+            'scanner_block_enabled', 'bait_paths', 'scanner_block_minutes', 'exempt_networks',
+        ]
+        labels = {
+            'persistent_session': _('Persistent session cookie'),
+            'attempts_per_minute': _('Login rate limit (attempts per minute)'),
+            'failures_per_hour': _('Failed attempts per hour, per IP'),
+            'challenge_difficulty': _('Proof of work difficulty'),
+            'challenge_progressive': _('Double the difficulty after each failed attempt'),
+            'scanner_block_enabled': _('Block IPs that request a honeypot path'),
+            'scanner_block_minutes': _('Block duration (minutes)'),
+            'bait_paths': _('Honeypot paths'),
+            'exempt_networks': _('Scanner blocking exempt networks'),
+        }
+        help_texts = {
+            'attempts_per_minute': _('Counts every login attempt, right or wrong.'),
+            'failures_per_hour': _('Counts only wrong passwords and codes. Use 0 for no limit.'),
+            'persistent_session': _('Keeps the user logged in after closing the browser, until the session ends.'),
+            'challenge_difficulty': _('How long the visitor waits, on a recent computer. Phones and older computers can take several times longer.'),
+            'challenge_progressive': _('Applies only to the IP that failed, up to the Very high level. It returns to normal after 15 minutes without failures.'),
+            'bait_paths': _('One path per line. Use only paths that do not exist in the application.'),
+            'exempt_networks': _('One network per line, in CIDR notation. Applies to all applications. The brute force protection still applies to these networks.'),
+        }
+        widgets = {
+            'bait_paths': forms.Textarea(attrs={'rows': 9}),
+            'exempt_networks': forms.Textarea(attrs={'rows': 6}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        cancel_url = kwargs.pop('cancel_url', '#')
+        super().__init__(*args, **kwargs)
+
+        self.set_initial_time('session_duration', 'days', 'hours')
+        self.set_initial_time('idle_timeout', 'hours', 'minutes')
+
+        self.scanner_block_fields = list(self.SCANNER_BLOCK_FIELDS)
+        exempt_networks_rows = []
+        if self.instance.application:
+            del self.fields['exempt_networks']
+        else:
+            exempt_networks_class = 'row'
+            # The networks stay editable while an application uses them, even with the global blocking disabled
+            if not SecurityPolicy.objects.filter(application__isnull=False, scanner_block_enabled=True).exists():
+                self.scanner_block_fields.append('exempt_networks')
+                exempt_networks_class = 'row scanner-block-group'
+            exempt_networks_rows = [Div(Div('exempt_networks', css_class='col-xl-12'), css_class=exempt_networks_class)]
+
+        self.helper = FormHelper()
+        self.helper.layout = Layout(
+            HTML(f'<h5>{_("Session")}</h5>'),
+            Div(
+                Div('session_duration_value', css_class='col-xl-8'),
+                Div('session_duration_unit', css_class='col-xl-4'),
+                css_class='row'
+            ),
+            Div(
+                Div('idle_timeout_value', css_class='col-xl-8'),
+                Div('idle_timeout_unit', css_class='col-xl-4'),
+                css_class='row'
+            ),
+            Div(
+                Div('persistent_session', css_class='col-xl-12'),
+                css_class='row'
+            ),
+            HTML(
+                f'<hr><h5>{_("Brute force protection")}</h5>'
+                f'<p class="text-body-secondary">{_("Limits for each IP address. When one is reached, new logins from that IP are refused until the period ends.")}</p>'
+            ),
+            Div(
+                Div('attempts_per_minute', css_class='col-xl-6'),
+                Div('failures_per_hour', css_class='col-xl-6'),
+                css_class='row'
+            ),
+            HTML(
+                f'<hr><h5>{_("Proof of work (Browser verification)")}</h5>'
+                f'<p class="text-body-secondary">{_("Protects the login against bots. Before the login form opens, the visitor's browser has to solve a math problem. It is automatic: the visitor only sees a waiting screen.")}</p>'
+            ),
+            Div(
+                Div('challenge_difficulty', css_class='col-xl-12'),
+                css_class='row'
+            ),
+            Div(
+                Div('challenge_progressive', css_class='col-xl-12'),
+                css_class='row challenge-progressive-group'
+            ),
+            HTML(
+                f'<hr><h5>{_("Scanner blocking")}</h5>'
+                f'<p class="text-body-secondary">{_("Bots scan sites looking for exposed files. An IP that asks for one of the paths below loses access to the whole application for a while.")}</p>'
+            ),
+            Div(
+                Div('scanner_block_enabled', css_class='col-xl-12'),
+                css_class='row'
+            ),
+            Div(
+                Div('bait_paths', css_class='col-xl-12'),
+                Div('scanner_block_minutes', css_class='col-xl-6'),
+                css_class='row scanner-block-group'
+            ),
+            *exempt_networks_rows,
+            Div(
+                Div(
+                    Submit('submit', _('Save'), css_class='btn btn-primary'),
+                    HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
+                    css_class='col-xl-12'
+                ),
+                css_class='row'
+            )
+        )
+
+    def set_initial_time(self, prefix, larger_unit, smaller_unit):
+        minutes = getattr(self.instance, f'{prefix}_minutes')
+        unit = larger_unit if minutes and minutes % self.UNIT_MINUTES[larger_unit] == 0 else smaller_unit
+        self.initial[f'{prefix}_value'] = minutes // self.UNIT_MINUTES[unit]
+        self.initial[f'{prefix}_unit'] = unit
+
+    def cleaned_minutes(self, prefix):
+        value = self.cleaned_data.get(f'{prefix}_value')
+        unit = self.cleaned_data.get(f'{prefix}_unit')
+        if value is None or not unit:
+            return None
+        return value * self.UNIT_MINUTES[unit]
+
+    def keep_saved_values(self, field_names):
+        """Fields hidden by a disabled option keep their values, so an error in them cannot block the form."""
+        for field_name in field_names:
+            self.errors.pop(field_name, None)
+            self.cleaned_data[field_name] = getattr(self.instance, field_name)
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        session_duration = self.cleaned_minutes('session_duration')
+        if session_duration:
+            self.instance.session_duration_minutes = session_duration
+
+        idle_timeout = self.cleaned_minutes('idle_timeout')
+        if idle_timeout is not None:
+            self.instance.idle_timeout_minutes = idle_timeout
+        if idle_timeout:
+            if idle_timeout < self.MINIMUM_IDLE_TIMEOUT:
+                self.add_error('idle_timeout_value', _('Use at least 10 minutes, or 0 to disable.'))
+            elif session_duration and idle_timeout >= session_duration:
+                self.add_error('idle_timeout_value', _('The idle timeout must be shorter than the session duration.'))
+
+        if cleaned_data.get('scanner_block_enabled'):
+            bait_paths = []
+            for bait_path in (cleaned_data.get('bait_paths') or '').splitlines():
+                bait_path = bait_path.strip()
+                if not bait_path or bait_path in bait_paths:
+                    continue
+                if not bait_path.startswith('/') or bait_path == '/' or re.search(r'[\s?#]', bait_path):
+                    self.add_error('bait_paths', _('Invalid path: %(path)s') % {'path': bait_path})
+                bait_paths.append(bait_path)
+            if not bait_paths:
+                self.add_error('bait_paths', _('Enter at least one path.'))
+            if 'bait_paths' not in self.errors:
+                cleaned_data['bait_paths'] = '\n'.join(bait_paths)
+        else:
+            self.keep_saved_values(self.scanner_block_fields)
+
+        if 'exempt_networks' in self.fields:
+            exempt_networks = []
+            for exempt_network in (cleaned_data.get('exempt_networks') or '').split():
+                try:
+                    exempt_network = str(ipaddress.ip_network(exempt_network, strict=False))
+                except ValueError:
+                    self.add_error('exempt_networks', _('Invalid network: %(network)s') % {'network': exempt_network})
+                    continue
+                if exempt_network not in exempt_networks:
+                    exempt_networks.append(exempt_network)
+            if 'exempt_networks' not in self.errors:
+                cleaned_data['exempt_networks'] = '\n'.join(exempt_networks)
+
+        return cleaned_data
 
 
 class ApplicationRouteForm(forms.ModelForm):

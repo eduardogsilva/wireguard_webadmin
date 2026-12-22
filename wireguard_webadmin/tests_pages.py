@@ -9,7 +9,7 @@ from django.utils import timezone
 
 from api_v2.models import ApiKey
 from app_gateway.models import AccessPolicy, Application, ApplicationHost, ApplicationPolicy, ApplicationRoute, \
-    DnsChallengeCredential
+    DnsChallengeCredential, SecurityPolicy
 from cluster.models import Worker
 from dns.models import DNSFilterList, StaticHost
 from firewall.models import FirewallRule, FirewallSettings, RedirectRule
@@ -80,6 +80,8 @@ class PageRenderTests(TestCase):
             application=self.application, display_name='Admin', path_prefix='/admin', policy=self.access_policy,
             order=0,
         )
+
+        SecurityPolicy.objects.create(application=self.application)
 
         self.worker = Worker.objects.create(name='node-a', hostname='node-a.example.test')
         self.api_key = ApiKey.objects.create(name='monitoring')
@@ -195,6 +197,9 @@ class PageRenderTests(TestCase):
             f'/app_gateway/route/manage/?application_uuid={application_uuid}',
             f'/app_gateway/route/manage/?uuid={self.application_route.uuid}',
             f'/app_gateway/route/delete/?uuid={self.application_route.uuid}',
+            '/app_gateway/security_policy/manage/',
+            f'/app_gateway/security_policy/manage/?application_uuid={application_uuid}',
+            f'/app_gateway/security_policy/delete/?application_uuid={application_uuid}',
             '/app_gateway/dns_credential/manage/',
             f'/app_gateway/dns_credential/manage/?uuid={self.dns_credential.uuid}',
             f'/app_gateway/dns_credential/delete/?uuid={self.dns_credential.uuid}',

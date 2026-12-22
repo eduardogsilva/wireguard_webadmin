@@ -3,12 +3,14 @@ from urllib.parse import urlsplit
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
+from auth_gateway.limiter import get_challenge_max_number
 from auth_gateway.services.challenge_service import (
     CHALLENGE_COOKIE_NAME,
     generate_altcha_challenge,
     generate_challenge_cookie,
     verify_altcha_solution,
 )
+from auth_gateway.web.dependencies import get_application_security
 
 router = APIRouter()
 
@@ -28,6 +30,9 @@ def _safe_next(url: str | None, external_path: str) -> str:
 @router.get("/challenge", response_class=HTMLResponse)
 async def challenge_page(request: Request, next: str = "/"):
     external_path = request.app.state.settings.external_path
+    application, security = get_application_security(request)
+    if not security.challenge_max_number:
+        return RedirectResponse(_safe_next(next, external_path), status_code=303)
     return request.app.state.templates.TemplateResponse(
         request,
         "challenge.html",
@@ -38,7 +43,10 @@ async def challenge_page(request: Request, next: str = "/"):
 @router.get("/challenge/data")
 async def challenge_data(request: Request):
     hmac_key = request.app.state.settings.challenge_secret
-    challenge = generate_altcha_challenge(hmac_key)
+    application, security = get_application_security(request)
+    # Minimum of 1 for a page opened right before the verification was disabled
+    max_number = max(1, get_challenge_max_number(request, application.id, security))
+    challenge = generate_altcha_challenge(hmac_key, application.id, max_number)
     return JSONResponse(challenge)
 
 
@@ -47,7 +55,8 @@ async def challenge_verify(request: Request, next: str = Form("/"), altcha: str 
     hmac_key = request.app.state.settings.challenge_secret
     external_path = request.app.state.settings.external_path
 
-    if not verify_altcha_solution(altcha, hmac_key):
+    application, security = get_application_security(request)
+    if not verify_altcha_solution(altcha, hmac_key, application.id):
         return request.app.state.templates.TemplateResponse(
             request,
             "challenge.html",
@@ -55,7 +64,7 @@ async def challenge_verify(request: Request, next: str = Form("/"), altcha: str 
             status_code=400,
         )
 
-    cookie_value = generate_challenge_cookie(hmac_key)
+    cookie_value = generate_challenge_cookie(hmac_key, application.id)
     safe_next = _safe_next(next, external_path)
     response = RedirectResponse(safe_next, status_code=303)
     response.set_cookie(

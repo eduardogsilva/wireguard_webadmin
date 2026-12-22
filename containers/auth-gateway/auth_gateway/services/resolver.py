@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from urllib.parse import unquote
 
 from auth_gateway.models.applications import ApplicationModel
-from auth_gateway.models.routes import AppRoutesModel, RoutePolicyBindingModel
+from auth_gateway.models.routes import AppRoutesModel, RoutePolicyBindingModel, SecurityModel
 from auth_gateway.models.runtime import RuntimeConfig
 
 
@@ -47,6 +47,10 @@ def resolve_application(runtime_config: RuntimeConfig, host: str) -> Application
         if normalized_host in {candidate.lower() for candidate in application.hosts}:
             return application
     return None
+
+
+def resolve_security(runtime_config: RuntimeConfig, application_id: str) -> SecurityModel:
+    return runtime_config.routes_by_app.get(application_id, AppRoutesModel()).security
 
 
 def resolve_route(runtime_config: RuntimeConfig, application_id: str, path: str) -> tuple[RoutePolicyBindingModel | None, str | None]:

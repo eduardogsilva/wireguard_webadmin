@@ -26,6 +26,10 @@ urlpatterns = [
     path('app_policy/manage/', views.view_manage_application_policy, name='manage_application_policy'),
     path('app_policy/delete/', views.view_delete_application_policy, name='delete_application_policy'),
 
+    # Security Settings
+    path('security_policy/manage/', views.view_manage_security_policy, name='manage_security_policy'),
+    path('security_policy/delete/', views.view_delete_security_policy, name='delete_security_policy'),
+
     # Application Routes
     path('route/manage/', views.view_manage_application_route, name='manage_application_route'),
     path('route/delete/', views.view_delete_application_route, name='delete_application_route'),

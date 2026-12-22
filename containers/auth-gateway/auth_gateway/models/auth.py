@@ -13,12 +13,10 @@ class IPRuleModel(BaseModel):
 class TotpMethodModel(BaseModel):
     type: Literal["totp"]
     totp_secret: str | None = None
-    session_expiration_minutes: int | None = None
 
 
 class LocalPasswordMethodModel(BaseModel):
     type: Literal["local_password"]
-    session_expiration_minutes: int = 720
 
 
 class OIDCMethodModel(BaseModel):
@@ -28,7 +26,6 @@ class OIDCMethodModel(BaseModel):
     client_secret: str
     allowed_domains: list[str] = Field(default_factory=list)
     allowed_emails: list[str] = Field(default_factory=list)
-    session_expiration_minutes: int = 720
 
 
 class IPAddressMethodModel(BaseModel):

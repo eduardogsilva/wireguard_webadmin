@@ -1,7 +1,37 @@
 {
   "entries": {
     "cafe": {
-      "routes": []
+      "routes": [],
+      "security": {
+        "session_duration_minutes": 720,
+        "idle_timeout_minutes": 0,
+        "persistent_session": false,
+        "attempts_per_minute": 5,
+        "failures_per_hour": 20,
+        "challenge_max_number": 1000000,
+        "challenge_progressive": true,
+        "scanner_block_enabled": false,
+        "scanner_block_minutes": 60,
+        "bait_paths": [
+          "/.env",
+          "/.git/config",
+          "/.aws/credentials",
+          "/.ssh/id_rsa",
+          "/.svn/entries",
+          "/.vscode/sftp.json",
+          "/phpinfo.php",
+          "/info.php",
+          "/wp-config.php.bak"
+        ],
+        "exempt_networks": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "::1/128",
+          "fc00::/7"
+        ]
+      }
     },
     "dashboard": {
       "routes": [
@@ -16,26 +46,206 @@
           "policy": "trusted-ips"
         }
       ],
+      "security": {
+        "session_duration_minutes": 720,
+        "idle_timeout_minutes": 0,
+        "persistent_session": false,
+        "attempts_per_minute": 5,
+        "failures_per_hour": 20,
+        "challenge_max_number": 1000000,
+        "challenge_progressive": true,
+        "scanner_block_enabled": false,
+        "scanner_block_minutes": 60,
+        "bait_paths": [
+          "/.env",
+          "/.git/config",
+          "/.aws/credentials",
+          "/.ssh/id_rsa",
+          "/.svn/entries",
+          "/.vscode/sftp.json",
+          "/phpinfo.php",
+          "/info.php",
+          "/wp-config.php.bak"
+        ],
+        "exempt_networks": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "::1/128",
+          "fc00::/7"
+        ]
+      },
       "default_policy": "staff-password"
     },
     "files": {
       "routes": [],
+      "security": {
+        "session_duration_minutes": 720,
+        "idle_timeout_minutes": 0,
+        "persistent_session": false,
+        "attempts_per_minute": 5,
+        "failures_per_hour": 20,
+        "challenge_max_number": 1000000,
+        "challenge_progressive": true,
+        "scanner_block_enabled": false,
+        "scanner_block_minutes": 60,
+        "bait_paths": [
+          "/.env",
+          "/.git/config",
+          "/.aws/credentials",
+          "/.ssh/id_rsa",
+          "/.svn/entries",
+          "/.vscode/sftp.json",
+          "/phpinfo.php",
+          "/info.php",
+          "/wp-config.php.bak"
+        ],
+        "exempt_networks": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "::1/128",
+          "fc00::/7"
+        ]
+      },
       "default_policy": "totp-only"
     },
     "hypervisor": {
       "routes": [],
+      "security": {
+        "session_duration_minutes": 720,
+        "idle_timeout_minutes": 0,
+        "persistent_session": false,
+        "attempts_per_minute": 5,
+        "failures_per_hour": 20,
+        "challenge_max_number": 1000000,
+        "challenge_progressive": true,
+        "scanner_block_enabled": false,
+        "scanner_block_minutes": 60,
+        "bait_paths": [
+          "/.env",
+          "/.git/config",
+          "/.aws/credentials",
+          "/.ssh/id_rsa",
+          "/.svn/entries",
+          "/.vscode/sftp.json",
+          "/phpinfo.php",
+          "/info.php",
+          "/wp-config.php.bak"
+        ],
+        "exempt_networks": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "::1/128",
+          "fc00::/7"
+        ]
+      },
       "default_policy": "trusted-ips"
     },
     "media": {
       "routes": [],
+      "security": {
+        "session_duration_minutes": 720,
+        "idle_timeout_minutes": 0,
+        "persistent_session": false,
+        "attempts_per_minute": 5,
+        "failures_per_hour": 20,
+        "challenge_max_number": 1000000,
+        "challenge_progressive": true,
+        "scanner_block_enabled": false,
+        "scanner_block_minutes": 60,
+        "bait_paths": [
+          "/.env",
+          "/.git/config",
+          "/.aws/credentials",
+          "/.ssh/id_rsa",
+          "/.svn/entries",
+          "/.vscode/sftp.json",
+          "/phpinfo.php",
+          "/info.php",
+          "/wp-config.php.bak"
+        ],
+        "exempt_networks": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "::1/128",
+          "fc00::/7"
+        ]
+      },
       "default_policy": "public"
     },
     "sso": {
       "routes": [],
+      "security": {
+        "session_duration_minutes": 720,
+        "idle_timeout_minutes": 0,
+        "persistent_session": false,
+        "attempts_per_minute": 5,
+        "failures_per_hour": 20,
+        "challenge_max_number": 1000000,
+        "challenge_progressive": true,
+        "scanner_block_enabled": false,
+        "scanner_block_minutes": 60,
+        "bait_paths": [
+          "/.env",
+          "/.git/config",
+          "/.aws/credentials",
+          "/.ssh/id_rsa",
+          "/.svn/entries",
+          "/.vscode/sftp.json",
+          "/phpinfo.php",
+          "/info.php",
+          "/wp-config.php.bak"
+        ],
+        "exempt_networks": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "::1/128",
+          "fc00::/7"
+        ]
+      },
       "default_policy": "oidc-company"
     },
     "wireguard_webadmin": {
       "routes": [],
+      "security": {
+        "session_duration_minutes": 720,
+        "idle_timeout_minutes": 0,
+        "persistent_session": false,
+        "attempts_per_minute": 5,
+        "failures_per_hour": 20,
+        "challenge_max_number": 1000000,
+        "challenge_progressive": true,
+        "scanner_block_enabled": false,
+        "scanner_block_minutes": 60,
+        "bait_paths": [
+          "/.env",
+          "/.git/config",
+          "/.aws/credentials",
+          "/.ssh/id_rsa",
+          "/.svn/entries",
+          "/.vscode/sftp.json",
+          "/phpinfo.php",
+          "/info.php",
+          "/wp-config.php.bak"
+        ],
+        "exempt_networks": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "::1/128",
+          "fc00::/7"
+        ]
+      },
       "default_policy": "public"
     }
   }

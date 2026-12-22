@@ -49,6 +49,20 @@
                 <a href="{% url 'manage_application_policy' %}?application_uuid={{ application.uuid }}"
                     class="btn btn-sm btn-outline-primary btn-sm"><i class="ti ti-plus"></i> {% trans 'Set Policy' %}</a>
                 {% endif %}
+                <div class="mt-2">
+                    <strong>{% trans 'Security Settings' %}:</strong>
+                    {% if security_policy %}
+                    <span>{% trans 'Custom' %}</span>
+                    <a href="{% url 'manage_security_policy' %}?application_uuid={{ application.uuid }}"
+                        class="btn btn-sm btn-outline-secondary" title="{% trans 'Edit' %}"><i class="ti ti-edit"></i></a>
+                    <a href="{% url 'delete_security_policy' %}?application_uuid={{ application.uuid }}"
+                        class="btn btn-sm btn-outline-danger" title="{% trans 'Use global settings' %}"><i class="ti ti-x"></i></a>
+                    {% else %}
+                    <span class="text-body-secondary">{% trans 'Using the global settings' %}</span>
+                    <a href="{% url 'manage_security_policy' %}?application_uuid={{ application.uuid }}"
+                        class="btn btn-sm btn-outline-primary"><i class="ti ti-plus"></i> {% trans 'Customize' %}</a>
+                    {% endif %}
+                </div>
             </div>
         </div>
 

@@ -57,6 +57,9 @@
                             <i class="ti ti-file-export"></i> {% trans 'Export Configuration' %}
                         </button>
                         {% endif %}
+                        <a href="{% url 'manage_security_policy' %}" class="btn btn-outline-secondary">
+                            <i class="ti ti-shield-lock"></i> {% trans 'Security Settings' %}
+                        </a>
                         <a href="{% url 'manage_application' %}" class="btn btn-outline-primary">
                             <i class="ti ti-plus"></i> {% trans 'Add Application' %}
                         </a>

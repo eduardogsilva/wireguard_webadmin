@@ -5,6 +5,7 @@ from secrets import token_urlsafe
 from auth_gateway.models.auth import UserModel
 from auth_gateway.models.runtime import RuntimeConfig
 from auth_gateway.models.session import OIDCStateRecord, SessionRecord
+from auth_gateway.services.resolver import resolve_application, resolve_security
 from auth_gateway.storage.sqlite import SQLiteStorage
 
 # The last access is written at most this often, so requests do not write to the database
@@ -22,15 +23,31 @@ def credential_fingerprint(user: UserModel) -> str:
     return hashlib.sha256(value.encode()).hexdigest()[:32]
 
 
+def session_is_idle(session: SessionRecord, runtime_config: RuntimeConfig) -> bool:
+    """True when the session was unused for longer than its application allows."""
+    application = resolve_application(runtime_config, session.metadata.get("host", ""))
+    if not application:
+        return False
+    idle_timeout_minutes = resolve_security(runtime_config, application.id).idle_timeout_minutes
+    if not idle_timeout_minutes:
+        return False
+    last_seen = session.metadata.get("last_seen")
+    last_use = datetime.fromisoformat(last_seen) if last_seen else session.created_at
+    return datetime.now(UTC) - last_use > timedelta(minutes=idle_timeout_minutes)
+
+
 def session_is_valid(session: SessionRecord, runtime_config: RuntimeConfig) -> bool:
-    """A session ends when it is revoked or when the credentials of its user change or the user is removed."""
+    """
+    A session ends when it is revoked, when it is idle for too long or when the credentials of its user change or
+    the user is removed.
+    """
     if session_id_hash(session.session_id) in runtime_config.revoked_sessions:
         return False
     if session.username:
         user = runtime_config.users.get(session.username)
         if not user or session.metadata.get("credential") != credential_fingerprint(user):
             return False
-    return True
+    return not session_is_idle(session, runtime_config)
 
 
 class SessionService:
@@ -94,11 +111,17 @@ class SessionService:
         self.storage.save_session(session)
         return session
 
-    def touch(self, session: SessionRecord) -> None:
-        """Record the last access, at most once per LAST_SEEN_WRITE_INTERVAL."""
+    def touch(self, session: SessionRecord, idle_timeout_minutes: int = 0) -> None:
+        """
+        Record the last access, at most once per LAST_SEEN_WRITE_INTERVAL. Short idle timeouts are recorded more
+        often, otherwise the session could end too early.
+        """
+        write_interval = LAST_SEEN_WRITE_INTERVAL
+        if idle_timeout_minutes:
+            write_interval = min(write_interval, timedelta(minutes=idle_timeout_minutes) / 10)
         now = datetime.now(UTC)
         last_seen = session.metadata.get("last_seen")
-        if last_seen and now - datetime.fromisoformat(last_seen) < LAST_SEEN_WRITE_INTERVAL:
+        if last_seen and now - datetime.fromisoformat(last_seen) < write_interval:
             return
         session.metadata["last_seen"] = now.isoformat()
         self.storage.save_session(session)

@@ -24,7 +24,6 @@ class EffectivePolicy:
     totp_method_names: list[str] = field(default_factory=list)
     password_method_names: list[str] = field(default_factory=list)
     oidc_method_names: list[str] = field(default_factory=list)
-    factor_expirations: dict[str, int] = field(default_factory=dict)
 
 
 def expand_policy_users(runtime_config: RuntimeConfig, policy: PolicyModel) -> set[str]:
@@ -68,15 +67,12 @@ def build_effective_policy(runtime_config: RuntimeConfig, policy_name: str) -> E
         elif isinstance(method, LocalPasswordMethodModel):
             effective.password_method_names.append(method_name)
             effective.required_factors.append("password")
-            effective.factor_expirations["password"] = method.session_expiration_minutes
         elif isinstance(method, TotpMethodModel):
             effective.totp_method_names.append(method_name)
             effective.required_factors.append("totp")
-            effective.factor_expirations["totp"] = method.session_expiration_minutes or 720
         elif isinstance(method, OIDCMethodModel):
             effective.oidc_method_names.append(method_name)
             effective.required_factors.append("oidc")
-            effective.factor_expirations["oidc"] = method.session_expiration_minutes
 
     return effective
 

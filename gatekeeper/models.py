@@ -33,12 +33,6 @@ class AuthMethod(models.Model):
     # TOTP-specific fields
     totp_secret = models.CharField(max_length=255, blank=True, help_text=_("Shared/global TOTP secret key"))
 
-    # Session expiration (Local Password and OIDC only)
-    session_expiration_minutes = models.PositiveIntegerField(
-        default=720,
-        help_text=_("Session expiration time in minutes")
-    )
-
     # OIDC-specific fields
     oidc_provider = models.CharField(max_length=64, blank=True)
     oidc_client_id = models.CharField(max_length=255, blank=True)

@@ -1,17 +1,17 @@
 import asyncio
 import logging
+import math
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from slowapi.errors import RateLimitExceeded
 
 from auth_gateway.config_loader import RuntimeConfigStore
-from auth_gateway.limiter import get_real_client_ip, limiter
+from auth_gateway.limiter import LoginLimitExceeded, get_real_client_ip
 from auth_gateway.services.oidc_service import OIDCService
 from auth_gateway.services.session_service import SessionService
 from auth_gateway.services.session_snapshot import SNAPSHOT_INTERVAL_SECONDS, SessionSnapshot
@@ -19,6 +19,7 @@ from auth_gateway.settings import settings
 from auth_gateway.storage.sqlite import SQLiteStorage
 from auth_gateway.web.auth_routes import router as auth_router
 from auth_gateway.web.challenge_routes import router as challenge_router
+from auth_gateway.web.dependencies import ClientBlocked, refuse_blocked_client
 from auth_gateway.web.login_routes import router as login_router
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -56,10 +57,9 @@ app = FastAPI(
     redoc_url=None,
     openapi_url=None,
 )
-app.state.limiter = limiter
 
 
-async def _rate_limit_handler(request: Request, exc: RateLimitExceeded) -> HTMLResponse:
+async def _rate_limit_handler(request: Request, exc: LoginLimitExceeded) -> HTMLResponse:
     username = None
     try:
         form = await request.form()
@@ -77,12 +77,33 @@ async def _rate_limit_handler(request: Request, exc: RateLimitExceeded) -> HTMLR
     return templates.TemplateResponse(
         request,
         "ratelimit.html",
-        {"external_path": external_path, "back_url": str(request.url.path)},
+        {
+            "external_path": external_path,
+            "back_url": f"{external_path}{request.url.path}",
+            "wait_minutes": math.ceil(exc.retry_after / 60),
+        },
         status_code=429,
+        headers={"Retry-After": str(exc.retry_after)},
     )
 
 
-app.add_exception_handler(RateLimitExceeded, _rate_limit_handler)
+app.add_exception_handler(LoginLimitExceeded, _rate_limit_handler)
+
+
+async def _client_blocked_handler(request: Request, exc: ClientBlocked) -> HTMLResponse:
+    return request.app.state.templates.TemplateResponse(
+        request,
+        "error.html",
+        {
+            "external_path": request.app.state.settings.external_path,
+            "title": "Access denied",
+            "message": "Access from your network is temporarily blocked.",
+        },
+        status_code=403,
+    )
+
+
+app.add_exception_handler(ClientBlocked, _client_blocked_handler)
 
 
 @app.middleware("http")
@@ -115,8 +136,8 @@ async def access_log(request: Request, call_next):
 
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 app.include_router(auth_router)
-app.include_router(challenge_router)
-app.include_router(login_router)
+app.include_router(challenge_router, dependencies=[Depends(refuse_blocked_client)])
+app.include_router(login_router, dependencies=[Depends(refuse_blocked_client)])
 
 
 @app.get("/health")

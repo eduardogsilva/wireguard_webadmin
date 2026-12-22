@@ -4,6 +4,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import F, ProtectedError
+from django.forms.models import model_to_dict
 from django.http import JsonResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
@@ -22,11 +23,11 @@ from app_gateway.caddy_config_export import (
 from app_gateway.certificate_status import inspect_certificate
 from app_gateway.forms import (
     ApplicationForm, ApplicationHostForm, AccessPolicyForm,
-    ApplicationPolicyForm, ApplicationRouteForm, DnsChallengeCredentialForm
+    ApplicationPolicyForm, ApplicationRouteForm, DnsChallengeCredentialForm, SecurityPolicyForm
 )
 from app_gateway.models import (
     Application, ApplicationHost, AccessPolicy, ApplicationPolicy, ApplicationRoute, DnsChallengeCredential,
-    RESERVED_APP_NAME
+    RESERVED_APP_NAME, SecurityPolicy, get_security_policy
 )
 from app_gateway.setup_defaults import create_default_entries
 from cluster.models import ClusterSettings, Worker
@@ -77,6 +78,7 @@ def view_application_details(request):
         'application': application,
         'hosts': hosts,
         'routes': routes,
+        'security_policy': SecurityPolicy.objects.filter(application=application).first(),
         'is_reserved': is_reserved,
         'caddy_enabled': settings.CADDY_ENABLED,
         'pending_export': caddy_export_pending(),
@@ -516,6 +518,70 @@ def view_delete_application_policy(request):
         'cancel_url': cancel_url,
         'text': _('Are you sure you want to remove the default policy for "%(name)s"?') % {
             'name': application_policy.application.display_name
+        }
+    }
+    return render(request, 'generic_delete_confirmation.html', context)
+
+
+@login_required
+def view_manage_security_policy(request):
+    """Edit the global settings or, with application_uuid, the ones of an application."""
+    if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=50).exists():
+        return render(request, 'access_denied.html', {'page_title': _('Access Denied')})
+
+    application_uuid = request.GET.get('application_uuid')
+    if application_uuid:
+        application = get_object_or_404(Application, uuid=application_uuid)
+        security_policy = SecurityPolicy.objects.filter(application=application).first()
+        if not security_policy:
+            global_values = model_to_dict(get_security_policy(), exclude=['id', 'application'])
+            security_policy = SecurityPolicy(application=application, **global_values)
+        title = _('Security Settings: %(name)s') % {'name': application}
+        cancel_url = reverse('view_application') + f'?uuid={application.uuid}'
+    else:
+        security_policy = get_security_policy()
+        title = _('Global Security Settings')
+        cancel_url = reverse('app_gateway_list')
+
+    form = SecurityPolicyForm(request.POST or None, instance=security_policy, cancel_url=cancel_url)
+    if form.is_valid():
+        form.save()
+        messages.success(request, _('Security settings saved successfully.'))
+        auto_apply_caddy_config(request)
+        return redirect(cancel_url)
+
+    context = {
+        'form': form,
+        'application': security_policy.application,
+        'title': title,
+        'page_title': title,
+    }
+    return render(request, 'app_gateway/security_policy_form.html', context)
+
+
+@login_required
+def view_delete_security_policy(request):
+    if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=50).exists():
+        return render(request, 'access_denied.html', {'page_title': _('Access Denied')})
+
+    security_policy = get_object_or_404(
+        SecurityPolicy, application__isnull=False, application__uuid=request.GET.get('application_uuid')
+    )
+    application = security_policy.application
+    cancel_url = reverse('view_application') + f'?uuid={application.uuid}'
+
+    if request.method == 'POST':
+        security_policy.delete()
+        messages.success(request, _('The application now uses the global security settings.'))
+        auto_apply_caddy_config(request)
+        return redirect(cancel_url)
+
+    context = {
+        'security_policy': security_policy,
+        'title': _('Use Global Security Settings'),
+        'cancel_url': cancel_url,
+        'text': _('Are you sure you want to remove the security settings of "%(name)s" and use the global ones?') % {
+            'name': application
         }
     }
     return render(request, 'generic_delete_confirmation.html', context)

@@ -5,13 +5,14 @@ from fastapi.responses import PlainTextResponse, RedirectResponse
 
 from auth_gateway.limiter import get_real_client_ip
 from auth_gateway.services.policy_engine import evaluate_ip_access, extract_client_ip
-from auth_gateway.services.resolver import resolve_request_context
+from auth_gateway.services.resolver import resolve_application, resolve_request_context, resolve_security
 from auth_gateway.web.dependencies import (
     build_external_url,
     get_effective_policy,
     get_runtime_config,
     get_session,
     get_session_factors,
+    is_scanner,
     session_is_allowed,
 )
 
@@ -23,6 +24,11 @@ async def auth_check(request: Request):
     runtime_config = get_runtime_config(request)
     forwarded_host = request.headers.get("x-forwarded-host", request.headers.get("host", ""))
     forwarded_uri = request.headers.get("x-forwarded-uri", "/")
+    application = resolve_application(runtime_config, forwarded_host)
+    if application:
+        security = resolve_security(runtime_config, application.id)
+        if is_scanner(request, application.id, security, forwarded_host, forwarded_uri):
+            return PlainTextResponse("Access denied.", status_code=403)
     context = resolve_request_context(runtime_config, forwarded_host, forwarded_uri)
     if not context:
         return PlainTextResponse("Application was not found.", status_code=403)
@@ -40,7 +46,7 @@ async def auth_check(request: Request):
     if effective_policy.ip_method_names and not ip_allowed:
         return PlainTextResponse("Access denied for this IP address.", status_code=403)
 
-    session = get_session(request)
+    session = get_session(request, forwarded_host)
     if not session_is_allowed(session, effective_policy):
         if session and session.username:
             return PlainTextResponse("Authenticated user is not allowed by this policy.", status_code=403)
@@ -62,7 +68,7 @@ async def auth_check(request: Request):
     response = PlainTextResponse("OK", status_code=200)
     response.headers["Cache-Control"] = "no-store"
     if session:
-        request.app.state.session_service.touch(session)
+        request.app.state.session_service.touch(session, security.idle_timeout_minutes)
         if session.username:
             response.headers["X-Auth-User"] = _safe_header(session.username)
         if session.email:

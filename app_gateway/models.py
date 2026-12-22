@@ -1,6 +1,9 @@
 import uuid
 
+from django.core.validators import MinValueValidator
 from django.db import models
+from django.db.models import F, Q
+from django.db.models.lookups import IsNull
 from django.utils.translation import gettext_lazy as _
 
 from app_gateway.dns_providers import DNS_PROVIDER_CHOICES
@@ -16,6 +19,23 @@ CERTIFICATE_TYPE_CHOICES = (
 )
 
 ACME_CHALLENGE_LABEL = '_acme-challenge'
+
+CHALLENGE_DIFFICULTY_CHOICES = (
+    ('disabled', _('Disabled')),
+    ('low', _('Low (less than 1 second)')),
+    ('normal', _('Normal (1 to 2 seconds)')),
+    ('high', _('High (3 to 5 seconds)')),
+    ('very_high', _('Very high (about 10 seconds)')),
+)
+
+DEFAULT_BAIT_PATHS = '\n'.join((
+    '/.env', '/.git/config', '/.aws/credentials', '/.ssh/id_rsa', '/.svn/entries', '/.vscode/sftp.json',
+    '/phpinfo.php', '/info.php', '/wp-config.php.bak',
+))
+
+DEFAULT_EXEMPT_NETWORKS = '\n'.join((
+    '127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '::1/128', 'fc00::/7',
+))
 
 
 def acme_challenge_base(hostname):
@@ -185,6 +205,58 @@ class ApplicationPolicy(models.Model):
     class Meta:
         verbose_name = 'Application Policy'
         verbose_name_plural = 'Application Policies'
+
+
+class SecurityPolicy(models.Model):
+    """Login security settings of an application, or the global ones when no application is set."""
+    application = models.OneToOneField(
+        Application, on_delete=models.CASCADE, null=True, blank=True, related_name='security_policy'
+    )
+
+    session_duration_minutes = models.PositiveIntegerField(default=720, validators=[MinValueValidator(1)])
+    idle_timeout_minutes = models.PositiveIntegerField(default=0)
+    persistent_session = models.BooleanField(default=False)
+
+    attempts_per_minute = models.PositiveIntegerField(default=5, validators=[MinValueValidator(1)])
+    failures_per_hour = models.PositiveIntegerField(default=20)
+
+    challenge_difficulty = models.CharField(max_length=16, default='normal', choices=CHALLENGE_DIFFICULTY_CHOICES)
+    challenge_progressive = models.BooleanField(default=True)
+
+    scanner_block_enabled = models.BooleanField(default=False)
+    scanner_block_minutes = models.PositiveIntegerField(default=60, validators=[MinValueValidator(1)])
+    bait_paths = models.TextField(blank=True, default=DEFAULT_BAIT_PATHS)
+    # Only used from the global policy
+    exempt_networks = models.TextField(blank=True, default=DEFAULT_EXEMPT_NETWORKS)
+
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+    uuid = models.UUIDField(unique=True, default=uuid.uuid4, editable=False)
+
+    def __str__(self):
+        return str(self.application) if self.application else 'Global'
+
+    class Meta:
+        verbose_name = 'Security Policy'
+        verbose_name_plural = 'Security Policies'
+        constraints = [
+            # NULL values are distinct in SQLite, so a constraint on the field would allow several global policies
+            models.UniqueConstraint(
+                IsNull(F('application'), True),
+                condition=Q(application__isnull=True),
+                name='unique_global_security_policy',
+            ),
+        ]
+
+
+def get_security_policy(application=None):
+    """Policy in effect for the application: its own or the global one."""
+    if application:
+        security_policy = SecurityPolicy.objects.filter(application=application).first()
+        if security_policy:
+            return security_policy
+    security_policy, security_policy_created = SecurityPolicy.objects.get_or_create(application=None)
+    return security_policy
 
 
 class ApplicationRoute(models.Model):

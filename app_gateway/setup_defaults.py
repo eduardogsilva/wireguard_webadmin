@@ -54,7 +54,12 @@ def sync_webadmin_hosts(application):
 
 
 def create_default_entries(**kwargs):
-    from app_gateway.models import AccessPolicy, Application, ApplicationPolicy, RESERVED_APP_NAME
+    from app_gateway.models import (
+        AccessPolicy, Application, ApplicationPolicy, RESERVED_APP_NAME, get_security_policy
+    )
+
+    # Global security policy
+    get_security_policy()
 
     # Default access policies
     public_policy = AccessPolicy.objects.filter(policy_type='public').order_by('created').first()

@@ -103,7 +103,7 @@ PROJECTS = [
             ['django', 'crispy_forms', 'crispy_bootstrap5', 'whitenoise', 'gunicorn', 'pyotp', 'qrcode', 'PIL',
              'argon2', 'pytz', 'requests']),
     Project('auth-gateway', BASE_DIR / 'containers' / 'auth-gateway', 'eduardosilva/wireguard_webadmin_auth_gateway',
-            ['fastapi', 'uvicorn', 'authlib', 'httpx', 'jinja2', 'multipart', 'pydantic_settings', 'pyotp', 'slowapi',
+            ['fastapi', 'uvicorn', 'authlib', 'httpx', 'jinja2', 'multipart', 'pydantic_settings', 'pyotp', 'limits',
              'argon2']),
     Project('rrdtool', BASE_DIR / 'containers' / 'rrdtool', 'eduardosilva/wireguard_webadmin_rrdtool',
             ['requests'], ['wgrrd.py']),

@@ -2,7 +2,7 @@ from django.contrib import admin
 
 from app_gateway.models import (
     AccessPolicy, Application, ApplicationHost,
-    ApplicationPolicy, ApplicationRoute,
+    ApplicationPolicy, ApplicationRoute, SecurityPolicy,
 )
 
 
@@ -33,6 +33,13 @@ class AccessPolicyAdmin(admin.ModelAdmin):
     filter_horizontal = ('groups', 'methods')
 
 admin.site.register(AccessPolicy, AccessPolicyAdmin)
+
+
+class SecurityPolicyAdmin(admin.ModelAdmin):
+    list_display = ('__str__', 'session_duration_minutes', 'attempts_per_minute', 'scanner_block_enabled', 'created', 'updated')
+    search_fields = ('application__name', 'application__display_name')
+
+admin.site.register(SecurityPolicy, SecurityPolicyAdmin)
 
 
 class ApplicationPolicyAdmin(admin.ModelAdmin):

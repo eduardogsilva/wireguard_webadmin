@@ -272,12 +272,23 @@ def build_caddyfile(apps, auth_policies, routes, tls_data=None):
             lines.append(f"{indent}  }}")
         lines.append(f"{indent}}}")
 
-    def emit_protected_handle(path_matcher, base, upstream_path, allow_invalid_cert=False, host_header=None):
-        lines.append(handle_open(path_matcher))
+    def emit_forward_auth():
         lines.append(f"    forward_auth {AUTH_GATEWAY_INTERNAL_URL} {{")
         lines.append(f"      uri {AUTH_GATEWAY_CHECK_URI}")
         lines.append("      copy_headers X-Auth-User X-Auth-Email X-Auth-Groups X-Auth-Factors X-Auth-Policy")
         lines.append("    }")
+
+    def emit_deny_handle(path_matcher):
+        # The gateway only takes note of the bait paths: the route is denied by Caddy whatever it answers
+        lines.append(handle_open(path_matcher))
+        emit_forward_auth()
+        lines.append("    respond 403")
+        lines.append("  }")
+        lines.append("")
+
+    def emit_protected_handle(path_matcher, base, upstream_path, allow_invalid_cert=False, host_header=None):
+        lines.append(handle_open(path_matcher))
+        emit_forward_auth()
         emit_reverse_proxy(base, upstream_path, allow_invalid_cert=allow_invalid_cert, host_header=host_header)
         lines.append("  }")
         lines.append("")
@@ -331,16 +342,21 @@ def build_caddyfile(apps, auth_policies, routes, tls_data=None):
             lines.append("")
             return
 
+        # Public and denied routes are answered by Caddy alone, except when the gateway has to look for scanners
+        scanner_block_enabled = app_route_data.get("security", {}).get("scanner_block_enabled", False)
+
         route_list = sorted(app_route_data.get("routes", []), key=lambda route: len(route.get("path_prefix", "")), reverse=True)
         for route_index, route in enumerate(route_list):
             path_prefix = route.get("path_prefix", "/")
             policy_type = get_policy_type(route.get("policy"))
             matcher = emit_route_matcher(f"route_{app_id}_{route_index}", path_prefix)
-            if policy_type == "bypass":
+            if policy_type == "bypass" and not scanner_block_enabled:
                 lines.append(handle_open(matcher))
                 emit_reverse_proxy(base, upstream_path, allow_invalid_cert=allow_invalid_cert, host_header=host_header)
                 lines.append("  }")
                 lines.append("")
+            elif policy_type == "deny" and scanner_block_enabled:
+                emit_deny_handle(matcher)
             elif policy_type == "deny":
                 lines.append(handle_open(matcher))
                 lines.append("    respond 403")
@@ -350,8 +366,10 @@ def build_caddyfile(apps, auth_policies, routes, tls_data=None):
                 emit_protected_handle(matcher, base, upstream_path, allow_invalid_cert=allow_invalid_cert, host_header=host_header)
 
         default_policy_type = get_policy_type(app_route_data.get("default_policy"))
-        if default_policy_type == "bypass":
+        if default_policy_type == "bypass" and not scanner_block_enabled:
             emit_reverse_proxy(base, upstream_path, indent="  ", allow_invalid_cert=allow_invalid_cert, host_header=host_header)
+        elif default_policy_type == "deny" and scanner_block_enabled:
+            emit_deny_handle(None)
         elif default_policy_type == "deny":
             lines.append("  respond 403")
         else:
