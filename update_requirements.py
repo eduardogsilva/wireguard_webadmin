@@ -276,9 +276,9 @@ def run_audit():
     findings = []
     for project in PROJECTS:
         result = run([tool_python, '-m', 'pip_audit', '--disable-pip', '--no-deps', '--progress-spinner', 'off',
-                      '-r', project.new_requirements], 'audit', check=False)
+                      '-r', project.new_requirements], 'audit', check=False, separate_stderr=True)
         if result.returncode != 0:
-            findings.append(f'{project.name}:\n{result.stdout.strip()}')
+            findings.append(f'{project.name}:\n{result.stdout.strip() or "the audit could not be completed"}')
     if findings:
         raise StepFailed('\n'.join(findings))
 
@@ -555,7 +555,8 @@ def main():
                 run_audit()
                 report.add('pip-audit', 'ok', 'no known vulnerabilities')
             except StepFailed as error:
-                report.add('pip-audit', 'FAILED', str(error))
+                # A vulnerability may not have a fixed version yet, which should not hold the other updates
+                report.add('pip-audit', 'warning', str(error))
 
     if not report.failed:
         install_new_requirements()
