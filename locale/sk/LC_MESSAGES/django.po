@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:59-0300\n"
+"POT-Creation-Date: 2026-12-22 18:26-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -42,12 +42,12 @@ msgstr "Späť"
 #: templates/app_gateway/application_details.html:181
 #: templates/firewall/manage_firewall_rule.html:328
 #: templates/firewall/manage_redirect_rule.html:79
-#: templates/gatekeeper/gatekeeper_list.html:108
-#: templates/gatekeeper/gatekeeper_list.html:151
-#: templates/gatekeeper/gatekeeper_list.html:196
-#: templates/gatekeeper/gatekeeper_list.html:244
-#: templates/gatekeeper/gatekeeper_list.html:261
-#: templates/gatekeeper/gatekeeper_list.html:313
+#: templates/gatekeeper/gatekeeper_list.html:114
+#: templates/gatekeeper/gatekeeper_list.html:157
+#: templates/gatekeeper/gatekeeper_list.html:202
+#: templates/gatekeeper/gatekeeper_list.html:250
+#: templates/gatekeeper/gatekeeper_list.html:267
+#: templates/gatekeeper/gatekeeper_list.html:319
 #: templates/scheduler/scheduleprofile_form.html:125
 #: templates/scheduler/scheduleprofile_list.html:39
 #: templates/speed_profiles/speed_profile_list.html:54
@@ -97,7 +97,7 @@ msgstr "Uložiť"
 #: templates/app_gateway/application_details.html:36
 #: templates/app_gateway/application_host_form.html:35
 #: templates/dns/static_host_list.html:68
-#: templates/gatekeeper/gatekeeper_list.html:180
+#: templates/gatekeeper/gatekeeper_list.html:186
 #: templates/routing_templates/list.html:9
 #: templates/scheduler/scheduleprofile_list.html:13
 #: templates/speed_profiles/speed_profile_list.html:10
@@ -153,14 +153,15 @@ msgstr "Povolené"
 #: app_gateway/views.py:439 app_gateway/views.py:466 app_gateway/views.py:502
 #: app_gateway/views.py:530 app_gateway/views.py:565 app_gateway/views.py:593
 #: app_gateway/views.py:644 app_gateway/views.py:673 app_gateway/views.py:696
-#: app_gateway/views.py:733 app_gateway/views.py:761 cluster/views.py:56
-#: cluster/views.py:102 cluster/views.py:149 cluster/views.py:216
-#: gatekeeper/views.py:28 gatekeeper/views.py:58 gatekeeper/views.py:73
-#: gatekeeper/views.py:124 gatekeeper/views.py:148 gatekeeper/views.py:179
-#: gatekeeper/views.py:203 gatekeeper/views.py:252 gatekeeper/views.py:324
-#: gatekeeper/views.py:355 gatekeeper/views.py:379 gatekeeper/views.py:410
-#: gatekeeper/views.py:434 gatekeeper/views.py:484 speed_profiles/views.py:41
-#: speed_profiles/views.py:83 templates/access_denied.html:9
+#: app_gateway/views.py:733 app_gateway/views.py:761 cluster/views.py:57
+#: cluster/views.py:103 cluster/views.py:150 cluster/views.py:217
+#: gatekeeper/views.py:29 gatekeeper/views.py:60 gatekeeper/views.py:76
+#: gatekeeper/views.py:91 gatekeeper/views.py:142 gatekeeper/views.py:166
+#: gatekeeper/views.py:197 gatekeeper/views.py:221 gatekeeper/views.py:270
+#: gatekeeper/views.py:342 gatekeeper/views.py:373 gatekeeper/views.py:397
+#: gatekeeper/views.py:428 gatekeeper/views.py:452 gatekeeper/views.py:502
+#: speed_profiles/views.py:41 speed_profiles/views.py:83
+#: templates/access_denied.html:9
 msgid "Access Denied"
 msgstr "Prístup zamietnutý"
 
@@ -278,7 +279,7 @@ msgstr ""
 "WireGuard je v nastaveniach clustra na primárnom serveri vypnutý, preto "
 "nepublikuje aplikácie, kým ho znova nezapnete."
 
-#: app_gateway/forms.py:55 cluster/views.py:70
+#: app_gateway/forms.py:55 cluster/views.py:71
 #: templates/template_parts/base_sidebar.html:46
 #: templates/template_parts/base_sidebar.html:47 wireguard_peer/icons.py:54
 msgid "Cluster"
@@ -809,7 +810,7 @@ msgstr "Chránené"
 
 #: app_gateway/models.py:172 gatekeeper/models.py:136
 #: templates/app_gateway/access_policy_type_select.html:38
-#: templates/gatekeeper/gatekeeper_list.html:303
+#: templates/gatekeeper/gatekeeper_list.html:309
 msgid "Deny"
 msgstr "Odmietnuť"
 
@@ -862,7 +863,8 @@ msgstr "Nedostupné"
 msgid "No certificate is being served for this hostname."
 msgstr "Pre tento názov hostiteľa sa neposkytuje žiadny certifikát."
 
-#: app_gateway/views.py:158 templates/gatekeeper/gatekeeper_list.html:356
+#: app_gateway/views.py:158 templates/gatekeeper/gatekeeper_list.html:362
+#: templates/gatekeeper/restricted_ips.html:43
 #: templates/wireguard/peer_list/script_wireguard_status_update.html:113
 #: templates/wireguard/wireguard_manage_peer.html:97 wireguard/forms.py:65
 #: wireguard_peer/forms.py:128 wireguard_tools/functions.py:82
@@ -1349,8 +1351,9 @@ msgstr "IP zámok"
 #: templates/firewall/manage_redirect_rule.html:35
 #: templates/firewall/manage_redirect_rule.html:59
 #: templates/firewall/manage_redirect_rule.html:60
-#: templates/gatekeeper/gatekeeper_list.html:287
-#: templates/gatekeeper/gatekeeper_list.html:340
+#: templates/gatekeeper/gatekeeper_list.html:293
+#: templates/gatekeeper/gatekeeper_list.html:346
+#: templates/gatekeeper/restricted_ips.html:9
 #: templates/wireguard/wireguard_status.html:42
 msgid "IP Address"
 msgstr "IP adresa"
@@ -1428,15 +1431,15 @@ msgstr "Cluster nie je povolený"
 msgid "Worker update is required."
 msgstr "Vyžaduje sa aktualizácia workera."
 
-#: cluster/views.py:154
+#: cluster/views.py:155
 msgid "Edit Worker: "
 msgstr "Upraviť Worker: "
 
-#: cluster/views.py:161
+#: cluster/views.py:162
 msgid "Worker deleted|Worker deleted: "
 msgstr "Worker vymazaný|Worker vymazaný: "
 
-#: cluster/views.py:164
+#: cluster/views.py:165
 msgid ""
 "Worker not deleted|Move the WireGuard instances of this worker to another "
 "server first: "
@@ -1444,24 +1447,24 @@ msgstr ""
 "Worker nebol vymazaný|Najprv presuňte inštancie WireGuard tohto workera na "
 "iný server: "
 
-#: cluster/views.py:168
+#: cluster/views.py:169
 msgid "Worker not deleted|Invalid confirmation."
 msgstr "Worker nebol vymazaný|Neplatné potvrdenie."
 
-#: cluster/views.py:171 templates/cluster/workers_list.html:76
+#: cluster/views.py:172 templates/cluster/workers_list.html:76
 #: templates/cluster/workers_list.html:186
 msgid "Add Worker"
 msgstr "Pridať Worker"
 
-#: cluster/views.py:178
+#: cluster/views.py:179
 msgid "Worker created|Worker created: "
 msgstr "Worker vytvorený|Worker vytvorený: "
 
-#: cluster/views.py:180
+#: cluster/views.py:181
 msgid "Worker updated|Worker updated: "
 msgstr "Worker aktualizovaný|Worker aktualizovaný: "
 
-#: cluster/views.py:185
+#: cluster/views.py:186
 msgid ""
 "\n"
 "        <h5>Worker</h5>\n"
@@ -1514,11 +1517,11 @@ msgstr ""
 "kým nie sú znova povolené.</p>\n"
 "        "
 
-#: cluster/views.py:225
+#: cluster/views.py:226
 msgid "Cluster settings updated successfully."
 msgstr "Nastavenia clustra úspešne aktualizované."
 
-#: cluster/views.py:240
+#: cluster/views.py:241
 msgid ""
 "\n"
 "        <h5>Cluster Enabled</h5>\n"
@@ -1581,7 +1584,7 @@ msgstr ""
 "konfigurácií peerov a VPN pozvánky).</p>\n"
 "        "
 
-#: cluster/views.py:257 templates/cluster/workers_list.html:9
+#: cluster/views.py:258 templates/cluster/workers_list.html:9
 #: templates/cluster/workers_list.html:77
 msgid "Cluster Settings"
 msgstr "Nastavenia Clustra"
@@ -2057,15 +2060,15 @@ msgstr ""
 "overenie tajomstva."
 
 #: gatekeeper/forms.py:48 templates/accounts/login.html:14
-#: templates/gatekeeper/gatekeeper_list.html:76
+#: templates/gatekeeper/gatekeeper_list.html:82
 #: templates/user_manager/list.html:9 user_manager/forms.py:13
 #: vpn_invite/forms.py:269
 msgid "Username"
 msgstr "Používateľské meno"
 
 #: gatekeeper/forms.py:49 gatekeeper/forms.py:383
-#: templates/gatekeeper/gatekeeper_list.html:77
-#: templates/gatekeeper/gatekeeper_list.html:235
+#: templates/gatekeeper/gatekeeper_list.html:83
+#: templates/gatekeeper/gatekeeper_list.html:241
 #: templates/wireguard/peer_list/peer_preview_modal.html:81
 msgid "Email"
 msgstr "E-mail"
@@ -2114,11 +2117,11 @@ msgstr "Neplatný PIN TOTP."
 msgid "Invalid TOTP secret format. Must be a valid Base32 string."
 msgstr "Neplatný formát tajomstva TOTP. Musí to byť platný reťazec Base32."
 
-#: gatekeeper/forms.py:143 templates/gatekeeper/gatekeeper_list.html:135
+#: gatekeeper/forms.py:143 templates/gatekeeper/gatekeeper_list.html:141
 msgid "Group Name"
 msgstr "Názov skupiny"
 
-#: gatekeeper/forms.py:144 templates/gatekeeper/gatekeeper_list.html:136
+#: gatekeeper/forms.py:144 templates/gatekeeper/gatekeeper_list.html:142
 msgid "Members"
 msgstr "Členovia"
 
@@ -2185,13 +2188,13 @@ msgstr "Validačný PIN TOTP musí byť prázdny pre autentifikáciu OIDC."
 msgid "Authentication Method"
 msgstr "Metóda autentifikácie"
 
-#: gatekeeper/forms.py:292 templates/gatekeeper/gatekeeper_list.html:288
+#: gatekeeper/forms.py:292 templates/gatekeeper/gatekeeper_list.html:294
 msgid "Prefix Length"
 msgstr "Dĺžka prefixu"
 
 #: gatekeeper/forms.py:293 templates/firewall/firewall_rule_list.html:48
 #: templates/firewall/manage_firewall_rule.html:307
-#: templates/gatekeeper/gatekeeper_list.html:289
+#: templates/gatekeeper/gatekeeper_list.html:295
 msgid "Action"
 msgstr "Akcia"
 
@@ -2200,7 +2203,7 @@ msgstr "Akcia"
 msgid "Prefix length for IPv%(version)d must be between 0 and %(max)d."
 msgstr "Dĺžka prefixu pre IPv%(version)d musí byť medzi 0 a %(max)d."
 
-#: gatekeeper/forms.py:352 templates/gatekeeper/gatekeeper_list.html:252
+#: gatekeeper/forms.py:352 templates/gatekeeper/gatekeeper_list.html:258
 msgid "Domain"
 msgstr "Doména"
 
@@ -2232,11 +2235,11 @@ msgstr "Heslo pre miestnu autentifikáciu (ak nepoužívate, nechajte prázdne)"
 msgid "Per-user TOTP secret key"
 msgstr "Tajný kľúč TOTP pre jednotlivých používateľov"
 
-#: gatekeeper/models.py:136 templates/gatekeeper/gatekeeper_list.html:301
+#: gatekeeper/models.py:136 templates/gatekeeper/gatekeeper_list.html:307
 msgid "Allow"
 msgstr "Povoliť"
 
-#: gatekeeper/views.py:62
+#: gatekeeper/views.py:64
 #, python-format
 msgid ""
 "Session ended|The session of %(user)s ends on its server within a minute."
@@ -2244,23 +2247,40 @@ msgstr ""
 "Relácia ukončená|Relácia používateľa %(user)s sa na jej serveri ukončí do "
 "minúty."
 
-#: gatekeeper/views.py:66
+#: gatekeeper/views.py:68
 msgid "Session not found|The session is no longer active."
 msgstr "Relácia sa nenašla|Relácia už nie je aktívna."
 
-#: gatekeeper/views.py:79
+#: gatekeeper/views.py:80
+#, fuzzy, python-format
+#| msgid ""
+#| "Session ended|The session of %(user)s ends on its server within a minute."
+msgid ""
+"IP released|The restrictions of %(client)s in this application end on every "
+"server within a few minutes."
+msgstr ""
+"Relácia ukončená|Relácia používateľa %(user)s sa na jej serveri ukončí do "
+"minúty."
+
+#: gatekeeper/views.py:84
+#, fuzzy
+#| msgid "No Routes configured for this application."
+msgid "IP not found|The IP is no longer restricted in this application."
+msgstr "Pre túto aplikáciu nie sú konfigurované žiadne trasy."
+
+#: gatekeeper/views.py:97
 msgid "Edit Gatekeeper User"
 msgstr "Upraviť používateľa Gatekeeper"
 
-#: gatekeeper/views.py:82
+#: gatekeeper/views.py:100
 msgid "Create Gatekeeper User"
 msgstr "Vytvoriť používateľa Gatekeeper"
 
-#: gatekeeper/views.py:89
+#: gatekeeper/views.py:107
 msgid "Gatekeeper User saved successfully."
 msgstr "Používateľ Gatekeeper bol úspešne uložený."
 
-#: gatekeeper/views.py:95
+#: gatekeeper/views.py:113
 msgid ""
 "\n"
 "        <h4>Gatekeeper User</h4>\n"
@@ -2303,57 +2323,57 @@ msgstr ""
 "        6-miestneho kódu PIN.</p>\n"
 "        "
 
-#: gatekeeper/views.py:132
+#: gatekeeper/views.py:150
 msgid "Gatekeeper User deleted successfully."
 msgstr "Používateľ Gatekeeper bol úspešne odstránený."
 
-#: gatekeeper/views.py:138
+#: gatekeeper/views.py:156
 msgid "Delete Gatekeeper User"
 msgstr "Odstrániť používateľa Gatekeeper"
 
-#: gatekeeper/views.py:140
+#: gatekeeper/views.py:158
 #, python-format
 msgid "Are you sure you want to delete the user \"%(username)s\"?"
 msgstr "Naozaj chcete odstrániť používateľa \"%(username)s\"?"
 
-#: gatekeeper/views.py:154
+#: gatekeeper/views.py:172
 msgid "Edit Gatekeeper Group"
 msgstr "Upraviť skupinu Gatekeeper"
 
-#: gatekeeper/views.py:157
+#: gatekeeper/views.py:175
 msgid "Create Gatekeeper Group"
 msgstr "Vytvoriť skupinu Gatekeeper"
 
-#: gatekeeper/views.py:164
+#: gatekeeper/views.py:182
 msgid "Gatekeeper Group saved successfully."
 msgstr "Skupina Gatekeeper bola úspešne uložená."
 
-#: gatekeeper/views.py:187
+#: gatekeeper/views.py:205
 msgid "Gatekeeper Group deleted successfully."
 msgstr "Skupina Gatekeeper bola úspešne odstránená."
 
-#: gatekeeper/views.py:193
+#: gatekeeper/views.py:211
 msgid "Delete Gatekeeper Group"
 msgstr "Odstrániť skupinu Gatekeeper"
 
-#: gatekeeper/views.py:195
+#: gatekeeper/views.py:213
 #, python-format
 msgid "Are you sure you want to delete the group \"%(name)s\"?"
 msgstr "Naozaj chcete odstrániť skupinu \"%(name)s\"?"
 
-#: gatekeeper/views.py:209
+#: gatekeeper/views.py:227
 msgid "Edit Authentication Method"
 msgstr "Upraviť metódu autentifikácie"
 
-#: gatekeeper/views.py:212
+#: gatekeeper/views.py:230
 msgid "Create Authentication Method"
 msgstr "Vytvoriť metódu autentifikácie"
 
-#: gatekeeper/views.py:219
+#: gatekeeper/views.py:237
 msgid "Authentication Method saved successfully."
 msgstr "Metóda autentifikácie bola úspešne uložená."
 
-#: gatekeeper/views.py:225
+#: gatekeeper/views.py:243
 msgid ""
 "\n"
 "        <h4>Authentication Types</h4>\n"
@@ -2395,7 +2415,7 @@ msgstr ""
 "použije <strong>globálne tajomstvo TOTP</strong>. </p>\n"
 "        "
 
-#: gatekeeper/views.py:263
+#: gatekeeper/views.py:281
 #, python-format
 msgid ""
 "Cannot delete authentication method \"%(method)s\" because it is used by the "
@@ -2404,83 +2424,83 @@ msgstr ""
 "Nie je možné odstrániť metódu autentifikácie \"%(method)s\", pretože ju "
 "používajú nasledujúce politiky: %(policies)s."
 
-#: gatekeeper/views.py:269
+#: gatekeeper/views.py:287
 msgid "Authentication Method deleted successfully."
 msgstr "Metóda autentifikácie bola úspešne odstránená."
 
-#: gatekeeper/views.py:275
+#: gatekeeper/views.py:293
 msgid "Delete Authentication Method"
 msgstr "Odstrániť metódu autentifikácie"
 
-#: gatekeeper/views.py:277
+#: gatekeeper/views.py:295
 #, python-format
 msgid "Are you sure you want to delete the authentication method \"%(name)s\"?"
 msgstr "Naozaj chcete odstrániť metódu autentifikácie \"%(name)s\"?"
 
-#: gatekeeper/views.py:330
+#: gatekeeper/views.py:348
 msgid "Edit Allowed Domain"
 msgstr "Upraviť povolenú doménu"
 
-#: gatekeeper/views.py:333 templates/gatekeeper/gatekeeper_list.html:217
+#: gatekeeper/views.py:351 templates/gatekeeper/gatekeeper_list.html:223
 msgid "Add Allowed Domain"
 msgstr "Pridať povolenú doménu"
 
-#: gatekeeper/views.py:340
+#: gatekeeper/views.py:358
 msgid "Allowed Domain saved successfully."
 msgstr "Povolená doména bola úspešne uložená."
 
-#: gatekeeper/views.py:363
+#: gatekeeper/views.py:381
 msgid "Allowed Domain deleted successfully."
 msgstr "Povolená doména bola úspešne odstránená."
 
-#: gatekeeper/views.py:369
+#: gatekeeper/views.py:387
 msgid "Delete Allowed Domain"
 msgstr "Odstrániť povolenú doménu"
 
-#: gatekeeper/views.py:371
+#: gatekeeper/views.py:389
 #, python-format
 msgid "Are you sure you want to delete the allowed domain \"%(domain)s\"?"
 msgstr "Naozaj chcete odstrániť povolenú doménu \"%(domain)s\"?"
 
-#: gatekeeper/views.py:385
+#: gatekeeper/views.py:403
 msgid "Edit Allowed Email"
 msgstr "Upraviť povolený e-mail"
 
-#: gatekeeper/views.py:388 templates/gatekeeper/gatekeeper_list.html:214
+#: gatekeeper/views.py:406 templates/gatekeeper/gatekeeper_list.html:220
 msgid "Add Allowed Email"
 msgstr "Pridať povolený e-mail"
 
-#: gatekeeper/views.py:395
+#: gatekeeper/views.py:413
 msgid "Allowed Email saved successfully."
 msgstr "Povolený e-mail bol úspešne uložený."
 
-#: gatekeeper/views.py:418
+#: gatekeeper/views.py:436
 msgid "Allowed Email deleted successfully."
 msgstr "Povolený e-mail bol úspešne odstránený."
 
-#: gatekeeper/views.py:424
+#: gatekeeper/views.py:442
 msgid "Delete Allowed Email"
 msgstr "Odstrániť povolený e-mail"
 
-#: gatekeeper/views.py:426
+#: gatekeeper/views.py:444
 #, python-format
 msgid "Are you sure you want to delete the allowed email \"%(email)s\"?"
 msgstr "Naozaj chcete odstrániť povolený e-mail \"%(email)s\"?"
 
-#: gatekeeper/views.py:440
+#: gatekeeper/views.py:458
 msgid "Edit IP Address"
 msgstr "Upraviť IP adresu"
 
-#: gatekeeper/views.py:443 templates/gatekeeper/gatekeeper_list.html:278
+#: gatekeeper/views.py:461 templates/gatekeeper/gatekeeper_list.html:284
 #: templates/wireguard/wireguard_manage_peer.html:177
 msgid "Add IP Address"
 msgstr "Pridať IP adresu"
 
-#: gatekeeper/views.py:450
+#: gatekeeper/views.py:468
 msgid "IP Address saved successfully."
 msgstr "IP adresa bola úspešne uložená."
 
-#: gatekeeper/views.py:456
+#: gatekeeper/views.py:474
 msgid ""
 "\n"
 "        <h5>IP Address List</h5>\n"
@@ -2527,15 +2547,15 @@ msgstr ""
 "(napr. „Kancelárska sieť“, „Blokovaný útočník“).</p>\n"
 "        "
 
-#: gatekeeper/views.py:492
+#: gatekeeper/views.py:510
 msgid "IP Address deleted successfully."
 msgstr "IP adresa bola úspešne odstránená."
 
-#: gatekeeper/views.py:498
+#: gatekeeper/views.py:516
 msgid "Delete IP Address"
 msgstr "Odstrániť IP adresu"
 
-#: gatekeeper/views.py:500
+#: gatekeeper/views.py:518
 #, python-format
 msgid "Are you sure you want to delete the IP address \"%(address)s\"?"
 msgstr "Naozaj chcete odstrániť IP adresu \"%(address)s\"?"
@@ -3012,8 +3032,8 @@ msgstr "Vstup"
 
 #: templates/api_v2/api_documentation.html:49
 #: templates/app_gateway/application_host_form.html:34
-#: templates/gatekeeper/gatekeeper_list.html:181
-#: templates/gatekeeper/gatekeeper_list.html:226
+#: templates/gatekeeper/gatekeeper_list.html:187
+#: templates/gatekeeper/gatekeeper_list.html:232
 #: templates/wireguard/apply_route_template.html:24
 msgid "Type"
 msgstr "Typ"
@@ -3023,13 +3043,13 @@ msgid "Required"
 msgstr "Povinné"
 
 #: templates/api_v2/api_documentation.html:62
-#: templates/gatekeeper/gatekeeper_list.html:90
+#: templates/gatekeeper/gatekeeper_list.html:96
 #: templates/scheduler/scheduleprofile_form.html:173
 msgid "Yes"
 msgstr "Áno"
 
 #: templates/api_v2/api_documentation.html:64
-#: templates/gatekeeper/gatekeeper_list.html:92
+#: templates/gatekeeper/gatekeeper_list.html:98
 #: templates/scheduler/scheduleprofile_form.html:175
 msgid "No"
 msgstr "Nie"
@@ -3073,12 +3093,12 @@ msgstr "Všetko"
 #: templates/app_gateway/application_details.html:126
 #: templates/app_gateway/application_details.html:177
 #: templates/cluster/workers_list.html:176
-#: templates/gatekeeper/gatekeeper_list.html:104
-#: templates/gatekeeper/gatekeeper_list.html:147
-#: templates/gatekeeper/gatekeeper_list.html:192
-#: templates/gatekeeper/gatekeeper_list.html:240
-#: templates/gatekeeper/gatekeeper_list.html:257
-#: templates/gatekeeper/gatekeeper_list.html:309
+#: templates/gatekeeper/gatekeeper_list.html:110
+#: templates/gatekeeper/gatekeeper_list.html:153
+#: templates/gatekeeper/gatekeeper_list.html:198
+#: templates/gatekeeper/gatekeeper_list.html:246
+#: templates/gatekeeper/gatekeeper_list.html:263
+#: templates/gatekeeper/gatekeeper_list.html:315
 #: templates/routing_templates/list.html:30
 #: templates/scheduler/scheduleprofile_form.html:121
 #: templates/scheduler/scheduleprofile_list.html:30
@@ -3164,6 +3184,7 @@ msgid "No Applications found."
 msgstr "Nenašli sa žiadne aplikácie."
 
 #: templates/app_gateway/app_gateway_list.html:120
+#: templates/gatekeeper/restricted_ips.html:10
 msgid "Application"
 msgstr "Aplikácia"
 
@@ -3176,8 +3197,8 @@ msgid "Add Access Policy"
 msgstr "Pridať politiku prístupu"
 
 #: templates/app_gateway/app_gateway_list.html:162
-#: templates/gatekeeper/gatekeeper_list.html:58
-#: templates/gatekeeper/gatekeeper_list.html:79
+#: templates/gatekeeper/gatekeeper_list.html:64
+#: templates/gatekeeper/gatekeeper_list.html:85
 msgid "Groups"
 msgstr "Skupiny"
 
@@ -3190,10 +3211,10 @@ msgstr "Metódy autentifikácie"
 #: templates/app_gateway/application_details.html:93
 #: templates/app_gateway/application_details.html:165
 #: templates/cluster/workers_list.html:91
-#: templates/gatekeeper/gatekeeper_list.html:80
-#: templates/gatekeeper/gatekeeper_list.html:137
-#: templates/gatekeeper/gatekeeper_list.html:182
-#: templates/gatekeeper/gatekeeper_list.html:229
+#: templates/gatekeeper/gatekeeper_list.html:86
+#: templates/gatekeeper/gatekeeper_list.html:143
+#: templates/gatekeeper/gatekeeper_list.html:188
+#: templates/gatekeeper/gatekeeper_list.html:235
 #: templates/scheduler/scheduleprofile_form.html:109
 #: templates/scheduler/scheduleprofile_list.html:15
 #: templates/speed_profiles/speed_profile_list.html:14
@@ -3561,7 +3582,7 @@ msgstr "Odmietnutý"
 
 #: templates/cluster/worker_details.html:14
 #: templates/cluster/workers_list.html:120
-#: templates/gatekeeper/gatekeeper_list.html:362
+#: templates/gatekeeper/gatekeeper_list.html:368
 #: templates/wireguard/traffic_history.html:18
 #: templates/wireguard/traffic_history.html:51
 msgid "Online"
@@ -3820,7 +3841,13 @@ msgstr "Posledný nahlásený stav"
 msgid "Certificates unavailable or expiring soon"
 msgstr "Certifikáty nedostupné alebo čoskoro vyprší ich platnosť"
 
+#: templates/cluster/workers_list.html:167
+msgid ""
+"The worker is newer than this server. Please upgrade WireGuard WebAdmin."
+msgstr ""
+
 #: templates/cluster/workers_list.html:175
+#: templates/gatekeeper/restricted_ips.html:12
 #: templates/wireguard/peer_list/peer_data.html:42
 msgid "Details"
 msgstr "Podrobnosti"
@@ -4259,63 +4286,68 @@ msgstr "IP adresy"
 msgid "Sessions"
 msgstr "Relácie"
 
-#: templates/gatekeeper/gatekeeper_list.html:55
+#: templates/gatekeeper/gatekeeper_list.html:51
+msgid "Restricted IPs"
+msgstr ""
+
+#: templates/gatekeeper/gatekeeper_list.html:61
 #: templates/user_manager/peer_group_list.html:12
 msgid "Users"
 msgstr "Používatelia"
 
-#: templates/gatekeeper/gatekeeper_list.html:66
+#: templates/gatekeeper/gatekeeper_list.html:72
 #: templates/user_manager/list_buttons.html:2 user_manager/views.py:111
 msgid "Add User"
 msgstr "Pridať používateľa"
 
-#: templates/gatekeeper/gatekeeper_list.html:78
+#: templates/gatekeeper/gatekeeper_list.html:84
 msgid "TOTP"
 msgstr "TOTP"
 
-#: templates/gatekeeper/gatekeeper_list.html:119
+#: templates/gatekeeper/gatekeeper_list.html:125
 msgid "No Gatekeeper Users found."
 msgstr "Nenašli sa žiadni používatelia Gatekeeper."
 
-#: templates/gatekeeper/gatekeeper_list.html:126
+#: templates/gatekeeper/gatekeeper_list.html:132
 msgid "Add Group"
 msgstr "Pridať skupinu"
 
-#: templates/gatekeeper/gatekeeper_list.html:162
+#: templates/gatekeeper/gatekeeper_list.html:168
 msgid "No Gatekeeper Groups found."
 msgstr "Nenašli sa žiadne skupiny Gatekeeper."
 
-#: templates/gatekeeper/gatekeeper_list.html:171
+#: templates/gatekeeper/gatekeeper_list.html:177
 msgid "Add Auth Method"
 msgstr "Pridať metódu autentifikácie"
 
-#: templates/gatekeeper/gatekeeper_list.html:207
+#: templates/gatekeeper/gatekeeper_list.html:213
 msgid "No Authentication Methods found."
 msgstr "Nenašli sa žiadne metódy autentifikácie."
 
-#: templates/gatekeeper/gatekeeper_list.html:227
+#: templates/gatekeeper/gatekeeper_list.html:233
 msgid "Identity"
 msgstr "Identita"
 
-#: templates/gatekeeper/gatekeeper_list.html:228
-#: templates/gatekeeper/gatekeeper_list.html:290
+#: templates/gatekeeper/gatekeeper_list.html:234
+#: templates/gatekeeper/gatekeeper_list.html:296
 msgid "Auth Method"
 msgstr "Metóda autentifikácie"
 
-#: templates/gatekeeper/gatekeeper_list.html:272
+#: templates/gatekeeper/gatekeeper_list.html:278
 msgid "No Allowed Emails or Domains found."
 msgstr "Nenašli sa žiadne povolené e-maily ani domény."
 
-#: templates/gatekeeper/gatekeeper_list.html:291
-#: templates/gatekeeper/gatekeeper_list.html:345
+#: templates/gatekeeper/gatekeeper_list.html:297
+#: templates/gatekeeper/gatekeeper_list.html:351
+#: templates/gatekeeper/restricted_ips.html:16
 msgid "Manage"
 msgstr "Spravovať"
 
-#: templates/gatekeeper/gatekeeper_list.html:324
+#: templates/gatekeeper/gatekeeper_list.html:330
 msgid "No IP Addresses found."
 msgstr "Nenašli sa žiadne IP adresy."
 
-#: templates/gatekeeper/gatekeeper_list.html:330
+#: templates/gatekeeper/gatekeeper_list.html:336
 msgid ""
 "Sessions opened on the App Gateway login. A session is online when it was "
 "used in the last 10 minutes. Sessions of cluster workers are the last ones "
@@ -4325,92 +4357,177 @@ msgstr ""
 "použitá v posledných 10 minútach. Relácie workerov clustra sú posledné, "
 "ktoré každý worker nahlásil."
 
-#: templates/gatekeeper/gatekeeper_list.html:336 wireguard_peer/icons.py:102
+#: templates/gatekeeper/gatekeeper_list.html:342 wireguard_peer/icons.py:102
 msgid "User"
 msgstr "Používateľ"
 
-#: templates/gatekeeper/gatekeeper_list.html:337
+#: templates/gatekeeper/gatekeeper_list.html:343
+#: templates/gatekeeper/restricted_ips.html:13
 #: templates/template_parts/config_action.html:13 wireguard/forms.py:64
 #: wireguard_peer/icons.py:17
 msgid "Server"
 msgstr "Server"
 
-#: templates/gatekeeper/gatekeeper_list.html:338 vpn_invite/forms.py:271
+#: templates/gatekeeper/gatekeeper_list.html:344 vpn_invite/forms.py:271
 msgid "Host"
 msgstr "Hostiteľ"
 
-#: templates/gatekeeper/gatekeeper_list.html:339
+#: templates/gatekeeper/gatekeeper_list.html:345
 msgid "Last access"
 msgstr "Posledný prístup"
 
-#: templates/gatekeeper/gatekeeper_list.html:341
+#: templates/gatekeeper/gatekeeper_list.html:347
 msgid "Factors"
 msgstr "Faktory"
 
-#: templates/gatekeeper/gatekeeper_list.html:342
+#: templates/gatekeeper/gatekeeper_list.html:348
+#: templates/gatekeeper/restricted_ips.html:14
 msgid "Started"
 msgstr "Začiatok"
 
-#: templates/gatekeeper/gatekeeper_list.html:343
+#: templates/gatekeeper/gatekeeper_list.html:349
 msgid "Expires"
 msgstr "Platnosť do"
 
-#: templates/gatekeeper/gatekeeper_list.html:344
+#: templates/gatekeeper/gatekeeper_list.html:350
 msgid "Browser"
 msgstr "Prehliadač"
 
-#: templates/gatekeeper/gatekeeper_list.html:357
+#: templates/gatekeeper/gatekeeper_list.html:363
+#: templates/gatekeeper/restricted_ips.html:44
 msgid "Last report"
 msgstr "Posledné hlásenie"
 
-#: templates/gatekeeper/gatekeeper_list.html:357
+#: templates/gatekeeper/gatekeeper_list.html:363
+#: templates/gatekeeper/restricted_ips.html:44
 msgid "Worker offline"
 msgstr "Worker offline"
 
-#: templates/gatekeeper/gatekeeper_list.html:374
+#: templates/gatekeeper/gatekeeper_list.html:380
 msgid "Ending"
 msgstr "Ukončuje sa"
 
-#: templates/gatekeeper/gatekeeper_list.html:379
+#: templates/gatekeeper/gatekeeper_list.html:385
 msgid "End session"
 msgstr "Ukončiť reláciu"
 
-#: templates/gatekeeper/gatekeeper_list.html:391
+#: templates/gatekeeper/gatekeeper_list.html:397
 msgid "No active sessions."
 msgstr "Žiadne aktívne relácie."
 
-#: templates/gatekeeper/gatekeeper_list.html:430
+#: templates/gatekeeper/gatekeeper_list.html:434
 msgid "Columns"
 msgstr "Stĺpce"
 
-#: templates/gatekeeper/gatekeeper_list.html:433
+#: templates/gatekeeper/gatekeeper_list.html:437
 #: templates/wireguard/peer_list/toolbar.html:5
 msgid "Search:"
 msgstr "Hľadať:"
 
-#: templates/gatekeeper/gatekeeper_list.html:434
-msgid "Showing _START_ to _END_ of _TOTAL_ sessions"
+#: templates/gatekeeper/gatekeeper_list.html:438
+#, fuzzy
+#| msgid "Showing _START_ to _END_ of _TOTAL_ sessions"
+msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Zobrazené _START_ až _END_ z _TOTAL_ relácií"
 
-#: templates/gatekeeper/gatekeeper_list.html:435
-msgid "No sessions to show"
+#: templates/gatekeeper/gatekeeper_list.html:439
+#, fuzzy
+#| msgid "No sessions to show"
+msgid "No entries to show"
 msgstr "Žiadne relácie na zobrazenie"
 
-#: templates/gatekeeper/gatekeeper_list.html:436
-msgid "(filtered from _MAX_ sessions)"
+#: templates/gatekeeper/gatekeeper_list.html:440
+#, fuzzy
+#| msgid "(filtered from _MAX_ sessions)"
+msgid "(filtered from _MAX_ entries)"
 msgstr "(filtrované z _MAX_ relácií)"
 
-#: templates/gatekeeper/gatekeeper_list.html:437
-msgid "No matching sessions"
-msgstr "Žiadne zodpovedajúce relácie"
+#: templates/gatekeeper/gatekeeper_list.html:441
+#, fuzzy
+#| msgid "No matching peers"
+msgid "No matching entries"
+msgstr "Žiadne zodpovedajúce peery"
 
-#: templates/gatekeeper/gatekeeper_list.html:438
+#: templates/gatekeeper/gatekeeper_list.html:442
 msgid "Previous"
 msgstr "Predchádzajúca"
 
-#: templates/gatekeeper/gatekeeper_list.html:438
+#: templates/gatekeeper/gatekeeper_list.html:442
 msgid "Next"
 msgstr "Ďalšia"
+
+#: templates/gatekeeper/restricted_ips.html:3
+msgid ""
+"IPs restricted by the security policy of each application, updated every 30 "
+"seconds. Releasing an IP removes its restrictions in that application on "
+"every server. Restarting the authentication gateway releases every IP of "
+"that server."
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:11
+#, fuzzy
+#| msgid "Description"
+msgid "Restriction"
+msgstr "Popis"
+
+#: templates/gatekeeper/restricted_ips.html:15
+#, fuzzy
+#| msgid "Expires on"
+msgid "Expires in"
+msgstr "Platí do"
+
+#: templates/gatekeeper/restricted_ips.html:26
+msgid "Blocked in the application, including the login page"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:26
+#, fuzzy
+#| msgid "Honeypot paths"
+msgid "Honeypot"
+msgstr "Cesty honeypot"
+
+#: templates/gatekeeper/restricted_ips.html:28
+msgid "Cannot try to log in"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:28
+#, fuzzy
+#| msgid "Brute force protection"
+msgid "Brute force"
+msgstr "Ochrana pred útokmi brute force"
+
+#: templates/gatekeeper/restricted_ips.html:30
+msgid "Can still log in, but the browser verification takes longer"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:30
+#, fuzzy
+#| msgid "Proof of work difficulty"
+msgid "Proof of work"
+msgstr "Náročnosť proof of work"
+
+#: templates/gatekeeper/restricted_ips.html:37
+#, python-format
+msgid "Limit of %(failures)s failed attempts per hour reached"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:39
+#, fuzzy, python-format
+#| msgid "Double the difficulty after each failed attempt"
+msgid "%(multiplier)sx difficulty after %(failures)s failed attempts"
+msgstr "Zdvojnásobiť náročnosť po každom neúspešnom pokuse"
+
+#: templates/gatekeeper/restricted_ips.html:50
+msgid "Releasing"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:56
+msgid "Release IP"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:68
+msgid "No restricted IPs."
+msgstr ""
 
 #: templates/generic_delete_confirmation.html:14
 #: templates/speed_profiles/speed_profile_delete.html:41
@@ -4605,18 +4722,6 @@ msgstr "Navigácia"
 msgid "Logout"
 msgstr "Odhlásiť sa"
 
-#: templates/template_parts/base_outdated_workers_warning.html:4
-msgid "Outdated cluster nodes"
-msgstr "Zastarané workery clustra"
-
-#: templates/template_parts/base_outdated_workers_warning.html:5
-msgid ""
-"Some features may not work correctly on the nodes below until they are "
-"updated to the latest version."
-msgstr ""
-"Niektoré funkcie nemusia na workeroch nižšie fungovať správne, kým sa "
-"neaktualizujú na najnovšiu verziu."
-
 #: templates/template_parts/base_pending_changes_warning.html:4
 msgid "Update Required"
 msgstr "Aktualizácia potrebná"
@@ -4655,6 +4760,36 @@ msgstr "Správa používateľov"
 #: vpn_invite/views.py:37
 msgid "VPN Invite"
 msgstr "VPN pozvánka"
+
+#: templates/template_parts/base_worker_versions_warning.html:4
+msgid "Outdated cluster nodes"
+msgstr "Zastarané workery clustra"
+
+#: templates/template_parts/base_worker_versions_warning.html:5
+msgid ""
+"Some features may not work correctly on the nodes below until they are "
+"updated to the latest version."
+msgstr ""
+"Niektoré funkcie nemusia na workeroch nižšie fungovať správne, kým sa "
+"neaktualizujú na najnovšiu verziu."
+
+#: templates/template_parts/base_worker_versions_warning.html:13
+#, fuzzy
+#| msgid "The WireGuard WebAdmin application cannot be deleted."
+msgid "WireGuard WebAdmin may be outdated"
+msgstr "Aplikáciu WireGuard WebAdmin nie je možné odstrániť."
+
+#: templates/template_parts/base_worker_versions_warning.html:14
+msgid ""
+"The cluster nodes below run a newer version than this server. Some features "
+"may not work correctly until WireGuard WebAdmin is upgraded to the latest "
+"version."
+msgstr ""
+
+#: templates/template_parts/base_worker_versions_warning.html:19
+#: templates/template_parts/update_modal.html:42
+msgid "Update Instructions"
+msgstr "Pokyny na aktualizáciu"
 
 #: templates/template_parts/command_dialog.html:19
 msgid "Destination Hostname or IP Address"
@@ -4696,10 +4831,6 @@ msgstr "Skúsiť znova"
 #: templates/template_parts/update_modal.html:31
 msgid "Security update"
 msgstr "Bezpečnostná aktualizácia"
-
-#: templates/template_parts/update_modal.html:42
-msgid "Update Instructions"
-msgstr "Pokyny na aktualizáciu"
 
 #: templates/user_manager/list.html:10 user_manager/forms.py:20
 msgid "User Level"

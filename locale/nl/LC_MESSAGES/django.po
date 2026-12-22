@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:59-0300\n"
+"POT-Creation-Date: 2026-12-22 18:26-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Dutch\n"
@@ -41,12 +41,12 @@ msgstr "Terug"
 #: templates/app_gateway/application_details.html:181
 #: templates/firewall/manage_firewall_rule.html:328
 #: templates/firewall/manage_redirect_rule.html:79
-#: templates/gatekeeper/gatekeeper_list.html:108
-#: templates/gatekeeper/gatekeeper_list.html:151
-#: templates/gatekeeper/gatekeeper_list.html:196
-#: templates/gatekeeper/gatekeeper_list.html:244
-#: templates/gatekeeper/gatekeeper_list.html:261
-#: templates/gatekeeper/gatekeeper_list.html:313
+#: templates/gatekeeper/gatekeeper_list.html:114
+#: templates/gatekeeper/gatekeeper_list.html:157
+#: templates/gatekeeper/gatekeeper_list.html:202
+#: templates/gatekeeper/gatekeeper_list.html:250
+#: templates/gatekeeper/gatekeeper_list.html:267
+#: templates/gatekeeper/gatekeeper_list.html:319
 #: templates/scheduler/scheduleprofile_form.html:125
 #: templates/scheduler/scheduleprofile_list.html:39
 #: templates/speed_profiles/speed_profile_list.html:54
@@ -97,7 +97,7 @@ msgstr "Opslaan"
 #: templates/app_gateway/application_details.html:36
 #: templates/app_gateway/application_host_form.html:35
 #: templates/dns/static_host_list.html:68
-#: templates/gatekeeper/gatekeeper_list.html:180
+#: templates/gatekeeper/gatekeeper_list.html:186
 #: templates/routing_templates/list.html:9
 #: templates/scheduler/scheduleprofile_list.html:13
 #: templates/speed_profiles/speed_profile_list.html:10
@@ -154,14 +154,15 @@ msgstr "Ingeschakeld"
 #: app_gateway/views.py:439 app_gateway/views.py:466 app_gateway/views.py:502
 #: app_gateway/views.py:530 app_gateway/views.py:565 app_gateway/views.py:593
 #: app_gateway/views.py:644 app_gateway/views.py:673 app_gateway/views.py:696
-#: app_gateway/views.py:733 app_gateway/views.py:761 cluster/views.py:56
-#: cluster/views.py:102 cluster/views.py:149 cluster/views.py:216
-#: gatekeeper/views.py:28 gatekeeper/views.py:58 gatekeeper/views.py:73
-#: gatekeeper/views.py:124 gatekeeper/views.py:148 gatekeeper/views.py:179
-#: gatekeeper/views.py:203 gatekeeper/views.py:252 gatekeeper/views.py:324
-#: gatekeeper/views.py:355 gatekeeper/views.py:379 gatekeeper/views.py:410
-#: gatekeeper/views.py:434 gatekeeper/views.py:484 speed_profiles/views.py:41
-#: speed_profiles/views.py:83 templates/access_denied.html:9
+#: app_gateway/views.py:733 app_gateway/views.py:761 cluster/views.py:57
+#: cluster/views.py:103 cluster/views.py:150 cluster/views.py:217
+#: gatekeeper/views.py:29 gatekeeper/views.py:60 gatekeeper/views.py:76
+#: gatekeeper/views.py:91 gatekeeper/views.py:142 gatekeeper/views.py:166
+#: gatekeeper/views.py:197 gatekeeper/views.py:221 gatekeeper/views.py:270
+#: gatekeeper/views.py:342 gatekeeper/views.py:373 gatekeeper/views.py:397
+#: gatekeeper/views.py:428 gatekeeper/views.py:452 gatekeeper/views.py:502
+#: speed_profiles/views.py:41 speed_profiles/views.py:83
+#: templates/access_denied.html:9
 msgid "Access Denied"
 msgstr "Toegang geweigerd"
 
@@ -279,7 +280,7 @@ msgstr ""
 "WireGuard is uitgeschakeld op de primaire server in de clusterinstellingen, "
 "dus deze publiceert geen applicaties totdat het opnieuw is ingeschakeld."
 
-#: app_gateway/forms.py:55 cluster/views.py:70
+#: app_gateway/forms.py:55 cluster/views.py:71
 #: templates/template_parts/base_sidebar.html:46
 #: templates/template_parts/base_sidebar.html:47 wireguard_peer/icons.py:54
 msgid "Cluster"
@@ -815,7 +816,7 @@ msgstr "Beveiligd"
 
 #: app_gateway/models.py:172 gatekeeper/models.py:136
 #: templates/app_gateway/access_policy_type_select.html:38
-#: templates/gatekeeper/gatekeeper_list.html:303
+#: templates/gatekeeper/gatekeeper_list.html:309
 msgid "Deny"
 msgstr "Weigeren"
 
@@ -868,7 +869,8 @@ msgstr "Niet beschikbaar"
 msgid "No certificate is being served for this hostname."
 msgstr "Voor deze hostnaam wordt geen certificaat aangeboden."
 
-#: app_gateway/views.py:158 templates/gatekeeper/gatekeeper_list.html:356
+#: app_gateway/views.py:158 templates/gatekeeper/gatekeeper_list.html:362
+#: templates/gatekeeper/restricted_ips.html:43
 #: templates/wireguard/peer_list/script_wireguard_status_update.html:113
 #: templates/wireguard/wireguard_manage_peer.html:97 wireguard/forms.py:65
 #: wireguard_peer/forms.py:128 wireguard_tools/functions.py:82
@@ -1361,8 +1363,9 @@ msgstr "IP-vergrendeling"
 #: templates/firewall/manage_redirect_rule.html:35
 #: templates/firewall/manage_redirect_rule.html:59
 #: templates/firewall/manage_redirect_rule.html:60
-#: templates/gatekeeper/gatekeeper_list.html:287
-#: templates/gatekeeper/gatekeeper_list.html:340
+#: templates/gatekeeper/gatekeeper_list.html:293
+#: templates/gatekeeper/gatekeeper_list.html:346
+#: templates/gatekeeper/restricted_ips.html:9
 #: templates/wireguard/wireguard_status.html:42
 msgid "IP Address"
 msgstr "IP-adres"
@@ -1442,15 +1445,15 @@ msgstr "Cluster is niet ingeschakeld"
 msgid "Worker update is required."
 msgstr "Worker-update is vereist."
 
-#: cluster/views.py:154
+#: cluster/views.py:155
 msgid "Edit Worker: "
 msgstr "Worker bewerken: "
 
-#: cluster/views.py:161
+#: cluster/views.py:162
 msgid "Worker deleted|Worker deleted: "
 msgstr "Worker verwijderd|Worker verwijderd: "
 
-#: cluster/views.py:164
+#: cluster/views.py:165
 msgid ""
 "Worker not deleted|Move the WireGuard instances of this worker to another "
 "server first: "
@@ -1458,24 +1461,24 @@ msgstr ""
 "Worker niet verwijderd|Verplaats eerst de WireGuard-instanties van deze "
 "worker naar een andere server: "
 
-#: cluster/views.py:168
+#: cluster/views.py:169
 msgid "Worker not deleted|Invalid confirmation."
 msgstr "Worker niet verwijderd|Ongeldige bevestiging."
 
-#: cluster/views.py:171 templates/cluster/workers_list.html:76
+#: cluster/views.py:172 templates/cluster/workers_list.html:76
 #: templates/cluster/workers_list.html:186
 msgid "Add Worker"
 msgstr "Worker toevoegen"
 
-#: cluster/views.py:178
+#: cluster/views.py:179
 msgid "Worker created|Worker created: "
 msgstr "Worker aangemaakt|Worker aangemaakt: "
 
-#: cluster/views.py:180
+#: cluster/views.py:181
 msgid "Worker updated|Worker updated: "
 msgstr "Worker bijgewerkt|Worker bijgewerkt: "
 
-#: cluster/views.py:185
+#: cluster/views.py:186
 msgid ""
 "\n"
 "        <h5>Worker</h5>\n"
@@ -1530,11 +1533,11 @@ msgstr ""
 "interfaces af totdat ze weer zijn ingeschakeld.</p>\n"
 "        "
 
-#: cluster/views.py:225
+#: cluster/views.py:226
 msgid "Cluster settings updated successfully."
 msgstr "Clusterinstellingen succesvol bijgewerkt."
 
-#: cluster/views.py:240
+#: cluster/views.py:241
 msgid ""
 "\n"
 "        <h5>Cluster Enabled</h5>\n"
@@ -1600,7 +1603,7 @@ msgstr ""
 "peerconfiguraties en VPN-uitnodigingen).</p>\n"
 "        "
 
-#: cluster/views.py:257 templates/cluster/workers_list.html:9
+#: cluster/views.py:258 templates/cluster/workers_list.html:9
 #: templates/cluster/workers_list.html:77
 msgid "Cluster Settings"
 msgstr "Clusterinstellingen"
@@ -2085,15 +2088,15 @@ msgstr ""
 "om het geheim te valideren."
 
 #: gatekeeper/forms.py:48 templates/accounts/login.html:14
-#: templates/gatekeeper/gatekeeper_list.html:76
+#: templates/gatekeeper/gatekeeper_list.html:82
 #: templates/user_manager/list.html:9 user_manager/forms.py:13
 #: vpn_invite/forms.py:269
 msgid "Username"
 msgstr "Gebruikersnaam"
 
 #: gatekeeper/forms.py:49 gatekeeper/forms.py:383
-#: templates/gatekeeper/gatekeeper_list.html:77
-#: templates/gatekeeper/gatekeeper_list.html:235
+#: templates/gatekeeper/gatekeeper_list.html:83
+#: templates/gatekeeper/gatekeeper_list.html:241
 #: templates/wireguard/peer_list/peer_preview_modal.html:81
 msgid "Email"
 msgstr "E-mail"
@@ -2144,11 +2147,11 @@ msgstr ""
 "Ongeldig formaat van het TOTP-geheim. Het moet een geldige Base32-tekenreeks "
 "zijn."
 
-#: gatekeeper/forms.py:143 templates/gatekeeper/gatekeeper_list.html:135
+#: gatekeeper/forms.py:143 templates/gatekeeper/gatekeeper_list.html:141
 msgid "Group Name"
 msgstr "Groepsnaam"
 
-#: gatekeeper/forms.py:144 templates/gatekeeper/gatekeeper_list.html:136
+#: gatekeeper/forms.py:144 templates/gatekeeper/gatekeeper_list.html:142
 msgid "Members"
 msgstr "Leden"
 
@@ -2220,13 +2223,13 @@ msgstr "De TOTP-validatiepincode moet leeg zijn bij OIDC-authenticatie."
 msgid "Authentication Method"
 msgstr "Authenticatiemethode"
 
-#: gatekeeper/forms.py:292 templates/gatekeeper/gatekeeper_list.html:288
+#: gatekeeper/forms.py:292 templates/gatekeeper/gatekeeper_list.html:294
 msgid "Prefix Length"
 msgstr "Prefixlengte"
 
 #: gatekeeper/forms.py:293 templates/firewall/firewall_rule_list.html:48
 #: templates/firewall/manage_firewall_rule.html:307
-#: templates/gatekeeper/gatekeeper_list.html:289
+#: templates/gatekeeper/gatekeeper_list.html:295
 msgid "Action"
 msgstr "Actie"
 
@@ -2235,7 +2238,7 @@ msgstr "Actie"
 msgid "Prefix length for IPv%(version)d must be between 0 and %(max)d."
 msgstr "De prefixlengte voor IPv%(version)d moet tussen 0 en %(max)d liggen."
 
-#: gatekeeper/forms.py:352 templates/gatekeeper/gatekeeper_list.html:252
+#: gatekeeper/forms.py:352 templates/gatekeeper/gatekeeper_list.html:258
 msgid "Domain"
 msgstr "Domein"
 
@@ -2268,11 +2271,11 @@ msgstr ""
 msgid "Per-user TOTP secret key"
 msgstr "TOTP-geheime sleutel per gebruiker"
 
-#: gatekeeper/models.py:136 templates/gatekeeper/gatekeeper_list.html:301
+#: gatekeeper/models.py:136 templates/gatekeeper/gatekeeper_list.html:307
 msgid "Allow"
 msgstr "Toestaan"
 
-#: gatekeeper/views.py:62
+#: gatekeeper/views.py:64
 #, python-format
 msgid ""
 "Session ended|The session of %(user)s ends on its server within a minute."
@@ -2280,23 +2283,40 @@ msgstr ""
 "Sessie beëindigd|De sessie van %(user)s eindigt binnen een minuut op de "
 "server."
 
-#: gatekeeper/views.py:66
+#: gatekeeper/views.py:68
 msgid "Session not found|The session is no longer active."
 msgstr "Sessie niet gevonden|De sessie is niet meer actief."
 
-#: gatekeeper/views.py:79
+#: gatekeeper/views.py:80
+#, fuzzy, python-format
+#| msgid ""
+#| "Session ended|The session of %(user)s ends on its server within a minute."
+msgid ""
+"IP released|The restrictions of %(client)s in this application end on every "
+"server within a few minutes."
+msgstr ""
+"Sessie beëindigd|De sessie van %(user)s eindigt binnen een minuut op de "
+"server."
+
+#: gatekeeper/views.py:84
+#, fuzzy
+#| msgid "No Routes configured for this application."
+msgid "IP not found|The IP is no longer restricted in this application."
+msgstr "Geen routes geconfigureerd voor deze applicatie."
+
+#: gatekeeper/views.py:97
 msgid "Edit Gatekeeper User"
 msgstr "Gatekeeper-gebruiker bewerken"
 
-#: gatekeeper/views.py:82
+#: gatekeeper/views.py:100
 msgid "Create Gatekeeper User"
 msgstr "Gatekeeper-gebruiker aanmaken"
 
-#: gatekeeper/views.py:89
+#: gatekeeper/views.py:107
 msgid "Gatekeeper User saved successfully."
 msgstr "Gatekeeper-gebruiker succesvol opgeslagen."
 
-#: gatekeeper/views.py:95
+#: gatekeeper/views.py:113
 msgid ""
 "\n"
 "        <h4>Gatekeeper User</h4>\n"
@@ -2338,57 +2358,57 @@ msgstr ""
 "6-cijferige pincode in te voeren voordat je opslaat.</p>\n"
 "        "
 
-#: gatekeeper/views.py:132
+#: gatekeeper/views.py:150
 msgid "Gatekeeper User deleted successfully."
 msgstr "Gatekeeper-gebruiker succesvol verwijderd."
 
-#: gatekeeper/views.py:138
+#: gatekeeper/views.py:156
 msgid "Delete Gatekeeper User"
 msgstr "Gatekeeper-gebruiker verwijderen"
 
-#: gatekeeper/views.py:140
+#: gatekeeper/views.py:158
 #, python-format
 msgid "Are you sure you want to delete the user \"%(username)s\"?"
 msgstr "Weet je zeker dat je de gebruiker \"%(username)s\" wilt verwijderen?"
 
-#: gatekeeper/views.py:154
+#: gatekeeper/views.py:172
 msgid "Edit Gatekeeper Group"
 msgstr "Gatekeeper-groep bewerken"
 
-#: gatekeeper/views.py:157
+#: gatekeeper/views.py:175
 msgid "Create Gatekeeper Group"
 msgstr "Gatekeeper-groep aanmaken"
 
-#: gatekeeper/views.py:164
+#: gatekeeper/views.py:182
 msgid "Gatekeeper Group saved successfully."
 msgstr "Gatekeeper-groep succesvol opgeslagen."
 
-#: gatekeeper/views.py:187
+#: gatekeeper/views.py:205
 msgid "Gatekeeper Group deleted successfully."
 msgstr "Gatekeeper-groep succesvol verwijderd."
 
-#: gatekeeper/views.py:193
+#: gatekeeper/views.py:211
 msgid "Delete Gatekeeper Group"
 msgstr "Gatekeeper-groep verwijderen"
 
-#: gatekeeper/views.py:195
+#: gatekeeper/views.py:213
 #, python-format
 msgid "Are you sure you want to delete the group \"%(name)s\"?"
 msgstr "Weet je zeker dat je de groep \"%(name)s\" wilt verwijderen?"
 
-#: gatekeeper/views.py:209
+#: gatekeeper/views.py:227
 msgid "Edit Authentication Method"
 msgstr "Authenticatiemethode bewerken"
 
-#: gatekeeper/views.py:212
+#: gatekeeper/views.py:230
 msgid "Create Authentication Method"
 msgstr "Authenticatiemethode aanmaken"
 
-#: gatekeeper/views.py:219
+#: gatekeeper/views.py:237
 msgid "Authentication Method saved successfully."
 msgstr "Authenticatiemethode succesvol opgeslagen."
 
-#: gatekeeper/views.py:225
+#: gatekeeper/views.py:243
 msgid ""
 "\n"
 "        <h4>Authentication Types</h4>\n"
@@ -2429,7 +2449,7 @@ msgstr ""
 "plaats daarvan het <strong>globale TOTP-geheim</strong> gebruikt. </p>\n"
 "        "
 
-#: gatekeeper/views.py:263
+#: gatekeeper/views.py:281
 #, python-format
 msgid ""
 "Cannot delete authentication method \"%(method)s\" because it is used by the "
@@ -2438,87 +2458,87 @@ msgstr ""
 "De authenticatiemethode \"%(method)s\" kan niet worden verwijderd omdat ze "
 "wordt gebruikt door de volgende beleidsregels: %(policies)s."
 
-#: gatekeeper/views.py:269
+#: gatekeeper/views.py:287
 msgid "Authentication Method deleted successfully."
 msgstr "Authenticatiemethode succesvol verwijderd."
 
-#: gatekeeper/views.py:275
+#: gatekeeper/views.py:293
 msgid "Delete Authentication Method"
 msgstr "Authenticatiemethode verwijderen"
 
-#: gatekeeper/views.py:277
+#: gatekeeper/views.py:295
 #, python-format
 msgid "Are you sure you want to delete the authentication method \"%(name)s\"?"
 msgstr ""
 "Weet je zeker dat je de authenticatiemethode \"%(name)s\" wilt verwijderen?"
 
-#: gatekeeper/views.py:330
+#: gatekeeper/views.py:348
 msgid "Edit Allowed Domain"
 msgstr "Toegestaan domein bewerken"
 
-#: gatekeeper/views.py:333 templates/gatekeeper/gatekeeper_list.html:217
+#: gatekeeper/views.py:351 templates/gatekeeper/gatekeeper_list.html:223
 msgid "Add Allowed Domain"
 msgstr "Toegestaan domein toevoegen"
 
-#: gatekeeper/views.py:340
+#: gatekeeper/views.py:358
 msgid "Allowed Domain saved successfully."
 msgstr "Toegestaan domein succesvol opgeslagen."
 
-#: gatekeeper/views.py:363
+#: gatekeeper/views.py:381
 msgid "Allowed Domain deleted successfully."
 msgstr "Toegestaan domein succesvol verwijderd."
 
-#: gatekeeper/views.py:369
+#: gatekeeper/views.py:387
 msgid "Delete Allowed Domain"
 msgstr "Toegestaan domein verwijderen"
 
-#: gatekeeper/views.py:371
+#: gatekeeper/views.py:389
 #, python-format
 msgid "Are you sure you want to delete the allowed domain \"%(domain)s\"?"
 msgstr ""
 "Weet je zeker dat je het toegestane domein \"%(domain)s\" wilt verwijderen?"
 
-#: gatekeeper/views.py:385
+#: gatekeeper/views.py:403
 msgid "Edit Allowed Email"
 msgstr "Toegestaan e-mailadres bewerken"
 
-#: gatekeeper/views.py:388 templates/gatekeeper/gatekeeper_list.html:214
+#: gatekeeper/views.py:406 templates/gatekeeper/gatekeeper_list.html:220
 msgid "Add Allowed Email"
 msgstr "Toegestaan e-mailadres toevoegen"
 
-#: gatekeeper/views.py:395
+#: gatekeeper/views.py:413
 msgid "Allowed Email saved successfully."
 msgstr "Toegestaan e-mailadres succesvol opgeslagen."
 
-#: gatekeeper/views.py:418
+#: gatekeeper/views.py:436
 msgid "Allowed Email deleted successfully."
 msgstr "Toegestaan e-mailadres succesvol verwijderd."
 
-#: gatekeeper/views.py:424
+#: gatekeeper/views.py:442
 msgid "Delete Allowed Email"
 msgstr "Toegestaan e-mailadres verwijderen"
 
-#: gatekeeper/views.py:426
+#: gatekeeper/views.py:444
 #, python-format
 msgid "Are you sure you want to delete the allowed email \"%(email)s\"?"
 msgstr ""
 "Weet je zeker dat je het toegestane e-mailadres \"%(email)s\" wilt "
 "verwijderen?"
 
-#: gatekeeper/views.py:440
+#: gatekeeper/views.py:458
 msgid "Edit IP Address"
 msgstr "IP-adres bewerken"
 
-#: gatekeeper/views.py:443 templates/gatekeeper/gatekeeper_list.html:278
+#: gatekeeper/views.py:461 templates/gatekeeper/gatekeeper_list.html:284
 #: templates/wireguard/wireguard_manage_peer.html:177
 msgid "Add IP Address"
 msgstr "IP-adres toevoegen"
 
-#: gatekeeper/views.py:450
+#: gatekeeper/views.py:468
 msgid "IP Address saved successfully."
 msgstr "IP-adres succesvol opgeslagen."
 
-#: gatekeeper/views.py:456
+#: gatekeeper/views.py:474
 msgid ""
 "\n"
 "        <h5>IP Address List</h5>\n"
@@ -2564,15 +2584,15 @@ msgstr ""
 "\"Geblokkeerde aanvaller\").</p>\n"
 "        "
 
-#: gatekeeper/views.py:492
+#: gatekeeper/views.py:510
 msgid "IP Address deleted successfully."
 msgstr "IP-adres succesvol verwijderd."
 
-#: gatekeeper/views.py:498
+#: gatekeeper/views.py:516
 msgid "Delete IP Address"
 msgstr "IP-adres verwijderen"
 
-#: gatekeeper/views.py:500
+#: gatekeeper/views.py:518
 #, python-format
 msgid "Are you sure you want to delete the IP address \"%(address)s\"?"
 msgstr "Weet je zeker dat je het IP-adres \"%(address)s\" wilt verwijderen?"
@@ -3055,8 +3075,8 @@ msgstr "In"
 
 #: templates/api_v2/api_documentation.html:49
 #: templates/app_gateway/application_host_form.html:34
-#: templates/gatekeeper/gatekeeper_list.html:181
-#: templates/gatekeeper/gatekeeper_list.html:226
+#: templates/gatekeeper/gatekeeper_list.html:187
+#: templates/gatekeeper/gatekeeper_list.html:232
 #: templates/wireguard/apply_route_template.html:24
 msgid "Type"
 msgstr "Type"
@@ -3066,13 +3086,13 @@ msgid "Required"
 msgstr "Verplicht"
 
 #: templates/api_v2/api_documentation.html:62
-#: templates/gatekeeper/gatekeeper_list.html:90
+#: templates/gatekeeper/gatekeeper_list.html:96
 #: templates/scheduler/scheduleprofile_form.html:173
 msgid "Yes"
 msgstr "Ja"
 
 #: templates/api_v2/api_documentation.html:64
-#: templates/gatekeeper/gatekeeper_list.html:92
+#: templates/gatekeeper/gatekeeper_list.html:98
 #: templates/scheduler/scheduleprofile_form.html:175
 msgid "No"
 msgstr "Nee"
@@ -3116,12 +3136,12 @@ msgstr "Alle"
 #: templates/app_gateway/application_details.html:126
 #: templates/app_gateway/application_details.html:177
 #: templates/cluster/workers_list.html:176
-#: templates/gatekeeper/gatekeeper_list.html:104
-#: templates/gatekeeper/gatekeeper_list.html:147
-#: templates/gatekeeper/gatekeeper_list.html:192
-#: templates/gatekeeper/gatekeeper_list.html:240
-#: templates/gatekeeper/gatekeeper_list.html:257
-#: templates/gatekeeper/gatekeeper_list.html:309
+#: templates/gatekeeper/gatekeeper_list.html:110
+#: templates/gatekeeper/gatekeeper_list.html:153
+#: templates/gatekeeper/gatekeeper_list.html:198
+#: templates/gatekeeper/gatekeeper_list.html:246
+#: templates/gatekeeper/gatekeeper_list.html:263
+#: templates/gatekeeper/gatekeeper_list.html:315
 #: templates/routing_templates/list.html:30
 #: templates/scheduler/scheduleprofile_form.html:121
 #: templates/scheduler/scheduleprofile_list.html:30
@@ -3207,6 +3227,7 @@ msgid "No Applications found."
 msgstr "Geen applicaties gevonden."
 
 #: templates/app_gateway/app_gateway_list.html:120
+#: templates/gatekeeper/restricted_ips.html:10
 msgid "Application"
 msgstr "Applicatie"
 
@@ -3219,8 +3240,8 @@ msgid "Add Access Policy"
 msgstr "Toegangsbeleid toevoegen"
 
 #: templates/app_gateway/app_gateway_list.html:162
-#: templates/gatekeeper/gatekeeper_list.html:58
-#: templates/gatekeeper/gatekeeper_list.html:79
+#: templates/gatekeeper/gatekeeper_list.html:64
+#: templates/gatekeeper/gatekeeper_list.html:85
 msgid "Groups"
 msgstr "Groepen"
 
@@ -3233,10 +3254,10 @@ msgstr "Authenticatiemethoden"
 #: templates/app_gateway/application_details.html:93
 #: templates/app_gateway/application_details.html:165
 #: templates/cluster/workers_list.html:91
-#: templates/gatekeeper/gatekeeper_list.html:80
-#: templates/gatekeeper/gatekeeper_list.html:137
-#: templates/gatekeeper/gatekeeper_list.html:182
-#: templates/gatekeeper/gatekeeper_list.html:229
+#: templates/gatekeeper/gatekeeper_list.html:86
+#: templates/gatekeeper/gatekeeper_list.html:143
+#: templates/gatekeeper/gatekeeper_list.html:188
+#: templates/gatekeeper/gatekeeper_list.html:235
 #: templates/scheduler/scheduleprofile_form.html:109
 #: templates/scheduler/scheduleprofile_list.html:15
 #: templates/speed_profiles/speed_profile_list.html:14
@@ -3613,7 +3634,7 @@ msgstr "Geweigerd"
 
 #: templates/cluster/worker_details.html:14
 #: templates/cluster/workers_list.html:120
-#: templates/gatekeeper/gatekeeper_list.html:362
+#: templates/gatekeeper/gatekeeper_list.html:368
 #: templates/wireguard/traffic_history.html:18
 #: templates/wireguard/traffic_history.html:51
 msgid "Online"
@@ -3874,7 +3895,13 @@ msgstr "Laatst gerapporteerde status"
 msgid "Certificates unavailable or expiring soon"
 msgstr "Certificaten niet beschikbaar of binnenkort verlopen"
 
+#: templates/cluster/workers_list.html:167
+msgid ""
+"The worker is newer than this server. Please upgrade WireGuard WebAdmin."
+msgstr ""
+
 #: templates/cluster/workers_list.html:175
+#: templates/gatekeeper/restricted_ips.html:12
 #: templates/wireguard/peer_list/peer_data.html:42
 msgid "Details"
 msgstr "Details"
@@ -4306,63 +4333,68 @@ msgstr "IP-adressen"
 msgid "Sessions"
 msgstr "Sessies"
 
-#: templates/gatekeeper/gatekeeper_list.html:55
+#: templates/gatekeeper/gatekeeper_list.html:51
+msgid "Restricted IPs"
+msgstr ""
+
+#: templates/gatekeeper/gatekeeper_list.html:61
 #: templates/user_manager/peer_group_list.html:12
 msgid "Users"
 msgstr "Gebruikers"
 
-#: templates/gatekeeper/gatekeeper_list.html:66
+#: templates/gatekeeper/gatekeeper_list.html:72
 #: templates/user_manager/list_buttons.html:2 user_manager/views.py:111
 msgid "Add User"
 msgstr "Gebruiker toevoegen"
 
-#: templates/gatekeeper/gatekeeper_list.html:78
+#: templates/gatekeeper/gatekeeper_list.html:84
 msgid "TOTP"
 msgstr "TOTP"
 
-#: templates/gatekeeper/gatekeeper_list.html:119
+#: templates/gatekeeper/gatekeeper_list.html:125
 msgid "No Gatekeeper Users found."
 msgstr "Geen Gatekeeper-gebruikers gevonden."
 
-#: templates/gatekeeper/gatekeeper_list.html:126
+#: templates/gatekeeper/gatekeeper_list.html:132
 msgid "Add Group"
 msgstr "Groep toevoegen"
 
-#: templates/gatekeeper/gatekeeper_list.html:162
+#: templates/gatekeeper/gatekeeper_list.html:168
 msgid "No Gatekeeper Groups found."
 msgstr "Geen Gatekeeper-groepen gevonden."
 
-#: templates/gatekeeper/gatekeeper_list.html:171
+#: templates/gatekeeper/gatekeeper_list.html:177
 msgid "Add Auth Method"
 msgstr "Authenticatiemethode toevoegen"
 
-#: templates/gatekeeper/gatekeeper_list.html:207
+#: templates/gatekeeper/gatekeeper_list.html:213
 msgid "No Authentication Methods found."
 msgstr "Geen authenticatiemethoden gevonden."
 
-#: templates/gatekeeper/gatekeeper_list.html:227
+#: templates/gatekeeper/gatekeeper_list.html:233
 msgid "Identity"
 msgstr "Identiteit"
 
-#: templates/gatekeeper/gatekeeper_list.html:228
-#: templates/gatekeeper/gatekeeper_list.html:290
+#: templates/gatekeeper/gatekeeper_list.html:234
+#: templates/gatekeeper/gatekeeper_list.html:296
 msgid "Auth Method"
 msgstr "Authenticatiemethode"
 
-#: templates/gatekeeper/gatekeeper_list.html:272
+#: templates/gatekeeper/gatekeeper_list.html:278
 msgid "No Allowed Emails or Domains found."
 msgstr "Geen toegestane e-mailadressen of domeinen gevonden."
 
-#: templates/gatekeeper/gatekeeper_list.html:291
-#: templates/gatekeeper/gatekeeper_list.html:345
+#: templates/gatekeeper/gatekeeper_list.html:297
+#: templates/gatekeeper/gatekeeper_list.html:351
+#: templates/gatekeeper/restricted_ips.html:16
 msgid "Manage"
 msgstr "Beheren"
 
-#: templates/gatekeeper/gatekeeper_list.html:324
+#: templates/gatekeeper/gatekeeper_list.html:330
 msgid "No IP Addresses found."
 msgstr "Geen IP-adressen gevonden."
 
-#: templates/gatekeeper/gatekeeper_list.html:330
+#: templates/gatekeeper/gatekeeper_list.html:336
 msgid ""
 "Sessions opened on the App Gateway login. A session is online when it was "
 "used in the last 10 minutes. Sessions of cluster workers are the last ones "
@@ -4372,92 +4404,177 @@ msgstr ""
 "ze in de afgelopen 10 minuten is gebruikt. Sessies van clusterworkers zijn "
 "de laatste die elke worker heeft gerapporteerd."
 
-#: templates/gatekeeper/gatekeeper_list.html:336 wireguard_peer/icons.py:102
+#: templates/gatekeeper/gatekeeper_list.html:342 wireguard_peer/icons.py:102
 msgid "User"
 msgstr "Gebruiker"
 
-#: templates/gatekeeper/gatekeeper_list.html:337
+#: templates/gatekeeper/gatekeeper_list.html:343
+#: templates/gatekeeper/restricted_ips.html:13
 #: templates/template_parts/config_action.html:13 wireguard/forms.py:64
 #: wireguard_peer/icons.py:17
 msgid "Server"
 msgstr "Server"
 
-#: templates/gatekeeper/gatekeeper_list.html:338 vpn_invite/forms.py:271
+#: templates/gatekeeper/gatekeeper_list.html:344 vpn_invite/forms.py:271
 msgid "Host"
 msgstr "Host"
 
-#: templates/gatekeeper/gatekeeper_list.html:339
+#: templates/gatekeeper/gatekeeper_list.html:345
 msgid "Last access"
 msgstr "Laatste toegang"
 
-#: templates/gatekeeper/gatekeeper_list.html:341
+#: templates/gatekeeper/gatekeeper_list.html:347
 msgid "Factors"
 msgstr "Factoren"
 
-#: templates/gatekeeper/gatekeeper_list.html:342
+#: templates/gatekeeper/gatekeeper_list.html:348
+#: templates/gatekeeper/restricted_ips.html:14
 msgid "Started"
 msgstr "Gestart"
 
-#: templates/gatekeeper/gatekeeper_list.html:343
+#: templates/gatekeeper/gatekeeper_list.html:349
 msgid "Expires"
 msgstr "Verloopt"
 
-#: templates/gatekeeper/gatekeeper_list.html:344
+#: templates/gatekeeper/gatekeeper_list.html:350
 msgid "Browser"
 msgstr "Browser"
 
-#: templates/gatekeeper/gatekeeper_list.html:357
+#: templates/gatekeeper/gatekeeper_list.html:363
+#: templates/gatekeeper/restricted_ips.html:44
 msgid "Last report"
 msgstr "Laatste rapport"
 
-#: templates/gatekeeper/gatekeeper_list.html:357
+#: templates/gatekeeper/gatekeeper_list.html:363
+#: templates/gatekeeper/restricted_ips.html:44
 msgid "Worker offline"
 msgstr "Worker offline"
 
-#: templates/gatekeeper/gatekeeper_list.html:374
+#: templates/gatekeeper/gatekeeper_list.html:380
 msgid "Ending"
 msgstr "Wordt beëindigd"
 
-#: templates/gatekeeper/gatekeeper_list.html:379
+#: templates/gatekeeper/gatekeeper_list.html:385
 msgid "End session"
 msgstr "Sessie beëindigen"
 
-#: templates/gatekeeper/gatekeeper_list.html:391
+#: templates/gatekeeper/gatekeeper_list.html:397
 msgid "No active sessions."
 msgstr "Geen actieve sessies."
 
-#: templates/gatekeeper/gatekeeper_list.html:430
+#: templates/gatekeeper/gatekeeper_list.html:434
 msgid "Columns"
 msgstr "Kolommen"
 
-#: templates/gatekeeper/gatekeeper_list.html:433
+#: templates/gatekeeper/gatekeeper_list.html:437
 #: templates/wireguard/peer_list/toolbar.html:5
 msgid "Search:"
 msgstr "Zoeken:"
 
-#: templates/gatekeeper/gatekeeper_list.html:434
-msgid "Showing _START_ to _END_ of _TOTAL_ sessions"
+#: templates/gatekeeper/gatekeeper_list.html:438
+#, fuzzy
+#| msgid "Showing _START_ to _END_ of _TOTAL_ sessions"
+msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "_START_ tot _END_ van _TOTAL_ sessies weergegeven"
 
-#: templates/gatekeeper/gatekeeper_list.html:435
-msgid "No sessions to show"
+#: templates/gatekeeper/gatekeeper_list.html:439
+#, fuzzy
+#| msgid "No sessions to show"
+msgid "No entries to show"
 msgstr "Geen sessies om weer te geven"
 
-#: templates/gatekeeper/gatekeeper_list.html:436
-msgid "(filtered from _MAX_ sessions)"
+#: templates/gatekeeper/gatekeeper_list.html:440
+#, fuzzy
+#| msgid "(filtered from _MAX_ sessions)"
+msgid "(filtered from _MAX_ entries)"
 msgstr "(gefilterd uit _MAX_ sessies)"
 
-#: templates/gatekeeper/gatekeeper_list.html:437
-msgid "No matching sessions"
-msgstr "Geen overeenkomende sessies"
+#: templates/gatekeeper/gatekeeper_list.html:441
+#, fuzzy
+#| msgid "No matching peers"
+msgid "No matching entries"
+msgstr "Geen overeenkomende peers"
 
-#: templates/gatekeeper/gatekeeper_list.html:438
+#: templates/gatekeeper/gatekeeper_list.html:442
 msgid "Previous"
 msgstr "Vorige"
 
-#: templates/gatekeeper/gatekeeper_list.html:438
+#: templates/gatekeeper/gatekeeper_list.html:442
 msgid "Next"
 msgstr "Volgende"
+
+#: templates/gatekeeper/restricted_ips.html:3
+msgid ""
+"IPs restricted by the security policy of each application, updated every 30 "
+"seconds. Releasing an IP removes its restrictions in that application on "
+"every server. Restarting the authentication gateway releases every IP of "
+"that server."
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:11
+#, fuzzy
+#| msgid "Description"
+msgid "Restriction"
+msgstr "Beschrijving"
+
+#: templates/gatekeeper/restricted_ips.html:15
+#, fuzzy
+#| msgid "Expires on"
+msgid "Expires in"
+msgstr "Verloopt op"
+
+#: templates/gatekeeper/restricted_ips.html:26
+msgid "Blocked in the application, including the login page"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:26
+#, fuzzy
+#| msgid "Honeypot paths"
+msgid "Honeypot"
+msgstr "Honeypotpaden"
+
+#: templates/gatekeeper/restricted_ips.html:28
+msgid "Cannot try to log in"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:28
+#, fuzzy
+#| msgid "Brute force protection"
+msgid "Brute force"
+msgstr "Bescherming tegen brute force"
+
+#: templates/gatekeeper/restricted_ips.html:30
+msgid "Can still log in, but the browser verification takes longer"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:30
+#, fuzzy
+#| msgid "Proof of work difficulty"
+msgid "Proof of work"
+msgstr "Moeilijkheid van de proof of work"
+
+#: templates/gatekeeper/restricted_ips.html:37
+#, python-format
+msgid "Limit of %(failures)s failed attempts per hour reached"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:39
+#, fuzzy, python-format
+#| msgid "Double the difficulty after each failed attempt"
+msgid "%(multiplier)sx difficulty after %(failures)s failed attempts"
+msgstr "Moeilijkheid verdubbelen na elke mislukte poging"
+
+#: templates/gatekeeper/restricted_ips.html:50
+msgid "Releasing"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:56
+msgid "Release IP"
+msgstr ""
+
+#: templates/gatekeeper/restricted_ips.html:68
+msgid "No restricted IPs."
+msgstr ""
 
 #: templates/generic_delete_confirmation.html:14
 #: templates/speed_profiles/speed_profile_delete.html:41
@@ -4652,18 +4769,6 @@ msgstr "Navigatie"
 msgid "Logout"
 msgstr "Afmelden"
 
-#: templates/template_parts/base_outdated_workers_warning.html:4
-msgid "Outdated cluster nodes"
-msgstr "Verouderde clusterworkers"
-
-#: templates/template_parts/base_outdated_workers_warning.html:5
-msgid ""
-"Some features may not work correctly on the nodes below until they are "
-"updated to the latest version."
-msgstr ""
-"Sommige functies werken mogelijk niet correct op de onderstaande workers "
-"totdat ze naar de nieuwste versie zijn bijgewerkt."
-
 #: templates/template_parts/base_pending_changes_warning.html:4
 msgid "Update Required"
 msgstr "Update vereist"
@@ -4702,6 +4807,36 @@ msgstr "Gebruikersbeheer"
 #: vpn_invite/views.py:37
 msgid "VPN Invite"
 msgstr "VPN-uitnodiging"
+
+#: templates/template_parts/base_worker_versions_warning.html:4
+msgid "Outdated cluster nodes"
+msgstr "Verouderde clusterworkers"
+
+#: templates/template_parts/base_worker_versions_warning.html:5
+msgid ""
+"Some features may not work correctly on the nodes below until they are "
+"updated to the latest version."
+msgstr ""
+"Sommige functies werken mogelijk niet correct op de onderstaande workers "
+"totdat ze naar de nieuwste versie zijn bijgewerkt."
+
+#: templates/template_parts/base_worker_versions_warning.html:13
+#, fuzzy
+#| msgid "The WireGuard WebAdmin application cannot be deleted."
+msgid "WireGuard WebAdmin may be outdated"
+msgstr "De WireGuard WebAdmin-applicatie kan niet worden verwijderd."
+
+#: templates/template_parts/base_worker_versions_warning.html:14
+msgid ""
+"The cluster nodes below run a newer version than this server. Some features "
+"may not work correctly until WireGuard WebAdmin is upgraded to the latest "
+"version."
+msgstr ""
+
+#: templates/template_parts/base_worker_versions_warning.html:19
+#: templates/template_parts/update_modal.html:42
+msgid "Update Instructions"
+msgstr "Update-instructies"
 
 #: templates/template_parts/command_dialog.html:19
 msgid "Destination Hostname or IP Address"
@@ -4743,10 +4878,6 @@ msgstr "Opnieuw proberen"
 #: templates/template_parts/update_modal.html:31
 msgid "Security update"
 msgstr "Beveiligingsupdate"
-
-#: templates/template_parts/update_modal.html:42
-msgid "Update Instructions"
-msgstr "Update-instructies"
 
 #: templates/user_manager/list.html:10 user_manager/forms.py:20
 msgid "User Level"
