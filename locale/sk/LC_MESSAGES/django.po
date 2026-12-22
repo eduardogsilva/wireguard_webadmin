@@ -460,15 +460,15 @@ msgid "Default Policy"
 msgstr "Predvolená politika"
 
 #: app_gateway/forms.py:364
-#, fuzzy
-#| msgid "Session Expiration"
 msgid "Session duration"
-msgstr "Expirácia relácie"
+msgstr "Trvanie relácie"
 
 #: app_gateway/forms.py:365
 msgid ""
 "Counted from the login. After it a new login is required, even while in use."
 msgstr ""
+"Počíta sa od prihlásenia. Po jeho uplynutí je potrebné nové prihlásenie, aj "
+"počas používania."
 
 #: app_gateway/forms.py:368 app_gateway/forms.py:375
 msgid "Unit"
@@ -484,112 +484,119 @@ msgstr "Deň(dni)"
 
 #: app_gateway/forms.py:371
 msgid "Idle timeout"
-msgstr ""
+msgstr "Časový limit nečinnosti"
 
 #: app_gateway/forms.py:372
 msgid ""
 "Ends the session after this time without use. Minimum of 10 minutes, or 0 to "
 "disable."
 msgstr ""
+"Ukončí reláciu po tomto čase bez používania. Minimálne 10 minút alebo 0 na "
+"vypnutie."
 
 #: app_gateway/forms.py:375
 msgid "Minute(s)"
-msgstr ""
+msgstr "Minúta(y)"
 
 #: app_gateway/forms.py:387
-#, fuzzy
-#| msgid "Persistent Keepalive"
 msgid "Persistent session cookie"
-msgstr "Trvalý keepalive"
+msgstr "Trvalý súbor cookie relácie"
 
 #: app_gateway/forms.py:388
 msgid "Login rate limit (attempts per minute)"
-msgstr ""
+msgstr "Limit prihlásení (pokusy za minútu)"
 
 #: app_gateway/forms.py:389
 msgid "Failed attempts per hour, per IP"
-msgstr ""
+msgstr "Neúspešné pokusy za hodinu na jednu IP"
 
 #: app_gateway/forms.py:390
 msgid "Proof of work difficulty"
-msgstr ""
+msgstr "Náročnosť proof of work"
 
 #: app_gateway/forms.py:391
 msgid "Double the difficulty after each failed attempt"
-msgstr ""
+msgstr "Zdvojnásobiť náročnosť po každom neúspešnom pokuse"
 
 #: app_gateway/forms.py:392
 msgid "Block IPs that request a honeypot path"
-msgstr ""
+msgstr "Blokovať IP, ktoré si vyžiadajú cestu honeypot"
 
 #: app_gateway/forms.py:393
-#, fuzzy
-#| msgid "Expiration (minutes)"
 msgid "Block duration (minutes)"
-msgstr "Expirácia (minúty)"
+msgstr "Trvanie blokovania (minúty)"
 
 #: app_gateway/forms.py:394
 msgid "Honeypot paths"
-msgstr ""
+msgstr "Cesty honeypot"
 
 #: app_gateway/forms.py:395
 msgid "Scanner blocking exempt networks"
-msgstr ""
+msgstr "Siete vyňaté z blokovania skenerov"
 
 #: app_gateway/forms.py:398
 msgid "Counts every login attempt, right or wrong."
-msgstr ""
+msgstr "Počíta každý pokus o prihlásenie, správny aj nesprávny."
 
 #: app_gateway/forms.py:399
 msgid "Counts only wrong passwords and codes. Use 0 for no limit."
-msgstr ""
+msgstr "Počíta len nesprávne heslá a kódy. Pre neobmedzený počet použite 0."
 
 #: app_gateway/forms.py:400
 msgid ""
 "Keeps the user logged in after closing the browser, until the session ends."
 msgstr ""
+"Používateľ zostane prihlásený aj po zatvorení prehliadača, až do konca "
+"relácie."
 
 #: app_gateway/forms.py:401
 msgid ""
 "How long the visitor waits, on a recent computer. Phones and older computers "
 "can take several times longer."
 msgstr ""
+"Ako dlho návštevník čaká na novšom počítači. Telefóny a staršie počítače "
+"môžu potrebovať niekoľkonásobne viac času."
 
 #: app_gateway/forms.py:402
 msgid ""
 "Applies only to the IP that failed, up to the Very high level. It returns to "
 "normal after 15 minutes without failures."
 msgstr ""
+"Platí len pre IP s neúspešným pokusom, najviac po úroveň Veľmi vysoká. Po 15 "
+"minútach bez neúspechu sa vráti do normálu."
 
 #: app_gateway/forms.py:403
 msgid "One path per line. Use only paths that do not exist in the application."
 msgstr ""
+"Jedna cesta na riadok. Používajte len cesty, ktoré v aplikácii neexistujú."
 
 #: app_gateway/forms.py:404
 msgid ""
 "One network per line, in CIDR notation. Applies to all applications. The "
 "brute force protection still applies to these networks."
 msgstr ""
+"Jedna sieť na riadok v notácii CIDR. Platí pre všetky aplikácie. Ochrana "
+"pred útokmi brute force platí aj pre tieto siete."
 
 #: app_gateway/forms.py:432 templates/app_gateway/security_policy_form.html:12
-#, fuzzy
-#| msgid "Sessions"
 msgid "Session"
-msgstr "Relácie"
+msgstr "Relácia"
 
 #: app_gateway/forms.py:448 templates/app_gateway/security_policy_form.html:15
 msgid "Brute force protection"
-msgstr ""
+msgstr "Ochrana pred útokmi brute force"
 
 #: app_gateway/forms.py:449
 msgid ""
 "Limits for each IP address. When one is reached, new logins from that IP are "
 "refused until the period ends."
 msgstr ""
+"Limity pre každú IP adresu. Po dosiahnutí niektorého z nich sa nové "
+"prihlásenia z tejto IP odmietajú až do konca obdobia."
 
 #: app_gateway/forms.py:457 templates/app_gateway/security_policy_form.html:17
 msgid "Proof of work (Browser verification)"
-msgstr ""
+msgstr "Proof of work (Overenie prehliadača)"
 
 #: app_gateway/forms.py:458
 msgid ""
@@ -597,43 +604,43 @@ msgid ""
 "browser has to solve a math problem. It is automatic: the visitor only sees "
 "a waiting screen."
 msgstr ""
+"Chráni prihlásenie pred botmi. Pred otvorením prihlasovacieho formulára musí "
+"prehliadač návštevníka vyriešiť matematickú úlohu. Prebieha to automaticky: "
+"návštevník vidí len obrazovku čakania."
 
 #: app_gateway/forms.py:469 templates/app_gateway/security_policy_form.html:21
-#, fuzzy
-#| msgid "Smart lock"
 msgid "Scanner blocking"
-msgstr "Inteligentný zámok"
+msgstr "Blokovanie skenerov"
 
 #: app_gateway/forms.py:470
 msgid ""
 "Bots scan sites looking for exposed files. An IP that asks for one of the "
 "paths below loses access to the whole application for a while."
 msgstr ""
+"Boty prehľadávajú stránky a hľadajú odhalené súbory. IP, ktorá si vyžiada "
+"niektorú z ciest nižšie, stratí na istý čas prístup k celej aplikácii."
 
 #: app_gateway/forms.py:523
-#, fuzzy
-#| msgid "There must be at least 10 minutes between time slots."
 msgid "Use at least 10 minutes, or 0 to disable."
-msgstr "Medzi časovými slotmi musí byť aspoň 10 minút."
+msgstr "Použite aspoň 10 minút alebo 0 na vypnutie."
 
 #: app_gateway/forms.py:525
 msgid "The idle timeout must be shorter than the session duration."
-msgstr ""
+msgstr "Časový limit nečinnosti musí byť kratší ako trvanie relácie."
 
 #: app_gateway/forms.py:534
-#, fuzzy, python-format
-#| msgid "Invalid search domain: %(domain)s"
+#, python-format
 msgid "Invalid path: %(path)s"
-msgstr "Neplatná vyhľadávacia doména: %(domain)s"
+msgstr "Neplatná cesta: %(path)s"
 
 #: app_gateway/forms.py:537
 msgid "Enter at least one path."
-msgstr ""
+msgstr "Zadajte aspoň jednu cestu."
 
 #: app_gateway/forms.py:549
 #, python-format
 msgid "Invalid network: %(network)s"
-msgstr ""
+msgstr "Neplatná sieť: %(network)s"
 
 #: app_gateway/forms.py:564 templates/app_gateway/application_details.html:161
 msgid "Route Name"
@@ -739,19 +746,19 @@ msgstr "Zakázané"
 
 #: app_gateway/models.py:25
 msgid "Low (less than 1 second)"
-msgstr ""
+msgstr "Nízka (menej ako 1 sekunda)"
 
 #: app_gateway/models.py:26
 msgid "Normal (1 to 2 seconds)"
-msgstr ""
+msgstr "Normálna (1 až 2 sekundy)"
 
 #: app_gateway/models.py:27
 msgid "High (3 to 5 seconds)"
-msgstr ""
+msgstr "Vysoká (3 až 5 sekúnd)"
 
 #: app_gateway/models.py:28
 msgid "Very high (about 10 seconds)"
-msgstr ""
+msgstr "Veľmi vysoká (približne 10 sekúnd)"
 
 #: app_gateway/models.py:88
 msgid "Upstream address, e.g.: http://10.188.18.27:3000"
@@ -1157,37 +1164,32 @@ msgstr "Ste si istí, že chcete odstrániť predvolenú politiku pre \"%(name)s
 #: app_gateway/views.py:539
 #, python-format
 msgid "Security Settings: %(name)s"
-msgstr ""
+msgstr "Nastavenia zabezpečenia: %(name)s"
 
 #: app_gateway/views.py:543
-#, fuzzy
-#| msgid "Resolver Settings"
 msgid "Global Security Settings"
-msgstr "Nastavenia DNS"
+msgstr "Globálne nastavenia zabezpečenia"
 
 #: app_gateway/views.py:549
-#, fuzzy
-#| msgid "Firewall settings saved successfully"
 msgid "Security settings saved successfully."
-msgstr "Nastavenia firewall boli úspešne uložené"
+msgstr "Nastavenia zabezpečenia boli úspešne uložené."
 
 #: app_gateway/views.py:575
 msgid "The application now uses the global security settings."
-msgstr ""
+msgstr "Aplikácia teraz používa globálne nastavenia zabezpečenia."
 
 #: app_gateway/views.py:581
-#, fuzzy
-#| msgid "Resolver Settings"
 msgid "Use Global Security Settings"
-msgstr "Nastavenia DNS"
+msgstr "Použiť globálne nastavenia zabezpečenia"
 
 #: app_gateway/views.py:583
-#, fuzzy, python-format
-#| msgid "Are you sure you want to remove the default policy for \"%(name)s\"?"
+#, python-format
 msgid ""
 "Are you sure you want to remove the security settings of \"%(name)s\" and "
 "use the global ones?"
-msgstr "Ste si istí, že chcete odstrániť predvolenú politiku pre \"%(name)s\"?"
+msgstr ""
+"Naozaj chcete odstrániť nastavenia zabezpečenia aplikácie \"%(name)s\" a "
+"použiť globálne?"
 
 #: app_gateway/views.py:601
 msgid "Edit Application Route"
@@ -2098,10 +2100,8 @@ msgid "Please provide a PIN to validate the TOTP secret."
 msgstr "Na overenie tajomstva TOTP zadajte PIN."
 
 #: gatekeeper/forms.py:117 gatekeeper/forms.py:268
-#, fuzzy
-#| msgid "TOTP secret is too short. It must be at least 24 characters long."
 msgid "TOTP secret is too short. It must be at least 26 characters long."
-msgstr "Tajomstvo TOTP je príliš krátke. Musí mať aspoň 24 znakov."
+msgstr "TOTP tajomstvo je príliš krátke. Musí mať aspoň 26 znakov."
 
 #: gatekeeper/forms.py:121 gatekeeper/forms.py:272
 msgid "Invalid TOTP PIN."
@@ -3140,10 +3140,8 @@ msgstr "Export nie je dostupný, pretože Caddy nie je povolený."
 
 #: templates/app_gateway/app_gateway_list.html:61
 #: templates/app_gateway/application_details.html:53
-#, fuzzy
-#| msgid "Invite Settings"
 msgid "Security Settings"
-msgstr "Nastavenia pozvánky"
+msgstr "Nastavenia zabezpečenia"
 
 #: templates/app_gateway/app_gateway_list.html:64
 msgid "Add Application"
@@ -3230,26 +3228,20 @@ msgid "Set Policy"
 msgstr "Nastaviť politiku"
 
 #: templates/app_gateway/application_details.html:55
-#, fuzzy
-#| msgid "Custom Routes"
 msgid "Custom"
-msgstr "Vlastné Trasy"
+msgstr "Vlastné"
 
 #: templates/app_gateway/application_details.html:59
-#, fuzzy
-#| msgid "General Settings"
 msgid "Use global settings"
-msgstr "Všeobecné nastavenia"
+msgstr "Použiť globálne nastavenia"
 
 #: templates/app_gateway/application_details.html:61
 msgid "Using the global settings"
-msgstr ""
+msgstr "Používa globálne nastavenia"
 
 #: templates/app_gateway/application_details.html:63
-#, fuzzy
-#| msgid "Custom Routes"
 msgid "Customize"
-msgstr "Vlastné Trasy"
+msgstr "Prispôsobiť"
 
 #: templates/app_gateway/application_details.html:71
 msgid "Application Hosts"
@@ -3464,22 +3456,28 @@ msgid ""
 "These settings replace the global ones for this application. Later changes "
 "to the global settings do not affect it."
 msgstr ""
+"Tieto nastavenia nahrádzajú globálne nastavenia pre túto aplikáciu. "
+"Neskoršie zmeny globálnych nastavení ju neovplyvnia."
 
 #: templates/app_gateway/security_policy_form.html:10
 msgid "These settings apply to every application that does not have its own."
-msgstr ""
+msgstr "Tieto nastavenia platia pre každú aplikáciu, ktorá nemá vlastné."
 
 #: templates/app_gateway/security_policy_form.html:13
 msgid ""
 "Changes to the duration apply to new logins. For long sessions, set an idle "
 "timeout so that forgotten sessions do not stay open."
 msgstr ""
+"Zmeny trvania platia pre nové prihlásenia. Pri dlhých reláciách nastavte "
+"časový limit nečinnosti, aby zabudnuté relácie nezostali otvorené."
 
 #: templates/app_gateway/security_policy_form.html:14
 msgid ""
 "Pages that update themselves count as use, so an open tab can keep the "
 "session active."
 msgstr ""
+"Stránky, ktoré sa samy obnovujú, sa počítajú ako používanie, takže otvorená "
+"karta môže udržiavať reláciu aktívnu."
 
 #: templates/app_gateway/security_policy_form.html:16
 msgid ""
@@ -3487,6 +3485,9 @@ msgid ""
 "Correct logins do not count as failed attempts, so many people can log in "
 "from the same office."
 msgstr ""
+"Limity zastavia toho, kto skúša veľa hesiel z tej istej IP adresy. Správne "
+"prihlásenia sa nepočítajú ako neúspešné pokusy, takže sa z tej istej "
+"kancelárie môže prihlásiť veľa ľudí."
 
 #: templates/app_gateway/security_policy_form.html:18
 msgid ""
@@ -3494,6 +3495,9 @@ msgid ""
 "mistypes waits a moment more, but a bot trying 1,000 passwords has to solve "
 "1,000 problems."
 msgstr ""
+"Každé nesprávne heslo alebo kód vyžaduje vyriešenie novej úlohy. Kto sa "
+"pomýli, počká o chvíľu dlhšie, ale bot, ktorý skúša 1 000 hesiel, musí "
+"vyriešiť 1 000 úloh."
 
 #: templates/app_gateway/security_policy_form.html:19
 msgid ""
@@ -3501,12 +3505,18 @@ msgid ""
 "users have old devices. Very high can take a minute or more on some phones. "
 "Everything runs on this server and in the browser, without external services."
 msgstr ""
+"Vo väčšine prípadov použite úroveň Normálna, úroveň Vysoká, ak na "
+"prihlásenie prebieha útok, a úroveň Nízka, ak má veľa používateľov staré "
+"zariadenia. Veľmi vysoká môže na niektorých telefónoch trvať minútu alebo "
+"dlhšie. Všetko beží na tomto serveri a v prehliadači, bez externých služieb."
 
 #: templates/app_gateway/security_policy_form.html:20
 msgid ""
 "When disabled, the login form opens right away and only the brute force "
 "protection applies."
 msgstr ""
+"Po vypnutí sa prihlasovací formulár otvorí hneď a platí len ochrana pred "
+"útokmi brute force."
 
 #: templates/app_gateway/security_policy_form.html:22
 msgid ""
@@ -3514,16 +3524,22 @@ msgid ""
 "application is checked by the auth gateway first, so a public application "
 "becomes a little slower and stops if the auth gateway stops."
 msgstr ""
+"Funguje aj na verejných trasách. Kým je zapnuté, každú požiadavku na "
+"aplikáciu najprv kontroluje auth gateway, takže verejná aplikácia je o niečo "
+"pomalšia a prestane fungovať, ak sa auth gateway zastaví."
 
 #: templates/app_gateway/security_policy_form.html:23
 msgid ""
 "Logged in users are not blocked. In a public application anyone who requests "
 "a honeypot path is blocked, along with others who share the same IP address."
 msgstr ""
+"Prihlásení používatelia sa neblokujú. Vo verejnej aplikácii sa zablokuje "
+"každý, kto si vyžiada cestu honeypot, spolu s ostatnými, ktorí zdieľajú "
+"rovnakú IP adresu."
 
 #: templates/app_gateway/security_policy_form.html:24
 msgid "Behind a CDN or another proxy"
-msgstr ""
+msgstr "Za CDN alebo iným proxy serverom"
 
 #: templates/app_gateway/security_policy_form.html:25
 msgid ""
@@ -3531,6 +3547,9 @@ msgid ""
 "everyone to be refused. In this case, set the failed attempts per hour to 0 "
 "and leave the scanner blocking disabled."
 msgstr ""
+"Všetci návštevníci sa môžu zobrazovať s rovnakou IP adresou, takže jeden "
+"útočník môže spôsobiť odmietnutie všetkých. V takom prípade nastavte "
+"neúspešné pokusy za hodinu na 0 a blokovanie skenerov nechajte vypnuté."
 
 #: templates/cluster/worker_details.html:12
 #: templates/cluster/workers_list.html:118
@@ -4585,13 +4604,15 @@ msgstr "Odhlásiť sa"
 
 #: templates/template_parts/base_outdated_workers_warning.html:4
 msgid "Outdated cluster nodes"
-msgstr ""
+msgstr "Zastarané workery clustra"
 
 #: templates/template_parts/base_outdated_workers_warning.html:5
 msgid ""
 "Some features may not work correctly on the nodes below until they are "
 "updated to the latest version."
 msgstr ""
+"Niektoré funkcie nemusia na workeroch nižšie fungovať správne, kým sa "
+"neaktualizujú na najnovšiu verziu."
 
 #: templates/template_parts/base_pending_changes_warning.html:4
 msgid "Update Required"

@@ -467,15 +467,15 @@ msgid "Default Policy"
 msgstr "Zasada domyślna"
 
 #: app_gateway/forms.py:364
-#, fuzzy
-#| msgid "Session Expiration"
 msgid "Session duration"
-msgstr "Wygaśnięcie sesji"
+msgstr "Czas trwania sesji"
 
 #: app_gateway/forms.py:365
 msgid ""
 "Counted from the login. After it a new login is required, even while in use."
 msgstr ""
+"Liczony od zalogowania. Po jego upływie wymagane jest ponowne logowanie, "
+"nawet w trakcie używania."
 
 #: app_gateway/forms.py:368 app_gateway/forms.py:375
 msgid "Unit"
@@ -491,112 +491,119 @@ msgstr "Dni"
 
 #: app_gateway/forms.py:371
 msgid "Idle timeout"
-msgstr ""
+msgstr "Limit czasu bezczynności"
 
 #: app_gateway/forms.py:372
 msgid ""
 "Ends the session after this time without use. Minimum of 10 minutes, or 0 to "
 "disable."
 msgstr ""
+"Kończy sesję po tym czasie bez używania. Minimum 10 minut lub 0, aby "
+"wyłączyć."
 
 #: app_gateway/forms.py:375
 msgid "Minute(s)"
-msgstr ""
+msgstr "Min."
 
 #: app_gateway/forms.py:387
-#, fuzzy
-#| msgid "Persistent Keepalive"
 msgid "Persistent session cookie"
-msgstr "Persistent Keepalive"
+msgstr "Trwałe ciasteczko sesji"
 
 #: app_gateway/forms.py:388
 msgid "Login rate limit (attempts per minute)"
-msgstr ""
+msgstr "Limit logowań (próby na minutę)"
 
 #: app_gateway/forms.py:389
 msgid "Failed attempts per hour, per IP"
-msgstr ""
+msgstr "Nieudane próby na godzinę, na IP"
 
 #: app_gateway/forms.py:390
 msgid "Proof of work difficulty"
-msgstr ""
+msgstr "Trudność proof of work"
 
 #: app_gateway/forms.py:391
 msgid "Double the difficulty after each failed attempt"
-msgstr ""
+msgstr "Podwajaj trudność po każdej nieudanej próbie"
 
 #: app_gateway/forms.py:392
 msgid "Block IPs that request a honeypot path"
-msgstr ""
+msgstr "Blokuj adresy IP, które żądają ścieżki honeypot"
 
 #: app_gateway/forms.py:393
-#, fuzzy
-#| msgid "Expiration (minutes)"
 msgid "Block duration (minutes)"
-msgstr "Wygaśnięcie (minuty)"
+msgstr "Czas trwania blokady (minuty)"
 
 #: app_gateway/forms.py:394
 msgid "Honeypot paths"
-msgstr ""
+msgstr "Ścieżki honeypot"
 
 #: app_gateway/forms.py:395
 msgid "Scanner blocking exempt networks"
-msgstr ""
+msgstr "Sieci wyłączone z blokowania skanerów"
 
 #: app_gateway/forms.py:398
 msgid "Counts every login attempt, right or wrong."
-msgstr ""
+msgstr "Liczy każdą próbę logowania, poprawną i błędną."
 
 #: app_gateway/forms.py:399
 msgid "Counts only wrong passwords and codes. Use 0 for no limit."
-msgstr ""
+msgstr "Liczy tylko błędne hasła i kody. Użyj 0, aby nie ograniczać."
 
 #: app_gateway/forms.py:400
 msgid ""
 "Keeps the user logged in after closing the browser, until the session ends."
 msgstr ""
+"Użytkownik pozostaje zalogowany po zamknięciu przeglądarki, do końca sesji."
 
 #: app_gateway/forms.py:401
 msgid ""
 "How long the visitor waits, on a recent computer. Phones and older computers "
 "can take several times longer."
 msgstr ""
+"Jak długo odwiedzający czeka na nowym komputerze. Telefony i starsze "
+"komputery mogą potrzebować kilka razy więcej czasu."
 
 #: app_gateway/forms.py:402
 msgid ""
 "Applies only to the IP that failed, up to the Very high level. It returns to "
 "normal after 15 minutes without failures."
 msgstr ""
+"Dotyczy tylko adresu IP, z którego próba się nie powiodła, maksymalnie do "
+"poziomu Bardzo wysoka. Wraca do normy po 15 minutach bez błędów."
 
 #: app_gateway/forms.py:403
 msgid "One path per line. Use only paths that do not exist in the application."
 msgstr ""
+"Jedna ścieżka w wierszu. Używaj tylko ścieżek, które nie istnieją w "
+"aplikacji."
 
 #: app_gateway/forms.py:404
 msgid ""
 "One network per line, in CIDR notation. Applies to all applications. The "
 "brute force protection still applies to these networks."
 msgstr ""
+"Jedna sieć w wierszu, w notacji CIDR. Dotyczy wszystkich aplikacji. Ochrona "
+"przed atakami brute force nadal obejmuje te sieci."
 
 #: app_gateway/forms.py:432 templates/app_gateway/security_policy_form.html:12
-#, fuzzy
-#| msgid "Sessions"
 msgid "Session"
-msgstr "Sesje"
+msgstr "Sesja"
 
 #: app_gateway/forms.py:448 templates/app_gateway/security_policy_form.html:15
 msgid "Brute force protection"
-msgstr ""
+msgstr "Ochrona przed atakami brute force"
 
 #: app_gateway/forms.py:449
 msgid ""
 "Limits for each IP address. When one is reached, new logins from that IP are "
 "refused until the period ends."
 msgstr ""
+"Limity dla każdego adresu IP. Po osiągnięciu jednego z nich nowe logowania z "
+"tego adresu IP są odrzucane do końca okresu."
 
 #: app_gateway/forms.py:457 templates/app_gateway/security_policy_form.html:17
 msgid "Proof of work (Browser verification)"
-msgstr ""
+msgstr "Proof of work (Weryfikacja przeglądarki)"
 
 #: app_gateway/forms.py:458
 msgid ""
@@ -604,43 +611,44 @@ msgid ""
 "browser has to solve a math problem. It is automatic: the visitor only sees "
 "a waiting screen."
 msgstr ""
+"Chroni logowanie przed botami. Zanim otworzy się formularz logowania, "
+"przeglądarka odwiedzającego musi rozwiązać zadanie matematyczne. Dzieje się "
+"to automatycznie: odwiedzający widzi tylko ekran oczekiwania."
 
 #: app_gateway/forms.py:469 templates/app_gateway/security_policy_form.html:21
-#, fuzzy
-#| msgid "Smart lock"
 msgid "Scanner blocking"
-msgstr "Inteligentny zamek"
+msgstr "Blokowanie skanerów"
 
 #: app_gateway/forms.py:470
 msgid ""
 "Bots scan sites looking for exposed files. An IP that asks for one of the "
 "paths below loses access to the whole application for a while."
 msgstr ""
+"Boty skanują witryny w poszukiwaniu odsłoniętych plików. Adres IP, który "
+"zażąda jednej z poniższych ścieżek, traci na pewien czas dostęp do całej "
+"aplikacji."
 
 #: app_gateway/forms.py:523
-#, fuzzy
-#| msgid "There must be at least 10 minutes between time slots."
 msgid "Use at least 10 minutes, or 0 to disable."
-msgstr "Między przedziałami czasu muszą być co najmniej 10 minut odstępu."
+msgstr "Użyj co najmniej 10 minut lub 0, aby wyłączyć."
 
 #: app_gateway/forms.py:525
 msgid "The idle timeout must be shorter than the session duration."
-msgstr ""
+msgstr "Limit czasu bezczynności musi być krótszy niż czas trwania sesji."
 
 #: app_gateway/forms.py:534
-#, fuzzy, python-format
-#| msgid "Invalid search domain: %(domain)s"
+#, python-format
 msgid "Invalid path: %(path)s"
-msgstr "Nieprawidłowa domena wyszukiwania: %(domain)s"
+msgstr "Nieprawidłowa ścieżka: %(path)s"
 
 #: app_gateway/forms.py:537
 msgid "Enter at least one path."
-msgstr ""
+msgstr "Podaj co najmniej jedną ścieżkę."
 
 #: app_gateway/forms.py:549
 #, python-format
 msgid "Invalid network: %(network)s"
-msgstr ""
+msgstr "Nieprawidłowa sieć: %(network)s"
 
 #: app_gateway/forms.py:564 templates/app_gateway/application_details.html:161
 msgid "Route Name"
@@ -744,19 +752,19 @@ msgstr "Wyłączony"
 
 #: app_gateway/models.py:25
 msgid "Low (less than 1 second)"
-msgstr ""
+msgstr "Niska (poniżej 1 sekundy)"
 
 #: app_gateway/models.py:26
 msgid "Normal (1 to 2 seconds)"
-msgstr ""
+msgstr "Normalna (od 1 do 2 sekund)"
 
 #: app_gateway/models.py:27
 msgid "High (3 to 5 seconds)"
-msgstr ""
+msgstr "Wysoka (od 3 do 5 sekund)"
 
 #: app_gateway/models.py:28
 msgid "Very high (about 10 seconds)"
-msgstr ""
+msgstr "Bardzo wysoka (około 10 sekund)"
 
 #: app_gateway/models.py:88
 msgid "Upstream address, e.g.: http://10.188.18.27:3000"
@@ -1159,37 +1167,32 @@ msgstr "Czy na pewno chcesz usunąć zasadę domyślną dla \"%(name)s\"?"
 #: app_gateway/views.py:539
 #, python-format
 msgid "Security Settings: %(name)s"
-msgstr ""
+msgstr "Ustawienia bezpieczeństwa: %(name)s"
 
 #: app_gateway/views.py:543
-#, fuzzy
-#| msgid "Resolver Settings"
 msgid "Global Security Settings"
-msgstr "Ustawienia resolvera"
+msgstr "Globalne ustawienia bezpieczeństwa"
 
 #: app_gateway/views.py:549
-#, fuzzy
-#| msgid "Firewall settings saved successfully"
 msgid "Security settings saved successfully."
-msgstr "Ustawienia zapory zostały zapisane"
+msgstr "Ustawienia bezpieczeństwa zostały zapisane."
 
 #: app_gateway/views.py:575
 msgid "The application now uses the global security settings."
-msgstr ""
+msgstr "Aplikacja używa teraz globalnych ustawień bezpieczeństwa."
 
 #: app_gateway/views.py:581
-#, fuzzy
-#| msgid "Resolver Settings"
 msgid "Use Global Security Settings"
-msgstr "Ustawienia resolvera"
+msgstr "Użyj globalnych ustawień bezpieczeństwa"
 
 #: app_gateway/views.py:583
-#, fuzzy, python-format
-#| msgid "Are you sure you want to remove the default policy for \"%(name)s\"?"
+#, python-format
 msgid ""
 "Are you sure you want to remove the security settings of \"%(name)s\" and "
 "use the global ones?"
-msgstr "Czy na pewno chcesz usunąć zasadę domyślną dla \"%(name)s\"?"
+msgstr ""
+"Czy na pewno chcesz usunąć ustawienia bezpieczeństwa aplikacji \"%(name)s\" "
+"i używać globalnych?"
 
 #: app_gateway/views.py:601
 msgid "Edit Application Route"
@@ -2107,10 +2110,8 @@ msgid "Please provide a PIN to validate the TOTP secret."
 msgstr "Podaj PIN, aby zweryfikować sekret TOTP."
 
 #: gatekeeper/forms.py:117 gatekeeper/forms.py:268
-#, fuzzy
-#| msgid "TOTP secret is too short. It must be at least 24 characters long."
 msgid "TOTP secret is too short. It must be at least 26 characters long."
-msgstr "Sekret TOTP jest za krótki. Musi mieć co najmniej 24 znaki."
+msgstr "Sekret TOTP jest zbyt krótki. Musi mieć co najmniej 26 znaków."
 
 #: gatekeeper/forms.py:121 gatekeeper/forms.py:272
 msgid "Invalid TOTP PIN."
@@ -3156,10 +3157,8 @@ msgstr "Eksport jest niedostępny, ponieważ Caddy nie jest włączony."
 
 #: templates/app_gateway/app_gateway_list.html:61
 #: templates/app_gateway/application_details.html:53
-#, fuzzy
-#| msgid "Invite Settings"
 msgid "Security Settings"
-msgstr "Ustawienia zaproszeń"
+msgstr "Ustawienia bezpieczeństwa"
 
 #: templates/app_gateway/app_gateway_list.html:64
 msgid "Add Application"
@@ -3246,26 +3245,20 @@ msgid "Set Policy"
 msgstr "Ustaw zasadę"
 
 #: templates/app_gateway/application_details.html:55
-#, fuzzy
-#| msgid "Custom Routes"
 msgid "Custom"
-msgstr "Trasy niestandardowe"
+msgstr "Własne"
 
 #: templates/app_gateway/application_details.html:59
-#, fuzzy
-#| msgid "General Settings"
 msgid "Use global settings"
-msgstr "Ustawienia ogólne"
+msgstr "Użyj ustawień globalnych"
 
 #: templates/app_gateway/application_details.html:61
 msgid "Using the global settings"
-msgstr ""
+msgstr "Używa ustawień globalnych"
 
 #: templates/app_gateway/application_details.html:63
-#, fuzzy
-#| msgid "Custom Routes"
 msgid "Customize"
-msgstr "Trasy niestandardowe"
+msgstr "Dostosuj"
 
 #: templates/app_gateway/application_details.html:71
 msgid "Application Hosts"
@@ -3485,22 +3478,28 @@ msgid ""
 "These settings replace the global ones for this application. Later changes "
 "to the global settings do not affect it."
 msgstr ""
+"Te ustawienia zastępują globalne dla tej aplikacji. Późniejsze zmiany "
+"ustawień globalnych nie mają na nią wpływu."
 
 #: templates/app_gateway/security_policy_form.html:10
 msgid "These settings apply to every application that does not have its own."
-msgstr ""
+msgstr "Te ustawienia dotyczą każdej aplikacji, która nie ma własnych."
 
 #: templates/app_gateway/security_policy_form.html:13
 msgid ""
 "Changes to the duration apply to new logins. For long sessions, set an idle "
 "timeout so that forgotten sessions do not stay open."
 msgstr ""
+"Zmiany czasu trwania dotyczą nowych logowań. W przypadku długich sesji ustaw "
+"limit czasu bezczynności, aby zapomniane sesje nie pozostawały otwarte."
 
 #: templates/app_gateway/security_policy_form.html:14
 msgid ""
 "Pages that update themselves count as use, so an open tab can keep the "
 "session active."
 msgstr ""
+"Strony, które same się odświeżają, liczą się jako używanie, więc otwarta "
+"karta może utrzymywać aktywną sesję."
 
 #: templates/app_gateway/security_policy_form.html:16
 msgid ""
@@ -3508,6 +3507,9 @@ msgid ""
 "Correct logins do not count as failed attempts, so many people can log in "
 "from the same office."
 msgstr ""
+"Limity zatrzymują osobę, która próbuje wielu haseł z tego samego adresu IP. "
+"Poprawne logowania nie liczą się jako nieudane próby, więc wiele osób może "
+"logować się z tego samego biura."
 
 #: templates/app_gateway/security_policy_form.html:18
 msgid ""
@@ -3515,6 +3517,9 @@ msgid ""
 "mistypes waits a moment more, but a bot trying 1,000 passwords has to solve "
 "1,000 problems."
 msgstr ""
+"Każde błędne hasło lub kod wymaga rozwiązania nowego zadania. Osoba, która "
+"się pomyli, czeka chwilę dłużej, ale bot próbujący 1000 haseł musi rozwiązać "
+"1000 zadań."
 
 #: templates/app_gateway/security_policy_form.html:19
 msgid ""
@@ -3522,12 +3527,18 @@ msgid ""
 "users have old devices. Very high can take a minute or more on some phones. "
 "Everything runs on this server and in the browser, without external services."
 msgstr ""
+"W większości przypadków użyj poziomu Normalna, poziomu Wysoka, gdy logowanie "
+"jest atakowane, a poziomu Niska, gdy wielu użytkowników ma stare urządzenia. "
+"Bardzo wysoka może na niektórych telefonach trwać minutę lub dłużej. "
+"Wszystko działa na tym serwerze i w przeglądarce, bez usług zewnętrznych."
 
 #: templates/app_gateway/security_policy_form.html:20
 msgid ""
 "When disabled, the login form opens right away and only the brute force "
 "protection applies."
 msgstr ""
+"Po wyłączeniu formularz logowania otwiera się od razu i działa tylko ochrona "
+"przed atakami brute force."
 
 #: templates/app_gateway/security_policy_form.html:22
 msgid ""
@@ -3535,16 +3546,23 @@ msgid ""
 "application is checked by the auth gateway first, so a public application "
 "becomes a little slower and stops if the auth gateway stops."
 msgstr ""
+"Działa również na trasach publicznych. Gdy jest włączone, każde żądanie do "
+"aplikacji jest najpierw sprawdzane przez auth gateway, więc aplikacja "
+"publiczna działa nieco wolniej i przestaje działać, gdy auth gateway się "
+"zatrzyma."
 
 #: templates/app_gateway/security_policy_form.html:23
 msgid ""
 "Logged in users are not blocked. In a public application anyone who requests "
 "a honeypot path is blocked, along with others who share the same IP address."
 msgstr ""
+"Zalogowani użytkownicy nie są blokowani. W aplikacji publicznej każdy, kto "
+"zażąda ścieżki honeypot, zostaje zablokowany wraz z innymi osobami "
+"korzystającymi z tego samego adresu IP."
 
 #: templates/app_gateway/security_policy_form.html:24
 msgid "Behind a CDN or another proxy"
-msgstr ""
+msgstr "Za siecią CDN lub innym serwerem proxy"
 
 #: templates/app_gateway/security_policy_form.html:25
 msgid ""
@@ -3552,6 +3570,9 @@ msgid ""
 "everyone to be refused. In this case, set the failed attempts per hour to 0 "
 "and leave the scanner blocking disabled."
 msgstr ""
+"Wszyscy odwiedzający mogą być widoczni pod tym samym adresem IP, więc jeden "
+"atakujący może spowodować odrzucenie wszystkich. W takim przypadku ustaw "
+"nieudane próby na godzinę na 0 i pozostaw blokowanie skanerów wyłączone."
 
 #: templates/cluster/worker_details.html:12
 #: templates/cluster/workers_list.html:118
@@ -4601,13 +4622,15 @@ msgstr "Wyloguj"
 
 #: templates/template_parts/base_outdated_workers_warning.html:4
 msgid "Outdated cluster nodes"
-msgstr ""
+msgstr "Nieaktualne workery klastra"
 
 #: templates/template_parts/base_outdated_workers_warning.html:5
 msgid ""
 "Some features may not work correctly on the nodes below until they are "
 "updated to the latest version."
 msgstr ""
+"Niektóre funkcje mogą nie działać poprawnie na poniższych workerach, dopóki "
+"nie zostaną zaktualizowane do najnowszej wersji."
 
 #: templates/template_parts/base_pending_changes_warning.html:4
 msgid "Update Required"
