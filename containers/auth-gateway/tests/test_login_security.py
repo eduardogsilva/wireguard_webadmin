@@ -314,6 +314,13 @@ class ScannerBlockTests(GatewayTestCase):
         for number, path in enumerate(("/INFO.PHP", "/info.php?id=1", "//info.php", "/%69nfo.php")):
             self.assertEqual(self.check(self.client(address=f"203.0.113.{20 + number}"), path), 403, path)
 
+    def test_wildcard_includes_everything_below_the_path(self):
+        self.enable(bait_paths=["/wp-admin/*", "/.env", "/*"])
+        for path in ("/", "/wp-administrator", "/blog/wp-admin/install.php", "/.env/extra"):
+            self.assertEqual(self.check(self.client(), path), 302, path)
+        for number, path in enumerate(("/wp-admin", "/wp-admin/", "/WP-Admin/install.php?step=1", "/x/../wp-admin/a/b")):
+            self.assertEqual(self.check(self.client(address=f"203.0.113.{30 + number}"), path), 403, path)
+
     def test_reloading_the_configuration_keeps_the_block(self):
         client = self.client()
         self.check(client, "/.env")

@@ -1,4 +1,5 @@
 import ipaddress
+import posixpath
 import re
 from urllib.parse import urlparse
 
@@ -400,7 +401,7 @@ class SecurityPolicyForm(forms.ModelForm):
             'persistent_session': _('Keeps the user logged in after closing the browser, until the session ends.'),
             'challenge_difficulty': _('How long the visitor waits, on a recent computer. Phones and older computers can take several times longer.'),
             'challenge_progressive': _('Applies only to the IP that failed, up to the Very high level. It returns to normal after 15 minutes without failures.'),
-            'bait_paths': _('One path per line. Use only paths that do not exist in the application.'),
+            'bait_paths': _('One path per line. End with /* to include everything below it. Use only paths that do not exist in the application.'),
             'exempt_networks': _('One network per line, in CIDR notation. Applies to all applications. The brute force protection still applies to these networks.'),
         }
         widgets = {
@@ -508,6 +509,13 @@ class SecurityPolicyForm(forms.ModelForm):
             self.errors.pop(field_name, None)
             self.cleaned_data[field_name] = getattr(self.instance, field_name)
 
+    def is_valid_bait_path(self, bait_path):
+        """A path other than the root, with an optional /* at the end to include everything below it."""
+        bait_base = bait_path.removesuffix('/*')
+        if not bait_base.startswith('/') or re.search(r'[\s?#*]', bait_base):
+            return False
+        return bool(posixpath.normpath(bait_base).strip('/'))
+
     def clean(self):
         cleaned_data = super().clean()
 
@@ -530,7 +538,7 @@ class SecurityPolicyForm(forms.ModelForm):
                 bait_path = bait_path.strip()
                 if not bait_path or bait_path in bait_paths:
                     continue
-                if not bait_path.startswith('/') or bait_path == '/' or re.search(r'[\s?#]', bait_path):
+                if not self.is_valid_bait_path(bait_path):
                     self.add_error('bait_paths', _('Invalid path: %(path)s') % {'path': bait_path})
                 bait_paths.append(bait_path)
             if not bait_paths:

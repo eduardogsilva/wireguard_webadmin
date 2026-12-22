@@ -8,7 +8,16 @@ _blocked_clients: dict[tuple[str, str], float] = {}
 
 
 def is_bait_path(path: str, bait_paths: list[str]) -> bool:
-    return normalize_path(path).lower() in {normalize_path(bait_path).lower() for bait_path in bait_paths}
+    """Bait paths are exact, or include everything below them when they end with /*."""
+    path = normalize_path(path).lower()
+    for bait_path in bait_paths:
+        bait_base = normalize_path(bait_path.removesuffix("/*")).lower()
+        if bait_base == "/":
+            # It would block everyone who opens the application
+            continue
+        if path == bait_base or (bait_path.endswith("/*") and path.startswith(f"{bait_base}/")):
+            return True
+    return False
 
 
 def is_exempt(client_ip: str, exempt_networks: list[str]) -> bool:
