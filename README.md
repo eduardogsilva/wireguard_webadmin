@@ -61,8 +61,12 @@ Generate a shareable invite with QR code and config file. The user scans or impo
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+WireGuard WebAdmin is licensed under the GNU Affero General Public License, version 3 or later. See [LICENSE](LICENSE).
+
+WireGuard WebAdmin up to version 0.9984 and the cluster worker up to version 19 remain available under the MIT License. See [NOTICE.md](NOTICE.md).
 
 ## Contributing
 
 Contributions are welcome and greatly appreciated. Feel free to open issues or pull requests on [GitHub](https://github.com/eduardogsilva/wireguard_webadmin).
+
+Contributions require signing the [Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md).

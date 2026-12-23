@@ -61,8 +61,12 @@ Erstelle einen teilbaren Einladungslink mit QR-Code und Konfigurationsdatei. Der
 
 ## Lizenz
 
-Dieses Projekt steht unter der MIT-Lizenz – siehe [LICENSE](../LICENSE) für Details.
+WireGuard WebAdmin steht unter der GNU Affero General Public License, Version 3 oder später. Siehe [LICENSE](../LICENSE).
+
+WireGuard WebAdmin bis Version 0.9984 und der Cluster-Worker bis Version 19 bleiben unter der MIT-Lizenz verfügbar. Siehe [NOTICE.md](../NOTICE.md).
 
 ## Beitragen
 
 Beiträge sind willkommen und sehr geschätzt. Öffne gerne Issues oder Pull Requests auf [GitHub](https://github.com/eduardogsilva/wireguard_webadmin).
+
+Für Beiträge muss das [Contributor License Agreement](../CLA.md) unterzeichnet werden. Siehe [CONTRIBUTING.md](../CONTRIBUTING.md).

@@ -1,6 +1,10 @@
 {% load i18n %}
 <footer class="d-flex align-items-center justify-content-between flex-wrap gap-2 small text-body-secondary">
-    {% include 'template_parts/project_signature.html' only %}
+    <div class="d-flex align-items-center gap-3">
+        {% include 'template_parts/project_signature.html' only %}
+        <a class="link-secondary link-underline-opacity-0 link-underline-opacity-100-hover"
+           href="https://github.com/eduardogsilva/wireguard_webadmin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer license">AGPL-3.0</a>
+    </div>
     <div class="d-flex align-items-center gap-3">
         {% if webadmin_version.update_available %}
             <button type="button" class="btn btn-sm btn-danger" id="btn_update_changelog" data-bs-toggle="modal" data-bs-target="#updateModal">{% trans 'Update Available' %}</button>
