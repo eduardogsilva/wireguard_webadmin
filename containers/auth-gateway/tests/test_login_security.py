@@ -317,11 +317,26 @@ class ScannerBlockTests(GatewayTestCase):
             self.assertEqual(self.check(self.client(address=f"203.0.113.{20 + number}"), path), 403, path)
 
     def test_wildcard_includes_everything_below_the_path(self):
-        self.enable(bait_paths=["/wp-admin/*", "/.env", "/*"])
+        self.enable(bait_paths=["/wp-admin/*", "/.env"])
         for path in ("/", "/wp-administrator", "/blog/wp-admin/install.php", "/.env/extra"):
             self.assertEqual(self.check(self.client(), path), 302, path)
         for number, path in enumerate(("/wp-admin", "/wp-admin/", "/WP-Admin/install.php?step=1", "/x/../wp-admin/a/b")):
             self.assertEqual(self.check(self.client(address=f"203.0.113.{30 + number}"), path), 403, path)
+
+    def test_wildcard_after_a_name_includes_everything_that_starts_with_it(self):
+        self.enable(bait_paths=["/.env*"])
+        for path in ("/", "/api/.env", "/env", "/.en"):
+            self.assertEqual(self.check(self.client(), path), 302, path)
+        for number, path in enumerate(("/.env", "/.env.local", "/.ENV.staging?x=1", "/.env/extra", "/.environment")):
+            self.assertEqual(self.check(self.client(address=f"203.0.113.{40 + number}"), path), 403, path)
+
+    def test_wildcard_accepts_short_prefixes(self):
+        self.enable(bait_paths=["/.*"])
+        self.assertEqual(self.check(self.client(), "/login.html"), 302)
+        self.assertEqual(self.check(self.client(address="203.0.113.50"), "/.htaccess"), 403)
+        self.enable(bait_paths=["/*"])
+        for number, path in enumerate(("/", "/anything")):
+            self.assertEqual(self.check(self.client(address=f"203.0.113.{51 + number}"), path), 403, path)
 
     def test_reloading_the_configuration_keeps_the_block(self):
         client = self.client()

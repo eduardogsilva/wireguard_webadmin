@@ -84,11 +84,11 @@ class HoneypotPathFormTests(TestCase):
         return SecurityPolicyForm(form_data, instance=get_security_policy())
 
     def test_paths_accept_a_wildcard_only_at_the_end(self):
-        form = self.submit('/.env\n/wp-admin/*\n/.git/*\n/wp-admin/*')
+        form = self.submit('/.env*\n/wp-admin/*\n/.*\n/*\n/wp-admin/*')
         self.assertTrue(form.is_valid(), form.errors)
-        self.assertEqual(form.cleaned_data['bait_paths'], '/.env\n/wp-admin/*\n/.git/*')
+        self.assertEqual(form.cleaned_data['bait_paths'], '/.env*\n/wp-admin/*\n/.*\n/*')
 
-        for bait_path in ('/', '/*', '//*', '/./*', '/x/../*', '*', 'wp-admin/*', '/wp-*', '/*/login', '/wp-admin/**', '/a b'):
+        for bait_path in ('*', '.env', 'wp-admin/*', '/*/login', '/*.php', '/wp-admin/**', '/a b', '/a?b=1'):
             with self.subTest(bait_path=bait_path):
                 self.assertIn('bait_paths', self.submit(bait_path).errors)
 

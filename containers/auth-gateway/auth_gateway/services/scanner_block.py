@@ -19,15 +19,17 @@ _blocked_clients: dict[tuple[str, str], ScannerBlock] = {}
 
 
 def is_bait_path(path: str, bait_paths: list[str]) -> bool:
-    """Bait paths are exact, or include everything below them when they end with /*."""
+    """Bait paths are exact, or a prefix when they end with *. /admin/* also includes /admin itself."""
     path = normalize_path(path).lower()
     for bait_path in bait_paths:
-        bait_base = normalize_path(bait_path.removesuffix("/*")).lower()
-        if bait_base == "/":
-            # It would block everyone who opens the application
-            continue
-        if path == bait_base or (bait_path.endswith("/*") and path.startswith(f"{bait_base}/")):
+        # Normalized with the * in place, otherwise /.* would become /
+        bait_path = normalize_path(bait_path).lower()
+        if path == bait_path:
             return True
+        if bait_path.endswith("*"):
+            prefix = bait_path[:-1]
+            if path.startswith(prefix) or f"{path}/" == prefix:
+                return True
     return False
 
 
