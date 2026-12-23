@@ -16,3 +16,11 @@ class EmailSettings(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
+
+    @classmethod
+    def get_active(cls):
+        """Settings used to send emails, or None while they are disabled or incomplete."""
+        email_settings = cls.objects.filter(name='email_settings', enabled=True).first()
+        if email_settings and email_settings.smtp_host and email_settings.smtp_from_address:
+            return email_settings
+        return None

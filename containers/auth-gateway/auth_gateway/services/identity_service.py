@@ -1,12 +1,12 @@
-from auth_gateway.models.auth import OIDCMethodModel
+from auth_gateway.models.auth import EmailMethodModel, OIDCMethodModel
 
 
-def is_email_allowed(method: OIDCMethodModel, email: str | None) -> bool:
+def is_email_allowed(method: EmailMethodModel, email: str | None) -> bool:
     """
     Check an email verified by the method against its allowed emails and domains. Empty lists refuse everyone, unless
     the method allows any account. A domain does not include its subdomains.
     """
-    if method.allow_any_account:
+    if isinstance(method, OIDCMethodModel) and method.allow_any_account:
         return True
     if not email:
         return False

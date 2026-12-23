@@ -19,14 +19,22 @@ class LocalPasswordMethodModel(BaseModel):
     type: Literal["local_password"]
 
 
-class OIDCMethodModel(BaseModel):
+class EmailMethodModel(BaseModel):
+    """Method that verifies the email of the user and only accepts the addresses and domains of its lists."""
+    allowed_domains: list[str] = Field(default_factory=list)
+    allowed_emails: list[str] = Field(default_factory=list)
+
+
+class OIDCMethodModel(EmailMethodModel):
     type: Literal["oidc"]
     provider: str
     client_id: str
     client_secret: str
-    allowed_domains: list[str] = Field(default_factory=list)
-    allowed_emails: list[str] = Field(default_factory=list)
     allow_any_account: bool = False
+
+
+class EmailCodeMethodModel(EmailMethodModel):
+    type: Literal["email_code"]
 
 
 class IPAddressMethodModel(BaseModel):
@@ -35,7 +43,7 @@ class IPAddressMethodModel(BaseModel):
 
 
 AuthMethodModel = Annotated[
-    TotpMethodModel | LocalPasswordMethodModel | OIDCMethodModel | IPAddressMethodModel,
+    TotpMethodModel | LocalPasswordMethodModel | OIDCMethodModel | EmailCodeMethodModel | IPAddressMethodModel,
     Field(discriminator="type"),
 ]
 
@@ -57,7 +65,18 @@ class PolicyModel(BaseModel):
     error_message: str | None = None
 
 
+class EmailSettingsModel(BaseModel):
+    """SMTP account used to send the login codes."""
+    host: str
+    port: int
+    encryption: Literal["ssl", "tls", "none", "noauth"] = "tls"
+    username: str = ""
+    password: str = Field(default="", repr=False)
+    from_address: str
+
+
 class AuthPoliciesFileModel(BaseModel):
+    email_settings: EmailSettingsModel | None = None
     auth_methods: dict[str, AuthMethodModel] = Field(default_factory=dict)
     groups: dict[str, GroupModel] = Field(default_factory=dict)
     users: dict[str, UserModel] = Field(default_factory=dict)

@@ -12,8 +12,9 @@ from app_gateway.models import (
 )
 from cluster.models import Worker
 from gatekeeper.models import (
-    AuthMethod, GatekeeperGroup, GatekeeperIPAddress, GatekeeperUser
+    AuthMethod, EMAIL_AUTH_TYPES, GatekeeperGroup, GatekeeperIPAddress, GatekeeperUser
 )
+from wireguard_tools.models import EmailSettings
 
 POLICY_TYPE_MAP = {
     'public': 'bypass',
@@ -90,12 +91,6 @@ def _build_auth_method_entry(method):
         entry['client_id'] = method.oidc_client_id
         entry['client_secret'] = method.oidc_client_secret
         entry['allow_any_account'] = method.oidc_allow_any_account
-        entry['allowed_domains'] = list(
-            method.allowed_domains.values_list('domain', flat=True)
-        )
-        entry['allowed_emails'] = list(
-            method.allowed_emails.values_list('email', flat=True)
-        )
 
     elif method.auth_type == 'ip_address':
         rules = []
@@ -108,7 +103,30 @@ def _build_auth_method_entry(method):
             })
         entry['rules'] = rules
 
+    if method.auth_type in EMAIL_AUTH_TYPES:
+        entry['allowed_domains'] = list(
+            method.allowed_domains.values_list('domain', flat=True)
+        )
+        entry['allowed_emails'] = list(
+            method.allowed_emails.values_list('email', flat=True)
+        )
+
     return entry
+
+
+def _build_email_settings():
+    """SMTP account used by the gateway to send the login codes."""
+    email_settings = EmailSettings.get_active()
+    if not email_settings:
+        return None
+    return {
+        'host': email_settings.smtp_host,
+        'port': email_settings.smtp_port,
+        'encryption': email_settings.smtp_encryption,
+        'username': email_settings.smtp_username or '',
+        'password': email_settings.smtp_password or '',
+        'from_address': email_settings.smtp_from_address,
+    }
 
 
 def build_auth_policies_data(worker=None):
@@ -139,12 +157,16 @@ def build_auth_policies_data(worker=None):
             'methods': list(policy.methods.values_list('name', flat=True)),
         }
 
-    return {
+    auth_policies = {
         'auth_methods': auth_methods,
         'groups': groups,
         'users': users,
         'policies': policies,
     }
+    # The SMTP password only leaves the database when a method needs it
+    if any(method['type'] == 'email_code' for method in auth_methods.values()):
+        auth_policies['email_settings'] = _build_email_settings()
+    return auth_policies
 
 
 def _build_security_entry(application, exempt_networks):

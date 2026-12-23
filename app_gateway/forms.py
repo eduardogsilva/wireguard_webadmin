@@ -286,6 +286,7 @@ class AccessPolicyForm(forms.ModelForm):
             local_password_count = 0
             oidc_count = 0
             totp_count = 0
+            email_code_count = 0
             has_groups = groups and len(groups) > 0
 
             # Count authentication methods
@@ -298,6 +299,8 @@ class AccessPolicyForm(forms.ModelForm):
                         oidc_count += 1
                     elif method.auth_type == 'totp':
                         totp_count += 1
+                    elif method.auth_type == 'email_code':
+                        email_code_count += 1
 
             # Rule: Cannot select more than one local password method
             if local_password_count > 1:
@@ -310,6 +313,14 @@ class AccessPolicyForm(forms.ModelForm):
             # Rule: Cannot select more than one TOTP method
             if totp_count > 1:
                 self.add_error('methods', _("Cannot select more than one TOTP authentication method."))
+
+            # Rule: Cannot select more than one email code method
+            if email_code_count > 1:
+                self.add_error('methods', _("Cannot select more than one Email Code authentication method."))
+
+            # Rule: Cannot mix email code with another method that identifies the user
+            if email_code_count > 0 and (local_password_count > 0 or oidc_count > 0):
+                self.add_error('methods', _("Email Code cannot be combined with Local Password or OpenID Connect (OIDC)."))
 
             # Rule: Cannot mix local password and oidc
             if local_password_count > 0 and oidc_count > 0:

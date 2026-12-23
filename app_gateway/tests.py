@@ -24,6 +24,7 @@ from gatekeeper.models import (
     AuthMethod, AuthMethodAllowedDomain, AuthMethodAllowedEmail, GatekeeperGroup, GatekeeperIPAddress, GatekeeperUser
 )
 from user_manager.models import UserAcl
+from wireguard_tools.models import EmailSettings
 
 AUTH_GATEWAY_FIXTURES_DIR = Path(settings.BASE_DIR) / 'containers' / 'auth-gateway' / 'tests' / 'fixtures' / 'config_files'
 UPDATE_FIXTURES_ENV = 'UPDATE_AUTH_GATEWAY_FIXTURES'
@@ -65,6 +66,13 @@ def create_auth_gateway_scenario():
     AuthMethodAllowedDomain.objects.create(auth_method=oidc_company, domain='example.test')
     AuthMethodAllowedEmail.objects.create(auth_method=oidc_company, email='contractor@partner.example.test')
 
+    EmailSettings.objects.create(
+        name='email_settings', smtp_host='smtp.example.test', smtp_username='fixture-login',
+        smtp_password='fixture-smtp-password', smtp_from_address='login@example.test',
+    )
+    email_code = AuthMethod.objects.create(display_name='Email Code', auth_type='email_code')
+    AuthMethodAllowedDomain.objects.create(auth_method=email_code, domain='example.test')
+
     alice = GatekeeperUser.objects.create(username='alice', email='alice@example.test', password=FIXTURE_PASSWORD_HASH)
     bob = GatekeeperUser.objects.create(username='bob', password=FIXTURE_PASSWORD_HASH, totp_secret=FIXTURE_USER_TOTP_SECRET)
     staff_group = GatekeeperGroup.objects.create(display_name='Staff')
@@ -85,6 +93,8 @@ def create_auth_gateway_scenario():
     empty_ip_list_policy.methods.add(ip_empty)
     oidc_company_policy = AccessPolicy.objects.create(display_name='OIDC Company', policy_type='protected')
     oidc_company_policy.methods.add(oidc_company)
+    email_code_policy = AccessPolicy.objects.create(display_name='Email Code', policy_type='protected')
+    email_code_policy.methods.add(email_code)
 
     dashboard = Application.objects.create(display_name='Dashboard', upstream='http://10.0.0.10:3000')
     ApplicationHost.objects.create(application=dashboard, hostname='dashboard.example.test')

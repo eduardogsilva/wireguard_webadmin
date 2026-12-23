@@ -1,5 +1,12 @@
 {
   "auth_methods": {
+    "email-code": {
+      "type": "email_code",
+      "allowed_domains": [
+        "example.test"
+      ],
+      "allowed_emails": []
+    },
     "ip-allowlist": {
       "type": "ip_address",
       "rules": [
@@ -80,6 +87,13 @@
       "groups": [],
       "methods": []
     },
+    "email-code": {
+      "policy_type": "protected",
+      "groups": [],
+      "methods": [
+        "email-code"
+      ]
+    },
     "empty-ip-list": {
       "policy_type": "protected",
       "groups": [],
@@ -132,5 +146,13 @@
         "ip-allowlist"
       ]
     }
+  },
+  "email_settings": {
+    "host": "smtp.example.test",
+    "port": 587,
+    "encryption": "tls",
+    "username": "fixture-login",
+    "password": "fixture-smtp-password",
+    "from_address": "login@example.test"
   }
 }

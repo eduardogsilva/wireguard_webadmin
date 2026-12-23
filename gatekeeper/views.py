@@ -250,6 +250,9 @@ def view_manage_auth_method(request):
         <h5>OIDC (OpenID Connect)</h5>
         <p>Users will authenticate via an external identity provider (like Keycloak or Google). Requires Provider URL, Client ID, and Client Secret.</p>
         
+        <h5>Email Code</h5>
+        <p>Users will receive a 6-digit code by email. Requires the email settings of the VPN Invite.</p>
+        
         <h5>TOTP (Time-Based One-Time Password)</h5>
         <p>Users will need to enter a rotating token from an authenticator app. If a user does not have a personal TOTP configured, the <strong>Global TOTP Secret</strong> will be used instead. </p>
         ''')

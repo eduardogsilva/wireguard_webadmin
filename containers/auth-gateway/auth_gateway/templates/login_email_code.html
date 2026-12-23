@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Enter the code - Gatekeeper{% endblock %}
+{% block content %}
+    <h1 class="card-title">Enter the code</h1>
+    <p class="card-subtitle">If <strong>{{ email }}</strong> is allowed to access <strong>{{ application_name }}</strong>, a 6-digit code was sent to it. It can take a few minutes: check the spam folder too. Each address receives up to 5 messages per hour.</p>
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="{{ external_path }}/login/email/code" class="stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="{{ next }}">
+        <label class="field">
+            <span>Code</span>
+            <input type="text" name="code" inputmode="numeric" maxlength="12" autocomplete="one-time-code" autofocus required>
+        </label>
+        <button class="btn btn-primary" type="submit">Verify</button>
+    </form>
+    <hr>
+    <form method="post" action="{{ external_path }}/login/email" class="stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="{{ next }}">
+        <input type="hidden" name="email" value="{{ email }}">
+        <button class="btn btn-secondary" type="submit">Send the code again</button>
+        <a class="btn btn-secondary" href="{{ external_path }}/login/email?next={{ next | urlencode }}">Use another email</a>
+    </form>
+{% endblock %}

@@ -16,6 +16,16 @@ class SessionRecord(BaseModel):
     metadata: dict = Field(default_factory=dict)
 
 
+class EmailCodeRecord(BaseModel):
+    """Code requested by a browser, which is identified by the request_id of its cookie."""
+    request_id: str
+    application_id: str
+    method_name: str
+    email: str
+    code: str
+    expires_at: datetime
+
+
 class OIDCStateRecord(BaseModel):
     state: str
     nonce: str

@@ -16,6 +16,7 @@ from django.utils.translation import gettext_lazy as _
 
 from gatekeeper.models import GatekeeperUser, GatekeeperGroup, AuthMethod, AuthMethodAllowedDomain, \
     AuthMethodAllowedEmail, GatekeeperIPAddress
+from wireguard_tools.models import EmailSettings
 
 TOTP_MIN_SECRET_BITS = 128
 
@@ -260,6 +261,18 @@ class AuthMethodForm(forms.ModelForm):
             ),
             Div(
                 Div(
+                    HTML('<p>{}</p><p>{}</p>'.format(
+                        _('The user enters an email address and receives a 6-digit code. Only the allowed emails and '
+                          'domains receive it: add them after saving this method.'),
+                        _('The App Gateway sends the emails itself, so it receives the SMTP password of the email '
+                          'settings, also on the cluster workers. Use an account that is only used to send emails.')
+                    )),
+                    css_class='col-xl-12'
+                ),
+                css_class='row email-code-group'
+            ),
+            Div(
+                Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
                     HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Cancel")}</a>'),
                     css_class='col-xl-12'
@@ -350,6 +363,13 @@ class AuthMethodForm(forms.ModelForm):
                 self.add_error('totp_secret', _('TOTP secret must be empty for OIDC authentication.'))
             if cleaned_data.get('totp_pin'):
                 self.add_error('totp_pin', _('TOTP validation PIN must be empty for OIDC authentication.'))
+        elif auth_type == 'email_code':
+            if totp_secret or cleaned_data.get('totp_pin'):
+                self.add_error(None, _('TOTP fields must be empty for Email Code authentication.'))
+            if oidc_provider or oidc_client_id or oidc_client_secret:
+                self.add_error(None, _('OIDC fields must be empty for Email Code authentication.'))
+            if not self.instance.pk and not EmailSettings.get_active():
+                self.add_error('auth_type', _('Configure and enable the email settings of the VPN Invite first.'))
 
         return cleaned_data
 

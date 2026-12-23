@@ -6,6 +6,7 @@
     $(document).ready(function () {
         function toggleFields() {
             var authType = $('#id_auth_type').val();
+            $('.email-code-group').toggle(authType === 'email_code');
             if (authType === 'local_password') {
                 $('.totp-group').hide();
                 $('.oidc-group').hide();

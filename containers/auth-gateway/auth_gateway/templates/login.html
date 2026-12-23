@@ -10,6 +10,9 @@
         {% if "oidc" in methods %}
         <a class="btn btn-secondary" href="{{ external_path }}/login/oidc/start?next={{ next | urlencode }}">Continue with OIDC</a>
         {% endif %}
+        {% if "email_code" in methods %}
+        <a class="btn btn-secondary" href="{{ external_path }}/login/email?next={{ next | urlencode }}">Continue with an email code</a>
+        {% endif %}
         {% if "totp" in methods %}
         <a class="btn btn-secondary" href="{{ external_path }}/login/totp?next={{ next | urlencode }}">Continue with authenticator code</a>
         {% endif %}

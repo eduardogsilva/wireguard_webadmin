@@ -96,6 +96,7 @@ def load_runtime_config(config_dir: Path) -> RuntimeConfig:
         users=auth.users,
         groups=auth.groups,
         policies=auth.policies,
+        email_settings=auth.email_settings,
         revoked_sessions=_load_revoked_sessions(config_dir),
         released_clients=_load_released_clients(config_dir),
     )

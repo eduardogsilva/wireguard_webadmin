@@ -14,6 +14,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from auth_gateway.config_loader import RuntimeConfigStore
 from auth_gateway.limiter import LoginLimitExceeded, get_real_client_ip
+from auth_gateway.services.email_code_service import EmailCodeService
 from auth_gateway.services.oidc_service import OIDCService
 from auth_gateway.services.restriction_snapshot import RestrictionSnapshot
 from auth_gateway.services.session_service import SessionService
@@ -36,6 +37,7 @@ async def lifespan(app: FastAPI):
     app.state.config_store = RuntimeConfigStore(settings.config_dir)
     app.state.session_service = SessionService(storage, settings.session_default_minutes, settings.oidc_state_ttl_minutes)
     app.state.oidc_service = OIDCService()
+    app.state.email_code_service = EmailCodeService(storage)
     app.state.templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
     app.state.session_snapshot = SessionSnapshot(storage, app.state.config_store, settings.config_dir / "state" / "sessions.json")
     app.state.restriction_snapshot = RestrictionSnapshot(app.state.config_store, settings.config_dir / "state" / "restrictions.json")

@@ -15,6 +15,7 @@ CHALLENGE_MAX_NUMBER_CEILING = 7_000_000
 FAILURE_MEMORY_SECONDS = 900  # 15 minutes
 # A single wrong password is common, so the increased challenge is only published after it
 MIN_PUBLISHED_FAILURES = 2
+CODE_EMAILS_PER_HOUR = 5
 
 _rate_limiter = MovingWindowRateLimiter(MemoryStorage())
 # Consecutive login failures by application and client, with the time of the last one
@@ -140,3 +141,18 @@ def clear_login_failures(application_id: str, client: str, security: SecurityMod
         _rate_limiter.clear(RateLimitItemPerHour(security.failures_per_hour), application_id, client)
     _limited_clients.pop((application_id, client), None)
     _recent_failures.pop((application_id, client), None)
+
+
+def _code_email_identifiers(application_id: str, email: str) -> tuple[str, str, str]:
+    # name+tag@domain reaches the same mailbox as name@domain
+    name, separator, domain = email.rpartition("@")
+    return "email_code", application_id, f"{name.partition('+')[0]}@{domain}"
+
+
+def allow_code_email(application_id: str, email: str) -> bool:
+    """Count a login code requested for the address, whoever asked for it, so nobody can fill its mailbox."""
+    return _rate_limiter.hit(RateLimitItemPerHour(CODE_EMAILS_PER_HOUR), *_code_email_identifiers(application_id, email))
+
+
+def clear_code_emails(application_id: str, email: str) -> None:
+    _rate_limiter.clear(RateLimitItemPerHour(CODE_EMAILS_PER_HOUR), *_code_email_identifiers(application_id, email))

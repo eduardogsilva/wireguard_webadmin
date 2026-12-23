@@ -2,7 +2,7 @@ import hashlib
 from datetime import UTC, datetime, timedelta
 from secrets import token_urlsafe
 
-from auth_gateway.models.auth import OIDCMethodModel, UserModel
+from auth_gateway.models.auth import EmailMethodModel, UserModel
 from auth_gateway.models.runtime import RuntimeConfig
 from auth_gateway.models.session import OIDCStateRecord, SessionRecord
 from auth_gateway.services.identity_service import is_email_allowed
@@ -11,6 +11,8 @@ from auth_gateway.storage.sqlite import SQLiteStorage
 
 # The last access is written at most this often, so requests do not write to the database
 LAST_SEEN_WRITE_INTERVAL = timedelta(minutes=5)
+# Factors that verify the email of the user
+EMAIL_FACTORS = ("oidc", "email_code")
 
 
 def session_id_hash(session_id: str) -> str:
@@ -37,11 +39,11 @@ def session_is_idle(session: SessionRecord, runtime_config: RuntimeConfig) -> bo
     return datetime.now(UTC) - last_use > timedelta(minutes=idle_timeout_minutes)
 
 
-def session_email_is_allowed(session: SessionRecord, runtime_config: RuntimeConfig) -> bool:
+def session_email_is_allowed(session: SessionRecord, factor: str, runtime_config: RuntimeConfig) -> bool:
     """True while a method used in the login still exists and still allows the email of the session."""
-    for method_name in session.metadata.get("factor_methods", {}).get("oidc", []):
+    for method_name in session.metadata.get("factor_methods", {}).get(factor, []):
         method = runtime_config.auth_methods.get(method_name)
-        if isinstance(method, OIDCMethodModel) and is_email_allowed(method, session.email):
+        if isinstance(method, EmailMethodModel) and is_email_allowed(method, session.email):
             return True
     return False
 
@@ -57,8 +59,9 @@ def session_is_valid(session: SessionRecord, runtime_config: RuntimeConfig) -> b
         user = runtime_config.users.get(session.username)
         if not user or session.metadata.get("credential") != credential_fingerprint(user):
             return False
-    if "oidc" in session.auth_factors and not session_email_is_allowed(session, runtime_config):
-        return False
+    for factor in EMAIL_FACTORS:
+        if factor in session.auth_factors and not session_email_is_allowed(session, factor, runtime_config):
+            return False
     return not session_is_idle(session, runtime_config)
 
 

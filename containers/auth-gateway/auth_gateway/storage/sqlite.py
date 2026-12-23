@@ -4,7 +4,7 @@ import threading
 from datetime import UTC, datetime
 from pathlib import Path
 
-from auth_gateway.models.session import OIDCStateRecord, SessionRecord
+from auth_gateway.models.session import EmailCodeRecord, OIDCStateRecord, SessionRecord
 
 
 class SQLiteStorage:
@@ -46,6 +46,19 @@ class SQLiteStorage:
                     host TEXT NOT NULL,
                     next_url TEXT NOT NULL,
                     created_at TEXT NOT NULL,
+                    expires_at TEXT NOT NULL
+                )
+                """
+            )
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS email_codes (
+                    request_id TEXT PRIMARY KEY,
+                    application_id TEXT NOT NULL,
+                    method_name TEXT NOT NULL,
+                    email TEXT NOT NULL,
+                    code TEXT NOT NULL,
+                    attempts INTEGER NOT NULL DEFAULT 0,
                     expires_at TEXT NOT NULL
                 )
                 """
@@ -117,6 +130,7 @@ class SQLiteStorage:
         with self._lock, self._connect() as connection:
             connection.execute("DELETE FROM sessions WHERE expires_at <= ?", (self._to_iso(now),))
             connection.execute("DELETE FROM oidc_states WHERE expires_at <= ?", (self._to_iso(now),))
+            connection.execute("DELETE FROM email_codes WHERE expires_at <= ?", (self._to_iso(now),))
             connection.commit()
 
     def delete_session(self, session_id: str) -> None:
@@ -166,3 +180,64 @@ class SQLiteStorage:
         with self._lock, self._connect() as connection:
             connection.execute("DELETE FROM oidc_states WHERE state = ?", (state,))
             connection.commit()
+
+    def save_email_code(self, email_code: EmailCodeRecord) -> None:
+        with self._lock, self._connect() as connection:
+            connection.execute(
+                """
+                INSERT INTO email_codes (request_id, application_id, method_name, email, code, expires_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    email_code.request_id,
+                    email_code.application_id,
+                    email_code.method_name,
+                    email_code.email,
+                    email_code.code,
+                    self._to_iso(email_code.expires_at),
+                ),
+            )
+            connection.commit()
+
+    def get_email_code(self, request_id: str, now: datetime, max_attempts: int) -> EmailCodeRecord | None:
+        """Code that can still be used: not expired and below the limit of wrong attempts."""
+        with self._lock, self._connect() as connection:
+            row = connection.execute(
+                "SELECT * FROM email_codes WHERE request_id = ? AND expires_at > ? AND attempts < ?",
+                (request_id, self._to_iso(now), max_attempts),
+            ).fetchone()
+        if not row:
+            return None
+        return EmailCodeRecord(
+            request_id=row["request_id"],
+            application_id=row["application_id"],
+            method_name=row["method_name"],
+            email=row["email"],
+            code=row["code"],
+            expires_at=self._from_iso(row["expires_at"]),
+        )
+
+    def renew_email_code(self, request_id: str, expires_at: datetime) -> None:
+        with self._lock, self._connect() as connection:
+            connection.execute(
+                "UPDATE email_codes SET expires_at = ? WHERE request_id = ?",
+                (self._to_iso(expires_at), request_id),
+            )
+            connection.commit()
+
+    def count_email_code_attempt(self, request_id: str, max_attempts: int) -> bool:
+        """Count an attempt before the code is compared, so simultaneous requests cannot exceed the limit."""
+        with self._lock, self._connect() as connection:
+            cursor = connection.execute(
+                "UPDATE email_codes SET attempts = attempts + 1 WHERE request_id = ? AND attempts < ?",
+                (request_id, max_attempts),
+            )
+            connection.commit()
+            return cursor.rowcount == 1
+
+    def delete_email_code(self, request_id: str) -> bool:
+        """Return False when the code was already used by another request."""
+        with self._lock, self._connect() as connection:
+            cursor = connection.execute("DELETE FROM email_codes WHERE request_id = ?", (request_id,))
+            connection.commit()
+            return cursor.rowcount == 1

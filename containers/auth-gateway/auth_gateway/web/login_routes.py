@@ -3,8 +3,10 @@ from datetime import UTC, datetime
 from urllib.parse import quote
 
 from auth_gateway.models.auth import OIDCMethodModel
+from auth_gateway.models.routes import SecurityModel
 
 logger = logging.getLogger("uvicorn.error")
+from auth_gateway.services.email_code_service import CODE_TTL_MINUTES, normalize_email
 from auth_gateway.services.identity_service import is_email_allowed
 from auth_gateway.services.oidc_service import OIDCLoginError
 from auth_gateway.services.password_service import verify_user_password
@@ -20,6 +22,7 @@ from auth_gateway.web.dependencies import (
     factor_method_metadata,
     get_application_security,
     get_effective_policy,
+    get_email_code_method,
     get_oidc_method,
     get_or_create_csrf_token,
     get_runtime_config,
@@ -39,9 +42,13 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 router = APIRouter()
 
 LOGIN_USERNAME_COOKIE_NAME = "auth_gateway_login_user"
+EMAIL_CODE_COOKIE_NAME = "auth_gateway_email_code"
 LOGIN_ERRORS = {
     "invalid_password": "Invalid username or password.",
     "invalid_totp": "Invalid verification code.",
+    "invalid_email": "Enter a valid email address.",
+    "invalid_code": "Invalid code.",
+    "expired_code": "The code is no longer valid. Request a new one.",
 }
 
 
@@ -118,13 +125,7 @@ def _create_authenticated_session(request: Request, *, username=None, email=None
     )
 
 
-def _failed_login_redirect(request: Request, login_route: str, next_path: str, error: str, username: str | None = None):
-    """
-    After a failed attempt the challenge must be solved again: the current challenge cookie is revoked and the
-    browser goes through the challenge back to the form, which shows the error.
-    """
-    application, security = get_application_security(request)
-    record_login_failure(request, application.id, security)
+def _restart_challenge(request: Request, login_route: str, next_path: str, error: str, security: SecurityModel) -> RedirectResponse:
     revoke_challenge_cookie(request.cookies.get(CHALLENGE_COOKIE_NAME))
     if security.challenge_max_number:
         destination = build_challenge_url(request, login_route, next_path, error=error)
@@ -132,6 +133,17 @@ def _failed_login_redirect(request: Request, login_route: str, next_path: str, e
         destination = build_external_url(request, login_route, next=next_path, error=error)
     response = RedirectResponse(destination, status_code=303)
     response.delete_cookie(CHALLENGE_COOKIE_NAME, path="/")
+    return response
+
+
+def _failed_login_redirect(request: Request, login_route: str, next_path: str, error: str, username: str | None = None):
+    """
+    After a failed attempt the challenge must be solved again: the current challenge cookie is revoked and the
+    browser goes through the challenge back to the form, which shows the error.
+    """
+    application, security = get_application_security(request)
+    record_login_failure(request, application.id, security)
+    response = _restart_challenge(request, login_route, next_path, error, security)
     if username:
         # Kept out of the URL so the username does not end up in logs and browser history
         response.set_cookie(
@@ -202,19 +214,25 @@ async def login_page(request: Request, next: str = "/"):
             return RedirectResponse(build_external_url(request, "/login/totp", next=context.destination), status_code=303)
         if missing_factors == ["oidc"]:
             return RedirectResponse(build_external_url(request, "/login/oidc/start", next=context.destination), status_code=303)
+        if missing_factors == ["email_code"]:
+            return RedirectResponse(build_external_url(request, "/login/email", next=context.destination), status_code=303)
 
     available_methods = []
     if effective_policy.password_method_names:
         available_methods.append("password")
     if effective_policy.oidc_method_names:
         available_methods.append("oidc")
-    if effective_policy.totp_method_names and not effective_policy.password_method_names and not effective_policy.oidc_method_names:
+    if effective_policy.email_code_method_names:
+        available_methods.append("email_code")
+    if effective_policy.totp_method_names and not available_methods:
         available_methods.append("totp")
 
     if available_methods == ["password"]:
         return RedirectResponse(build_external_url(request, "/login/password", next=context.destination), status_code=303)
     if available_methods == ["oidc"]:
         return RedirectResponse(build_external_url(request, "/login/oidc/start", next=context.destination), status_code=303)
+    if available_methods == ["email_code"]:
+        return RedirectResponse(build_external_url(request, "/login/email", next=context.destination), status_code=303)
     if available_methods == ["totp"]:
         return RedirectResponse(build_external_url(request, "/login/totp", next=context.destination), status_code=303)
 
@@ -349,6 +367,8 @@ async def login_totp_submit(request: Request, next: str = Form("/"), token: str 
         return RedirectResponse(build_external_url(request, "/login/password", next=next), status_code=303)
     if effective_policy.oidc_method_names and "oidc" not in get_session_factors(session, effective_policy):
         return RedirectResponse(build_external_url(request, "/login/oidc/start", next=next), status_code=303)
+    if effective_policy.email_code_method_names and "email_code" not in get_session_factors(session, effective_policy):
+        return RedirectResponse(build_external_url(request, "/login/email", next=next), status_code=303)
 
     method_name, method = get_totp_method(runtime_config, effective_policy)
     if not method_name or not method:
@@ -447,6 +467,151 @@ async def login_oidc_callback(request: Request, state: str = ""):
         return _continue_with_cookie(request, build_external_url(request, "/login/totp", next=context.destination), session)
     logger.info("AUTH login ok for '%s' from %s via oidc (policy: %s)", identity.email, get_real_client_ip(request), context.policy_name)
     return _continue_with_cookie(request, context.destination, session)
+
+
+def _get_email_code(request: Request, application_id: str, method_name: str | None):
+    """Code requested by this browser for the method, while it can still be used."""
+    email_code = request.app.state.email_code_service.get_code(request.cookies.get(EMAIL_CODE_COOKIE_NAME), application_id)
+    return email_code if email_code and email_code.method_name == method_name else None
+
+
+def _email_login_unavailable(request: Request, method_name: str | None):
+    if not method_name:
+        return _render(request, "error.html", status_code=400, title="Email login unavailable", message="The selected policy does not require an email code.")
+    if not get_runtime_config(request).email_settings:
+        logger.error("AUTH email code unavailable: the email settings are disabled or incomplete")
+        return _render(request, "error.html", status_code=503, title="Email login unavailable", message="The server cannot send emails. Contact the administrator.")
+    return None
+
+
+@router.get("/login/email", response_class=HTMLResponse)
+async def login_email_page(request: Request, next: str = "/"):
+    if not challenge_is_valid(request):
+        return RedirectResponse(build_challenge_url(request, "/login/email", next, error=request.query_params.get("error")), status_code=303)
+    runtime_config = get_runtime_config(request)
+    context = resolve_context_from_request(request, runtime_config, next)
+    method_name, method = get_email_code_method(runtime_config, get_effective_policy(runtime_config, context.policy_name))
+    unavailable = _email_login_unavailable(request, method_name)
+    if unavailable:
+        return unavailable
+    email_code = _get_email_code(request, context.application.id, method_name)
+    return _render(
+        request,
+        "login_email.html",
+        next=next,
+        application_name=context.application.name,
+        error=LOGIN_ERRORS.get(request.query_params.get("error", "")),
+        email=email_code.email if email_code else "",
+        csrf_token=get_or_create_csrf_token(request),
+    )
+
+
+@router.post("/login/email")
+async def login_email_submit(request: Request, next: str = Form("/"), email: str = Form(...), csrf_token: str = Form(...)):
+    application, security = get_application_security(request)
+    check_login_limits(request, application.id, security, "email")
+    if not challenge_is_valid(request):
+        return RedirectResponse(build_challenge_url(request, "/login/email", next), status_code=303)
+    runtime_config = get_runtime_config(request)
+    context = resolve_context_from_request(request, runtime_config, next)
+    method_name, method = get_email_code_method(runtime_config, get_effective_policy(runtime_config, context.policy_name))
+    unavailable = _email_login_unavailable(request, method_name)
+    if unavailable:
+        return unavailable
+    try:
+        validate_csrf(request, csrf_token)
+    except HTTPException:
+        return _csrf_error(request, next, context.application.name)
+    normalized_email = normalize_email(email)
+    if not normalized_email:
+        return RedirectResponse(build_external_url(request, "/login/email", next=next, error="invalid_email"), status_code=303)
+
+    # Every address goes through the same steps and gets the same answer, so the page does not tell which are allowed
+    email_code_service = request.app.state.email_code_service
+    email_code, can_send = email_code_service.request_code(
+        request.cookies.get(EMAIL_CODE_COOKIE_NAME), application.id, method_name, normalized_email
+    )
+    if not is_email_allowed(method, normalized_email):
+        logger.warning("AUTH email code refused for '%s' from %s: not allowed by method '%s' (policy: %s)", normalized_email, get_real_client_ip(request), method_name, context.policy_name)
+    elif not can_send:
+        logger.warning("AUTH email code not sent to '%s' from %s: hourly limit of the address reached", normalized_email, get_real_client_ip(request))
+    else:
+        email_code_service.send_code(
+            runtime_config.email_settings, email_code, application.name, normalize_host(request.headers.get("host", ""))
+        )
+    response = RedirectResponse(build_external_url(request, "/login/email/code", next=next), status_code=303)
+    response.set_cookie(
+        key=EMAIL_CODE_COOKIE_NAME,
+        value=email_code.request_id,
+        max_age=CODE_TTL_MINUTES * 60,
+        httponly=True,
+        secure=request.app.state.settings.secure_cookies,
+        samesite="strict",
+        path=request.app.state.settings.external_path,
+    )
+    return response
+
+
+@router.get("/login/email/code", response_class=HTMLResponse)
+async def login_email_code_page(request: Request, next: str = "/"):
+    runtime_config = get_runtime_config(request)
+    context = resolve_context_from_request(request, runtime_config, next)
+    method_name, method = get_email_code_method(runtime_config, get_effective_policy(runtime_config, context.policy_name))
+    email_code = _get_email_code(request, context.application.id, method_name)
+    if not email_code:
+        return RedirectResponse(build_external_url(request, "/login/email", next=next), status_code=303)
+    return _render(
+        request,
+        "login_email_code.html",
+        next=next,
+        application_name=context.application.name,
+        error=LOGIN_ERRORS.get(request.query_params.get("error", "")),
+        email=email_code.email,
+        csrf_token=get_or_create_csrf_token(request),
+    )
+
+
+@router.post("/login/email/code")
+async def login_email_code_submit(request: Request, next: str = Form("/"), code: str = Form(...), csrf_token: str = Form(...)):
+    application, security = get_application_security(request)
+    check_login_limits(request, application.id, security, "email_code")
+    runtime_config = get_runtime_config(request)
+    context = resolve_context_from_request(request, runtime_config, next)
+    effective_policy = get_effective_policy(runtime_config, context.policy_name)
+    try:
+        validate_csrf(request, csrf_token)
+    except HTTPException:
+        return _csrf_error(request, next, context.application.name)
+    method_name, method = get_email_code_method(runtime_config, effective_policy)
+    email_code = _get_email_code(request, application.id, method_name)
+    if not email_code:
+        return RedirectResponse(build_external_url(request, "/login/email", next=next, error="expired_code"), status_code=303)
+
+    # The lists are checked again: the address may have been removed, or was never allowed and the code was guessed
+    code_is_right = request.app.state.email_code_service.use_code(email_code, code)
+    if not code_is_right or not is_email_allowed(method, email_code.email):
+        logger.warning("AUTH email code failed for '%s' from %s (policy: %s)", email_code.email, get_real_client_ip(request), context.policy_name)
+        record_login_failure(request, application.id, security)
+        if _get_email_code(request, application.id, method_name):
+            return RedirectResponse(build_external_url(request, "/login/email/code", next=next, error="invalid_code"), status_code=303)
+        # A new code needs a new proof of work, which is harder after the failures
+        return _restart_challenge(request, "/login/email", next, "expired_code", security)
+
+    session = _create_authenticated_session(
+        request,
+        email=email_code.email,
+        metadata=factor_method_metadata(None, "email_code", method_name),
+        factors=["email_code"],
+        expires_in_minutes=security.session_duration_minutes,
+    )
+    if effective_policy.totp_method_names:
+        logger.info("AUTH email code ok for '%s' from %s, totp required (policy: %s)", email_code.email, get_real_client_ip(request), context.policy_name)
+        response = _redirect_with_cookie(request, build_external_url(request, "/login/totp", next=context.destination), session)
+    else:
+        logger.info("AUTH login ok for '%s' from %s via email code (policy: %s)", email_code.email, get_real_client_ip(request), context.policy_name)
+        response = _redirect_with_cookie(request, context.destination, session)
+    response.delete_cookie(EMAIL_CODE_COOKIE_NAME, path=request.app.state.settings.external_path)
+    return response
 
 
 def _safe_redirect_path(url: str | None) -> str:

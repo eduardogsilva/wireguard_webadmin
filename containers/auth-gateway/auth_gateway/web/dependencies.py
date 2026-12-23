@@ -9,7 +9,7 @@ from fastapi.responses import Response
 from auth_gateway.config_loader import RuntimeConfigStore
 from auth_gateway.limiter import get_rate_limit_key, get_real_client_ip
 from auth_gateway.models.applications import ApplicationModel
-from auth_gateway.models.auth import OIDCMethodModel, TotpMethodModel
+from auth_gateway.models.auth import EmailCodeMethodModel, OIDCMethodModel, TotpMethodModel
 from auth_gateway.models.routes import SecurityModel
 from auth_gateway.models.runtime import RuntimeConfig
 from auth_gateway.models.session import SessionRecord
@@ -148,14 +148,18 @@ def session_is_allowed(session: SessionRecord | None, effective_policy: Effectiv
 
 def get_session_factors(session: SessionRecord | None, effective_policy: EffectivePolicy) -> set[str]:
     """
-    Factors of the session that count for the policy. OIDC and TOTP only count when they were completed with one
-    of the methods of the policy: each method has its own allowlists or secret.
+    Factors of the session that count for the policy. OIDC, email code and TOTP only count when they were completed
+    with one of the methods of the policy: each method has its own allowlists or secret.
     """
     if not session:
         return set()
     factors = set(session.auth_factors)
     factor_methods = session.metadata.get("factor_methods", {})
-    for factor, method_names in (("oidc", effective_policy.oidc_method_names), ("totp", effective_policy.totp_method_names)):
+    for factor, method_names in (
+        ("oidc", effective_policy.oidc_method_names),
+        ("email_code", effective_policy.email_code_method_names),
+        ("totp", effective_policy.totp_method_names),
+    ):
         if factor in factors and not set(factor_methods.get(factor, [])) & set(method_names):
             factors.discard(factor)
     return factors
@@ -183,6 +187,14 @@ def get_oidc_method(runtime_config: RuntimeConfig, effective_policy: EffectivePo
     for method_name in effective_policy.oidc_method_names:
         method = runtime_config.auth_methods[method_name]
         if isinstance(method, OIDCMethodModel):
+            return method_name, method
+    return None, None
+
+
+def get_email_code_method(runtime_config: RuntimeConfig, effective_policy: EffectivePolicy) -> tuple[str, EmailCodeMethodModel] | tuple[None, None]:
+    for method_name in effective_policy.email_code_method_names:
+        method = runtime_config.auth_methods[method_name]
+        if isinstance(method, EmailCodeMethodModel):
             return method_name, method
     return None, None
 

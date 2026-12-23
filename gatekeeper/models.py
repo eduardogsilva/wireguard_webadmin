@@ -20,6 +20,10 @@ def _unique_slug(model_class, display_name, exclude_pk=None, slug_field='name', 
     return slug
 
 
+# Types that verify the email of the user and use the lists of allowed emails and domains
+EMAIL_AUTH_TYPES = ('oidc', 'email_code')
+
+
 class AuthMethod(models.Model):
     name = models.SlugField(max_length=64, unique=True)
     display_name = models.CharField(max_length=128, blank=True)
@@ -27,6 +31,7 @@ class AuthMethod(models.Model):
         ('local_password', _('Local Password')),
         ('totp', _('One-Time Password (TOTP)')),
         ('oidc', _('OpenID Connect (OIDC)')),
+        ('email_code', _('Email Code')),
         ('ip_address', _('IP Address List'))
     ))
 
@@ -54,7 +59,7 @@ class AuthMethod(models.Model):
     @property
     def refuses_everyone(self):
         """True when nobody can log in because no email address or domain is allowed."""
-        if self.auth_type != 'oidc' or self.oidc_allow_any_account:
+        if self.auth_type not in EMAIL_AUTH_TYPES or self.oidc_allow_any_account:
             return False
         return not self.allowed_emails.exists() and not self.allowed_domains.exists()
 
@@ -63,7 +68,7 @@ class AuthMethod(models.Model):
 
 
 class AuthMethodAllowedDomain(models.Model):
-    auth_method = models.ForeignKey(AuthMethod, on_delete=models.CASCADE, related_name='allowed_domains', limit_choices_to={'auth_type': 'oidc'})
+    auth_method = models.ForeignKey(AuthMethod, on_delete=models.CASCADE, related_name='allowed_domains', limit_choices_to={'auth_type__in': EMAIL_AUTH_TYPES})
     domain = models.CharField(max_length=255)
 
     created = models.DateTimeField(auto_now_add=True)
@@ -78,7 +83,7 @@ class AuthMethodAllowedDomain(models.Model):
 
 
 class AuthMethodAllowedEmail(models.Model):
-    auth_method = models.ForeignKey(AuthMethod, on_delete=models.CASCADE, related_name='allowed_emails', limit_choices_to={'auth_type': 'oidc'})
+    auth_method = models.ForeignKey(AuthMethod, on_delete=models.CASCADE, related_name='allowed_emails', limit_choices_to={'auth_type__in': EMAIL_AUTH_TYPES})
     email = models.EmailField()
 
     created = models.DateTimeField(auto_now_add=True)

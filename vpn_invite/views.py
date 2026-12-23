@@ -5,6 +5,8 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from app_gateway.caddy_config_export import auto_apply_caddy_config
+from gatekeeper.models import AuthMethod
 from user_manager.models import UserAcl
 from wireguard_tools.models import EmailSettings
 from .forms import EmailSettingsForm, InviteSettingsForm
@@ -71,6 +73,9 @@ def view_email_settings(request):
     if form.is_valid():
         form.save()
         messages.success(request, _('Email Settings|Settings saved successfully.'))
+        # The App Gateway sends the login codes with these settings
+        if AuthMethod.objects.filter(auth_type='email_code').exists():
+            auto_apply_caddy_config(request)
         return redirect('/vpn_invite/')
     data = {
         'email_settings': email_settings,

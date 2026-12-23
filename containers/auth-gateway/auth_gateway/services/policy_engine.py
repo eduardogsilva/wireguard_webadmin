@@ -2,6 +2,7 @@ import ipaddress
 from dataclasses import dataclass, field
 
 from auth_gateway.models.auth import (
+    EmailCodeMethodModel,
     IPAddressMethodModel,
     IPRuleModel,
     LocalPasswordMethodModel,
@@ -24,6 +25,7 @@ class EffectivePolicy:
     totp_method_names: list[str] = field(default_factory=list)
     password_method_names: list[str] = field(default_factory=list)
     oidc_method_names: list[str] = field(default_factory=list)
+    email_code_method_names: list[str] = field(default_factory=list)
 
 
 def expand_policy_users(runtime_config: RuntimeConfig, policy: PolicyModel) -> set[str]:
@@ -73,6 +75,9 @@ def build_effective_policy(runtime_config: RuntimeConfig, policy_name: str) -> E
         elif isinstance(method, OIDCMethodModel):
             effective.oidc_method_names.append(method_name)
             effective.required_factors.append("oidc")
+        elif isinstance(method, EmailCodeMethodModel):
+            effective.email_code_method_names.append(method_name)
+            effective.required_factors.append("email_code")
 
     return effective
 

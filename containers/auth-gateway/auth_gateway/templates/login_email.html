@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign in - Gatekeeper{% endblock %}
+{% block content %}
+    <h1 class="card-title">Sign in</h1>
+    <p class="card-subtitle">Enter your email to receive a code to access <strong>{{ application_name }}</strong></p>
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="{{ external_path }}/login/email" class="stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="{{ next }}">
+        <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" value="{{ email }}" maxlength="254" autocomplete="email" autofocus required>
+        </label>
+        <button class="btn btn-primary" type="submit">Send code</button>
+    </form>
+{% endblock %}
