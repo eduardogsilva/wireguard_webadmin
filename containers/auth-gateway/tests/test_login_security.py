@@ -17,7 +17,7 @@ from auth_gateway import limiter
 from auth_gateway.config_loader import load_runtime_config
 from auth_gateway.main import app
 from auth_gateway.models.routes import SecurityModel
-from auth_gateway.services import challenge_service, scanner_block
+from auth_gateway.services import challenge_service, scanner_block, totp_service
 from auth_gateway.services.session_details import describe_browser, format_duration
 from auth_gateway.settings import settings
 
@@ -60,6 +60,7 @@ class GatewayTestCase(unittest.TestCase):
         limiter._recent_failures.clear()
         limiter._limited_clients.clear()
         scanner_block._blocked_clients.clear()
+        totp_service._used_codes.clear()
         for name, value in (("config_dir", self.config_dir), ("database_path", self.config_dir / "gateway.sqlite3"),
                             ("secure_cookies", False)):
             patcher = patch.object(settings, name, value)

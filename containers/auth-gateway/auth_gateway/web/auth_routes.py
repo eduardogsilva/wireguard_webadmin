@@ -50,7 +50,7 @@ async def auth_check(request: Request):
     if not session_is_allowed(session, effective_policy):
         if session and session.username:
             return PlainTextResponse("Authenticated user is not allowed by this policy.", status_code=403)
-        login_url = build_external_url(request, "/login", next=context.path)
+        login_url = build_external_url(request, "/login", next=context.destination)
         return RedirectResponse(login_url, status_code=302)
 
     current_factors = get_session_factors(session, effective_policy)
@@ -59,7 +59,7 @@ async def auth_check(request: Request):
 
     missing_factors = [factor for factor in effective_policy.required_factors if factor not in current_factors]
     if missing_factors:
-        login_url = build_external_url(request, "/login", next=context.path)
+        login_url = build_external_url(request, "/login", next=context.destination)
         return RedirectResponse(login_url, status_code=302)
 
     def _safe_header(value: str) -> str:

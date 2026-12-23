@@ -1,17 +1,22 @@
 import posixpath
 import re
 from dataclasses import dataclass
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 from auth_gateway.models.applications import ApplicationModel
 from auth_gateway.models.routes import AppRoutesModel, RoutePolicyBindingModel, SecurityModel
 from auth_gateway.models.runtime import RuntimeConfig
+
+# Characters that keep their meaning in the destination of a redirect. % is only safe in what is already encoded.
+PATH_SAFE_CHARACTERS = "/:@!$&'()*+,="
+URL_SAFE_CHARACTERS = PATH_SAFE_CHARACTERS + ";?[]%"
 
 
 @dataclass
 class RequestContext:
     host: str
     path: str
+    destination: str
     application: ApplicationModel
     route: RoutePolicyBindingModel | None
     policy_name: str
@@ -32,6 +37,16 @@ def normalize_path(raw_uri: str) -> str:
     path = path if path.startswith("/") else f"/{path}"
     path = re.sub(r"/{2,}", "/", path)
     return posixpath.normpath(path)
+
+
+def build_destination(raw_uri: str) -> str:
+    """
+    Address to open after the login: the path used to pick the policy, encoded again, and the query string of the
+    request. It always starts with a single slash, so it never leaves the application.
+    """
+    query = (raw_uri or "").split("#", 1)[0].partition("?")[2]
+    destination = quote(normalize_path(raw_uri), safe=PATH_SAFE_CHARACTERS)
+    return f"{destination}?{quote(query, safe=URL_SAFE_CHARACTERS)}" if query else destination
 
 
 def _path_matches(path: str, prefix: str) -> bool:
@@ -77,6 +92,7 @@ def resolve_request_context(runtime_config: RuntimeConfig, host: str, path: str)
     return RequestContext(
         host=normalize_host(host),
         path=normalize_path(path),
+        destination=build_destination(path),
         application=application,
         route=route,
         policy_name=policy_name,

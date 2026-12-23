@@ -34,9 +34,10 @@ class AuthMethod(models.Model):
     totp_secret = models.CharField(max_length=255, blank=True, help_text=_("Shared/global TOTP secret key"))
 
     # OIDC-specific fields
-    oidc_provider = models.CharField(max_length=64, blank=True)
+    oidc_provider = models.CharField(max_length=255, blank=True)
     oidc_client_id = models.CharField(max_length=255, blank=True)
     oidc_client_secret = models.CharField(max_length=255, blank=True)
+    oidc_allow_any_account = models.BooleanField(default=False)
 
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
@@ -49,6 +50,13 @@ class AuthMethod(models.Model):
 
     def __str__(self):
         return f"{self.display_name or self.name} ({self.get_auth_type_display()})"
+
+    @property
+    def refuses_everyone(self):
+        """True when nobody can log in because no email address or domain is allowed."""
+        if self.auth_type != 'oidc' or self.oidc_allow_any_account:
+            return False
+        return not self.allowed_emails.exists() and not self.allowed_domains.exists()
 
     class Meta:
         ordering = ['name']

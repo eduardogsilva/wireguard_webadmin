@@ -191,7 +191,15 @@
                             <tbody>
                                 {% for method in auth_methods %}
                                     <tr>
-                                        <td>{{ method }}</td>
+                                        <td>
+                                            {{ method }}
+                                            {% if method.refuses_everyone %}
+                                                <div class="small text-warning">
+                                                    <i class="ti ti-alert-triangle"></i>
+                                                    {% trans 'Nobody can log in: add an allowed email or domain.' %}
+                                                </div>
+                                            {% endif %}
+                                        </td>
                                         <td>{{ method.get_auth_type_display }}</td>
                                         <td style="width: 15%">
                                             <a href="{% url 'manage_gatekeeper_auth_method' %}?uuid={{ method.uuid }}" 

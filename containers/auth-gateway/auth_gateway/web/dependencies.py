@@ -123,17 +123,9 @@ def build_external_url(request: Request, path: str, **params: str) -> str:
     return f"{base}?{query}" if query else base
 
 
-def normalize_next_path(next_url: str | None) -> str:
-    if not next_url:
-        return "/"
-    normalized = normalize_path(next_url)
-    return normalized
-
-
 def resolve_context_from_request(request: Request, runtime_config: RuntimeConfig, next_url: str | None = None) -> RequestContext:
     host = normalize_host(request.headers.get("host", request.url.hostname or ""))
-    path = normalize_next_path(next_url)
-    context = resolve_request_context(runtime_config, host, path)
+    context = resolve_request_context(runtime_config, host, next_url or "/")
     if not context:
         raise HTTPException(status_code=403, detail="No matching application or policy.")
     return context

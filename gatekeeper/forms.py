@@ -2,6 +2,7 @@ import base64
 import binascii
 import ipaddress
 import re
+from urllib.parse import urlsplit
 
 import pyotp
 from argon2 import PasswordHasher
@@ -9,12 +10,19 @@ from crispy_forms.bootstrap import PrependedText
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Layout, Submit, HTML, Div
 from django import forms
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_domain_name
 from django.utils.translation import gettext_lazy as _
 
 from gatekeeper.models import GatekeeperUser, GatekeeperGroup, AuthMethod, AuthMethodAllowedDomain, \
     AuthMethodAllowedEmail, GatekeeperIPAddress
 
 TOTP_MIN_SECRET_BITS = 128
+
+OIDC_DISCOVERY_PATH = '/.well-known/openid-configuration'
+# Microsoft addresses that accept accounts of any organization, which can declare an email they do not own
+MICROSOFT_LOGIN_HOST = 'login.microsoftonline.com'
+MICROSOFT_SHARED_TENANTS = ('common', 'organizations', 'consumers')
 
 
 def totp_secret_length_bits(totp_secret):
@@ -182,7 +190,7 @@ class AuthMethodForm(forms.ModelForm):
         model = AuthMethod
         fields = [
             'display_name', 'auth_type', 'totp_secret',
-            'oidc_provider', 'oidc_client_id', 'oidc_client_secret'
+            'oidc_provider', 'oidc_client_id', 'oidc_client_secret', 'oidc_allow_any_account'
         ]
         labels = {
             'display_name': _('Name'),
@@ -191,6 +199,17 @@ class AuthMethodForm(forms.ModelForm):
             'oidc_provider': _('OIDC Provider URL'),
             'oidc_client_id': _('OIDC Client ID'),
             'oidc_client_secret': _('OIDC Client Secret'),
+            'oidc_allow_any_account': _('Allow any account of the provider'),
+        }
+        widgets = {
+            'oidc_client_secret': forms.PasswordInput(render_value=False),
+        }
+        help_texts = {
+            'oidc_provider': _('Issuer URL, for example https://accounts.google.com'),
+            'oidc_allow_any_account': _(
+                'When disabled, only the allowed emails and domains can log in. Do not enable it for public providers '
+                'such as Google, where anyone can create an account.'
+            ),
         }
 
     def __init__(self, *args, **kwargs):
@@ -200,6 +219,8 @@ class AuthMethodForm(forms.ModelForm):
         self.fields['display_name'].required = True
         if self.instance and self.instance.pk:
             self.fields['auth_type'].disabled = True
+            if self.instance.oidc_client_secret:
+                self.fields['oidc_client_secret'].help_text = _('Leave blank to keep the current secret.')
 
         self.helper = FormHelper()
         self.helper.layout = Layout(
@@ -218,8 +239,23 @@ class AuthMethodForm(forms.ModelForm):
                 css_class='row oidc-group'
             ),
             Div(
+                Div(
+                    HTML(
+                        '<p class="mb-1">{}</p><p><code>https://app.example.com/auth-gateway/login/oidc/callback</code></p>'.format(
+                            _('Register this redirect URI at the provider, once for each host that uses this method:')
+                        )
+                    ),
+                    css_class='col-xl-12'
+                ),
+                css_class='row oidc-group'
+            ),
+            Div(
                 Div('oidc_client_id', css_class='col-xl-6'),
                 Div('oidc_client_secret', css_class='col-xl-6'),
+                css_class='row oidc-group'
+            ),
+            Div(
+                Div('oidc_allow_any_account', css_class='col-xl-12'),
                 css_class='row oidc-group'
             ),
             Div(
@@ -232,6 +268,24 @@ class AuthMethodForm(forms.ModelForm):
             )
         )
 
+    @staticmethod
+    def _get_provider_error(oidc_provider):
+        try:
+            provider_url = urlsplit(oidc_provider)
+            hostname = provider_url.hostname or ''
+        except ValueError:
+            hostname = ''
+        if not hostname or '..' in hostname or re.search(r'\s', oidc_provider):
+            return _('Enter a valid provider URL.')
+        if provider_url.scheme != 'https':
+            return _('The provider URL must start with https://.')
+        if provider_url.query or provider_url.fragment or provider_url.username:
+            return _('Enter a valid provider URL.')
+        tenant = provider_url.path.strip('/').split('/')[0].lower()
+        if hostname == MICROSOFT_LOGIN_HOST and tenant in MICROSOFT_SHARED_TENANTS:
+            return _('Use the URL of your own Microsoft tenant: this one accepts accounts of any organization.')
+        return None
+
     def clean(self):
         cleaned_data = super().clean()
         auth_type = cleaned_data.get('auth_type')
@@ -239,6 +293,9 @@ class AuthMethodForm(forms.ModelForm):
         oidc_provider = cleaned_data.get('oidc_provider')
         oidc_client_id = cleaned_data.get('oidc_client_id')
         oidc_client_secret = cleaned_data.get('oidc_client_secret')
+
+        if auth_type != 'oidc':
+            cleaned_data['oidc_allow_any_account'] = False
 
         if auth_type == 'local_password':
             if totp_secret:
@@ -273,7 +330,22 @@ class AuthMethodForm(forms.ModelForm):
                     except binascii.Error:
                         self.add_error('totp_secret', _('Invalid TOTP secret format. Must be a valid Base32 string.'))
         elif auth_type == 'oidc':
-            self.add_error('auth_type', _('OIDC authentication is temporarily unavailable and will be available soon.'))
+            if oidc_provider:
+                oidc_provider = oidc_provider.strip().rstrip('/').removesuffix(OIDC_DISCOVERY_PATH).rstrip('/')
+                provider_error = self._get_provider_error(oidc_provider)
+                if provider_error:
+                    self.add_error('oidc_provider', provider_error)
+                else:
+                    cleaned_data['oidc_provider'] = oidc_provider
+            elif 'oidc_provider' not in self.errors:
+                self.add_error('oidc_provider', _('The provider URL is required for OIDC authentication.'))
+            if not oidc_client_id and 'oidc_client_id' not in self.errors:
+                self.add_error('oidc_client_id', _('The client ID is required for OIDC authentication.'))
+            if not oidc_client_secret and 'oidc_client_secret' not in self.errors:
+                if self.instance.oidc_client_secret:
+                    cleaned_data['oidc_client_secret'] = self.instance.oidc_client_secret
+                else:
+                    self.add_error('oidc_client_secret', _('The client secret is required for OIDC authentication.'))
             if totp_secret:
                 self.add_error('totp_secret', _('TOTP secret must be empty for OIDC authentication.'))
             if cleaned_data.get('totp_pin'):
@@ -351,6 +423,22 @@ class AuthMethodAllowedDomainForm(forms.ModelForm):
             'auth_method': _('Authentication Method'),
             'domain': _('Domain'),
         }
+        help_texts = {
+            'domain': _('Example: example.com. Subdomains are not included.'),
+        }
+
+    def clean(self):
+        cleaned_data = super().clean()
+        domain = cleaned_data.get('domain')
+        if domain:
+            domain = domain.strip().lower().removeprefix('*').removeprefix('@')
+            try:
+                validate_domain_name(domain)
+            except ValidationError:
+                self.add_error('domain', _('Enter a valid domain, such as example.com.'))
+            else:
+                cleaned_data['domain'] = domain
+        return cleaned_data
 
     def __init__(self, *args, **kwargs):
         cancel_url = kwargs.pop('cancel_url', '#')
@@ -382,6 +470,13 @@ class AuthMethodAllowedEmailForm(forms.ModelForm):
             'auth_method': _('Authentication Method'),
             'email': _('Email'),
         }
+
+    def clean(self):
+        cleaned_data = super().clean()
+        email = cleaned_data.get('email')
+        if email:
+            cleaned_data['email'] = email.lower()
+        return cleaned_data
 
     def __init__(self, *args, **kwargs):
         cancel_url = kwargs.pop('cancel_url', '#')

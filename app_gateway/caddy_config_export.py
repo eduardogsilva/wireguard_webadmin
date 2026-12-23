@@ -89,6 +89,7 @@ def _build_auth_method_entry(method):
         entry['provider'] = method.oidc_provider
         entry['client_id'] = method.oidc_client_id
         entry['client_secret'] = method.oidc_client_secret
+        entry['allow_any_account'] = method.oidc_allow_any_account
         entry['allowed_domains'] = list(
             method.allowed_domains.values_list('domain', flat=True)
         )

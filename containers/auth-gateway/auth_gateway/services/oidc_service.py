@@ -1,8 +1,20 @@
+import hashlib
+import logging
 from dataclasses import dataclass
 
-from authlib.integrations.starlette_client import OAuth
+from authlib.integrations.starlette_client import OAuth, OAuthError
 
 from auth_gateway.models.auth import OIDCMethodModel
+
+logger = logging.getLogger("uvicorn.error")
+
+
+class OIDCLoginError(Exception):
+    """The login could not be completed with the provider. The cause is only written to the log."""
+
+    def __init__(self, cancelled: bool = False):
+        super().__init__("OIDC login failed")
+        self.cancelled = cancelled
 
 
 @dataclass
@@ -17,49 +29,49 @@ class OIDCService:
         self.oauth = OAuth()
         self._clients = {}
 
-    def _client(self, method_name: str, method: OIDCMethodModel):
-        if method_name in self._clients:
-            return self._clients[method_name]
+    def _client(self, method: OIDCMethodModel):
+        # Identified by its settings, so changing them takes effect without a restart
+        settings_text = "\0".join((method.provider, method.client_id, method.client_secret))
+        client_key = hashlib.sha256(settings_text.encode()).hexdigest()[:16]
+        if client_key in self._clients:
+            return self._clients[client_key]
         metadata_url = f"{method.provider.rstrip('/')}/.well-known/openid-configuration"
         client = self.oauth.register(
-            name=f"oidc_{method_name}",
+            name=f"oidc_{client_key}",
             client_id=method.client_id,
             client_secret=method.client_secret,
             server_metadata_url=metadata_url,
             client_kwargs={"scope": "openid email profile", "code_challenge_method": "S256"},
         )
-        self._clients[method_name] = client
+        self._clients[client_key] = client
         return client
 
     async def build_authorization_redirect(self, request, method_name: str, method: OIDCMethodModel, redirect_uri: str, state: str, nonce: str):
-        client = self._client(method_name, method)
-        return await client.authorize_redirect(request, redirect_uri, state=state, nonce=nonce)
+        try:
+            return await self._client(method).authorize_redirect(request, redirect_uri, state=state, nonce=nonce)
+        except Exception as error:
+            # Any answer of the provider can be wrong: unreachable, not JSON or without the expected fields
+            logger.warning("OIDC provider of method '%s' is unavailable: %s: %s", method_name, type(error).__name__, error)
+            raise OIDCLoginError() from error
 
-    async def finish_callback(self, request, method_name: str, method: OIDCMethodModel, nonce: str) -> OIDCIdentity:
-        client = self._client(method_name, method)
-        token = await client.authorize_access_token(request)
-        claims = {}
-        # Always parse and validate the ID token (validates nonce, signature, issuer, audience)
-        if "id_token" in token:
-            claims = dict(await client.parse_id_token(request, token, nonce=nonce))
-        # Merge userinfo on top for richer claims — core identity is from the validated ID token
-        if "userinfo" in token and isinstance(token["userinfo"], dict):
-            claims.update(token["userinfo"])
+    async def finish_callback(self, request, method_name: str, method: OIDCMethodModel) -> OIDCIdentity:
+        """Exchange the code for tokens. The state, the nonce and the ID token are validated by the client."""
+        client = self._client(method)
+        try:
+            token = await client.authorize_access_token(request)
+            claims = dict(token.get("userinfo") or {})
+            if not claims.get("sub"):
+                raise ValueError("the provider did not return an ID token")
+            if not claims.get("email") and client.server_metadata.get("userinfo_endpoint"):
+                # The client refuses the answer when its subject is not the one of the ID token
+                claims = {**await client.userinfo(token=token), **claims}
+        except Exception as error:
+            logger.warning("OIDC login failed with method '%s': %s: %s", method_name, type(error).__name__, error)
+            cancelled = isinstance(error, OAuthError) and error.error == "access_denied"
+            raise OIDCLoginError(cancelled=cancelled) from error
+
         email = claims.get("email")
         # An email the provider did not verify can be set by the user, so it must not pass the allowlists
         if str(claims.get("email_verified", True)).lower() == "false":
             email = None
-        subject = claims.get("sub")
-        return OIDCIdentity(subject=subject, email=email, claims=claims)
-
-
-def is_oidc_identity_allowed(method: OIDCMethodModel, email: str | None) -> bool:
-    if not email:
-        return not method.allowed_domains and not method.allowed_emails
-    normalized_email = email.lower()
-    normalized_domain = normalized_email.split("@", 1)[1] if "@" in normalized_email else ""
-    allowed_emails = {item.lower() for item in method.allowed_emails}
-    allowed_domains = {item.lower() for item in method.allowed_domains}
-    if not allowed_emails and not allowed_domains:
-        return True
-    return normalized_email in allowed_emails or normalized_domain in allowed_domains
+        return OIDCIdentity(subject=claims["sub"], email=email, claims=claims)

@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, noarchive">
     <title>{% block title %}Gatekeeper{% endblock %}</title>
+    <link rel="icon" href="{{ external_path }}/static/favicon.ico" sizes="32x32">
+    <link rel="icon" href="{{ external_path }}/static/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="{{ external_path }}/static/style.css">
+    {% block head %}{% endblock %}
 </head>
 <body>
     <div class="shell">

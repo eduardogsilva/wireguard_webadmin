@@ -3,4 +3,7 @@
 {% block content %}
     <h1 class="card-title">{{ title }}</h1>
     <p class="card-subtitle">{{ message }}</p>
+    {% if retry_url %}
+    <a class="btn btn-secondary" href="{{ retry_url }}">Try again</a>
+    {% endif %}
 {% endblock %}

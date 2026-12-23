@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import logging
 import math
 import time
@@ -9,6 +10,7 @@ from fastapi import Depends, FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.middleware.sessions import SessionMiddleware
 
 from auth_gateway.config_loader import RuntimeConfigStore
 from auth_gateway.limiter import LoginLimitExceeded, get_real_client_ip
@@ -139,6 +141,18 @@ async def access_log(request: Request, call_next):
     _access_logger.info('%s - "%s %s" %d (%.0fms)', client, request.method, request.url.path, response.status_code, ms)
     return response
 
+
+# Only keeps the login in progress at the OIDC provider. SameSite=Lax because the provider sends the browser back from
+# another site; the cookie of the authenticated session is a different one and stays Strict.
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=hashlib.sha256(f"oidc-login:{settings.challenge_secret}".encode()).hexdigest(),
+    session_cookie="auth_gateway_oidc",
+    max_age=settings.oidc_state_ttl_minutes * 60,
+    path=settings.external_path,
+    same_site="lax",
+    https_only=settings.secure_cookies,
+)
 
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 app.include_router(auth_router)

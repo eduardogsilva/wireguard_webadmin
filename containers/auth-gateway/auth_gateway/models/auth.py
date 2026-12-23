@@ -26,6 +26,7 @@ class OIDCMethodModel(BaseModel):
     client_secret: str
     allowed_domains: list[str] = Field(default_factory=list)
     allowed_emails: list[str] = Field(default_factory=list)
+    allow_any_account: bool = False
 
 
 class IPAddressMethodModel(BaseModel):

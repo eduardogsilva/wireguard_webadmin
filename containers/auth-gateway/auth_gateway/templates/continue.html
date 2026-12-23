@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Signing in - Gatekeeper{% endblock %}
+{% block head %}
+    <meta http-equiv="refresh" content="0;url={{ destination }}">
+{% endblock %}
+{% block content %}
+    <h1 class="card-title">Signing in</h1>
+    <p class="card-subtitle">You are being redirected.</p>
+    <a class="btn btn-secondary" href="{{ destination }}">Continue</a>
+{% endblock %}
