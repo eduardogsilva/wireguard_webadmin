@@ -114,28 +114,28 @@ class RevokeSessionViewTests(GatewaySessionsTestMixin, TestCase):
         self.client.force_login(self.admin)
 
     def test_revoking_a_worker_session_publishes_it(self):
-        response = self.client.post('/gatekeeper/session/revoke/', {'session': WORKER_ID})
-        self.assertRedirects(response, '/gatekeeper/?tab=sessions', fetch_redirect_response=False)
+        response = self.client.post('/app_gateway/session/revoke/', {'session': WORKER_ID})
+        self.assertRedirects(response, '/app_gateway/?tab=sessions', fetch_redirect_response=False)
         revoked = RevokedGatewaySession.objects.get(session_hash=WORKER_ID)
         self.assertEqual(revoked.username, 'bob')
         self.assertEqual(self.read_revoked_file(), [WORKER_ID])
         self.assertTrue(next(session for session in get_active_sessions() if session['id'] == WORKER_ID)['revoking'])
 
     def test_unknown_session_is_not_revoked(self):
-        self.client.post('/gatekeeper/session/revoke/', {'session': 'c' * 64})
+        self.client.post('/app_gateway/session/revoke/', {'session': 'c' * 64})
         self.assertFalse(RevokedGatewaySession.objects.exists())
 
     def test_revoke_requires_post(self):
-        self.assertEqual(self.client.get('/gatekeeper/session/revoke/', {'session': WORKER_ID}).status_code, 405)
+        self.assertEqual(self.client.get('/app_gateway/session/revoke/', {'session': WORKER_ID}).status_code, 405)
         self.assertFalse(RevokedGatewaySession.objects.exists())
 
     def test_revoke_requires_level_50(self):
         UserAcl.objects.filter(user=self.admin).update(user_level=40)
-        self.client.post('/gatekeeper/session/revoke/', {'session': WORKER_ID})
+        self.client.post('/app_gateway/session/revoke/', {'session': WORKER_ID})
         self.assertFalse(RevokedGatewaySession.objects.exists())
 
     def test_sessions_tab_lists_sessions(self):
         UserAcl.objects.filter(user=self.admin).update(user_level=20)
-        content = self.client.get('/gatekeeper/?tab=sessions').content.decode()
+        content = self.client.get('/app_gateway/?tab=sessions').content.decode()
         self.assertIn('alice@example.test', content)
         self.assertIn('bob@example.test', content)

@@ -22,7 +22,7 @@ from user_manager.models import UserAcl
 
 PRIMARY_CLIENT = '203.0.113.5'
 WORKER_CLIENT = '2001:db8:1:2::/64'
-RELEASE_URL = '/gatekeeper/restriction/release/'
+RELEASE_URL = '/app_gateway/restriction/release/'
 
 
 def gateway_restriction(client, reason='honeypot', expires_in_minutes=30, **details):
@@ -119,7 +119,7 @@ class ReleaseClientViewTests(GatewayRestrictionsTestCase):
 
     def test_releasing_a_client_publishes_it(self):
         response = self.release(WORKER_CLIENT)
-        self.assertRedirects(response, '/gatekeeper/?tab=restrictions', fetch_redirect_response=False)
+        self.assertRedirects(response, '/app_gateway/?tab=restrictions', fetch_redirect_response=False)
         with open(os.path.join(self.export_dir, RELEASED_CLIENTS_FILE), 'r', encoding='utf-8') as released_file:
             release, = json.load(released_file)['clients']
         self.assertEqual((release['application'], release['client']), ('wiki', WORKER_CLIENT))
@@ -146,9 +146,9 @@ class ReleaseClientViewTests(GatewayRestrictionsTestCase):
 
     def test_tab_lists_restrictions_from_level_20(self):
         UserAcl.objects.filter(user=self.admin).update(user_level=20)
-        content = self.client.get('/gatekeeper/?tab=restrictions').content.decode()
+        content = self.client.get('/app_gateway/?tab=restrictions').content.decode()
         self.assertIn(PRIMARY_CLIENT, content)
         self.assertIn(WORKER_CLIENT, content)
         self.assertIn('/wp-admin/&lt;b&gt;x&lt;/b&gt;', content)
         UserAcl.objects.filter(user=self.admin).update(user_level=10)
-        self.assertNotIn(PRIMARY_CLIENT, self.client.get('/gatekeeper/?tab=restrictions').content.decode())
+        self.assertNotIn(PRIMARY_CLIENT, self.client.get('/app_gateway/?tab=restrictions').content.decode())

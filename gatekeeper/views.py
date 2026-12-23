@@ -9,7 +9,6 @@ from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_POST
 
 from app_gateway.caddy_config_export import auto_apply_caddy_config, caddy_export_pending
 from app_gateway.setup_defaults import create_default_entries
@@ -17,8 +16,6 @@ from gatekeeper.forms import GatekeeperUserForm, GatekeeperGroupForm, AuthMethod
     AuthMethodAllowedEmailForm, GatekeeperIPAddressForm
 from gatekeeper.models import GatekeeperUser, GatekeeperGroup, AuthMethod, AuthMethodAllowedDomain, \
     AuthMethodAllowedEmail, GatekeeperIPAddress
-from gatekeeper.restrictions import get_active_restrictions, release_client
-from gatekeeper.sessions import get_active_sessions, revoke_session
 from user_manager.models import UserAcl
 
 
@@ -47,42 +44,8 @@ def view_gatekeeper_list(request):
         'active_tab': active_tab,
         'caddy_enabled': settings.CADDY_ENABLED,
         'pending_export': caddy_export_pending(),
-        'gateway_sessions': get_active_sessions() if active_tab == 'sessions' else [],
-        'gateway_restrictions': get_active_restrictions() if active_tab == 'restrictions' else [],
     }
     return render(request, 'gatekeeper/gatekeeper_list.html', context)
-
-
-@login_required
-@require_POST
-def view_revoke_gatekeeper_session(request):
-    if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=50).exists():
-        return render(request, 'access_denied.html', {'page_title': _('Access Denied')})
-
-    session = revoke_session(request.POST.get('session', ''))
-    if session:
-        messages.success(request, _('Session ended|The session of %(user)s ends on its server within a minute.') % {
-            'user': session.get('username') or session.get('email') or '-'
-        })
-    else:
-        messages.warning(request, _('Session not found|The session is no longer active.'))
-    return redirect(reverse('gatekeeper_list') + '?tab=sessions')
-
-
-@login_required
-@require_POST
-def view_release_gatekeeper_client(request):
-    if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=50).exists():
-        return render(request, 'access_denied.html', {'page_title': _('Access Denied')})
-
-    client = request.POST.get('client', '')
-    if release_client(request.POST.get('application', ''), client):
-        messages.success(request, _('IP released|The restrictions of %(client)s in this application end on every server within a few minutes.') % {
-            'client': client
-        })
-    else:
-        messages.warning(request, _('IP not found|The IP is no longer restricted in this application.'))
-    return redirect(reverse('gatekeeper_list') + '?tab=restrictions')
 
 
 @login_required

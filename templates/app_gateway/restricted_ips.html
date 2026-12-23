@@ -49,7 +49,7 @@
                         {% if restriction.releasing %}
                             <span class="badge text-bg-warning">{% trans 'Releasing' %}</span>
                         {% else %}
-                            <form method="post" action="{% url 'release_gatekeeper_client' %}" class="d-inline">
+                            <form method="post" action="{% url 'release_gateway_client' %}" class="d-inline">
                                 {% csrf_token %}
                                 <input type="hidden" name="application" value="{{ restriction.application }}">
                                 <input type="hidden" name="client" value="{{ restriction.client }}">

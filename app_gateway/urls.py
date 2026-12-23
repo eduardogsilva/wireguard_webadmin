@@ -38,6 +38,12 @@ urlpatterns = [
     path('dns_credential/manage/', views.view_manage_dns_credential, name='manage_dns_credential'),
     path('dns_credential/delete/', views.view_delete_dns_credential, name='delete_dns_credential'),
 
+    # Gateway Sessions
+    path('session/revoke/', views.view_revoke_gateway_session, name='revoke_gateway_session'),
+
+    # Restricted IPs
+    path('restriction/release/', views.view_release_gateway_client, name='release_gateway_client'),
+
     # Config Export
     path('export/caddy/', views.view_export_caddy_config, name='export_caddy_config'),
 ]

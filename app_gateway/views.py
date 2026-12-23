@@ -31,6 +31,8 @@ from app_gateway.models import (
 )
 from app_gateway.setup_defaults import create_default_entries
 from cluster.models import ClusterSettings, Worker
+from gatekeeper.restrictions import get_active_restrictions, release_client
+from gatekeeper.sessions import get_active_sessions, revoke_session
 from user_manager.models import UserAcl
 
 
@@ -57,8 +59,42 @@ def view_app_gateway_list(request):
         'active_tab': tab,
         'caddy_enabled': settings.CADDY_ENABLED,
         'pending_export': caddy_export_pending(),
+        'gateway_sessions': get_active_sessions() if tab == 'sessions' else [],
+        'gateway_restrictions': get_active_restrictions() if tab == 'restrictions' else [],
     }
     return render(request, 'app_gateway/app_gateway_list.html', context)
+
+
+@login_required
+@require_POST
+def view_revoke_gateway_session(request):
+    if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=50).exists():
+        return render(request, 'access_denied.html', {'page_title': _('Access Denied')})
+
+    session = revoke_session(request.POST.get('session', ''))
+    if session:
+        messages.success(request, _('Session ended|The session of %(user)s ends on its server within a minute.') % {
+            'user': session.get('username') or session.get('email') or '-'
+        })
+    else:
+        messages.warning(request, _('Session not found|The session is no longer active.'))
+    return redirect(reverse('app_gateway_list') + '?tab=sessions')
+
+
+@login_required
+@require_POST
+def view_release_gateway_client(request):
+    if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=50).exists():
+        return render(request, 'access_denied.html', {'page_title': _('Access Denied')})
+
+    client = request.POST.get('client', '')
+    if release_client(request.POST.get('application', ''), client):
+        messages.success(request, _('IP released|The restrictions of %(client)s in this application end on every server within a few minutes.') % {
+            'client': client
+        })
+    else:
+        messages.warning(request, _('IP not found|The IP is no longer restricted in this application.'))
+    return redirect(reverse('app_gateway_list') + '?tab=restrictions')
 
 
 @login_required
