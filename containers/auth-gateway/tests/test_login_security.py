@@ -97,6 +97,37 @@ class GatewayTestCase(unittest.TestCase):
         return client.get("/auth/check", headers={"x-forwarded-uri": path, **headers}).status_code
 
 
+class PolicyGroupTests(GatewayTestCase):
+    def set_groups(self, groups, members=()):
+        policies = json.loads((self.config_dir / "auth_policies.json").read_text())
+        policies["users"]["bob"] = {"password_hash": PASSWORD_HASH}
+        policies["groups"] = {"staff": {"users": list(members)}}
+        policies["policies"]["password"]["groups"] = groups
+        self.write("auth_policies.json", policies)
+        self.configure()
+
+    def test_only_members_of_the_groups_are_accepted(self):
+        for groups, members, login_status, access_status in (
+            ([], [], 303, 200),
+            (["staff"], ["alice"], 303, 200),
+            (["staff"], ["bob"], 403, 302),
+            (["staff"], [], 403, 302),
+        ):
+            with self.subTest(groups=groups, members=members):
+                self.set_groups(groups, members)
+                client = self.client()
+                self.assertEqual(self.submit(client).status_code, login_status)
+                self.assertEqual(self.check(client), access_status)
+
+    def test_session_is_refused_after_the_group_loses_its_members(self):
+        self.set_groups(["staff"], ["alice"])
+        client = self.client()
+        self.submit(client)
+        self.assertEqual(self.check(client), 200)
+        self.set_groups(["staff"])
+        self.assertEqual(self.check(client), 403)
+
+
 class LoginSecurityTests(GatewayTestCase):
     def session_duration(self, client: TestClient) -> timedelta:
         session = app.state.session_service.get_session(client.cookies[settings.cookie_name])

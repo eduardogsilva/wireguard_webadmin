@@ -139,7 +139,8 @@ def get_effective_policy(runtime_config: RuntimeConfig, policy_name: str) -> Eff
 
 
 def session_is_allowed(session: SessionRecord | None, effective_policy: EffectivePolicy) -> bool:
-    if not effective_policy.allowed_users:
+    # Groups without members accept nobody
+    if not effective_policy.allowed_groups:
         return True
     if not session or not session.username:
         return False
