@@ -29,6 +29,8 @@ urlpatterns = [
     path('server/', include('wireguard.urls')),
     path('tools/', include('wireguard_tools.urls')),
     path('vpn_invite/', include('vpn_invite.urls')),
+    path('vpn_portal/', include('vpn_portal.urls')),
+    path('portal/', include('vpn_portal.urls_portal')),
     path('invite/', include('vpn_invite_public.urls')),
 
     # Utilities / misc

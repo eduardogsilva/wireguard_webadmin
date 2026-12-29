@@ -138,6 +138,9 @@ def view_wireguard_manage_instance(request):
                 if current_instance.peer_set.all().count() > 0:
                     messages.warning(request, _('Error removing instance: wg') + str(current_instance.instance_id) + _('|Cannot delete the requested WireGuard instance. There are still peers associated with this instance.'))
                     return redirect('/server/manage/?uuid=' + str(current_instance.uuid))
+                if current_instance.vpn_profiles.exists():
+                    messages.warning(request, _('Error removing instance: wg') + str(current_instance.instance_id) + _('|Cannot delete the requested WireGuard instance. There are still VPN Portal profiles associated with this instance.'))
+                    return redirect('/server/manage/?uuid=' + str(current_instance.uuid))
                 current_instance.delete()
                 messages.success(request, message_title + _('|WireGuard instance deleted: wg') + str(current_instance.instance_id))
                 return redirect('/server/list/')

@@ -1,0 +1,62 @@
+{% load i18n %}
+{% if devices %}
+    <table class="table table-striped table-hover text-nowrap w-100 vpn-portal-table">
+        <thead>
+            <tr>
+                <th>{% trans 'User' %}</th>
+                <th>{% trans 'Device' %}</th>
+                <th>{% trans 'Profile' %}</th>
+                <th>{% trans 'Status' %}</th>
+                <th>{% trans 'Session expires' %}</th>
+                <th>{% trans 'Last used' %}</th>
+                {% if user_acl.user_level >= 30 %}<th class="no-sort">{% trans 'Actions' %}</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for device in devices %}
+                <tr>
+                    <td>{{ device.owner }}</td>
+                    <td>
+                        {% if device.peer %}
+                            <a href="{% url 'wireguard_peer_manage' %}?peer={{ device.peer.uuid }}">{{ device.name }}</a>
+                        {% else %}
+                            {{ device.name }}
+                        {% endif %}
+                    </td>
+                    <td>{{ device.profile }}</td>
+                    <td>
+                        <span class="badge {% if device.status == 'approved' %}text-bg-success{% elif device.status == 'blocked' %}text-bg-danger{% else %}text-bg-secondary{% endif %}">{{ device.get_status_display }}</span>
+                        {% if device.peer.suspended %}<span class="badge text-bg-danger">{% trans 'Peer suspended' %}</span>{% endif %}
+                    </td>
+                    <td data-order="{{ device.current_session.expires_at|date:'c' }}">{{ device.current_session.expires_at|date:'SHORT_DATETIME_FORMAT'|default:'-' }}</td>
+                    <td data-order="{{ device.last_used_at|date:'c' }}">{{ device.last_used_at|date:'SHORT_DATETIME_FORMAT'|default:'-' }}</td>
+                    {% if user_acl.user_level >= 30 %}
+                        <td class="text-nowrap">
+                            <form method="post" action="{% url 'update_vpn_device' %}?uuid={{ device.uuid }}" class="d-inline">
+                                {% csrf_token %}
+                                {% if device.status == 'approved' %}
+                                    <button type="submit" name="action" value="block" class="btn btn-sm btn-warning" title="{% trans 'Block' %}">
+                                        <i class="ti ti-ban"></i>
+                                    </button>
+                                {% elif device.status == 'blocked' %}
+                                    <button type="submit" name="action" value="unblock" class="btn btn-sm btn-success" title="{% trans 'Unblock' %}">
+                                        <i class="ti ti-check"></i>
+                                    </button>
+                                {% else %}
+                                    <button type="submit" name="action" value="approve" class="btn btn-sm btn-success" title="{% trans 'Approve' %}">
+                                        <i class="ti ti-check"></i>
+                                    </button>
+                                {% endif %}
+                            </form>
+                            <a href="{% url 'delete_vpn_device' %}?uuid={{ device.uuid }}" class="btn btn-sm btn-danger" title="{% trans 'Remove' %}">
+                                <i class="ti ti-trash"></i>
+                            </a>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">{% trans 'No devices found.' %}</div>
+{% endif %}

@@ -1,0 +1,160 @@
+{% extends 'vpn_portal/portal/base.html' %}
+{% load static i18n %}
+{% block title %}{{ vpn_profile.name }}{% endblock %}
+{% block heading %}{{ vpn_profile.name }}{% endblock %}
+{% block content %}
+    {% for message in messages %}
+        <div class="alert {% if message.level_tag == 'error' %}alert-danger{% else %}alert-{{ message.level_tag }}{% endif %}" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    <div class="portal-account">
+        <span><i class="ti ti-user"></i> {{ identity.owner }}</span>
+        <form method="post" action="{% url 'vpn_portal_logout' vpn_profile.slug %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link">{% trans 'Sign out' %}</button>
+        </form>
+    </div>
+
+    {% if vpn_profile.instructions %}
+        <div class="instructions mb-3">{{ vpn_profile.instructions|linebreaksbr }}</div>
+    {% endif %}
+
+    {% if not access_window.is_open %}
+        <div class="alert alert-warning">
+            <i class="ti ti-clock-off"></i>
+            {% if access_window.opens_at %}
+                {% trans 'Access is currently unavailable. It will be available again on' %}
+                <time datetime="{{ access_window.opens_at|date:'c' }}">{{ access_window.opens_at|date:'SHORT_DATETIME_FORMAT' }}</time>.
+            {% else %}
+                {% trans 'Access is currently unavailable.' %}
+            {% endif %}
+        </div>
+    {% elif not new_expiry %}
+        <div class="alert alert-warning">
+            <i class="ti ti-clock-off"></i>
+            {% trans 'Your sign-in has expired.' %}
+            <a class="alert-link" href="{{ renew_url }}">{% trans 'Sign in again' %}</a>
+        </div>
+    {% elif can_renew %}
+        <form method="post" action="{% url 'vpn_portal_renew' vpn_profile.slug %}" id="renewForm" class="mb-3" {% if renew_now %}data-submit-now{% endif %}>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">
+                <i class="ti ti-refresh"></i> {% trans 'Renew until' %}
+                <time datetime="{{ new_expiry|date:'c' }}">{{ new_expiry|date:'SHORT_DATETIME_FORMAT' }}</time>
+            </button>
+        </form>
+    {% endif %}
+
+    {% for device in devices %}
+        <section class="portal-device" aria-label="{{ device.name }}">
+            <div class="portal-device-title">
+                <i class="ti ti-device-laptop"></i>
+                <strong>{{ device.name }}</strong>
+                {% if device.status != 'approved' %}
+                    <span class="badge {% if device.status == 'pending' %}text-bg-warning{% else %}text-bg-danger{% endif %}">{% if device.status == 'pending' %}{% trans 'Waiting for approval' %}{% else %}{{ device.get_status_display }}{% endif %}</span>
+                {% elif device.suspended_by_admin %}
+                    <span class="badge text-bg-danger">{% trans 'Suspended' %}</span>
+                {% elif device.current_session %}
+                    <span class="badge text-bg-success">{% trans 'Access active' %}</span>
+                {% else %}
+                    <span class="badge text-bg-secondary">{% trans 'No access' %}</span>
+                {% endif %}
+            </div>
+            {% if device.current_session and not device.suspended_by_admin %}
+                <p class="portal-expiration">
+                    <i class="ti ti-clock"></i> {% trans 'Expires on' %}
+                    <time datetime="{{ device.current_session.expires_at|date:'c' }}">{{ device.current_session.expires_at|date:'SHORT_DATETIME_FORMAT' }}</time>
+                    {% if not can_renew %}<a href="{{ renew_url }}">{% trans 'Renew' %}</a>{% endif %}
+                </p>
+            {% endif %}
+
+            {% if device.status == 'approved' and not device.suspended_by_admin %}
+                {% if not device.current_session %}
+                    <form method="post" action="{% url 'vpn_portal_connect' vpn_profile.slug device.uuid %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary" {% if not new_expiry %}disabled{% endif %}>
+                            <i class="ti ti-plug-connected"></i> {% trans 'Activate access' %}
+                        </button>
+                    </form>
+                    {% if vpn_profile.suspend_mode == 'delete' %}
+                        <p class="portal-hint">{% trans 'A new configuration is generated each time you activate access.' %}</p>
+                    {% endif %}
+                {% endif %}
+                {% if device.has_configuration %}
+                    <form method="post" action="{% url 'vpn_portal_configuration' vpn_profile.slug device.uuid %}" class="configuration-form"
+                          {% if vpn_profile.show_config_once %}data-confirm="{% trans 'The configuration will be shown only once. Save the file or scan the QR code before you leave this page. Continue?' %}"{% endif %}>
+                        {% csrf_token %}
+                        {% if servers|length > 1 %}
+                            <select name="worker" class="form-select mb-2" aria-label="{% trans 'Server' %}">
+                                {% for server in servers %}<option value="{{ server.uuid }}">{{ server.name }}</option>{% endfor %}
+                            </select>
+                        {% endif %}
+                        <button type="submit" class="btn btn-outline-primary">
+                            <i class="ti ti-qrcode"></i> {% trans 'QR Code and configuration file' %}
+                        </button>
+                    </form>
+                    <div class="portal-configuration" hidden>
+                        <img alt="{% trans 'QR Code' %}">
+                        <a class="btn btn-primary"><i class="ti ti-download"></i> {% trans 'Download' %}</a>
+                    </div>
+                {% elif device.can_replace %}
+                    <p class="portal-hint">{% trans 'The configuration was already shown. Generate a new one if you need it again.' %}</p>
+                {% endif %}
+            {% endif %}
+
+            <div class="portal-links">
+                {% if device.current_session %}
+                    <form method="post" action="{% url 'vpn_portal_disconnect' vpn_profile.slug device.uuid %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-link">{% trans 'End access' %}</button>
+                    </form>
+                {% endif %}
+                {% if device.can_replace %}
+                    <form method="post" action="{% url 'vpn_portal_replace_configuration' vpn_profile.slug device.uuid %}"
+                          data-confirm="{% trans 'This device will stop connecting until you install the new configuration. Continue?' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-link">{% trans 'Generate new configuration' %}</button>
+                    </form>
+                {% endif %}
+                {% if device.can_be_removed_by_owner %}
+                    <form method="post" action="{% url 'vpn_portal_remove_device' vpn_profile.slug device.uuid %}"
+                          data-confirm="{% trans 'Remove this device?' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-link link-danger">{% if device.status == 'pending' %}{% trans 'Cancel request' %}{% else %}{% trans 'Remove' %}{% endif %}</button>
+                    </form>
+                {% endif %}
+            </div>
+        </section>
+    {% endfor %}
+
+    {% if can_add_device %}
+        <form method="post" action="{% url 'vpn_portal_add_device' vpn_profile.slug %}" class="portal-add">
+            {% csrf_token %}
+            <label class="form-label" for="deviceName">{% if devices %}{% trans 'Add another device' %}{% else %}{% trans 'Add your device' %}{% endif %}</label>
+            <input class="form-control" id="deviceName" name="name" maxlength="64" required autocomplete="off" placeholder="{% trans 'Laptop' %}">
+            {% if new_device_needs_approval %}
+                <p class="portal-hint">{% trans 'An administrator must approve this device.' %}</p>
+            {% endif %}
+            <button type="submit" class="btn {% if devices %}btn-outline-primary{% else %}btn-primary{% endif %}">
+                <i class="ti ti-plus"></i> {% if new_device_needs_approval %}{% trans 'Request device' %}{% else %}{% trans 'Add device' %}{% endif %}
+            </button>
+        </form>
+    {% elif not has_pending %}
+        <p class="portal-hint">{% trans 'You have reached the device limit.' %}</p>
+    {% endif %}
+
+    {% if downloads %}
+        <div class="app-links">
+            {% for label, url in downloads %}
+                <a href="{{ url }}" rel="noopener noreferrer" target="_blank">{{ label|default:url }} <i class="ti ti-external-link"></i></a>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <p class="portal-hint">
+        {% trans 'If the VPN stops working when your access expires, turn off the tunnel, sign in here again and turn it back on.' %}
+        {% if cluster_enabled %}{% trans 'Changes can take up to a minute to reach all servers.' %}{% endif %}
+    </p>
+{% endblock %}
+{% block scripts %}
+    <script src="{% static 'portal.js' %}"></script>
+{% endblock %}

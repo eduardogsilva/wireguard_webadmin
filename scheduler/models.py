@@ -73,6 +73,35 @@ class ScheduleProfile(models.Model):
             'disable': min(end_candidates) if end_candidates else None,
         }
 
+    def state_at(self, moment):
+        """
+        Return whether the moment is inside a time interval, and when that changes: the next start, or the end of the
+        interval, counting the ones that continue it. The change is None when it never happens.
+        """
+        slots = list(self.time_interval.all())
+
+        def ends_covering(instant):
+            for slot in slots:
+                next_start = self._next_weekday_time(instant, slot.start_weekday, slot.start_time)
+                next_end = self._next_weekday_time(instant, slot.end_weekday, slot.end_time)
+                # A slot that starts and ends at the same moment lasts the whole week
+                if next_end <= next_start:
+                    yield next_end
+
+        if not slots:
+            return True, None
+        current_end = max(ends_covering(moment), default=None)
+        if not current_end:
+            return False, min(
+                self._next_weekday_time(moment, slot.start_weekday, slot.start_time) for slot in slots
+            )
+        while current_end - moment < timedelta(days=7):
+            next_end = max(ends_covering(current_end), default=None)
+            if not next_end:
+                return True, current_end
+            current_end = next_end
+        return True, None
+
 
 class ScheduleSlot(models.Model):
     profile = models.ForeignKey(ScheduleProfile, on_delete=models.CASCADE, related_name="time_interval")

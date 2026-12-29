@@ -1,0 +1,50 @@
+{% extends 'vpn_portal/portal/base.html' %}
+{% load i18n %}
+{% block title %}{{ vpn_profile.name }}{% endblock %}
+{% block heading %}{{ vpn_profile.name }}{% endblock %}
+{% block content %}
+    {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" action="{{ login_url }}" class="portal-login">
+        {% csrf_token %}
+        <input type="hidden" name="step" value="{{ step }}">
+        {% if step == 'password' %}
+            <label class="form-label" for="username">{% trans 'Username' %}</label>
+            <input class="form-control" id="username" name="username" value="{{ username }}" maxlength="64" required autocomplete="username" autocapitalize="none" spellcheck="false" {% if not username %}autofocus{% endif %}>
+            <label class="form-label" for="password">{% trans 'Password' %}</label>
+            <input class="form-control" id="password" name="password" type="password" required autocomplete="current-password" {% if username %}autofocus{% endif %}>
+            <button type="submit" class="btn btn-primary">{% trans 'Sign in' %}</button>
+        {% elif step == 'email' %}
+            <label class="form-label" for="email">{% trans 'Email' %}</label>
+            <input class="form-control" id="email" name="email" type="email" maxlength="254" required autocomplete="email" autofocus>
+            <button type="submit" class="btn btn-primary">{% trans 'Send code' %}</button>
+        {% elif step == 'oidc' %}
+            <button type="submit" class="btn btn-primary"><i class="ti ti-login"></i> {% trans 'Sign in with your account' %}</button>
+        {% else %}
+            {% if step == 'code' %}
+                <p>{% blocktrans with email=portal_login.owner %}If {{ email }} is allowed to sign in, we sent it a 6-digit code. Check your spam folder if it does not arrive.{% endblocktrans %}</p>
+            {% else %}
+                <p>{% trans 'Enter the code from your authenticator app.' %}</p>
+            {% endif %}
+            <label class="form-label" for="code">{% trans 'Code' %}</label>
+            <input class="form-control" id="code" name="code" maxlength="32" required inputmode="numeric" autocomplete="one-time-code" autofocus>
+            <button type="submit" class="btn btn-primary">{% trans 'Continue' %}</button>
+        {% endif %}
+    </form>
+    {% if step == 'code' or step == 'totp' %}
+        <div class="portal-links">
+            {% if step == 'code' %}
+                <form method="post" action="{{ login_url }}">
+                    {% csrf_token %}
+                    <input type="hidden" name="step" value="email">
+                    <input type="hidden" name="email" value="{{ portal_login.owner }}">
+                    <button type="submit" class="btn btn-link">{% trans 'Resend code' %}</button>
+                </form>
+            {% endif %}
+            <form method="post" action="{{ login_url }}">
+                {% csrf_token %}
+                <input type="hidden" name="step" value="restart">
+                <button type="submit" class="btn btn-link">{% trans 'Use another account' %}</button>
+            </form>
+        </div>
+    {% endif %}
+{% endblock %}

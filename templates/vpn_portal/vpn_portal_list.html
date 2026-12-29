@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link {% if active_tab == 'profiles' %}active{% endif %}" href="{% url 'vpn_portal_list' %}?tab=profiles" role="tab">
+                    {% trans 'Profiles' %}
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_tab == 'devices' %}active{% endif %}" href="{% url 'vpn_portal_list' %}?tab=devices" role="tab">
+                    {% trans 'Devices' %}
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_tab == 'requests' %}active{% endif %}" href="{% url 'vpn_portal_list' %}?tab=requests" role="tab">
+                    {% trans 'Requests' %}
+                    {% if request_count %}<span class="badge text-bg-warning">{{ request_count }}</span>{% endif %}
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_tab == 'sessions' %}active{% endif %}" href="{% url 'vpn_portal_list' %}?tab=sessions" role="tab">
+                    {% trans 'Sessions' %}
+                </a>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-4">
+            {% if active_tab == 'profiles' %}
+                {% include 'vpn_portal/profiles.html' %}
+            {% elif active_tab == 'devices' %}
+                {% include 'vpn_portal/devices.html' %}
+            {% elif active_tab == 'requests' %}
+                {% include 'vpn_portal/requests.html' %}
+            {% else %}
+                {% include 'vpn_portal/sessions.html' %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block custom_page_scripts %}
+{% if devices or sessions %}
+    <script src="{% static 'vendor/datatables.net/dataTables.min.js' %}"></script>
+    <script src="{% static 'vendor/datatables.net-bs5/dataTables.bootstrap5.min.js' %}"></script>
+    <script>
+        $(function () {
+            $('.vpn-portal-table').DataTable({
+                order: [],
+                pageLength: 25,
+                autoWidth: false,
+                dom: "<'row justify-content-end'<'col-sm-12 col-md-6'f>>" +
+                     "<'row'<'col-sm-12 table-responsive'tr>>" +
+                     "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                columnDefs: [
+                    {targets: 'no-sort', orderable: false, searchable: false},
+                ],
+                language: {
+                    search: '{% trans "Search:"|escapejs %}',
+                    info: '{% trans "Showing _START_ to _END_ of _TOTAL_ entries"|escapejs %}',
+                    infoEmpty: '{% trans "No entries to show"|escapejs %}',
+                    infoFiltered: '{% trans "(filtered from _MAX_ entries)"|escapejs %}',
+                    zeroRecords: '{% trans "No matching entries"|escapejs %}',
+                    paginate: {previous: '{% trans "Previous"|escapejs %}', next: '{% trans "Next"|escapejs %}'},
+                },
+            });
+        });
+    </script>
+{% endif %}
+{% endblock %}

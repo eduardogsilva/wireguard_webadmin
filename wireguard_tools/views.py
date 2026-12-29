@@ -9,6 +9,7 @@ import qrcode
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.db.models import Prefetch
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -17,16 +18,18 @@ from django.utils.translation import gettext_lazy as _
 
 from cluster.models import ClusterSettings, Worker
 from firewall.models import RedirectRule, FirewallSettings
-from firewall.tools import generate_firewall_script
+from firewall.tools import apply_route_policy_rules, generate_firewall_script
 from user_manager.models import UserAcl
 from vpn_invite.models import PeerInvite
 from wgwadmlibrary.tools import user_has_access_to_peer
 from wireguard.models import Peer, PeerAllowedIP, WireGuardInstance
 from wireguard_tools.functions import (
     CLUSTER_WIREGUARD_CONFIG_DIR, WIREGUARD_CONFIG_DIR, get_instance_config_dir,
-    peer_config_lines, stop_primary_interfaces, sync_interface_routes,
+    peer_config_lines, process_lock, stop_primary_interfaces, sync_interface_routes,
 )
 from wireguard_tools.speed_limits import apply_speed_limits
+
+logger = logging.getLogger(__name__)
 
 
 def clean_command_field(command_field):
@@ -75,6 +78,32 @@ def generate_peer_config(peer_uuid, server_address=None):
     return "\n".join(config_lines)
 
 
+def get_worker_server_address(wireguard_instance, worker_uuid):
+    """Endpoint of the instance on a worker chosen by the user, or None for the default endpoint."""
+    # In the distributed cluster mode the endpoint is always the server that runs the instance
+    if not worker_uuid or ClusterSettings.is_distributed():
+        return None
+    try:
+        worker = Worker.objects.get(uuid=worker_uuid)
+    except (Worker.DoesNotExist, ValueError, ValidationError):
+        return None
+    return f"{worker.server_address}:{wireguard_instance.listen_port}"
+
+
+def generate_qrcode_image(content):
+    qr = qrcode.QRCode(
+        version=1,
+        error_correction=qrcode.constants.ERROR_CORRECT_L,
+        box_size=10,
+        border=4,
+    )
+    qr.add_data(content)
+    qr.make(fit=True)
+    image_file = BytesIO()
+    qr.make_image(fill_color="black", back_color="white").save(image_file)
+    return image_file.getvalue()
+
+
 def export_firewall_configuration():
     firewall_content = generate_firewall_script()
     firewall_path = "/etc/wireguard/wg-firewall.sh"
@@ -82,6 +111,26 @@ def export_firewall_configuration():
         firewall_file.write(firewall_content)
     subprocess.run(['chmod', '+x', firewall_path], check=True)
     return
+
+
+def apply_firewall():
+    """Update the rules of each peer on the running firewall and on the script used when the interfaces start."""
+    with process_lock('firewall'):
+        export_firewall_configuration()
+        error = apply_route_policy_rules()
+    if error:
+        logger.error('The running firewall was not updated: %s', error)
+    return [error] if error else []
+
+
+def update_firewall(request, wireguard_instance):
+    """Apply the route policy after a peer or its routing template changes, or mark the instance as pending."""
+    if not settings.AUTO_APPLY:
+        WireGuardInstance.objects.filter(pk=wireguard_instance.pk).update(pending_changes=True)
+        return
+    errors = apply_firewall()
+    if errors:
+        messages.warning(request, _('Firewall not updated|') + '; '.join(errors))
 
 
 def set_instance_to_include_firewall():
@@ -111,6 +160,12 @@ def _apply_speed_limits_with_warning(request, interface_name, config_path):
 
 
 def export_wireguard_configuration(instance_only: WireGuardInstance = None):
+    # Another request must not read a configuration that is still being written, or write an older one over it
+    with process_lock('wireguard_config'):
+        write_wireguard_configuration(instance_only)
+
+
+def write_wireguard_configuration(instance_only: WireGuardInstance = None):
     cleanup_orphaned = True
     instance_to_execute_firewall, force_export_all_instances = set_instance_to_include_firewall()
 
@@ -206,7 +261,7 @@ def export_wireguard_configuration(instance_only: WireGuardInstance = None):
 
         peers = (
             Peer.objects
-            .filter(wireguard_instance=instance, suspended=False, disabled_by_schedule=False)
+            .filter(wireguard_instance=instance, suspended=False, disabled_by_schedule=False, disabled_by_session=False)
             .select_related("speed_profile")
             .prefetch_related(
                 Prefetch(
@@ -278,35 +333,11 @@ def download_config_or_qrcode(request):
         raise Http404
 
     format_type = params.get('format', 'conf')
-    worker_uuid = params.get('worker')
-    server_address = None
-
-    # In the distributed cluster mode the endpoint is always the server that runs the instance
-    if worker_uuid and not ClusterSettings.is_distributed():
-        try:
-            worker = Worker.objects.get(uuid=worker_uuid)
-            server_address = f"{worker.server_address}:{peer.wireguard_instance.listen_port}"
-        except (Worker.DoesNotExist, ValueError):
-            pass
-
+    server_address = get_worker_server_address(peer.wireguard_instance, params.get('worker'))
     config_content = generate_peer_config(peer.uuid, server_address=server_address)
 
     if format_type == 'qrcode':
-        qr = qrcode.QRCode(
-            version=1,
-            error_correction=qrcode.constants.ERROR_CORRECT_L,
-            box_size=10,
-            border=4,
-        )
-        qr.add_data(config_content)
-        qr.make(fit=True)
-        img = qr.make_image(fill_color="black", back_color="white")
-
-        response = HttpResponse(content_type="image/png")
-        img_io = BytesIO()
-        img.save(img_io)
-        img_io.seek(0)
-        response.write(img_io.getvalue())
+        response = HttpResponse(generate_qrcode_image(config_content), content_type="image/png")
 
     else:
         response = HttpResponse(config_content, content_type="text/plain")

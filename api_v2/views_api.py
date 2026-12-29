@@ -33,7 +33,7 @@ from wireguard_peer.functions import find_network_in_other_instance, func_create
 from wireguard_tools.functions import (
     func_reload_wireguard_interface, running_wireguard_interfaces, start_primary_interfaces, stop_primary_interfaces,
 )
-from wireguard_tools.views import export_wireguard_configuration
+from wireguard_tools.views import apply_firewall, export_wireguard_configuration
 from .models import ApiKey
 
 
@@ -168,6 +168,7 @@ def _apply_reload_or_pending_changes(*, wireguard_instance: WireGuardInstance, s
       - sets pending_changes=True
 
     Else:
+      - applies the route policy of the peers to the firewall
       - exports WireGuard configuration
       - reloads the interface
     """
@@ -176,8 +177,11 @@ def _apply_reload_or_pending_changes(*, wireguard_instance: WireGuardInstance, s
         wireguard_instance.save(update_fields=["pending_changes", "updated"])
         return True, "Changes saved. Reload skipped (pending_changes set to True)."
 
+    firewall_errors = apply_firewall()
     export_wireguard_configuration(wireguard_instance)
     success, message = func_reload_wireguard_interface(wireguard_instance)
+    if firewall_errors:
+        return False, " ".join([str(message or ""), "Firewall not updated:", *firewall_errors]).strip()
     return bool(success), str(message or "")
 
 
@@ -744,7 +748,7 @@ def api_v2_manage_dns_record(request):
          "description": "Required. Target instance name in the format wg{instance_id} (e.g. wg0, wg1)."},
     ],
     returns=[
-        {"status": 200, "body": {"status": "success", "instance": "wg2", "peers": [{"uuid": "...", "name": "...", "public_key": "...", "suspended": False, "suspend_reason": "...", "disabled_by_schedule": False, "main_addresses": ["..."], "endpoint": "", "speed_profile_uuid": ""}]}},
+        {"status": 200, "body": {"status": "success", "instance": "wg2", "peers": [{"uuid": "...", "name": "...", "public_key": "...", "suspended": False, "suspend_reason": "...", "disabled_by_schedule": False, "disabled_by_session": False, "main_addresses": ["..."], "endpoint": "", "speed_profile_uuid": ""}]}},
         {"status": 400, "body": {"status": "error", "error_message": "Invalid or missing WireGuard instance."}},
         {"status": 403, "body": {"status": "error", "error_message": "Invalid API key."}},
     ],
@@ -796,6 +800,7 @@ def api_v2_peer_list(request):
             "suspended": bool(current_peer.suspended),
             "suspend_reason": current_peer.suspend_reason or "",
             "disabled_by_schedule": bool(current_peer.disabled_by_schedule),
+            "disabled_by_session": bool(current_peer.disabled_by_session),
             "main_addresses": current_peer.main_addresses,
             "endpoint": current_peer.endpoint,
             "speed_profile_uuid": str(current_peer.speed_profile.uuid) if current_peer.speed_profile else "",
@@ -825,7 +830,7 @@ def api_v2_peer_list(request):
          "description": "Peer public key selector."},
     ],
     returns=[
-        {"status": 200, "body": {"status": "success", "peer": {"uuid": "...", "name": "...", "public_key": "...", "pre_shared_key": "...", "private_key": "...", "persistent_keepalive": 25, "routing_template_uuid": "...", "suspended": False, "suspend_reason": "...", "disabled_by_schedule": False, "enabled": True, "main_addresses": ["..."], "announced_networks": ["..."], "client_routes": ["..."], "endpoint": "", "active_worker_uuid": "", "speed_profile_uuid": "", "instance": "...", "instance_uuid": "..."}}},
+        {"status": 200, "body": {"status": "success", "peer": {"uuid": "...", "name": "...", "public_key": "...", "pre_shared_key": "...", "private_key": "...", "persistent_keepalive": 25, "routing_template_uuid": "...", "suspended": False, "suspend_reason": "...", "disabled_by_schedule": False, "disabled_by_session": False, "enabled": True, "main_addresses": ["..."], "announced_networks": ["..."], "client_routes": ["..."], "endpoint": "", "active_worker_uuid": "", "speed_profile_uuid": "", "instance": "...", "instance_uuid": "..."}}},
         {"status": 400, "body": {"status": "error", "error_message": "Missing peer selector (peer_uuid or peer_public_key)."}},
         {"status": 404, "body": {"status": "error", "error_message": "Peer not found."}},
         {"status": 403, "body": {"status": "error", "error_message": "Invalid API key."}},
@@ -897,6 +902,7 @@ def api_v2_peer_detail(request):
         "suspended": bool(current_peer.suspended),
         "suspend_reason": current_peer.suspend_reason or "",
         "disabled_by_schedule": bool(current_peer.disabled_by_schedule),
+        "disabled_by_session": bool(current_peer.disabled_by_session),
         "enabled": bool(current_peer.enabled),
         "main_addresses": current_peer.main_addresses,
         "announced_networks": current_peer.announced_networks,

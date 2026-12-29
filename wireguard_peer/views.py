@@ -15,19 +15,22 @@ from cluster.models import ClusterSettings
 from routing_templates.models import RoutingTemplate
 from scheduler.models import PeerScheduling
 from user_manager.models import UserAcl
+from vpn_portal.models import VpnDevice
 from wgwadmlibrary.tools import default_sort_peers, move_relative, \
     user_allowed_instances, user_allowed_peers, user_has_access_to_instance, user_has_access_to_peer
 from wireguard.models import Peer, PeerAllowedIP, WireGuardInstance
 from wireguard_peer.forms import PeerAllowedIPForm, PeerEndpointForm, PeerNameForm, PeerKeepaliveForm, PeerKeysForm, \
     PeerSpeedProfileForm, PeerSuspensionForm, PeerScheduleProfileForm
 from wireguard_tools.functions import SPEED_LIMIT_WARNING, func_reload_wireguard_interface, get_config_servers
-from wireguard_tools.views import export_wireguard_configuration
+from wireguard_tools.views import export_wireguard_configuration, update_firewall
 from .functions import func_create_new_peer
 
 
 def _auto_apply(request, instance):
     if not settings.AUTO_APPLY:
         return False
+    # The route policy of the peers is in place before the interface accepts them
+    update_firewall(request, instance)
     export_wireguard_configuration(instance)
     hosting_worker = instance.hosting_worker
     if hosting_worker:
@@ -56,8 +59,8 @@ def _auto_apply(request, instance):
 def _peer_list(user_acl, wireguard_instance, disabled):
     peers = user_allowed_peers(user_acl, wireguard_instance).order_by('sort_order', 'created', 'uuid')
     if disabled:
-        return peers.filter(Q(disabled_by_schedule=True) | Q(suspended=True))
-    return peers.filter(disabled_by_schedule=False, suspended=False)
+        return peers.filter(Q(disabled_by_schedule=True) | Q(disabled_by_session=True) | Q(suspended=True))
+    return peers.filter(disabled_by_schedule=False, disabled_by_session=False, suspended=False)
 
 
 @login_required
@@ -150,7 +153,7 @@ def view_wireguard_peer_sort(request):
     if not user_has_access_to_peer(user_acl, peer):
         raise PermissionDenied
 
-    peers = _peer_list(user_acl, peer.wireguard_instance, peer.suspended or peer.disabled_by_schedule)
+    peers = _peer_list(user_acl, peer.wireguard_instance, not peer.enabled)
     default_sort_peers(peer.wireguard_instance)
     move_relative(peers, peer_uuid, target_uuid, position)
     return HttpResponse(status=204)
@@ -213,11 +216,12 @@ def view_wireguard_peer_manage(request):
         peer_scheduling = current_peer.schedule
     except PeerScheduling.DoesNotExist:
         peer_scheduling = None
+    vpn_device = VpnDevice.objects.filter(peer=current_peer).select_related('profile').first()
 
     context = {
         'page_title': page_title, 'current_instance': current_instance, 'current_peer': current_peer,
         'peer_ip_list': peer_ip_list, 'peer_client_ip_list': peer_client_ip_list,
-        'peer_scheduling': peer_scheduling,
+        'peer_scheduling': peer_scheduling, 'vpn_device': vpn_device,
         'show_active_worker': ClusterSettings.cluster_enabled() and not ClusterSettings.is_distributed(),
         }
     return render(request, 'wireguard/wireguard_manage_peer.html', context)
@@ -323,7 +327,9 @@ def view_manage_ip_address(request):
                 is_server_side = current_ip.config_file == 'server'
                 current_ip.delete()
                 messages.success(request, _('IP address deleted|IP address deleted successfully.'))
-                if is_server_side and not _auto_apply(request, current_peer.wireguard_instance):
+                if not is_server_side:
+                    update_firewall(request, current_peer.wireguard_instance)
+                elif not _auto_apply(request, current_peer.wireguard_instance):
                     current_peer.wireguard_instance.pending_changes = True
                     current_peer.wireguard_instance.save()
                 return redirect('/peer/manage/?peer=' + str(current_peer.uuid))
@@ -345,7 +351,9 @@ def view_manage_ip_address(request):
                 this_form.peer = current_peer
             this_form.config_file = config_file
             this_form.save()
-            if config_file == 'server' and not _auto_apply(request, current_peer.wireguard_instance):
+            if config_file == 'client':
+                update_firewall(request, current_peer.wireguard_instance)
+            elif not _auto_apply(request, current_peer.wireguard_instance):
                 current_peer.wireguard_instance.pending_changes = True
                 current_peer.wireguard_instance.save()
             if current_ip:
@@ -381,8 +389,7 @@ def view_apply_route_template(request):
         if request.POST.get('action') == 'unlink':
             current_peer.routing_template = None
             current_peer.save()
-            current_peer.wireguard_instance.pending_changes = True
-            current_peer.wireguard_instance.save()
+            update_firewall(request, wireguard_instance)
             messages.success(request, _('Route template unlinked successfully.'))
             return redirect('/peer/manage/?peer=' + str(current_peer.uuid))
             
@@ -398,8 +405,7 @@ def view_apply_route_template(request):
 
             current_peer.routing_template = selected_template
             current_peer.save()
-            current_peer.wireguard_instance.pending_changes = True
-            current_peer.wireguard_instance.save()
+            update_firewall(request, wireguard_instance)
             messages.success(request, _('Route template applied successfully.'))
             return redirect('/peer/manage/?peer=' + str(current_peer.uuid))
 

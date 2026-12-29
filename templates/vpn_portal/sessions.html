@@ -1,0 +1,53 @@
+{% load i18n %}
+{% if sessions %}
+    <table class="table table-striped table-hover text-nowrap w-100 vpn-portal-table">
+        <thead>
+            <tr>
+                <th>{% trans 'User' %}</th>
+                <th>{% trans 'Device' %}</th>
+                <th>{% trans 'Profile' %}</th>
+                <th>{% trans 'Sign-in method' %}</th>
+                <th>{% trans 'IP Address' %}</th>
+                <th>{% trans 'Started' %}</th>
+                <th>{% trans 'Expires' %}</th>
+                <th>{% trans 'Status' %}</th>
+                {% if user_acl.user_level >= 30 %}<th class="no-sort">{% trans 'Actions' %}</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for session in sessions %}
+                <tr>
+                    <td>{{ session.owner }}</td>
+                    <td>{{ session.device_name }}</td>
+                    <td>{{ session.profile }}</td>
+                    <td>{% if session.login_method == 'password' %}{% trans 'Local Password' %}{% elif session.login_method == 'email_code' %}{% trans 'Email Code' %}{% elif session.login_method == 'oidc' %}{% trans 'OpenID Connect (OIDC)' %}{% else %}-{% endif %}</td>
+                    <td>{{ session.client_ip|default:'-' }}</td>
+                    <td data-order="{{ session.started_at|date:'c' }}">{{ session.started_at|date:'SHORT_DATETIME_FORMAT' }}</td>
+                    <td data-order="{{ session.expires_at|date:'c' }}">{{ session.expires_at|date:'SHORT_DATETIME_FORMAT' }}</td>
+                    <td>
+                        {% if session.ended_at %}
+                            {{ session.get_end_reason_display }}<br>
+                            <small class="text-body-secondary">{{ session.ended_at|date:'SHORT_DATETIME_FORMAT' }}</small>
+                        {% else %}
+                            <span class="badge text-bg-success">{% trans 'Active' %}</span>
+                        {% endif %}
+                    </td>
+                    {% if user_acl.user_level >= 30 %}
+                        <td>
+                            {% if not session.ended_at %}
+                                <form method="post" action="{% url 'end_vpn_session' %}?uuid={{ session.uuid }}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger" title="{% trans 'End session' %}">
+                                        <i class="ti ti-logout"></i>
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">{% trans 'No sessions found.' %}</div>
+{% endif %}

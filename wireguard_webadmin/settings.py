@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'api_v2',
     'gatekeeper',
     'app_gateway',
+    'vpn_portal',
 ]
 
 MIDDLEWARE = [
@@ -94,6 +95,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'wireguard.context_processors.pending_changes_warning',
                 'cluster.context_processors.worker_versions_warning',
+                'vpn_portal.context_processors.pending_device_requests',
             ],
         },
     },

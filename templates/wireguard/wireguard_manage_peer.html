@@ -48,6 +48,23 @@
                         </div>
                     </div>
 
+                    {% if vpn_device %}
+                        <div class="mb-3 border-bottom pb-3">
+                            <h2 class="h6 mb-1">{% trans 'VPN Portal' %}</h2>
+                            <div class="d-flex flex-column">
+                                <span><i class="ti ti-user"></i> {{ vpn_device.owner }}</span>
+                                <small class="text-body-secondary">{% trans 'Profile' %}: {{ vpn_device.profile }}</small>
+                                {% with session=vpn_device.active_session %}
+                                    {% if session %}
+                                        <small class="text-success">{% trans 'Session expires' %}: {{ session.expires_at|date:"Y-m-d H:i" }}</small>
+                                    {% else %}
+                                        <small class="text-danger">{% trans 'Disabled until the user signs in to the VPN Portal' %}</small>
+                                    {% endif %}
+                                {% endwith %}
+                            </div>
+                        </div>
+                    {% endif %}
+
                     <div class="mb-3 border-bottom pb-3">
                         <h2 class="h6 mb-1">{% trans 'Peer Schedule' %}</h2>
                         <div class="d-flex justify-content-between align-items-center">

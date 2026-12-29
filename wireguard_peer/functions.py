@@ -29,19 +29,21 @@ def find_network_in_other_instance(wireguard_instance, allowed_ip, netmask):
             continue
     return None
 
-def generate_peer_default(wireguard_instance):
+def generate_peer_keys():
     private_key = subprocess.check_output('wg genkey', shell=True).decode('utf-8').strip()
     public_key = subprocess.check_output(f'echo {private_key} | wg pubkey', shell=True).decode('utf-8').strip()
     pre_shared_key = subprocess.check_output('wg genpsk', shell=True).decode('utf-8').strip()
+    return {'private_key': private_key, 'public_key': public_key, 'pre_shared_key': pre_shared_key}
+
+
+def generate_peer_default(wireguard_instance):
     default_routing_template = RoutingTemplate.objects.filter(wireguard_instance=wireguard_instance, default_template=True).first()
     free_ip_address = wireguard_instance.next_available_ip_address
 
     return {
         'name': '',
-        'public_key': public_key,
-        'pre_shared_key': pre_shared_key,
+        **generate_peer_keys(),
         'persistent_keepalive': 25,
-        'private_key': private_key,
         'wireguard_instance': wireguard_instance,
         'allowed_ip': free_ip_address,
         'default_routing_template': default_routing_template,
@@ -66,6 +68,8 @@ def func_create_new_peer(
       - allowed_ip_netmask (defaults to 32)
       - endpoint
       - active_worker
+      - disabled_by_session
+      - icon
       - speed_profile (when absent, the default speed profile of the instance; None for no profile)
     """
     new_peer_data = generate_peer_default(wireguard_instance)
@@ -98,6 +102,7 @@ def func_create_new_peer(
     if new_peer_data.get('allowed_ip'):
         new_peer = Peer.objects.create(
             name=new_peer_data.get('name', ''),
+            icon=new_peer_data.get('icon', ''),
             public_key=new_peer_data['public_key'],
             pre_shared_key=new_peer_data['pre_shared_key'],
             persistent_keepalive=new_peer_data.get('persistent_keepalive', 25),
@@ -105,6 +110,7 @@ def func_create_new_peer(
             wireguard_instance=wireguard_instance,
             routing_template=new_peer_data.get('default_routing_template'),
             endpoint=new_peer_data.get('endpoint') or '',
+            disabled_by_session=bool(new_peer_data.get('disabled_by_session')),
             active_worker=new_peer_data.get('active_worker') if new_peer_data.get('endpoint') else None,
             speed_profile=(
                 new_peer_data['speed_profile'] if 'speed_profile' in new_peer_data

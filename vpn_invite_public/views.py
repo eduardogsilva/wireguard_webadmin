@@ -32,11 +32,7 @@ def view_public_vpn_invite(request):
             context['password'] = password
             context['servers'] = get_config_servers(peer_invite.peer.wireguard_instance)
             context['qr_disabled'] = not peer_invite.peer.private_key
-            context['downloads'] = [
-                (getattr(invite_settings, f'download_{i}_label'), getattr(invite_settings, f'download_{i}_url'))
-                for i in range(1, 6)
-                if getattr(invite_settings, f'download_{i}_enabled') and getattr(invite_settings, f'download_{i}_url')
-            ]
+            context['downloads'] = invite_settings.download_links
         else:
             context['error'] = _('Invalid password. Please try again.')
 

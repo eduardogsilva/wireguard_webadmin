@@ -11,12 +11,37 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from app_gateway.caddy_config_export import auto_apply_caddy_config, caddy_export_pending
+from app_gateway.models import AccessPolicy
 from app_gateway.setup_defaults import create_default_entries
 from gatekeeper.forms import GatekeeperUserForm, GatekeeperGroupForm, AuthMethodForm, AuthMethodAllowedDomainForm, \
     AuthMethodAllowedEmailForm, GatekeeperIPAddressForm
-from gatekeeper.models import GatekeeperUser, GatekeeperGroup, AuthMethod, AuthMethodAllowedDomain, \
+from gatekeeper.models import EMAIL_AUTH_TYPES, GatekeeperUser, GatekeeperGroup, AuthMethod, AuthMethodAllowedDomain, \
     AuthMethodAllowedEmail, GatekeeperIPAddress
 from user_manager.models import UserAcl
+from vpn_portal.models import VpnProfile
+
+
+def _names_using(**filters):
+    """Names of the access policies and VPN profiles that use a method or a group."""
+    names = [str(policy) for policy in AccessPolicy.objects.filter(**filters)]
+    names += [f'{vpn_profile} (VPN Portal)' for vpn_profile in VpnProfile.objects.filter(**filters)]
+    return ', '.join(names)
+
+
+def _get_table_filter(active_tab, auth_methods, groups):
+    """Label and options of the filter shown above the table of a tab, or None when the tab has no filter."""
+    if active_tab == 'auth_methods':
+        used_types = {method.auth_type: method.get_auth_type_display() for method in auth_methods}
+        return {'label': _('Type'), 'options': sorted(used_types.items(), key=lambda option: str(option[1]))}
+    if active_tab == 'users':
+        return {'label': _('Groups'), 'options': [(group.uuid, group) for group in groups]}
+    if active_tab == 'allowed_identities':
+        methods = auth_methods.filter(auth_type__in=EMAIL_AUTH_TYPES)
+    elif active_tab == 'ip_addresses':
+        methods = auth_methods.filter(auth_type='ip_address')
+    else:
+        return None
+    return {'label': _('Auth Method'), 'options': [(method.uuid, method) for method in methods]}
 
 
 @login_required
@@ -30,10 +55,10 @@ def view_gatekeeper_list(request):
     auth_methods = AuthMethod.objects.all().order_by('name')
     users = GatekeeperUser.objects.all().prefetch_related('groups').order_by('username')
     groups = GatekeeperGroup.objects.all().order_by('name')
-    auth_domains = AuthMethodAllowedDomain.objects.all().order_by('domain')
-    auth_emails = AuthMethodAllowedEmail.objects.all().order_by('email')
-    auth_ips = GatekeeperIPAddress.objects.all().order_by('address')
-    
+    auth_domains = AuthMethodAllowedDomain.objects.select_related('auth_method').order_by('domain')
+    auth_emails = AuthMethodAllowedEmail.objects.select_related('auth_method').order_by('email')
+    auth_ips = GatekeeperIPAddress.objects.select_related('auth_method').order_by('address')
+
     context = {
         'users': users,
         'groups': groups,
@@ -42,6 +67,7 @@ def view_gatekeeper_list(request):
         'auth_emails': auth_emails,
         'auth_ips': auth_ips,
         'active_tab': active_tab,
+        'table_filter': _get_table_filter(active_tab, auth_methods, groups),
         'caddy_enabled': settings.CADDY_ENABLED,
         'pending_export': caddy_export_pending(),
     }
@@ -163,6 +189,14 @@ def view_delete_gatekeeper_group(request):
     
     cancel_url = reverse('gatekeeper_list') + '?tab=groups'
 
+    # A policy left without groups would accept any user
+    policy_names = _names_using(groups=gatekeeper_group)
+    if policy_names:
+        messages.error(request, _(
+            'Cannot delete group "%(group)s" because it is used by the following policies: %(policies)s.'
+        ) % {'group': str(gatekeeper_group), 'policies': policy_names})
+        return redirect(cancel_url)
+
     if request.method == 'POST':
         gatekeeper_group.delete()
         messages.success(request, _('Gatekeeper Group deleted successfully.'))
@@ -239,10 +273,8 @@ def view_delete_auth_method(request):
     
     cancel_url = reverse('gatekeeper_list') + '?tab=auth_methods'
 
-    from app_gateway.models import AccessPolicy
-    policies_using = AccessPolicy.objects.filter(methods=auth_method)
-    if policies_using.exists():
-        policy_names = ', '.join(str(p) for p in policies_using)
+    policy_names = _names_using(methods=auth_method)
+    if policy_names:
         messages.error(request, _(
             'Cannot delete authentication method "%(method)s" because it is used by the following policies: %(policies)s.'
         ) % {'method': str(auth_method), 'policies': policy_names})

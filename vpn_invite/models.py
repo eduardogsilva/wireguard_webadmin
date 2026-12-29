@@ -69,6 +69,15 @@ class InviteSettings(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
 
+    @property
+    def download_links(self):
+        """Label and address of each enabled link to download the WireGuard app."""
+        return [
+            (getattr(self, f'download_{number}_label'), getattr(self, f'download_{number}_url'))
+            for number in range(1, 6)
+            if getattr(self, f'download_{number}_enabled') and getattr(self, f'download_{number}_url')
+        ]
+
 
 class PeerInvite(models.Model):
     peer = models.ForeignKey(Peer, on_delete=models.CASCADE)

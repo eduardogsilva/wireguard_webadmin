@@ -1,10 +1,13 @@
 import json
+from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.test import Client, TestCase, override_settings
 
 from api_v2.models import ApiKey
 from cluster.models import ClusterSettings, Worker
+from firewall.tools import generate_route_policy_rules
+from routing_templates.models import RoutingTemplate
 from user_manager.models import UserAcl
 from wireguard.models import Peer, PeerAllowedIP, WireGuardInstance
 from wireguard_peer.forms import PeerAllowedIPForm
@@ -181,3 +184,86 @@ class PeerListTests(NetworkSetupMixin, TestCase):
         self.assertNotContains(response, f'id="chart-{self.peer_wg0.public_key}"')
         self.assertContains(response, 'class="traffic-history"')
         self.assertNotContains(response, '/api/wireguard_status/')
+
+
+class PeerFirewallTests(TestCase):
+    """The route policy of a peer reaches the firewall together with the peer, and before the interface accepts it."""
+
+    def setUp(self):
+        user = User.objects.create_user(username='peer-admin')
+        UserAcl.objects.create(user=user, user_level=50)
+        self.client.force_login(user)
+        self.instance = create_instance(0)
+        self.template = RoutingTemplate.objects.create(
+            wireguard_instance=self.instance, name='Office', route_type='custom', custom_routes='192.168.50.0/24',
+            enforce_route_policy=True, default_template=True, allow_peer_custom_routes=True,
+        )
+        self.steps = []
+        self.rules = ''
+        for target, value in (
+            ('wireguard_tools.views.apply_firewall', self.apply_firewall),
+            ('api_v2.views_api.apply_firewall', self.apply_firewall),
+            ('wireguard_peer.views.export_wireguard_configuration', lambda instance: None),
+            ('api_v2.views_api.export_wireguard_configuration', lambda instance: None),
+            ('wireguard_peer.views.func_reload_wireguard_interface', self.reload_interface),
+            ('api_v2.views_api.func_reload_wireguard_interface', self.reload_interface),
+            # wg generates the keys and is not available everywhere
+            ('wireguard_peer.functions.subprocess.check_output', lambda command, shell: b'new-key\n'),
+        ):
+            patcher = patch(target, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def apply_firewall(self):
+        self.steps.append('firewall')
+        self.rules = generate_route_policy_rules()
+        return []
+
+    def reload_interface(self, instance):
+        self.steps.append('interface')
+        return True, ''
+
+    def check_new_peer(self):
+        peer = Peer.objects.get(public_key='new-key')
+        source = peer.main_addresses[0]
+        self.assertEqual(self.steps, ['firewall', 'interface'])
+        self.assertIn(f'-s {source} -d 192.168.50.0/24 -j RETURN', self.rules)
+        self.assertIn(f'-s {source} -j REJECT', self.rules)
+        self.steps.clear()
+        return peer
+
+    def test_new_peer_starts_with_the_policy_of_the_default_template(self):
+        self.client.get(f'/peer/create/?instance={self.instance.uuid}')
+        peer = self.check_new_peer()
+
+        self.client.post(f'/peer/manage/?peer={peer.uuid}', {'action': 'delete', 'confirmation': 'delete'})
+        self.assertEqual(self.steps, ['firewall', 'interface'])
+        self.assertNotIn('REJECT', self.rules)
+
+    def test_new_peer_of_the_api_starts_with_the_policy_of_the_default_template(self):
+        api_key = ApiKey.objects.create(name='tests')
+        response = self.client.post(
+            '/api/v2/manage_peer/', data=json.dumps({'instance': 'wg0', 'name': 'api-peer'}),
+            content_type='application/json', HTTP_TOKEN=str(api_key.token),
+        )
+        self.assertEqual(response.status_code, 201, response.content)
+        self.assertTrue(response.json()['reload']['success'])
+        self.check_new_peer()
+
+    def test_changing_the_routes_of_a_peer_updates_only_the_firewall(self):
+        peer = create_peer(self.instance, 'laptop', '10.188.0.2')
+        template_url = f'/peer/apply_route_template/?peer={peer.uuid}'
+        self.client.post(template_url, {'template_uuid': self.template.uuid})
+        self.assertIn('-s 10.188.0.2/32 -d 192.168.50.0/24 -j RETURN', self.rules)
+
+        route = {'allowed_ip': '192.168.60.0', 'netmask': 24, 'priority': 1}
+        self.client.post(f'/peer/manage_ip_address/?peer={peer.uuid}&config=client', route)
+        self.assertIn('-s 10.188.0.2/32 -d 192.168.60.0/24 -j RETURN', self.rules)
+
+        route_ip = peer.peerallowedip_set.get(config_file='client')
+        self.client.post(f'/peer/manage_ip_address/?ip={route_ip.uuid}', {'action': 'delete', 'confirmation': 'delete'})
+        self.assertNotIn('192.168.60.0', self.rules)
+
+        self.client.post(template_url, {'action': 'unlink'})
+        self.assertNotIn('REJECT', self.rules)
+        self.assertEqual(self.steps, ['firewall'] * 4)

@@ -1,9 +1,11 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext_lazy as _
 
 from user_manager.models import UserAcl
+from wireguard_tools.views import update_firewall
 from .forms import RoutingTemplateForm
 from .models import RoutingTemplate
 
@@ -33,8 +35,13 @@ def view_manage_routing_template(request):
         if request.GET.get('action') == 'delete':
             template_name = routing_template.name
             if request.GET.get('confirmation') == 'delete':
-                routing_template.delete()
-                messages.success(request, _('Routing Template deleted|Routing Template deleted: ') + template_name)
+                try:
+                    wireguard_instance = routing_template.wireguard_instance
+                    routing_template.delete()
+                    messages.success(request, _('Routing Template deleted|Routing Template deleted: ') + template_name)
+                    update_firewall(request, wireguard_instance)
+                except ProtectedError:
+                    messages.error(request, _('Routing Template not deleted|It is used by a VPN Portal profile.'))
                 return redirect('/routing-templates/list/')
             else:
                 messages.warning(request, _('Routing Template not deleted|Invalid confirmation.'))
@@ -50,7 +57,10 @@ def view_manage_routing_template(request):
             form = RoutingTemplateForm(request.POST, user=request.user)
 
         if form.is_valid():
-            form.save()
+            changed = routing_template is not None and form.has_changed()
+            routing_template = form.save()
+            if changed:
+                update_firewall(request, routing_template.wireguard_instance)
             return redirect('/routing-templates/list/')
 
     form_description = {

@@ -1,0 +1,36 @@
+{% load static i18n %}
+{% get_current_language as language %}
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, noarchive">
+    <meta name="referrer" content="same-origin">
+    <title>{% block title %}{% trans 'VPN Portal' %}{% endblock %} | WireGuard WebAdmin</title>
+    {% include 'template_parts/dark_mode_active_sync.html' %}
+    <link rel="icon" href="{% static 'favicon.ico' %}" sizes="32x32">
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'invite.css' %}">
+    <link rel="stylesheet" href="{% static 'portal.css' %}">
+</head>
+<body>
+<div class="invite-page">
+<main class="invite">
+    <header>
+        <div class="invite-mark"><i class="ti ti-shield-lock"></i></div>
+        <div>
+            <div class="invite-brand">{% trans 'VPN Portal' %}</div>
+            <h1>{% block heading %}{% endblock %}</h1>
+        </div>
+    </header>
+    {% block content %}{% endblock %}
+</main>
+{% include 'template_parts/project_signature.html' with signature_class='invite-signature' only %}
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

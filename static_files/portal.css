@@ -1,0 +1,72 @@
+.portal-account {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: 1rem;
+    font-size: .9rem;
+}
+.portal-device,
+.portal-add {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+}
+.portal-device-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .75rem;
+}
+.portal-device-title .badge {
+    margin-inline-start: auto;
+}
+.portal-device form + form {
+    margin-top: .5rem;
+}
+.portal-expiration {
+    margin-bottom: .75rem;
+    font-size: .9rem;
+}
+.portal-expiration a {
+    margin-inline-start: .5rem;
+}
+.portal-hint {
+    margin: .5rem 0;
+    color: var(--bs-secondary-color);
+    font-size: .85rem;
+}
+.portal-add .btn {
+    margin-top: .75rem;
+}
+.portal-configuration {
+    margin-top: 1rem;
+    text-align: center;
+}
+.portal-configuration img {
+    width: min(100%, 20rem);
+    margin-bottom: .75rem;
+    border-radius: .6rem;
+}
+.portal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    margin-top: .75rem;
+}
+.portal-account form,
+.portal-links form,
+.portal-links form + form {
+    margin: 0;
+}
+.invite .portal-account .btn,
+.invite .portal-links .btn {
+    width: auto;
+    padding: .25rem 0;
+    font-size: .85rem;
+}
+.portal-login .form-control {
+    margin-bottom: 1rem;
+}

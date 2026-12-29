@@ -105,7 +105,7 @@ def _mirror_endpoint_peers(content, content_sha256, filename, worker):
     endpoint_peers = (
         Peer.objects.filter(
             wireguard_instance__instance_id=instance_id, active_worker=worker,
-            suspended=False, disabled_by_schedule=False,
+            suspended=False, disabled_by_schedule=False, disabled_by_session=False,
         )
         .exclude(endpoint='')
         .select_related('speed_profile')

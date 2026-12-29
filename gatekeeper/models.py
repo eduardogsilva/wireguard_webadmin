@@ -22,6 +22,8 @@ def _unique_slug(model_class, display_name, exclude_pk=None, slug_field='name', 
 
 # Types that verify the email of the user and use the lists of allowed emails and domains
 EMAIL_AUTH_TYPES = ('oidc', 'email_code')
+# Types that tell who the user is. TOTP and IP lists only restrict the access.
+IDENTITY_AUTH_TYPES = ('local_password', *EMAIL_AUTH_TYPES)
 
 
 class AuthMethod(models.Model):
@@ -62,6 +64,15 @@ class AuthMethod(models.Model):
         if self.auth_type not in EMAIL_AUTH_TYPES or self.oidc_allow_any_account:
             return False
         return not self.allowed_emails.exists() and not self.allowed_domains.exists()
+
+    def allows_email(self, email):
+        """Same rule of the auth-gateway for an email verified by this method. A domain excludes its subdomains."""
+        if self.auth_type == 'oidc' and self.oidc_allow_any_account:
+            return True
+        return (
+            self.allowed_emails.filter(email__iexact=email).exists()
+            or self.allowed_domains.filter(domain__iexact=email.rpartition('@')[2]).exists()
+        )
 
     class Meta:
         ordering = ['name']

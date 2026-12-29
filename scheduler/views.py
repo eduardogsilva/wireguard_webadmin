@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import ProtectedError
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
 from django.utils import timezone
@@ -71,8 +72,11 @@ def view_delete_scheduler_profile(request):
     profile = get_object_or_404(ScheduleProfile, uuid=profile_uuid)
 
     if request.method == 'POST':
-        profile.delete()
-        messages.success(request, _('Schedule Profile deleted successfully.'))
+        try:
+            profile.delete()
+            messages.success(request, _('Schedule Profile deleted successfully.'))
+        except ProtectedError:
+            messages.error(request, _('Schedule Profile not deleted|It is used by a VPN Portal profile.'))
         return redirect('scheduler_profile_list')
 
     context = {

@@ -101,7 +101,7 @@ class Project:
 PROJECTS = [
     Project('webadmin', BASE_DIR, 'eduardosilva/wireguard_webadmin',
             ['django', 'crispy_forms', 'crispy_bootstrap5', 'whitenoise', 'gunicorn', 'pyotp', 'qrcode', 'PIL',
-             'argon2', 'pytz', 'requests']),
+             'argon2', 'pytz', 'requests', 'joserfc']),
     Project('auth-gateway', BASE_DIR / 'containers' / 'auth-gateway', 'eduardosilva/wireguard_webadmin_auth_gateway',
             ['fastapi', 'uvicorn', 'authlib', 'httpx', 'jinja2', 'multipart', 'pydantic_settings', 'pyotp', 'limits',
              'argon2']),

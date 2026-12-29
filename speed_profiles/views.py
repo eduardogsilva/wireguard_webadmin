@@ -87,13 +87,15 @@ def view_delete_speed_profile(request):
         'wireguard_instance__instance_id', 'name'
     ))
     default_for_instances = list(profile.default_for_instances.order_by('instance_id'))
+    vpn_profiles = list(profile.vpn_profiles.order_by('name'))
 
     if request.method == 'POST':
-        if (peers or default_for_instances) and request.POST.get('action') != 'unlink_and_delete':
+        if (peers or default_for_instances or vpn_profiles) and request.POST.get('action') != 'unlink_and_delete':
             return redirect(f"{request.path}?uuid={profile.uuid}")
         affected_instances = instances_using(profile)
         with transaction.atomic():
             Peer.objects.filter(speed_profile=profile).update(speed_profile=None)
+            profile.vpn_profiles.update(speed_profile=None)
             WireGuardInstance.objects.filter(default_speed_profile=profile).update(default_speed_profile=None)
             profile.delete()
         messages.success(request, _('Speed profile deleted|Speed profile deleted successfully.'))
@@ -105,4 +107,5 @@ def view_delete_speed_profile(request):
         'profile': profile,
         'peers': peers,
         'default_for_instances': default_for_instances,
+        'vpn_profiles': vpn_profiles,
     })

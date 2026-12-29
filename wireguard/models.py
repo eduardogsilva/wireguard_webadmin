@@ -142,13 +142,8 @@ class WireGuardInstance(models.Model):
         except (ValueError, ipaddress.AddressValueError):
             return False
 
-        network = self.network_cidr
-        if not network:
-            return False
-
-        try:
-            net = ipaddress.IPv4Network(str(network), strict=False)
-        except (ValueError, ipaddress.NetmaskValueError):
+        net = self.ip_network
+        if not net:
             return False
 
         # Must be inside the instance network.
@@ -161,9 +156,21 @@ class WireGuardInstance(models.Model):
         if net.broadcast_address is not None and ip == net.broadcast_address:
             return False
 
-        # Build the used IP set:
-        # - instance address
-        # - peer main addresses (priority=0, server config)
+        return str(ip) not in self.used_ip_addresses
+
+    @property
+    def ip_network(self) -> Optional[ipaddress.IPv4Network]:
+        network = self.network_cidr
+        if not network:
+            return None
+        try:
+            return ipaddress.IPv4Network(str(network), strict=False)
+        except (ValueError, ipaddress.NetmaskValueError):
+            return None
+
+    @property
+    def used_ip_addresses(self) -> set:
+        """Instance address and peer main addresses (priority=0, server config)."""
         used_ips = {str(self.address)}
 
         # peer_main_addresses returns CIDRs like "10.0.0.2/32" (normalized).
@@ -174,33 +181,34 @@ class WireGuardInstance(models.Model):
             except Exception:
                 continue
 
-        return str(ip) not in used_ips
+        return used_ips
+
+    def first_available_ip_address(self, pool=None, excluded_networks=()) -> Optional[str]:
+        """First free address of the instance network, optionally only inside a pool and outside other networks."""
+        net = self.ip_network
+        if not net:
+            return None
+        used_ips = self.used_ip_addresses
+        for ip in (pool or net):
+            if ip not in net or ip in (net.network_address, net.broadcast_address):
+                continue
+            if any(ip in excluded_network for excluded_network in excluded_networks):
+                continue
+            if str(ip) not in used_ips:
+                return str(ip)
+        return None
 
     @property
     def next_available_ip_address(self) -> Optional[str]:
         """
         Returns the next available IPv4 address inside this instance network, or None if none is available.
-        Iterates in ascending order and uses check_available_ip_address().
+        The addresses reserved for the VPN Portal profiles are left out.
         """
-        network = self.network_cidr
-        if not network:
-            return None
-
-        try:
-            net = ipaddress.IPv4Network(str(network), strict=False)
-        except (ValueError, ipaddress.NetmaskValueError):
-            return None
-
-        # Prefer usable hosts when possible.
-        # For /32 there are no hosts(), so we also try the single address.
-        candidates = list(net.hosts()) if net.num_addresses > 1 else [net.network_address]
-
-        for ip in candidates:
-            ip_str = str(ip)
-            if self.check_available_ip_address(ip_str):
-                return ip_str
-
-        return None
+        reserved_networks = [
+            ipaddress.IPv4Network(address_pool, strict=False)
+            for address_pool in self.vpn_profiles.exclude(address_pool='').values_list('address_pool', flat=True)
+        ]
+        return self.first_available_ip_address(excluded_networks=reserved_networks)
 
 
 class Peer(models.Model):
@@ -227,6 +235,8 @@ class Peer(models.Model):
     )
 
     disabled_by_schedule = models.BooleanField(default=False)
+    # Peers of the VPN Portal are only enabled while their device has a session
+    disabled_by_session = models.BooleanField(default=False)
     suspended = models.BooleanField(default=False)
     suspend_reason = models.TextField(blank=True, null=True)
 
@@ -262,7 +272,7 @@ class Peer(models.Model):
 
     @property
     def enabled(self) -> bool:
-        return not self.disabled_by_schedule and not self.suspended
+        return not self.disabled_by_schedule and not self.disabled_by_session and not self.suspended
 
     @property
     def announced_networks(self):

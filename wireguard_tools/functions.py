@@ -1,9 +1,12 @@
+import fcntl
 import glob
 import ipaddress
 import logging
 import os
 import re
 import subprocess
+import tempfile
+from contextlib import contextmanager
 from typing import Union
 
 from django.utils.translation import gettext_lazy as _
@@ -17,6 +20,17 @@ SPEED_LIMIT_WARNING = 'speed limits not fully applied'
 # Configurations of instances that run on workers (distributed cluster mode). Kept out of WIREGUARD_CONFIG_DIR
 # so the primary server does not bring them up.
 CLUSTER_WIREGUARD_CONFIG_DIR = '/etc/wireguard/cluster'
+
+
+@contextmanager
+def process_lock(name):
+    """Lock shared by the processes and threads of the web server. It must not be nested with the same name."""
+    lock_file = os.open(os.path.join(tempfile.gettempdir(), f'wgwadm_{name}.lock'), os.O_CREAT | os.O_RDWR, 0o600)
+    try:
+        fcntl.flock(lock_file, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(lock_file)
 
 
 # Title of the configuration block of a peer with an endpoint. Mirror workers remove these blocks from the configuration
@@ -187,7 +201,8 @@ def sync_interface_routes(interface_name: str) -> list:
 
 
 def func_reload_wireguard_interface(target: Union[str, WireGuardInstance], config_dir: str = "/etc/wireguard") -> tuple[bool, str]:
-    success, message = reload_wireguard_interface(target, config_dir)
+    with process_lock('wireguard_config'):
+        success, message = reload_wireguard_interface(target, config_dir)
     if not success and isinstance(target, WireGuardInstance):
         # Keep the apply banner so the configuration is applied again with a restart
         target.pending_changes = True

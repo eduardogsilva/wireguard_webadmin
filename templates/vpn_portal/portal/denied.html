@@ -1,0 +1,6 @@
+{% extends 'vpn_portal/portal/base.html' %}
+{% load i18n %}
+{% block heading %}{% if expired_login %}{% trans 'Sign-in expired' %}{% else %}{% trans 'Access denied' %}{% endif %}{% endblock %}
+{% block content %}
+    <p class="mb-0">{% if expired_login %}{% trans 'Go back to the VPN Portal address you were given and sign in again.' %}{% else %}{% trans 'This page is not available. Check the address or contact your administrator.' %}{% endif %}</p>
+{% endblock %}

@@ -26,6 +26,7 @@ from cluster.models import ClusterSettings, WorkerStatus
 from scheduler.models import PeerScheduling, ScheduleProfile
 from user_manager.models import AuthenticationToken, UserAcl
 from vpn_invite.models import InviteSettings, PeerInvite
+from vpn_portal.functions import process_sessions
 from wgwadmlibrary.tools import create_peer_invite, get_peer_invite_data, send_email, user_allowed_peers, \
     user_has_access_to_peer
 from wireguard.models import Peer, PeerStatus, WebadminSettings, WireGuardInstance
@@ -597,6 +598,16 @@ def cron_peer_scheduler(request):
         return JsonResponse(data, status=500)
 
     return JsonResponse(data, status=200)
+
+
+def cron_vpn_sessions(request):
+    api_key = get_api_key('cron_key')
+    if not api_key or api_key != request.GET.get('cron_key'):
+        return HttpResponseForbidden()
+
+    data = process_sessions()
+    data['status'] = 'error' if data['errors'] else 'success'
+    return JsonResponse(data, status=500 if data['errors'] else 200)
 
 
 @require_http_methods(["GET"])

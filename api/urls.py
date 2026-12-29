@@ -2,7 +2,8 @@ from django.urls import path, include
 
 from api.views import api_instance_info, api_peer_invite, api_peer_list, cron_check_updates, \
     cron_update_peer_latest_handshake, peer_info, routerfleet_get_user_token, \
-    wireguard_status, cron_refresh_wireguard_status_cache, cron_calculate_peer_schedules, cron_peer_scheduler
+    wireguard_status, cron_refresh_wireguard_status_cache, cron_calculate_peer_schedules, cron_peer_scheduler, \
+    cron_vpn_sessions
 
 urlpatterns = [
     path('v2/', include('api_v2.urls_api')),
@@ -14,6 +15,7 @@ urlpatterns = [
     path('peer_info/', peer_info, name='api_peer_info'),
     path('peer_invite/', api_peer_invite, name='api_peer_invite'),
     path('cron/peer_scheduler/', cron_peer_scheduler, name='cron_peer_scheduler'),
+    path('cron/vpn_sessions/', cron_vpn_sessions, name='cron_vpn_sessions'),
     path('cron/calculate_peer_schedules/', cron_calculate_peer_schedules, name='cron_calculate_peer_schedules'),
     path('cron/refresh_wireguard_status_cache/', cron_refresh_wireguard_status_cache, name='cron_refresh_wireguard_status_cache'),
     path('cron/check_updates/', cron_check_updates, name='cron_check_updates'),

@@ -40,6 +40,10 @@
         <a href="/vpn_invite/" class="nav-link {% if '/vpn_invite/' in request.path %}active{% endif %}" title="{% trans 'VPN Invite' %}">
             <i class="ti ti-share"></i><span>{% trans 'VPN Invite' %}</span>
         </a>
+        <a href="{% url 'vpn_portal_list' %}{% if pending_vpn_devices %}?tab=requests{% endif %}" class="nav-link {% if '/vpn_portal/' in request.path %}active{% endif %}" title="{% trans 'VPN Portal' %}">
+            <i class="ti ti-door-enter"></i><span>{% trans 'VPN Portal' %}</span>
+            {% if pending_vpn_devices %}<span class="badge text-bg-warning ms-auto" title="{% trans 'Device requests' %}">{{ pending_vpn_devices }}</span>{% endif %}
+        </a>
         <a href="/manage_api/v2/list/" class="nav-link {% if '/manage_api/' in request.path %}active{% endif %}" title="{% trans 'API Keys' %}">
             <i class="ti ti-key"></i><span>{% trans 'API Keys' %}</span>
         </a>
