@@ -64,12 +64,12 @@ class AuthGatewayConfigTests(unittest.TestCase):
             self.assertNotIn("oidc", runtime_config.auth_methods)
             self.assertEqual(runtime_config.policies["default"].policy_type, "error")
 
-    def test_ip_rules_respect_json_order(self):
+    def test_most_specific_ip_rule_decides(self):
         runtime_config = load_runtime_config(FIXTURES_CONFIG_DIR)
         method = runtime_config.auth_methods["ip-allowlist"]
         self.assertTrue(evaluate_ip_rules("10.10.0.1", method.rules))
         self.assertTrue(evaluate_ip_rules("10.20.0.8", method.rules))
-        self.assertTrue(evaluate_ip_rules("10.20.0.12", method.rules))
+        self.assertFalse(evaluate_ip_rules("10.20.0.12", method.rules))
         self.assertFalse(evaluate_ip_rules("10.99.0.1", method.rules))
 
     def test_totp_verification_accepts_valid_tokens(self):

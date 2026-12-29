@@ -1,6 +1,7 @@
 import uuid
 
 from django.db import models
+from django.utils import timezone
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
@@ -24,6 +25,42 @@ def _unique_slug(model_class, display_name, exclude_pk=None, slug_field='name', 
 EMAIL_AUTH_TYPES = ('oidc', 'email_code')
 # Types that tell who the user is. TOTP and IP lists only restrict the access.
 IDENTITY_AUTH_TYPES = ('local_password', *EMAIL_AUTH_TYPES)
+
+
+ACCESS_STATUS_CHOICES = (
+    ('active', _('Active')),
+    ('scheduled', _('Scheduled')),
+    ('expired', _('Expired')),
+    ('disabled', _('Disabled')),
+)
+
+
+class AccessPeriod(models.Model):
+    """Entry that can be disabled and that is only used between two optional dates."""
+    enabled = models.BooleanField(default=True)
+    valid_from = models.DateTimeField(blank=True, null=True)
+    valid_to = models.DateTimeField(blank=True, null=True)
+
+    class Meta:
+        abstract = True
+
+    @property
+    def access_status(self):
+        now = timezone.now()
+        if not self.enabled:
+            return 'disabled'
+        if self.valid_to and now >= self.valid_to:
+            return 'expired'
+        if self.valid_from and now < self.valid_from:
+            return 'scheduled'
+        return 'active'
+
+    @property
+    def is_available(self):
+        return self.access_status == 'active'
+
+    def get_access_status_display(self):
+        return dict(ACCESS_STATUS_CHOICES)[self.access_status]
 
 
 class AuthMethod(models.Model):
@@ -60,25 +97,39 @@ class AuthMethod(models.Model):
 
     @property
     def refuses_everyone(self):
-        """True when nobody can log in because no email address or domain is allowed."""
+        """True when nobody can log in because no email address or domain is allowed at this moment."""
         if self.auth_type not in EMAIL_AUTH_TYPES or self.oidc_allow_any_account:
             return False
-        return not self.allowed_emails.exists() and not self.allowed_domains.exists()
+        return not any(entry.is_available for entry in (*self.allowed_emails.all(), *self.allowed_domains.all()))
+
+    def _available_entries(self, email):
+        """
+        Entries that allow the email now. The entries of the email itself take precedence over its domain, so one
+        address of an allowed domain can be disabled or expire. A domain excludes its subdomains.
+        """
+        entries = list(self.allowed_emails.filter(email__iexact=email))
+        if not entries:
+            entries = self.allowed_domains.filter(domain__iexact=email.rpartition('@')[2])
+        return [entry for entry in entries if entry.is_available]
 
     def allows_email(self, email):
-        """Same rule of the auth-gateway for an email verified by this method. A domain excludes its subdomains."""
+        """Same rule of the auth-gateway for an email verified by this method."""
         if self.auth_type == 'oidc' and self.oidc_allow_any_account:
             return True
-        return (
-            self.allowed_emails.filter(email__iexact=email).exists()
-            or self.allowed_domains.filter(domain__iexact=email.rpartition('@')[2]).exists()
-        )
+        return bool(self._available_entries(email))
+
+    def get_email_expiry(self, email):
+        """When an allowed email loses the access, or None without a limit."""
+        if self.auth_type == 'oidc' and self.oidc_allow_any_account:
+            return None
+        limits = [entry.valid_to for entry in self._available_entries(email)]
+        return max(limits) if limits and all(limits) else None
 
     class Meta:
         ordering = ['name']
 
 
-class AuthMethodAllowedDomain(models.Model):
+class AuthMethodAllowedDomain(AccessPeriod):
     auth_method = models.ForeignKey(AuthMethod, on_delete=models.CASCADE, related_name='allowed_domains', limit_choices_to={'auth_type__in': EMAIL_AUTH_TYPES})
     domain = models.CharField(max_length=255)
 
@@ -93,7 +144,7 @@ class AuthMethodAllowedDomain(models.Model):
         unique_together = [('auth_method', 'domain')]
 
 
-class AuthMethodAllowedEmail(models.Model):
+class AuthMethodAllowedEmail(AccessPeriod):
     auth_method = models.ForeignKey(AuthMethod, on_delete=models.CASCADE, related_name='allowed_emails', limit_choices_to={'auth_type__in': EMAIL_AUTH_TYPES})
     email = models.EmailField()
 
@@ -108,7 +159,7 @@ class AuthMethodAllowedEmail(models.Model):
         unique_together = [('auth_method', 'email')]
 
 
-class GatekeeperUser(models.Model):
+class GatekeeperUser(AccessPeriod):
     username = models.SlugField(max_length=64, unique=True)
     email = models.EmailField(blank=True)
     password = models.CharField(blank=True, max_length=250, help_text=_("Password for local authentication (leave blank if not using)"))
@@ -150,7 +201,7 @@ class GatekeeperGroup(models.Model):
         verbose_name_plural = 'Gatekeeper Groups'
 
 
-class GatekeeperIPAddress(models.Model):
+class GatekeeperIPAddress(AccessPeriod):
     auth_method = models.ForeignKey(
         AuthMethod, on_delete=models.CASCADE, related_name='ip_addresses',
         limit_choices_to={'auth_type': 'ip_address'}

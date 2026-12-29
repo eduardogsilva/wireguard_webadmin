@@ -12,7 +12,7 @@ from django.views.decorators.cache import never_cache
 
 from cluster.models import ClusterSettings
 from vpn_invite.models import InviteSettings
-from vpn_portal.access import get_access_window, get_session_expiry
+from vpn_portal.access import get_access_window, get_account_expiry, get_session_expiry
 from vpn_portal.forms import PortalDeviceForm
 from vpn_portal.functions import (
     create_device_peer, end_sessions, register_device, remove_device, renew_sessions, replace_configuration,
@@ -91,7 +91,7 @@ def _show_result(request, refusal, apply_errors, success_message=''):
 def view_portal_profile(request, vpn_profile):
     now = timezone.now()
     identity = request.portal_identity
-    new_expiry = get_session_expiry(vpn_profile, identity.login_at, now)
+    new_expiry = get_session_expiry(vpn_profile, identity.login_at, now, get_account_expiry(vpn_profile, identity))
     devices = list(_account_devices(request, vpn_profile).order_by('created'))
     # Signing in again to renew always renews, no matter how little time it adds
     signed_in_to_renew = request.GET.get('renew') == '1'

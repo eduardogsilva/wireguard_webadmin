@@ -6,335 +6,47 @@
 {% include 'app_gateway/pending_export_alert.html' %}
 <div class="card">
     <div class="card-body">
-        
         <ul class="nav nav-tabs" role="tablist">
             <li class="nav-item">
-                <a class="nav-link {% if active_tab == 'auth_methods' %}active{% endif %}"
-                   href="{% url 'gatekeeper_list' %}?tab=auth_methods" role="tab">
+                <a class="nav-link {% if active_tab == 'auth_methods' %}active{% endif %}" href="{% url 'gatekeeper_list' %}?tab=auth_methods" role="tab">
                     {% trans 'Authentication Methods' %}
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {% if active_tab == 'users' or active_tab == 'groups' %}active{% endif %}"
-                   href="{% url 'gatekeeper_list' %}?tab=users" role="tab">
-                    {% trans 'Gatekeeper Users' %}
+                <a class="nav-link {% if active_tab == 'users' %}active{% endif %}" href="{% url 'gatekeeper_list' %}?tab=users" role="tab">
+                    {% trans 'Users' %}
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {% if active_tab == 'allowed_identities' %}active{% endif %}"
-                   href="{% url 'gatekeeper_list' %}?tab=allowed_identities" role="tab">
+                <a class="nav-link {% if active_tab == 'groups' %}active{% endif %}" href="{% url 'gatekeeper_list' %}?tab=groups" role="tab">
+                    {% trans 'Groups' %}
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_tab == 'allowed_identities' %}active{% endif %}" href="{% url 'gatekeeper_list' %}?tab=allowed_identities" role="tab">
                     {% trans 'Allowed Emails & Domains' %}
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {% if active_tab == 'ip_addresses' %}active{% endif %}"
-                   href="{% url 'gatekeeper_list' %}?tab=ip_addresses" role="tab">
+                <a class="nav-link {% if active_tab == 'ip_addresses' %}active{% endif %}" href="{% url 'gatekeeper_list' %}?tab=ip_addresses" role="tab">
                     {% trans 'IP Addresses' %}
                 </a>
             </li>
         </ul>
 
-        <div class="tab-content mt-4">
-            {% if active_tab == 'users' or active_tab == 'groups' %}
-                <div class="mb-3">
-                    <div class="btn-group mb-3">
-                        <a href="{% url 'gatekeeper_list' %}?tab=users" class="btn {% if active_tab == 'users' %}btn-primary{% else %}btn-outline-primary{% endif %}">
-                            {% trans 'Users' %}
-                        </a>
-                        <a href="{% url 'gatekeeper_list' %}?tab=groups" class="btn {% if active_tab == 'groups' %}btn-primary{% else %}btn-outline-primary{% endif %}">
-                            {% trans 'Groups' %}
-                        </a>
-                    </div>
-                </div>
-
-                {% if active_tab == 'users' %}
-                    <div class="mb-3">
-                        <a href="{% url 'manage_gatekeeper_user' %}" class="btn btn-outline-primary btn-sm">
-                            <i class="ti ti-plus"></i> {% trans 'Add User' %}
-                        </a>
-                    </div>
-
-                
-                {% if users %}
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover w-100 gatekeeper-table" id="gatekeeper-{{ active_tab }}-table">
-                            <thead>
-                                <tr>
-                                    <th>{% trans 'Username' %}</th>
-                                    <th>{% trans 'Email' %}</th>
-                                    <th>{% trans 'TOTP' %}</th>
-                                    <th>{% trans 'Groups' %}</th>
-                                    <th class="no-sort">{% trans 'Actions' %}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for user in users %}
-                                    <tr data-filter="{% for group in user.groups.all %}{{ group.uuid }} {% endfor %}">
-                                        <td>{{ user.username }}</td>
-                                        <td>{{ user.email }}</td>
-                                        <td>
-                                            {% if user.totp_secret %}
-                                                <span class="badge text-bg-success"><i class="ti ti-check"></i> {% trans 'Yes' %}</span>
-                                            {% else %}
-                                                <span class="badge text-bg-secondary">{% trans 'No' %}</span>
-                                            {% endif %}
-                                        </td>
-                                        <td>
-                                            {% for group in user.groups.all %}
-                                                <span class="badge text-bg-info">{{ group }}</span>
-                                            {% empty %}
-                                                <span class="text-body-secondary">-</span>
-                                            {% endfor %}
-                                        </td>
-                                        <td style="width: 15%">
-                                            <a href="{% url 'manage_gatekeeper_user' %}?uuid={{ user.uuid }}"
-                                               class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="ti ti-edit"></i>
-                                            </a>
-                                            <a href="{% url 'delete_gatekeeper_user' %}?uuid={{ user.uuid }}"
-                                               class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="ti ti-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <div class="alert alert-info">
-                        {% trans 'No Gatekeeper Users found.' %}
-                    </div>
-                {% endif %}
-
+        <div class="tab-content mt-3">
+            {% if active_tab == 'users' %}
+                {% include 'gatekeeper/users.html' %}
             {% elif active_tab == 'groups' %}
-                <div class="mb-3">
-                    <a href="{% url 'manage_gatekeeper_group' %}" class="btn btn-outline-primary btn-sm">
-                        <i class="ti ti-plus"></i> {% trans 'Add Group' %}
-                    </a>
-                </div>
-                
-                {% if groups %}
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover w-100 gatekeeper-table" id="gatekeeper-{{ active_tab }}-table">
-                            <thead>
-                                <tr>
-                                    <th>{% trans 'Group Name' %}</th>
-                                    <th>{% trans 'Members' %}</th>
-                                    <th class="no-sort">{% trans 'Actions' %}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for group in groups %}
-                                    <tr>
-                                        <td>{{ group }}</td>
-                                        <td>{{ group.users.count }}</td>
-                                        <td style="width: 15%">
-                                            <a href="{% url 'manage_gatekeeper_group' %}?uuid={{ group.uuid }}" 
-                                               class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="ti ti-edit"></i>
-                                            </a>
-                                            <a href="{% url 'delete_gatekeeper_group' %}?uuid={{ group.uuid }}" 
-                                               class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="ti ti-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <div class="alert alert-info">
-                        {% trans 'No Gatekeeper Groups found.' %}
-                    </div>
-                {% endif %}
-                
-            {% endif %}
-
-            {% elif active_tab == 'auth_methods' %}
-                <div class="mb-3">
-                    <a href="{% url 'manage_gatekeeper_auth_method' %}" class="btn btn-primary">
-                        <i class="ti ti-plus"></i> {% trans 'Add Auth Method' %}
-                    </a>
-                </div>
-                
-                {% if auth_methods %}
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover w-100 gatekeeper-table" id="gatekeeper-{{ active_tab }}-table">
-                            <thead>
-                                <tr>
-                                    <th>{% trans 'Name' %}</th>
-                                    <th>{% trans 'Type' %}</th>
-                                    <th class="no-sort">{% trans 'Actions' %}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for method in auth_methods %}
-                                    <tr data-filter="{{ method.auth_type }}">
-                                        <td>
-                                            {{ method }}
-                                            {% if method.refuses_everyone %}
-                                                <div class="small text-warning">
-                                                    <i class="ti ti-alert-triangle"></i>
-                                                    {% trans 'Nobody can log in: add an allowed email or domain.' %}
-                                                </div>
-                                            {% endif %}
-                                        </td>
-                                        <td>{{ method.get_auth_type_display }}</td>
-                                        <td style="width: 15%">
-                                            <a href="{% url 'manage_gatekeeper_auth_method' %}?uuid={{ method.uuid }}" 
-                                               class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="ti ti-edit"></i>
-                                            </a>
-                                            <a href="{% url 'delete_gatekeeper_auth_method' %}?uuid={{ method.uuid }}" 
-                                               class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="ti ti-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <div class="alert alert-info">
-                        {% trans 'No Authentication Methods found.' %}
-                    </div>
-                {% endif %}
-
+                {% include 'gatekeeper/groups.html' %}
             {% elif active_tab == 'allowed_identities' %}
-                <div class="mb-3">
-                    <a href="{% url 'manage_gatekeeper_email' %}" class="btn btn-primary">
-                        <i class="ti ti-plus"></i> {% trans 'Add Allowed Email' %}
-                    </a>
-                    <a href="{% url 'manage_gatekeeper_domain' %}" class="btn btn-primary">
-                        <i class="ti ti-plus"></i> {% trans 'Add Allowed Domain' %}
-                    </a>
-                </div>
-                
-                {% if auth_emails or auth_domains %}
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover w-100 gatekeeper-table" id="gatekeeper-{{ active_tab }}-table">
-                            <thead>
-                                <tr>
-                                    <th>{% trans 'Type' %}</th>
-                                    <th>{% trans 'Identity' %}</th>
-                                    <th>{% trans 'Auth Method' %}</th>
-                                    <th class="no-sort">{% trans 'Actions' %}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for email in auth_emails %}
-                                    <tr data-filter="{{ email.auth_method.uuid }}">
-                                        <td><span class="badge text-bg-info">{% trans 'Email' %}</span></td>
-                                        <td>{{ email.email }}</td>
-                                        <td>{{ email.auth_method }}</td>
-                                        <td style="width: 15%">
-                                            <a href="{% url 'manage_gatekeeper_email' %}?uuid={{ email.uuid }}" 
-                                               class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="ti ti-edit"></i>
-                                            </a>
-                                            <a href="{% url 'delete_gatekeeper_email' %}?uuid={{ email.uuid }}" 
-                                               class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="ti ti-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                                {% for domain in auth_domains %}
-                                    <tr data-filter="{{ domain.auth_method.uuid }}">
-                                        <td><span class="badge text-bg-secondary">{% trans 'Domain' %}</span></td>
-                                        <td>{{ domain.domain }}</td>
-                                        <td>{{ domain.auth_method }}</td>
-                                        <td style="width: 15%">
-                                            <a href="{% url 'manage_gatekeeper_domain' %}?uuid={{ domain.uuid }}" 
-                                               class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="ti ti-edit"></i>
-                                            </a>
-                                            <a href="{% url 'delete_gatekeeper_domain' %}?uuid={{ domain.uuid }}" 
-                                               class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="ti ti-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <div class="alert alert-info">
-                        {% trans 'No Allowed Emails or Domains found.' %}
-                    </div>
-                {% endif %}
+                {% include 'gatekeeper/allowed_identities.html' %}
             {% elif active_tab == 'ip_addresses' %}
-                <div class="mb-3">
-                    <a href="{% url 'manage_gatekeeper_ip' %}" class="btn btn-primary">
-                        <i class="ti ti-plus"></i> {% trans 'Add IP Address' %}
-                    </a>
-                </div>
-                
-                {% if auth_ips %}
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover w-100 gatekeeper-table" id="gatekeeper-{{ active_tab }}-table">
-                            <thead>
-                                <tr>
-                                    <th>{% trans 'IP Address' %}</th>
-                                    <th>{% trans 'Prefix Length' %}</th>
-                                    <th>{% trans 'Action' %}</th>
-                                    <th>{% trans 'Auth Method' %}</th>
-                                    <th class="no-sort">{% trans 'Manage' %}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for ip in auth_ips %}
-                                    <tr data-filter="{{ ip.auth_method.uuid }}">
-                                        <td>{{ ip.address }}</td>
-                                        <td>{% if ip.prefix_length %}/{{ ip.prefix_length }}{% endif %}</td>
-                                        <td>
-                                            {% if ip.action == 'allow' %}
-                                                <span class="badge text-bg-success">{% trans 'Allow' %}</span>
-                                            {% else %}
-                                                <span class="badge text-bg-danger">{% trans 'Deny' %}</span>
-                                            {% endif %}
-                                        </td>
-                                        <td>{{ ip.auth_method }}</td>
-                                        <td style="width: 15%">
-                                            <a href="{% url 'manage_gatekeeper_ip' %}?uuid={{ ip.uuid }}" 
-                                               class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="ti ti-edit"></i>
-                                            </a>
-                                            <a href="{% url 'delete_gatekeeper_ip' %}?uuid={{ ip.uuid }}" 
-                                               class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="ti ti-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <div class="alert alert-info">
-                        {% trans 'No IP Addresses found.' %}
-                    </div>
-                {% endif %}
-
-            {% endif %}
-
-            {% if table_filter %}
-                <div class="d-none" id="table-filter">
-                    <label for="table-filter-select">{{ table_filter.label }}:</label>
-                    <select id="table-filter-select" class="form-select form-select-sm" autocomplete="off">
-                        <option value="">{% trans 'All' %}</option>
-                        {% for value, label in table_filter.options %}
-                            <option value="{{ value }}">{{ label }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
+                {% include 'gatekeeper/ip_addresses.html' %}
+            {% else %}
+                {% include 'gatekeeper/auth_methods.html' %}
             {% endif %}
         </div>
-
     </div>
 </div>
 {% endblock %}
@@ -344,48 +56,56 @@
     <script src="{% static 'vendor/datatables.net-bs5/dataTables.bootstrap5.min.js' %}"></script>
     <script>
         $(function () {
-            const filterSelect = $('#table-filter-select');
+            const filterSelects = $('.table-toolbar select');
+            const searchInput = $('.table-toolbar input[type="search"]');
             // Two entries may have the same name, so the rows are compared by identifier
             $.fn.dataTable.ext.search.push(function (settings, searchData, rowIndex) {
-                const filterValues = settings.aoData[rowIndex].nTr.dataset.filter || '';
-                return !filterSelect.val() || filterValues.split(' ').includes(filterSelect.val());
+                const rowData = settings.aoData[rowIndex].nTr.dataset;
+                return filterSelects.toArray().every(select => {
+                    return !select.value || (rowData[select.dataset.name] || '').split(' ').includes(select.value);
+                });
             });
             const table = $('.gatekeeper-table').DataTable({
-                // The filter and the sorting of each tab are kept in this browser
+                // The filters and the sorting of each tab are kept in this browser
                 stateSave: true,
                 stateDuration: 0,
                 stateSaveParams: function (settings, data) {
                     data.search.search = '';
                     data.start = 0;
-                    data.filter = filterSelect.val();
+                    filterSelects.each((index, select) => {
+                        data[select.dataset.name] = select.value;
+                    });
                 },
                 stateLoadParams: function (settings, data) {
-                    const savedOption = filterSelect.find('option').filter((index, option) => option.value === data.filter);
-                    // The method or group may have been deleted since the last visit
-                    savedOption.prop('selected', true);
+                    filterSelects.each((index, select) => {
+                        // The method or group may have been deleted since the last visit
+                        const savedOption = Array.from(select.options).find(option => option.value === data[select.dataset.name]);
+                        if (savedOption) {
+                            savedOption.selected = true;
+                        }
+                    });
                 },
                 order: [],
                 pageLength: 25,
                 autoWidth: false,
-                dom: "<'row align-items-end mb-2'<'#table-toolbar.col-sm-12 col-md-6'><'col-sm-12 col-md-6'f>>" +
-                     "<'row'<'col-sm-12 table-responsive'tr>>" +
-                     "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                dom: "<'table-responsive't><'table-footer'ip>",
                 columnDefs: [
                     {targets: 'no-sort', orderable: false, searchable: false},
                 ],
                 language: {
-                    search: '{% trans "Search:"|escapejs %}',
                     info: '{% trans "Showing _START_ to _END_ of _TOTAL_ entries"|escapejs %}',
                     infoEmpty: '{% trans "No entries to show"|escapejs %}',
                     infoFiltered: '{% trans "(filtered from _MAX_ entries)"|escapejs %}',
                     zeroRecords: '{% trans "No matching entries"|escapejs %}',
                     paginate: {previous: '{% trans "Previous"|escapejs %}', next: '{% trans "Next"|escapejs %}'},
                 },
+                drawCallback: function () {
+                    const hasPages = this.api().page.info().pages > 1;
+                    $(this.api().table().container()).find('.dt-paging, .dataTables_paginate').toggle(hasPages);
+                },
             });
-            $('#table-filter').appendTo('#table-toolbar').removeClass('d-none');
-            filterSelect.on('change', function () {
-                table.draw();
-            });
+            filterSelects.on('change', () => table.draw());
+            searchInput.on('input', () => table.search(searchInput.val()).draw());
         });
     </script>
 {% endblock %}

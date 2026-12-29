@@ -429,6 +429,15 @@ class SessionExpiryTests(PortalPageTestCase):
                 profile = VpnProfile(**options)
                 self.assertEqual(get_session_expiry(profile, self.moment(0, 11), now), expires_at)
 
+    def test_session_ends_when_the_account_expires(self):
+        now = timezone.now()
+        email_end, domain_end = now + timedelta(hours=1), now + timedelta(hours=3)
+        self.email_method.allowed_domains.update(valid_to=domain_end)
+        self.email_method.allowed_emails.create(email='alice@example.test', valid_to=email_end)
+        for owner, expires_at in (('alice@example.test', email_end), ('bob@example.test', domain_end)):
+            self.add(owner=owner)
+            self.assertEqual(VpnSession.objects.get(owner=owner).expires_at, expires_at)
+
     def test_closed_access_tells_when_it_opens(self):
         schedule = self.create_schedule((0, 8, 0, 18), (4, 22, 5, 6), (6, 20, 0, 2))
         for options, now, is_open, change in (
@@ -748,6 +757,37 @@ class PeriodicTaskTests(PortalPageTestCase):
                 Peer.objects.all().delete()
                 VpnSession.objects.all().delete()
                 GatekeeperUser.objects.all().delete()
+
+    def test_disabled_or_expired_account_loses_the_access(self):
+        self.profile.methods.add(AuthMethod.objects.create(display_name='Local', auth_type='local_password'))
+        group = GatekeeperGroup.objects.create(display_name='Staff')
+        self.profile.groups.add(group)
+        user = GatekeeperUser.objects.create(username='alice')
+        group.users.add(user)
+        # The domain of the email stays allowed
+        email = self.email_method.allowed_emails.create(email='alice@example.test')
+        hour = timedelta(hours=1)
+        available = {'enabled': True, 'valid_from': None, 'valid_to': None}
+        for entry, login in (
+            (user, {'owner_type': 'username', 'owner': 'alice', 'method': 'password'}),
+            (email, {}),
+        ):
+            for change in (
+                {'enabled': False}, {'valid_from': timezone.now() + hour}, {'valid_to': timezone.now() - hour},
+            ):
+                with self.subTest(entry=entry, change=change):
+                    entries = type(entry).objects.filter(pk=entry.pk)
+                    entries.update(**available)
+                    self.add(**login)
+                    self.assertEqual(self.process().json()['refused_sessions'], 0)
+                    self.assertTrue(Peer.objects.get().enabled)
+                    entries.update(**change)
+                    self.process()
+                    self.assertEqual(self.end_reason(), 'access_removed')
+                    self.assertFalse(Peer.objects.get().enabled)
+                    self.assertEqual(self.open_page(**login).status_code, 302)
+                    Peer.objects.all().delete()
+                    VpnSession.objects.all().delete()
 
     def test_unused_devices_are_removed(self):
         self.profile.device_limit = 0

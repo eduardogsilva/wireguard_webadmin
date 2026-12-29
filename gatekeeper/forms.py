@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 
 import pyotp
 from argon2 import PasswordHasher
+from crispy_bootstrap5.bootstrap5 import Switch
 from crispy_forms.bootstrap import PrependedText
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Layout, Submit, HTML, Div
@@ -58,7 +59,40 @@ def totp_secret_length_bits(totp_secret):
     return len(base64.b32decode(totp_secret + padding, casefold=True)) * 8
 
 
-class GatekeeperUserForm(forms.ModelForm):
+class AccessPeriodForm(forms.ModelForm):
+    """Base of the forms of entries that can be disabled and that are only used between two optional dates."""
+    period_fields = ['enabled', 'valid_from', 'valid_to']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields.get('enabled').label = _('Enabled')
+        for field_name, label, help_text in (
+            ('valid_from', _('Valid From'), _('Leave empty to start immediately.')),
+            ('valid_to', _('Valid Until'), _('Leave empty to never expire.')),
+        ):
+            field = self.fields.get(field_name)
+            field.label = label
+            field.help_text = help_text
+            field.widget = forms.DateTimeInput(attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M')
+
+    def period_layout(self):
+        return Div(
+            Div(Switch('enabled'), css_class='col-xl-12'),
+            Div('valid_from', css_class='col-xl-6'),
+            Div('valid_to', css_class='col-xl-6'),
+            css_class='row'
+        )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        valid_from = cleaned_data.get('valid_from')
+        valid_to = cleaned_data.get('valid_to')
+        if valid_from and valid_to and valid_to <= valid_from:
+            self.add_error('valid_to', _('The end date must be after the start date.'))
+        return cleaned_data
+
+
+class GatekeeperUserForm(AccessPeriodForm):
     password = forms.CharField(
         label=_('Password'),
         required=False,
@@ -79,7 +113,7 @@ class GatekeeperUserForm(forms.ModelForm):
 
     class Meta:
         model = GatekeeperUser
-        fields = ['username', 'email', 'totp_secret']
+        fields = ['username', 'email', 'totp_secret', *AccessPeriodForm.period_fields]
         labels = {
             'username': _('Username'),
             'email': _('Email'),
@@ -111,6 +145,7 @@ class GatekeeperUserForm(forms.ModelForm):
                 Div('totp_pin', css_class='col-xl-6'),
                 css_class='row'
             ),
+            self.period_layout(),
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
@@ -143,7 +178,8 @@ class GatekeeperUserForm(forms.ModelForm):
                 elif password != password_confirm:
                     self.add_error('password_confirm', _('Passwords do not match.'))
 
-        if totp_secret:
+        # The PIN proves that a new secret works. The current one was already validated
+        if totp_secret and 'totp_secret' in self.changed_data:
             totp_pin = cleaned_data.get('totp_pin')
             if not totp_pin:
                 self.add_error('totp_pin', _('Please provide a PIN to validate the TOTP secret.'))
@@ -401,16 +437,19 @@ class AuthMethodForm(forms.ModelForm):
         return cleaned_data
 
 
-class GatekeeperIPAddressForm(forms.ModelForm):
+class GatekeeperIPAddressForm(AccessPeriodForm):
     class Meta:
         model = GatekeeperIPAddress
-        fields = ['auth_method', 'address', 'prefix_length', 'action', 'description']
+        fields = ['auth_method', 'address', 'prefix_length', 'action', 'description', *AccessPeriodForm.period_fields]
         labels = {
             'auth_method': _('Authentication Method'),
             'address': _('IP Address'),
             'prefix_length': _('Prefix Length'),
             'action': _('Action'),
             'description': _('Description'),
+        }
+        help_texts = {
+            'action': _('When rules overlap, the most specific network applies.'),
         }
 
     def clean(self):
@@ -436,6 +475,10 @@ class GatekeeperIPAddressForm(forms.ModelForm):
         cancel_url = kwargs.pop('cancel_url', '#')
         super().__init__(*args, **kwargs)
 
+        self.fields.get('enabled').help_text = _(
+            'Rules that are disabled or outside their dates are ignored, including Deny rules.'
+        )
+
         self.helper = FormHelper()
         self.helper.layout = Layout(
             Div(
@@ -452,6 +495,7 @@ class GatekeeperIPAddressForm(forms.ModelForm):
                 Div('description', css_class='col-xl-8'),
                 css_class='row'
             ),
+            self.period_layout(),
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
@@ -462,10 +506,10 @@ class GatekeeperIPAddressForm(forms.ModelForm):
             )
         )
 
-class AuthMethodAllowedDomainForm(forms.ModelForm):
+class AuthMethodAllowedDomainForm(AccessPeriodForm):
     class Meta:
         model = AuthMethodAllowedDomain
-        fields = ['auth_method', 'domain']
+        fields = ['auth_method', 'domain', *AccessPeriodForm.period_fields]
         labels = {
             'auth_method': _('Authentication Method'),
             'domain': _('Domain'),
@@ -498,6 +542,7 @@ class AuthMethodAllowedDomainForm(forms.ModelForm):
                 Div(PrependedText('domain', '@'), css_class='col-xl-6'),
                 css_class='row'
             ),
+            self.period_layout(),
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),
@@ -509,10 +554,10 @@ class AuthMethodAllowedDomainForm(forms.ModelForm):
         )
 
 
-class AuthMethodAllowedEmailForm(forms.ModelForm):
+class AuthMethodAllowedEmailForm(AccessPeriodForm):
     class Meta:
         model = AuthMethodAllowedEmail
-        fields = ['auth_method', 'email']
+        fields = ['auth_method', 'email', *AccessPeriodForm.period_fields]
         labels = {
             'auth_method': _('Authentication Method'),
             'email': _('Email'),
@@ -529,6 +574,10 @@ class AuthMethodAllowedEmailForm(forms.ModelForm):
         cancel_url = kwargs.pop('cancel_url', '#')
         super().__init__(*args, **kwargs)
 
+        self.fields.get('enabled').help_text = _(
+            'These settings take precedence over the domain. Disable an email to block it even if its domain is allowed.'
+        )
+
         self.helper = FormHelper()
         self.helper.layout = Layout(
             Div(
@@ -536,6 +585,7 @@ class AuthMethodAllowedEmailForm(forms.ModelForm):
                 Div('email', css_class='col-xl-6'),
                 css_class='row'
             ),
+            self.period_layout(),
             Div(
                 Div(
                     Submit('submit', _('Save'), css_class='btn btn-primary'),

@@ -100,18 +100,28 @@ def _build_auth_method_entry(method):
                 'prefix_length': ip_entry.prefix_length,
                 'action': ip_entry.action,
                 'description': ip_entry.description,
+                **_build_access_period(ip_entry),
             })
         entry['rules'] = rules
 
     if method.auth_type in EMAIL_AUTH_TYPES:
-        entry['allowed_domains'] = list(
-            method.allowed_domains.values_list('domain', flat=True)
-        )
-        entry['allowed_emails'] = list(
-            method.allowed_emails.values_list('email', flat=True)
-        )
+        entry['allowed_domains'] = [
+            {'value': allowed.domain, **_build_access_period(allowed)} for allowed in method.allowed_domains.all()
+        ]
+        entry['allowed_emails'] = [
+            {'value': allowed.email, **_build_access_period(allowed)} for allowed in method.allowed_emails.all()
+        ]
 
     return entry
+
+
+def _build_access_period(entry):
+    """The gateway checks the dates, so they also work on a server that lost contact with the primary."""
+    return {
+        'enabled': entry.enabled,
+        'valid_from': entry.valid_from.isoformat() if entry.valid_from else None,
+        'valid_to': entry.valid_to.isoformat() if entry.valid_to else None,
+    }
 
 
 def _build_email_settings():
@@ -147,6 +157,7 @@ def build_auth_policies_data(worker=None):
             'email': user.email,
             'password_hash': user.password or '',
             'totp_secret': user.totp_secret,
+            **_build_access_period(user),
         }
 
     policies = {}

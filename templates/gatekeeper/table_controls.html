@@ -1,0 +1,10 @@
+{% load i18n %}
+<input type="search" class="form-control" placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}" autocomplete="off">
+{% for table_filter in table_filters %}
+    <select class="form-select" data-name="{{ table_filter.name }}" aria-label="{{ table_filter.label }}" autocomplete="off">
+        <option value="">{{ table_filter.label }}: {% trans 'All' %}</option>
+        {% for value, label in table_filter.options %}
+            <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+    </select>
+{% endfor %}

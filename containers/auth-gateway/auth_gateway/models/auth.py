@@ -1,9 +1,36 @@
+from datetime import UTC, datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, Field, model_validator
 
 
-class IPRuleModel(BaseModel):
+class AccessPeriodModel(BaseModel):
+    """Entry that can be disabled and that is only used between two optional dates."""
+    enabled: bool = True
+    valid_from: AwareDatetime | None = None
+    valid_to: AwareDatetime | None = None
+
+    def is_available(self) -> bool:
+        now = datetime.now(UTC)
+        return (
+            self.enabled
+            and (self.valid_from is None or now >= self.valid_from)
+            and (self.valid_to is None or now < self.valid_to)
+        )
+
+
+class AllowedIdentityModel(AccessPeriodModel):
+    """Allowed email or domain."""
+    value: str
+
+    @model_validator(mode="before")
+    @classmethod
+    def accept_plain_value(cls, data):
+        # Written by versions without dates. The file is read before the primary writes it again
+        return {"value": data} if isinstance(data, str) else data
+
+
+class IPRuleModel(AccessPeriodModel):
     address: str
     prefix_length: int | None = None
     action: Literal["allow", "deny"]
@@ -21,8 +48,8 @@ class LocalPasswordMethodModel(BaseModel):
 
 class EmailMethodModel(BaseModel):
     """Method that verifies the email of the user and only accepts the addresses and domains of its lists."""
-    allowed_domains: list[str] = Field(default_factory=list)
-    allowed_emails: list[str] = Field(default_factory=list)
+    allowed_domains: list[AllowedIdentityModel] = Field(default_factory=list)
+    allowed_emails: list[AllowedIdentityModel] = Field(default_factory=list)
 
 
 class OIDCMethodModel(EmailMethodModel):
@@ -48,7 +75,7 @@ AuthMethodModel = Annotated[
 ]
 
 
-class UserModel(BaseModel):
+class UserModel(AccessPeriodModel):
     email: str | None = ""
     password_hash: str | None = None
     totp_secret: str | None = ""

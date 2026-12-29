@@ -292,8 +292,10 @@ async def login_password_submit(
     if not user:
         logger.warning("AUTH password failed for '%s' from %s (policy: %s)", username, get_real_client_ip(request), context.policy_name)
         return _failed_login_redirect(request, "/login/password", next, "invalid_password", username=username)
-    if effective_policy.allowed_groups and username not in effective_policy.allowed_users:
-        logger.warning("AUTH password denied for '%s' from %s: not in allowed_users (policy: %s)", username, get_real_client_ip(request), context.policy_name)
+    if not user.is_available() or (
+        effective_policy.allowed_groups and username not in effective_policy.allowed_users
+    ):
+        logger.warning("AUTH password denied for '%s' from %s: disabled, outside its dates or not in allowed_users (policy: %s)", username, get_real_client_ip(request), context.policy_name)
         return _render(
             request,
             "login_password.html",

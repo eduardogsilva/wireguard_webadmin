@@ -92,18 +92,29 @@ def extract_client_ip(forwarded_for: str) -> str | None:
         return None
 
 
+def get_rule_network(rule: IPRuleModel) -> ipaddress.IPv4Network | ipaddress.IPv6Network:
+    if rule.prefix_length is None:
+        return ipaddress.ip_network(rule.address)
+    return ipaddress.ip_network(f"{rule.address}/{rule.prefix_length}", strict=False)
+
+
 def evaluate_ip_rules(client_ip: str | None, rules: list[IPRuleModel]) -> bool:
+    """
+    The most specific network that includes the client decides, and Deny wins between equal networks. Rules that are
+    disabled or outside their dates are ignored.
+    """
     if not client_ip:
         return False
     ip_value = ipaddress.ip_address(client_ip)
-    for rule in rules:
-        if rule.prefix_length is None:
-            network = ipaddress.ip_network(f"{rule.address}/{'32' if ip_value.version == 4 else '128'}", strict=False)
-        else:
-            network = ipaddress.ip_network(f"{rule.address}/{rule.prefix_length}", strict=False)
-        if ip_value in network:
-            return rule.action == "allow"
-    return False
+    matches = [
+        (get_rule_network(rule).prefixlen, rule.action == "deny")
+        for rule in rules
+        if rule.is_available() and ip_value in get_rule_network(rule)
+    ]
+    if not matches:
+        return False
+    is_denied = max(matches)[1]
+    return not is_denied
 
 
 def evaluate_ip_access(runtime_config: RuntimeConfig, effective_policy: EffectivePolicy, client_ip: str | None) -> bool:

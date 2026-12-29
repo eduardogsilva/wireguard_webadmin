@@ -37,7 +37,8 @@ class EmailCodeMethodTests(TestCase):
         AuthMethodAllowedDomain.objects.create(auth_method=auth_method, domain='example.test')
         auth_policies = build_auth_policies_data()
         self.assertEqual(auth_policies['auth_methods']['code'], {
-            'type': 'email_code', 'allowed_domains': ['example.test'], 'allowed_emails': [],
+            'type': 'email_code', 'allowed_emails': [],
+            'allowed_domains': [{'value': 'example.test', 'enabled': True, 'valid_from': None, 'valid_to': None}],
         })
         self.assertEqual(auth_policies['email_settings'], {
             'host': 'smtp.example.test', 'port': 587, 'encryption': 'tls', 'username': 'login',

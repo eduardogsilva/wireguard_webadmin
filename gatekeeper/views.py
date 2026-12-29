@@ -15,8 +15,8 @@ from app_gateway.models import AccessPolicy
 from app_gateway.setup_defaults import create_default_entries
 from gatekeeper.forms import GatekeeperUserForm, GatekeeperGroupForm, AuthMethodForm, AuthMethodAllowedDomainForm, \
     AuthMethodAllowedEmailForm, GatekeeperIPAddressForm
-from gatekeeper.models import EMAIL_AUTH_TYPES, GatekeeperUser, GatekeeperGroup, AuthMethod, AuthMethodAllowedDomain, \
-    AuthMethodAllowedEmail, GatekeeperIPAddress
+from gatekeeper.models import ACCESS_STATUS_CHOICES, EMAIL_AUTH_TYPES, GatekeeperUser, GatekeeperGroup, \
+    AuthMethod, AuthMethodAllowedDomain, AuthMethodAllowedEmail, GatekeeperIPAddress
 from user_manager.models import UserAcl
 from vpn_portal.models import VpnProfile
 
@@ -28,20 +28,26 @@ def _names_using(**filters):
     return ', '.join(names)
 
 
-def _get_table_filter(active_tab, auth_methods, groups):
-    """Label and options of the filter shown above the table of a tab, or None when the tab has no filter."""
+def _get_table_filters(active_tab, auth_methods, groups):
+    """Filters shown above the table of a tab. The name of each one is the data attribute of the rows it compares."""
     if active_tab == 'auth_methods':
         used_types = {method.auth_type: method.get_auth_type_display() for method in auth_methods}
-        return {'label': _('Type'), 'options': sorted(used_types.items(), key=lambda option: str(option[1]))}
+        options = sorted(used_types.items(), key=lambda option: str(option[1]))
+        return [{'name': 'filter', 'label': _('Type'), 'options': options}]
     if active_tab == 'users':
-        return {'label': _('Groups'), 'options': [(group.uuid, group) for group in groups]}
-    if active_tab == 'allowed_identities':
-        methods = auth_methods.filter(auth_type__in=EMAIL_AUTH_TYPES)
-    elif active_tab == 'ip_addresses':
-        methods = auth_methods.filter(auth_type='ip_address')
+        first_filter = {'label': _('Groups'), 'options': [(group.uuid, group) for group in groups]}
+    elif active_tab in ('allowed_identities', 'ip_addresses'):
+        auth_types = EMAIL_AUTH_TYPES if active_tab == 'allowed_identities' else ['ip_address']
+        methods = auth_methods.filter(auth_type__in=auth_types)
+        first_filter = {'label': _('Auth Method'), 'options': [
+            (method.uuid, method.display_name or method.name) for method in methods
+        ]}
     else:
-        return None
-    return {'label': _('Auth Method'), 'options': [(method.uuid, method) for method in methods]}
+        return []
+    return [
+        {'name': 'filter', **first_filter},
+        {'name': 'status', 'label': _('Status'), 'options': ACCESS_STATUS_CHOICES},
+    ]
 
 
 @login_required
@@ -66,8 +72,9 @@ def view_gatekeeper_list(request):
         'auth_domains': auth_domains,
         'auth_emails': auth_emails,
         'auth_ips': auth_ips,
+        'page_title': 'Gatekeeper',
         'active_tab': active_tab,
-        'table_filter': _get_table_filter(active_tab, auth_methods, groups),
+        'table_filters': _get_table_filters(active_tab, auth_methods, groups),
         'caddy_enabled': settings.CADDY_ENABLED,
         'pending_export': caddy_export_pending(),
     }

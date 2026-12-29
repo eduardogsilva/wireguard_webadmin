@@ -3,7 +3,12 @@
     "email-code": {
       "type": "email_code",
       "allowed_domains": [
-        "example.test"
+        {
+          "value": "example.test",
+          "enabled": true,
+          "valid_from": null,
+          "valid_to": null
+        }
       ],
       "allowed_emails": []
     },
@@ -14,25 +19,37 @@
           "address": "10.10.0.1",
           "prefix_length": null,
           "action": "allow",
-          "description": ""
+          "description": "",
+          "enabled": true,
+          "valid_from": null,
+          "valid_to": null
         },
         {
           "address": "10.20.0.0",
           "prefix_length": 24,
           "action": "allow",
-          "description": ""
+          "description": "",
+          "enabled": true,
+          "valid_from": null,
+          "valid_to": null
         },
         {
           "address": "10.20.0.12",
           "prefix_length": null,
           "action": "deny",
-          "description": ""
+          "description": "",
+          "enabled": true,
+          "valid_from": null,
+          "valid_to": null
         },
         {
           "address": "10.30.0.15",
           "prefix_length": null,
           "action": "allow",
-          "description": ""
+          "description": "",
+          "enabled": true,
+          "valid_from": null,
+          "valid_to": null
         }
       ]
     },
@@ -50,10 +67,20 @@
       "client_secret": "fixture-client-secret",
       "allow_any_account": false,
       "allowed_domains": [
-        "example.test"
+        {
+          "value": "example.test",
+          "enabled": true,
+          "valid_from": null,
+          "valid_to": null
+        }
       ],
       "allowed_emails": [
-        "contractor@partner.example.test"
+        {
+          "value": "contractor@partner.example.test",
+          "enabled": true,
+          "valid_from": null,
+          "valid_to": null
+        }
       ]
     },
     "totp-global": {
@@ -73,12 +100,18 @@
     "alice": {
       "email": "alice@example.test",
       "password_hash": "$argon2id$v=19$m=65536,t=3,p=4$bEzFGMfGGK4rdHKhmwwMqw$1J+Ss48IEK1Q4Vpy0RaS+FHIZOjhjhE4MK5C5pzDzHg",
-      "totp_secret": ""
+      "totp_secret": "",
+      "enabled": true,
+      "valid_from": null,
+      "valid_to": null
     },
     "bob": {
       "email": "",
       "password_hash": "$argon2id$v=19$m=65536,t=3,p=4$bEzFGMfGGK4rdHKhmwwMqw$1J+Ss48IEK1Q4Vpy0RaS+FHIZOjhjhE4MK5C5pzDzHg",
-      "totp_secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"
+      "totp_secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+      "enabled": true,
+      "valid_from": null,
+      "valid_to": null
     }
   },
   "policies": {

@@ -51,13 +51,13 @@ def session_email_is_allowed(session: SessionRecord, factor: str, runtime_config
 def session_is_valid(session: SessionRecord, runtime_config: RuntimeConfig) -> bool:
     """
     A session ends when it is revoked, when it is idle for too long, when the credentials of its user change or the
-    user is removed, or when its email is no longer allowed.
+    user is removed, disabled or outside its dates, or when its email is no longer allowed.
     """
     if session_id_hash(session.session_id) in runtime_config.revoked_sessions:
         return False
     if session.username:
         user = runtime_config.users.get(session.username)
-        if not user or session.metadata.get("credential") != credential_fingerprint(user):
+        if not user or not user.is_available() or session.metadata.get("credential") != credential_fingerprint(user):
             return False
     for factor in EMAIL_FACTORS:
         if factor in session.auth_factors and not session_email_is_allowed(session, factor, runtime_config):

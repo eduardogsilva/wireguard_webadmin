@@ -11,7 +11,7 @@ from django.utils.translation import gettext as _
 
 from user_manager.models import UserAcl
 from vpn_portal.access import (
-    get_access_window, get_credential_fingerprint, get_session_expiry, session_has_access,
+    get_access_window, get_account_expiry, get_credential_fingerprint, get_session_expiry, session_has_access,
 )
 from vpn_portal.limits import delete_old_attempts
 from vpn_portal.models import PortalLogin, VpnDevice, VpnProfile, VpnSession
@@ -113,7 +113,9 @@ def start_session(device: VpnDevice, identity):
         device = VpnDevice.objects.filter(pk=device.pk).select_related('peer').first()
         if not device or device.status != 'approved':
             return _('This device is not approved.'), []
-        expires_at = get_session_expiry(profile, identity.login_at)
+        expires_at = get_session_expiry(
+            profile, identity.login_at, account_expiry=get_account_expiry(profile, identity)
+        )
         if not expires_at:
             return _('Access is currently unavailable, or you need to sign in again.'), []
         # Any device of the account counts, otherwise adding it again would be a way around
@@ -159,7 +161,9 @@ def extend_sessions(profile, identity, expires_at):
 def renew_sessions(profile, identity):
     """Extend every active session of the account with the current login. Returns the number of renewed sessions."""
     with process_lock('vpn_portal_session'):
-        expires_at = get_session_expiry(profile, identity.login_at)
+        expires_at = get_session_expiry(
+            profile, identity.login_at, account_expiry=get_account_expiry(profile, identity)
+        )
         return extend_sessions(profile, identity, expires_at) if expires_at else 0
 
 
