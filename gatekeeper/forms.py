@@ -13,6 +13,7 @@ from crispy_forms.layout import Layout, Submit, HTML, Div
 from django import forms
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_domain_name
+from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 
 from gatekeeper.models import GatekeeperUser, GatekeeperGroup, AuthMethod, AuthMethodAllowedDomain, \
@@ -269,7 +270,7 @@ class AuthMethodForm(forms.ModelForm):
             'oidc_client_secret': forms.PasswordInput(render_value=False),
         }
         help_texts = {
-            'oidc_provider': _('Issuer URL, for example https://accounts.google.com'),
+            'oidc_provider': format_lazy(_('Issuer URL, for example {url}'), url='https://accounts.google.com'),
             'oidc_allow_any_account': _(
                 'When disabled, only the allowed emails and domains can log in. Do not enable it for public providers '
                 'such as Google, where anyone can create an account.'
@@ -354,7 +355,7 @@ class AuthMethodForm(forms.ModelForm):
         if not hostname or '..' in hostname or re.search(r'\s', oidc_provider):
             return _('Enter a valid provider URL.')
         if provider_url.scheme != 'https':
-            return _('The provider URL must start with https://.')
+            return _('The provider URL must start with %(prefix)s.') % {'prefix': 'https://'}
         if provider_url.query or provider_url.fragment or provider_url.username:
             return _('Enter a valid provider URL.')
         tenant = provider_url.path.strip('/').split('/')[0].lower()

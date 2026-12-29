@@ -124,7 +124,7 @@ def view_manage_vpn_profile(request):
         in the Gatekeeper. Changing the methods ends all active sessions.</p>
         <p>To use OpenID Connect (OIDC), register this redirect URI with the provider, replacing the host with the
         address of this panel:
-        <code>https://panel.example.com/portal/oidc/callback/</code></p>
+        <code>%(redirect_uri)s</code></p>
 
         <h5>Session</h5>
         <p>A session ends when its duration runs out, the schedule closes access or the profile is no longer valid,
@@ -138,7 +138,7 @@ def view_manage_vpn_profile(request):
         <h5>Devices</h5>
         <p>Devices over the limit are refused or, if requests are allowed, wait for an administrator to approve them.
         If the configuration is shown only once, its private key is then erased and it cannot be downloaded again.</p>
-        '''),
+        ''') % {'redirect_uri': 'https://panel.example.com/portal/oidc/callback/'},
     }
     return render(request, 'generic_form.html', {
         'page_title': page_title, 'form': form, 'form_description': form_description,

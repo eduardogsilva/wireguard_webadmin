@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 17:59-0300\n"
+"POT-Creation-Date: 2026-12-29 18:19-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -66,9 +66,9 @@ msgstr ""
 #: app_gateway/forms.py:253 app_gateway/forms.py:271 app_gateway/forms.py:311
 #: app_gateway/forms.py:451 app_gateway/forms.py:569 app_gateway/forms.py:659
 #: cluster/forms.py:66 cluster/forms.py:115 dns/forms.py:31 dns/forms.py:72
-#: dns/forms.py:135 gatekeeper/forms.py:151 gatekeeper/forms.py:236
-#: gatekeeper/forms.py:339 gatekeeper/forms.py:501 gatekeeper/forms.py:548
-#: gatekeeper/forms.py:591 routing_templates/forms.py:67 scheduler/forms.py:102
+#: dns/forms.py:135 gatekeeper/forms.py:152 gatekeeper/forms.py:237
+#: gatekeeper/forms.py:340 gatekeeper/forms.py:502 gatekeeper/forms.py:549
+#: gatekeeper/forms.py:592 routing_templates/forms.py:67 scheduler/forms.py:102
 #: speed_profiles/forms.py:46 templates/firewall/manage_firewall_rule.html:325
 #: templates/firewall/manage_firewall_settings.html:37
 #: templates/firewall/manage_redirect_rule.html:77
@@ -83,7 +83,7 @@ msgstr "Guardar"
 
 #: api_v2/models.py:10 app_gateway/forms.py:28 app_gateway/forms.py:222
 #: app_gateway/forms.py:605 cluster/forms.py:19 dns/forms.py:118
-#: gatekeeper/forms.py:260 routing_templates/forms.py:28
+#: gatekeeper/forms.py:261 routing_templates/forms.py:28
 #: speed_profiles/forms.py:14 templates/api_v2/api_documentation.html:47
 #: templates/api_v2/list.html:9 templates/app_gateway/access_policies.html:18
 #: templates/app_gateway/application_details.html:36
@@ -135,7 +135,7 @@ msgstr ""
 "Permite habilitar y deshabilitar los workers del cluster y WireGuard en el "
 "servidor primario."
 
-#: api_v2/models.py:20 cluster/forms.py:20 gatekeeper/forms.py:68
+#: api_v2/models.py:20 cluster/forms.py:20 gatekeeper/forms.py:69
 #: templates/api_v2/list.html:12 templates/api_v2/list.html:43
 #: templates/cluster/worker_details.html:62
 #: templates/cluster/workers_list.html:61 vpn_invite/forms.py:88
@@ -288,9 +288,9 @@ msgstr "Servidores que publican esta aplicación."
 
 #: app_gateway/forms.py:83 app_gateway/forms.py:209 app_gateway/forms.py:254
 #: app_gateway/forms.py:272 app_gateway/forms.py:312 app_gateway/forms.py:452
-#: app_gateway/forms.py:570 app_gateway/forms.py:660 gatekeeper/forms.py:152
-#: gatekeeper/forms.py:237 gatekeeper/forms.py:340 gatekeeper/forms.py:502
-#: gatekeeper/forms.py:549 gatekeeper/forms.py:592 scheduler/forms.py:103
+#: app_gateway/forms.py:570 app_gateway/forms.py:660 gatekeeper/forms.py:153
+#: gatekeeper/forms.py:238 gatekeeper/forms.py:341 gatekeeper/forms.py:503
+#: gatekeeper/forms.py:550 gatekeeper/forms.py:593 scheduler/forms.py:103
 #: templates/app_gateway/access_policy_type_select.html:47
 #: templates/generic_delete_confirmation.html:17
 #: templates/scheduler/scheduleprofile_form.html:201
@@ -1371,7 +1371,7 @@ msgstr "Configuración exportada con éxito."
 msgid "IP Lock"
 msgstr "Bloqueo de IP"
 
-#: cluster/forms.py:22 dns/forms.py:61 gatekeeper/forms.py:446
+#: cluster/forms.py:22 dns/forms.py:61 gatekeeper/forms.py:447
 #: templates/app_gateway/restricted_ips.html:10
 #: templates/app_gateway/sessions.html:14
 #: templates/cluster/worker_details.html:39
@@ -1699,7 +1699,7 @@ msgstr ""
 msgid "Invalid hostname."
 msgstr "Nombre de host inválido."
 
-#: dns/forms.py:119 firewall/forms.py:112 gatekeeper/forms.py:449
+#: dns/forms.py:119 firewall/forms.py:112 gatekeeper/forms.py:450
 #: templates/api_v2/api_documentation.html:51
 #: templates/dns/static_host_list.html:69
 #: templates/firewall/manage_redirect_rule.html:10
@@ -2068,24 +2068,24 @@ msgstr "Gestionar configuración de firewall"
 msgid "Firewall settings saved successfully"
 msgstr "Configuración de firewall guardada correctamente"
 
-#: gatekeeper/forms.py:35
+#: gatekeeper/forms.py:36
 msgid "Cannot select more than one Local Password authentication method."
 msgstr ""
 "No se puede seleccionar más de un método de autenticación de Contraseña "
 "Local."
 
-#: gatekeeper/forms.py:36
+#: gatekeeper/forms.py:37
 msgid ""
 "Cannot select more than one OpenID Connect (OIDC) authentication method."
 msgstr ""
 "No se puede seleccionar más de un método de autenticação OpenID Connect "
 "(OIDC)."
 
-#: gatekeeper/forms.py:37
+#: gatekeeper/forms.py:38
 msgid "Cannot select more than one TOTP authentication method."
 msgstr "No se puede seleccionar más de un método de autenticación TOTP."
 
-#: gatekeeper/forms.py:38
+#: gatekeeper/forms.py:39
 #, fuzzy
 #| msgid "Cannot select more than one Local Password authentication method."
 msgid "Cannot select more than one Email Code authentication method."
@@ -2093,7 +2093,7 @@ msgstr ""
 "No se puede seleccionar más de un método de autenticación de Contraseña "
 "Local."
 
-#: gatekeeper/forms.py:44
+#: gatekeeper/forms.py:45
 #, fuzzy
 #| msgid ""
 #| "Cannot select both Local Password and OpenID Connect (OIDC) "
@@ -2104,7 +2104,7 @@ msgstr ""
 "No se pueden seleccionar simultáneamente los métodos de autenticación de "
 "Contraseña Local y OpenID Connect (OIDC)."
 
-#: gatekeeper/forms.py:47
+#: gatekeeper/forms.py:48
 msgid ""
 "Cannot select both Local Password and OpenID Connect (OIDC) authentication "
 "methods."
@@ -2112,7 +2112,7 @@ msgstr ""
 "No se pueden seleccionar simultáneamente los métodos de autenticación de "
 "Contraseña Local y OpenID Connect (OIDC)."
 
-#: gatekeeper/forms.py:51
+#: gatekeeper/forms.py:52
 msgid ""
 "At least one user group must be selected when using Local Password "
 "authentication."
@@ -2120,43 +2120,43 @@ msgstr ""
 "Se debe seleccionar al menos um grupo de usuarios al usar la autenticación "
 "de Contraseña Local."
 
-#: gatekeeper/forms.py:54
+#: gatekeeper/forms.py:55
 msgid "User groups can only be used with Local Password authentication."
 msgstr ""
 "Los grupos de usuarios solo se pueden usar con la autenticación de "
 "Contraseña Local."
 
-#: gatekeeper/forms.py:70
+#: gatekeeper/forms.py:71
 msgid "Valid From"
 msgstr ""
 
-#: gatekeeper/forms.py:70
+#: gatekeeper/forms.py:71
 msgid "Leave empty to start immediately."
 msgstr ""
 
-#: gatekeeper/forms.py:71
+#: gatekeeper/forms.py:72
 msgid "Valid Until"
 msgstr ""
 
-#: gatekeeper/forms.py:71
+#: gatekeeper/forms.py:72
 msgid "Leave empty to never expire."
 msgstr ""
 
-#: gatekeeper/forms.py:91 vpn_portal/forms.py:156
+#: gatekeeper/forms.py:92 vpn_portal/forms.py:156
 #, fuzzy
 #| msgid "The idle timeout must be shorter than the session duration."
 msgid "The end date must be after the start date."
 msgstr ""
 "El tiempo límite de inactividad debe ser menor que la duración de la sesión."
 
-#: gatekeeper/forms.py:97 templates/accounts/login.html:19
+#: gatekeeper/forms.py:98 templates/accounts/login.html:19
 #: templates/vpn_invite/invite_settings.html:17
 #: templates/vpn_portal/portal/login.html:13 user_manager/forms.py:14
 #: vpn_invite/forms.py:111 wireguard_tools/forms.py:27
 msgid "Password"
 msgstr "Contraseña"
 
-#: gatekeeper/forms.py:100
+#: gatekeeper/forms.py:101
 msgid ""
 "Minimum 8 characters, with at least one uppercase letter, one lowercase "
 "letter, and one number."
@@ -2164,15 +2164,15 @@ msgstr ""
 "Mínimo de 8 caracteres, con al menos una letra mayúscula, una letra "
 "minúscula y un número."
 
-#: gatekeeper/forms.py:103
+#: gatekeeper/forms.py:104
 msgid "Confirm Password"
 msgstr "Confirmar Contraseña"
 
-#: gatekeeper/forms.py:108 gatekeeper/forms.py:247
+#: gatekeeper/forms.py:109 gatekeeper/forms.py:248
 msgid "TOTP Validation PIN"
 msgstr "PIN de validación TOTP"
 
-#: gatekeeper/forms.py:111 gatekeeper/forms.py:250
+#: gatekeeper/forms.py:112 gatekeeper/forms.py:251
 msgid ""
 "Enter a 6-digit PIN generated by your authenticator app to validate the "
 "secret."
@@ -2180,14 +2180,14 @@ msgstr ""
 "Introduzca un PIN de 6 dígitos generado por su aplicación de autenticación "
 "para validar el secreto."
 
-#: gatekeeper/forms.py:118 templates/accounts/login.html:14
+#: gatekeeper/forms.py:119 templates/accounts/login.html:14
 #: templates/gatekeeper/users.html:17 templates/user_manager/list.html:9
 #: templates/vpn_portal/portal/login.html:11 user_manager/forms.py:13
 #: vpn_portal/models.py:75 wireguard_tools/forms.py:26
 msgid "Username"
 msgstr "Usuario"
 
-#: gatekeeper/forms.py:119 gatekeeper/forms.py:563
+#: gatekeeper/forms.py:120 gatekeeper/forms.py:564
 #: templates/gatekeeper/allowed_identities.html:36
 #: templates/gatekeeper/users.html:18
 #: templates/template_parts/base_sidebar.html:49
@@ -2198,191 +2198,192 @@ msgstr "Usuario"
 msgid "Email"
 msgstr "Email"
 
-#: gatekeeper/forms.py:120
+#: gatekeeper/forms.py:121
 msgid "TOTP Secret"
 msgstr "Secreto TOTP"
 
-#: gatekeeper/forms.py:168
+#: gatekeeper/forms.py:169
 msgid "Password is required."
 msgstr "La contraseña es obligatoria."
 
-#: gatekeeper/forms.py:171 user_manager/forms.py:117
+#: gatekeeper/forms.py:172 user_manager/forms.py:117
 msgid "Password must be at least 8 characters long."
 msgstr "La contraseña debe tener al menos 8 caracteres."
 
-#: gatekeeper/forms.py:173
+#: gatekeeper/forms.py:174
 msgid "Password must contain at least one lowercase letter."
 msgstr "La contraseña debe contener al menos una letra minúscula."
 
-#: gatekeeper/forms.py:175
+#: gatekeeper/forms.py:176
 msgid "Password must contain at least one uppercase letter."
 msgstr "La contraseña debe contener al menos una letra mayúscula."
 
-#: gatekeeper/forms.py:177
+#: gatekeeper/forms.py:178
 msgid "Password must contain at least one number."
 msgstr "La contraseña debe contener al menos un número."
 
-#: gatekeeper/forms.py:179
+#: gatekeeper/forms.py:180
 msgid "Passwords do not match."
 msgstr "Las contraseñas no coinciden."
 
-#: gatekeeper/forms.py:185 gatekeeper/forms.py:397
+#: gatekeeper/forms.py:186 gatekeeper/forms.py:398
 msgid "Please provide a PIN to validate the TOTP secret."
 msgstr "Proporcione un PIN para validar el secreto TOTP."
 
-#: gatekeeper/forms.py:189 gatekeeper/forms.py:401
+#: gatekeeper/forms.py:190 gatekeeper/forms.py:402
 msgid "TOTP secret is too short. It must be at least 26 characters long."
 msgstr "El secreto TOTP es demasiado corto. Debe tener al menos 26 caracteres."
 
-#: gatekeeper/forms.py:193 gatekeeper/forms.py:405
+#: gatekeeper/forms.py:194 gatekeeper/forms.py:406
 msgid "Invalid TOTP PIN."
 msgstr "PIN TOTP no válido."
 
-#: gatekeeper/forms.py:195 gatekeeper/forms.py:407
+#: gatekeeper/forms.py:196 gatekeeper/forms.py:408
 msgid "Invalid TOTP secret format. Must be a valid Base32 string."
 msgstr "Formato de secreto TOTP no válido. Debe ser una cadena Base32 válida."
 
-#: gatekeeper/forms.py:215 templates/gatekeeper/groups.html:17
+#: gatekeeper/forms.py:216 templates/gatekeeper/groups.html:17
 msgid "Group Name"
 msgstr "Nombre del grupo"
 
-#: gatekeeper/forms.py:216 templates/gatekeeper/groups.html:18
+#: gatekeeper/forms.py:217 templates/gatekeeper/groups.html:18
 msgid "Members"
 msgstr "Miembros"
 
-#: gatekeeper/forms.py:261
+#: gatekeeper/forms.py:262
 msgid "Authentication Type"
 msgstr "Tipo de autenticación"
 
-#: gatekeeper/forms.py:262
+#: gatekeeper/forms.py:263
 msgid "Global TOTP Secret"
 msgstr "Secreto TOTP global"
 
-#: gatekeeper/forms.py:263
+#: gatekeeper/forms.py:264
 msgid "OIDC Provider URL"
 msgstr "URL del proveedor OIDC"
 
-#: gatekeeper/forms.py:264
+#: gatekeeper/forms.py:265
 msgid "OIDC Client ID"
 msgstr "ID de cliente OIDC"
 
-#: gatekeeper/forms.py:265
+#: gatekeeper/forms.py:266
 msgid "OIDC Client Secret"
 msgstr "Secreto de cliente OIDC"
 
-#: gatekeeper/forms.py:266
+#: gatekeeper/forms.py:267
 msgid "Allow any account of the provider"
 msgstr ""
 
-#: gatekeeper/forms.py:272
-msgid "Issuer URL, for example https://accounts.google.com"
+#: gatekeeper/forms.py:273
+#, python-brace-format
+msgid "Issuer URL, for example {url}"
 msgstr ""
 
-#: gatekeeper/forms.py:274
+#: gatekeeper/forms.py:275
 msgid ""
 "When disabled, only the allowed emails and domains can log in. Do not enable "
 "it for public providers such as Google, where anyone can create an account."
 msgstr ""
 
-#: gatekeeper/forms.py:287
+#: gatekeeper/forms.py:288
 #, fuzzy
 #| msgid "Leave blank to keep the current value (ending in %(suffix)s)."
 msgid "Leave blank to keep the current secret."
 msgstr ""
 "Déjelo en blanco para mantener el valor actual (termina en %(suffix)s)."
 
-#: gatekeeper/forms.py:309
+#: gatekeeper/forms.py:310
 msgid ""
 "Register this redirect URI at the provider, once for each host that uses "
 "this method:"
 msgstr ""
 
-#: gatekeeper/forms.py:328
+#: gatekeeper/forms.py:329
 msgid ""
 "The user enters an email address and receives a 6-digit code. Only the "
 "allowed emails and domains receive it: add them after saving this method."
 msgstr ""
 
-#: gatekeeper/forms.py:330
+#: gatekeeper/forms.py:331
 msgid ""
 "The App Gateway sends the emails itself, so it receives the SMTP password of "
 "the email settings, also on the cluster workers. Use an account that is only "
 "used to send emails."
 msgstr ""
 
-#: gatekeeper/forms.py:355 gatekeeper/forms.py:359
+#: gatekeeper/forms.py:356 gatekeeper/forms.py:360
 msgid "Enter a valid provider URL."
 msgstr ""
 
-#: gatekeeper/forms.py:357
-#, fuzzy
+#: gatekeeper/forms.py:358
+#, fuzzy, python-format
 #| msgid "Invite URL must start with %(prefix)s."
-msgid "The provider URL must start with https://."
+msgid "The provider URL must start with %(prefix)s."
 msgstr "La URL debe empezar con %(prefix)s."
 
-#: gatekeeper/forms.py:362
+#: gatekeeper/forms.py:363
 msgid ""
 "Use the URL of your own Microsoft tenant: this one accepts accounts of any "
 "organization."
 msgstr ""
 
-#: gatekeeper/forms.py:378
+#: gatekeeper/forms.py:379
 msgid "TOTP secret must be empty for Local Password authentication."
 msgstr ""
 "El secreto TOTP debe estar vacío para la autenticación por contraseña local."
 
-#: gatekeeper/forms.py:380
+#: gatekeeper/forms.py:381
 msgid "TOTP validation PIN must be empty for Local Password authentication."
 msgstr ""
 "El PIN de validación TOTP debe estar vacío para la autenticación por "
 "contraseña local."
 
-#: gatekeeper/forms.py:382
+#: gatekeeper/forms.py:383
 msgid "OIDC fields must be empty for Local Password authentication."
 msgstr ""
 "Los campos OIDC deben estar vacíos para la autenticación por contraseña "
 "local."
 
-#: gatekeeper/forms.py:388
+#: gatekeeper/forms.py:389
 msgid "Only one Local Password authentication method can be configured."
 msgstr ""
 "Sólo se puede configurar un método de autenticación por contraseña local."
 
-#: gatekeeper/forms.py:391
+#: gatekeeper/forms.py:392
 msgid "OIDC fields must be empty for TOTP authentication."
 msgstr "Los campos OIDC deben estar vacíos para la autenticación TOTP."
 
-#: gatekeeper/forms.py:393
+#: gatekeeper/forms.py:394
 msgid "TOTP secret is required for TOTP authentication."
 msgstr "El secreto TOTP es obligatorio para la autenticación TOTP."
 
-#: gatekeeper/forms.py:417
+#: gatekeeper/forms.py:418
 #, fuzzy
 #| msgid "TOTP secret is required for TOTP authentication."
 msgid "The provider URL is required for OIDC authentication."
 msgstr "El secreto TOTP es obligatorio para la autenticación TOTP."
 
-#: gatekeeper/forms.py:419
+#: gatekeeper/forms.py:420
 #, fuzzy
 #| msgid "TOTP secret is required for TOTP authentication."
 msgid "The client ID is required for OIDC authentication."
 msgstr "El secreto TOTP es obligatorio para la autenticación TOTP."
 
-#: gatekeeper/forms.py:424
+#: gatekeeper/forms.py:425
 #, fuzzy
 #| msgid "TOTP secret is required for TOTP authentication."
 msgid "The client secret is required for OIDC authentication."
 msgstr "El secreto TOTP es obligatorio para la autenticación TOTP."
 
-#: gatekeeper/forms.py:426
+#: gatekeeper/forms.py:427
 msgid "TOTP secret must be empty for OIDC authentication."
 msgstr "El secreto TOTP debe estar vacío para la autenticación OIDC."
 
-#: gatekeeper/forms.py:428
+#: gatekeeper/forms.py:429
 msgid "TOTP validation PIN must be empty for OIDC authentication."
 msgstr "El PIN de validación TOTP debe estar vacío para la autenticación OIDC."
 
-#: gatekeeper/forms.py:431
+#: gatekeeper/forms.py:432
 #, fuzzy
 #| msgid "OIDC fields must be empty for Local Password authentication."
 msgid "TOTP fields must be empty for Email Code authentication."
@@ -2390,7 +2391,7 @@ msgstr ""
 "Los campos OIDC deben estar vacíos para la autenticación por contraseña "
 "local."
 
-#: gatekeeper/forms.py:433
+#: gatekeeper/forms.py:434
 #, fuzzy
 #| msgid "OIDC fields must be empty for Local Password authentication."
 msgid "OIDC fields must be empty for Email Code authentication."
@@ -2398,55 +2399,55 @@ msgstr ""
 "Los campos OIDC deben estar vacíos para la autenticación por contraseña "
 "local."
 
-#: gatekeeper/forms.py:435
+#: gatekeeper/forms.py:436
 msgid "Configure and enable the email settings of the VPN Invite first."
 msgstr ""
 
-#: gatekeeper/forms.py:445 gatekeeper/forms.py:514 gatekeeper/forms.py:562
+#: gatekeeper/forms.py:446 gatekeeper/forms.py:515 gatekeeper/forms.py:563
 msgid "Authentication Method"
 msgstr "Método de autenticación"
 
-#: gatekeeper/forms.py:447
+#: gatekeeper/forms.py:448
 msgid "Prefix Length"
 msgstr "Longitud del prefijo"
 
-#: gatekeeper/forms.py:448 templates/firewall/firewall_rule_list.html:48
+#: gatekeeper/forms.py:449 templates/firewall/firewall_rule_list.html:48
 #: templates/firewall/manage_firewall_rule.html:307
 #: templates/gatekeeper/ip_addresses.html:18
 msgid "Action"
 msgstr "Acción"
 
-#: gatekeeper/forms.py:452
+#: gatekeeper/forms.py:453
 msgid "When rules overlap, the most specific network applies."
 msgstr ""
 
-#: gatekeeper/forms.py:466
+#: gatekeeper/forms.py:467
 #, python-format
 msgid "Prefix length for IPv%(version)d must be between 0 and %(max)d."
 msgstr ""
 "La longitud del prefijo para IPv%(version)d debe estar entre 0 y %(max)d."
 
-#: gatekeeper/forms.py:479
+#: gatekeeper/forms.py:480
 msgid ""
 "Rules that are disabled or outside their dates are ignored, including Deny "
 "rules."
 msgstr ""
 
-#: gatekeeper/forms.py:515 templates/gatekeeper/allowed_identities.html:45
+#: gatekeeper/forms.py:516 templates/gatekeeper/allowed_identities.html:45
 msgid "Domain"
 msgstr "Dominio"
 
-#: gatekeeper/forms.py:518
+#: gatekeeper/forms.py:519
 msgid "Example: example.com. Subdomains are not included."
 msgstr ""
 
-#: gatekeeper/forms.py:529
+#: gatekeeper/forms.py:530
 #, fuzzy
 #| msgid "Enter a valid domain, e.g. acme.example.net"
 msgid "Enter a valid domain, such as example.com."
 msgstr "Introduzca un dominio válido, p. ej. acme.example.net"
 
-#: gatekeeper/forms.py:578
+#: gatekeeper/forms.py:579
 msgid ""
 "These settings take precedence over the domain. Disable an email to block it "
 "even if its domain is allowed."
@@ -7032,6 +7033,7 @@ msgid "Edit VPN Profile"
 msgstr "Editar Perfil de Velocidad"
 
 #: vpn_portal/views.py:116
+#, python-format
 msgid ""
 "\n"
 "        <h5>How it works</h5>\n"
@@ -7049,7 +7051,7 @@ msgid ""
 "        <p>To use OpenID Connect (OIDC), register this redirect URI with the "
 "provider, replacing the host with the\n"
 "        address of this panel:\n"
-"        <code>https://panel.example.com/portal/oidc/callback/</code></p>\n"
+"        <code>%(redirect_uri)s</code></p>\n"
 "\n"
 "        <h5>Session</h5>\n"
 "        <p>A session ends when its duration runs out, the schedule closes "
