@@ -1,29 +1,29 @@
-.peer-icon-panel {
+.icon-picker-panel {
     --selected: color-mix(in srgb, var(--accent) 10%, var(--surface));
     border: 1px solid var(--line);
     border-radius: .85rem;
     background: var(--surface);
     overflow: hidden;
 }
-.peer-icon-header,
-.peer-icon-preview,
-.peer-icon-auto {
+.icon-picker-header,
+.icon-picker-preview,
+.icon-picker-auto {
     display: flex;
     align-items: center;
     gap: .55rem;
 }
-.peer-icon-header {
+.icon-picker-header {
     justify-content: space-between;
     flex-wrap: wrap;
     padding: .85rem 1rem;
     background: var(--canvas);
     border-bottom: 1px solid var(--line);
 }
-.peer-icon-preview {
+.icon-picker-preview {
     font-size: .94rem;
     font-weight: 600;
 }
-.peer-icon-preview i {
+.icon-picker-preview i {
     display: grid;
     place-items: center;
     width: 2.6rem;
@@ -33,7 +33,7 @@
     background: var(--selected);
     color: var(--accent);
 }
-.peer-icon-auto {
+.icon-picker-auto {
     cursor: pointer;
     font-size: .85rem;
     font-weight: 500;
@@ -42,21 +42,21 @@
     border-radius: 2rem;
     background: var(--surface);
 }
-.peer-icon-auto input {
+.icon-picker-auto input {
     accent-color: var(--accent);
 }
-.peer-icon-auto:has(:checked),
-.peer-icon-grid label:has(:checked) {
+.icon-picker-auto:has(:checked),
+.icon-picker-grid label:has(:checked) {
     color: var(--accent);
     border-color: var(--accent);
     background: var(--selected);
 }
-.peer-icon-search {
+.icon-picker-search {
     display: block;
     position: relative;
     margin: 1rem 1rem .5rem;
 }
-.peer-icon-search i {
+.icon-picker-search i {
     position: absolute;
     top: 50%;
     left: .8rem;
@@ -64,27 +64,27 @@
     color: var(--bs-secondary-color);
     pointer-events: none;
 }
-.peer-icon-search input {
+.icon-picker-search input {
     padding-left: 2.35rem;
 }
-.peer-icon-catalog {
+.icon-picker-catalog {
     padding: 0 1rem 1rem;
     max-height: clamp(13rem, 36vh, 23rem);
     overflow-y: auto;
     scrollbar-width: thin;
 }
-.peer-icon-catalog section h3 {
+.icon-picker-catalog section h3 {
     margin: .65rem 0 .45rem;
     font-size: .8rem;
     color: var(--bs-secondary-color);
     font-weight: 600;
 }
-.peer-icon-grid {
+.icon-picker-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(max(2.8rem, (100% - 3.2rem) / 9), 1fr));
     gap: .4rem;
 }
-.peer-icon-grid label {
+.icon-picker-grid label {
     display: grid;
     place-items: center;
     height: 2.8rem;
@@ -93,12 +93,12 @@
     cursor: pointer;
     font-size: 1.4rem;
 }
-.peer-icon-grid label:hover,
-.peer-icon-auto:hover {
+.icon-picker-grid label:hover,
+.icon-picker-auto:hover {
     color: var(--accent);
     background: var(--selected);
 }
-.peer-icon-grid label:has(:focus-visible) {
+.icon-picker-grid label:has(:focus-visible) {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }

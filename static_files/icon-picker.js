@@ -1,11 +1,8 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const picker = document.querySelector('.peer-icon-picker');
-    if (!picker) return;
-
-    const preview = picker.querySelector('.peer-icon-preview');
-    const automatic = picker.querySelector('.peer-icon-auto input');
+function setupIconPicker(picker) {
+    const preview = picker.querySelector('.icon-picker-preview');
+    const automatic = picker.querySelector('.icon-picker-auto input');
     const search = picker.querySelector('input[type="search"]');
-    const catalog = picker.querySelector('.peer-icon-catalog');
+    const catalog = picker.querySelector('.icon-picker-catalog');
     const defaultIcon = catalog.querySelector('input[value="' + automatic.dataset.icon + '"]');
     const groups = Array.from(catalog.querySelectorAll('section'), section => {
         const category = section.querySelector('h3').textContent;
@@ -86,4 +83,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (matches.length === 1) matches[0].click();
     });
     updatePreview();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.icon-picker').forEach(setupIconPicker);
 });

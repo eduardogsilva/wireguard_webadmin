@@ -1,7 +1,7 @@
 from django.utils.translation import gettext_lazy as _
 
 
-PEER_ICON_GROUPS = (
+ICON_GROUPS = (
     (_('Devices'), (
         ('device-desktop', _('Desktop'), 'computer pc workstation monitor'),
         ('device-laptop', _('Laptop'), 'notebook ultrabook macbook portable'),
@@ -177,7 +177,7 @@ PEER_ICON_GROUPS = (
     )),
 )
 
-PEER_ICONS = tuple(
+ICON_CHOICES = tuple(
     (category, tuple((icon, label) for icon, label, keywords in icons))
-    for category, icons in PEER_ICON_GROUPS
+    for category, icons in ICON_GROUPS
 )
