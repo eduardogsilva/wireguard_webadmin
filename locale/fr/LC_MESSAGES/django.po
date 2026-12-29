@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 18:27-0300\n"
+"POT-Creation-Date: 2026-12-29 20:13-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,7 +27,7 @@ msgstr ""
 #: templates/wireguard/apply_route_template.html:60
 #: templates/wireguard/peer_list/peer_preview_modal.html:57
 #: templates/wireguard/wireguard_manage_ip.html:28 user_manager/forms.py:49
-#: user_manager/forms.py:170 vpn_invite/forms.py:153 vpn_portal/forms.py:136
+#: user_manager/forms.py:170 vpn_invite/forms.py:150 vpn_portal/forms.py:169
 #: wireguard/forms.py:76 wireguard_peer/forms.py:32 wireguard_peer/forms.py:145
 #: wireguard_peer/forms.py:262 wireguard_peer/forms.py:316
 msgid "Back"
@@ -74,7 +74,7 @@ msgstr ""
 #: templates/firewall/manage_redirect_rule.html:77
 #: templates/scheduler/scheduleprofile_form.html:198
 #: templates/wireguard/wireguard_manage_ip.html:27 user_manager/forms.py:89
-#: user_manager/forms.py:192 vpn_invite/forms.py:151 vpn_portal/forms.py:135
+#: user_manager/forms.py:192 vpn_invite/forms.py:148 vpn_portal/forms.py:168
 #: wireguard/forms.py:127 wireguard_peer/forms.py:31
 #: wireguard_peer/forms.py:144 wireguard_peer/forms.py:311
 #: wireguard_tools/forms.py:66
@@ -99,7 +99,7 @@ msgstr "Enregistrer"
 #: templates/vpn_portal/profiles.html:18
 #: templates/wireguard/server_detail.html:12
 #: templates/wireguard/server_list.html:19 user_manager/forms.py:167
-#: vpn_portal/forms.py:40 wireguard_peer/forms.py:38
+#: vpn_portal/forms.py:47 wireguard_peer/forms.py:38
 msgid "Name"
 msgstr "Nom"
 
@@ -138,7 +138,7 @@ msgstr ""
 #: api_v2/models.py:20 cluster/forms.py:20 gatekeeper/forms.py:69
 #: templates/api_v2/list.html:12 templates/api_v2/list.html:43
 #: templates/cluster/worker_details.html:62
-#: templates/cluster/workers_list.html:61 vpn_invite/forms.py:88
+#: templates/cluster/workers_list.html:61 vpn_invite/forms.py:85
 #: wireguard_tools/forms.py:39
 msgid "Enabled"
 msgstr "Activé"
@@ -409,12 +409,12 @@ msgstr "Un identifiant DNS ne peut être utilisé qu'avec la validation DNS."
 msgid "Policy Type"
 msgstr "Type de politique"
 
-#: app_gateway/forms.py:224 vpn_portal/forms.py:45
+#: app_gateway/forms.py:224 vpn_portal/forms.py:52
 msgid "Allowed Groups"
 msgstr "Groupes autorisés"
 
 #: app_gateway/forms.py:225 templates/gatekeeper/gatekeeper_list.html:12
-#: templates/vpn_portal/profiles.html:21 vpn_portal/forms.py:44
+#: templates/vpn_portal/profiles.html:21 vpn_portal/forms.py:51
 msgid "Authentication Methods"
 msgstr "Méthodes d'authentification"
 
@@ -551,7 +551,7 @@ msgstr ""
 "La protection contre la force brute s'applique toujours à ces réseaux."
 
 #: app_gateway/forms.py:398 templates/app_gateway/security_policy_form.html:12
-#: vpn_portal/forms.py:106
+#: vpn_portal/forms.py:133
 msgid "Session"
 msgstr "Session"
 
@@ -2143,14 +2143,14 @@ msgstr "Valable jusqu'au"
 msgid "Leave empty to never expire."
 msgstr "Laissez vide pour ne jamais expirer."
 
-#: gatekeeper/forms.py:92 vpn_portal/forms.py:156
+#: gatekeeper/forms.py:92 vpn_portal/forms.py:188
 msgid "The end date must be after the start date."
 msgstr "La date de fin doit être postérieure à la date de début."
 
 #: gatekeeper/forms.py:98 templates/accounts/login.html:19
 #: templates/vpn_invite/invite_settings.html:17
 #: templates/vpn_portal/portal/login.html:13 user_manager/forms.py:14
-#: vpn_invite/forms.py:111 wireguard_tools/forms.py:27
+#: vpn_invite/forms.py:108 wireguard_tools/forms.py:27
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -2181,7 +2181,7 @@ msgstr ""
 #: gatekeeper/forms.py:119 templates/accounts/login.html:14
 #: templates/gatekeeper/users.html:17 templates/user_manager/list.html:9
 #: templates/vpn_portal/portal/login.html:11 user_manager/forms.py:13
-#: vpn_portal/models.py:75 wireguard_tools/forms.py:26
+#: vpn_portal/models.py:77 wireguard_tools/forms.py:26
 msgid "Username"
 msgstr "Nom d’utilisateur"
 
@@ -2192,7 +2192,7 @@ msgstr "Nom d’utilisateur"
 #: templates/template_parts/base_sidebar.html:50
 #: templates/vpn_portal/portal/login.html:17
 #: templates/wireguard/peer_list/peer_preview_modal.html:81
-#: vpn_invite/forms.py:139 vpn_portal/models.py:76
+#: vpn_invite/forms.py:136 vpn_portal/models.py:78
 msgid "Email"
 msgstr "E‑mail"
 
@@ -2461,7 +2461,7 @@ msgstr ""
 #: templates/vpn_portal/sessions.html:36
 #: templates/wireguard/apply_route_template.html:41
 #: templates/wireguard/peer_list/toolbar.html:10
-#: templates/wireguard/wireguard_manage_peer.html:35 vpn_portal/forms.py:42
+#: templates/wireguard/wireguard_manage_peer.html:35 vpn_portal/forms.py:49
 #: vpn_portal/views.py:43
 msgid "Active"
 msgstr "Actif"
@@ -2470,7 +2470,7 @@ msgstr "Actif"
 msgid "Scheduled"
 msgstr "Planifié"
 
-#: gatekeeper/models.py:33 vpn_portal/models.py:122
+#: gatekeeper/models.py:33 vpn_portal/models.py:129
 msgid "Expired"
 msgstr "Expiré"
 
@@ -2879,7 +2879,7 @@ msgstr ""
 
 #: routing_templates/forms.py:29
 #: templates/firewall/manage_redirect_rule.html:49
-#: templates/routing_templates/list.html:10 vpn_portal/forms.py:43
+#: templates/routing_templates/list.html:10 vpn_portal/forms.py:50
 msgid "WireGuard Instance"
 msgstr "Instance WireGuard"
 
@@ -3341,7 +3341,7 @@ msgstr "Vous avez été déconnecté avec succès."
 msgid "Login again"
 msgstr "Se reconnecter"
 
-#: templates/api_v2/api_documentation.html:33 vpn_portal/forms.py:100
+#: templates/api_v2/api_documentation.html:33 vpn_portal/forms.py:123
 msgid "Authentication"
 msgstr "Authentification"
 
@@ -3787,7 +3787,7 @@ msgstr "Détails"
 #: templates/app_gateway/restricted_ips.html:14
 #: templates/app_gateway/sessions.html:11
 #: templates/template_parts/config_action.html:13
-#: templates/vpn_portal/portal/profile.html:88 wireguard/forms.py:64
+#: templates/vpn_portal/portal/profile.html:89 wireguard/forms.py:64
 #: wireguard_tools/icons.py:17
 msgid "Server"
 msgstr "Serveur"
@@ -3995,8 +3995,8 @@ msgstr "Navigateur"
 #: templates/app_gateway/sessions.html:36
 #: templates/cluster/worker_details.html:14
 #: templates/cluster/workers_list.html:120
-#: templates/wireguard/traffic_history.html:18
-#: templates/wireguard/traffic_history.html:51
+#: templates/wireguard/traffic_history.html:19
+#: templates/wireguard/traffic_history.html:58
 msgid "Online"
 msgstr "En ligne"
 
@@ -4030,7 +4030,7 @@ msgstr "Refusé"
 
 #: templates/cluster/worker_details.html:16
 #: templates/cluster/workers_list.html:122
-#: templates/wireguard/traffic_history.html:50
+#: templates/wireguard/traffic_history.html:57
 msgid "Offline"
 msgstr "Hors ligne"
 
@@ -4131,7 +4131,7 @@ msgid "Error"
 msgstr "Erreur"
 
 #: templates/cluster/worker_details.html:85
-#: templates/cluster/workers_list.html:139 vpn_portal/models.py:79
+#: templates/cluster/workers_list.html:139 vpn_portal/models.py:81
 msgid "Pending"
 msgstr "En attente"
 
@@ -4899,7 +4899,7 @@ msgstr "Dissocier et Supprimer"
 
 #: templates/speed_profiles/speed_profile_list.html:11
 #: templates/vpn_invite/public_vpn_invite.html:53
-#: templates/vpn_portal/portal/profile.html:98
+#: templates/vpn_portal/portal/profile.html:99
 #: templates/wireguard/peer_list/peer_data.html:53
 #: templates/wireguard/traffic_history.html:8
 msgid "Download"
@@ -4997,7 +4997,7 @@ msgstr "Accès"
 #: templates/template_parts/base_sidebar.html:31
 #: templates/template_parts/base_sidebar.html:32
 #: templates/vpn_portal/portal/base.html:10
-#: templates/vpn_portal/portal/base.html:26
+#: templates/vpn_portal/portal/base.html:27
 #: templates/wireguard/wireguard_manage_peer.html:53 vpn_portal/views.py:61
 msgid "VPN Portal"
 msgstr "VPN Portal"
@@ -5015,7 +5015,7 @@ msgstr "Demandes d'appareils"
 msgid "VPN Invite"
 msgstr "Invitation VPN"
 
-#: templates/template_parts/base_sidebar.html:38 vpn_portal/forms.py:115
+#: templates/template_parts/base_sidebar.html:38 vpn_portal/forms.py:145
 #: wireguard_tools/icons.py:31
 msgid "Network"
 msgstr "Réseau"
@@ -5131,7 +5131,7 @@ msgstr "Rechercher"
 
 #: templates/template_parts/update_modal.html:20
 #: templates/vpn_invite/public_vpn_invite.html:63
-#: templates/wireguard/traffic_history.html:16
+#: templates/wireguard/traffic_history.html:17
 #: templates/wireguard/wireguard_peer_list.html:59
 msgid "Loading"
 msgstr "Chargement"
@@ -5243,14 +5243,14 @@ msgid "Unable to load the QR code."
 msgstr "Impossible de charger le code QR."
 
 #: templates/vpn_invite/public_vpn_invite.html:64
-#: templates/vpn_portal/portal/profile.html:97
+#: templates/vpn_portal/portal/profile.html:98
 #: templates/wireguard/peer_list/peer_preview_modal.html:50
 #: templates/wireguard/peer_list/peer_preview_modal.html:101
 msgid "QR Code"
 msgstr "QR Code"
 
 #: templates/vpn_invite/public_vpn_invite.html:67
-#: templates/vpn_portal/portal/profile.html:65
+#: templates/vpn_portal/portal/profile.html:66
 #: templates/wireguard/peer_list/peer_preview_modal.html:66
 msgid "Expires on"
 msgstr "Expire le"
@@ -5262,7 +5262,8 @@ msgstr "Appareil"
 
 #: templates/vpn_portal/devices.html:11 templates/vpn_portal/requests.html:11
 #: templates/vpn_portal/sessions.html:12
-#: templates/wireguard/wireguard_manage_peer.html:56 vpn_portal/views.py:37
+#: templates/wireguard/wireguard_manage_peer.html:56 vpn_portal/forms.py:115
+#: vpn_portal/views.py:37
 msgid "Profile"
 msgstr "Profil"
 
@@ -5292,7 +5293,7 @@ msgid "Approve"
 msgstr "Approuver"
 
 #: templates/vpn_portal/devices.html:54
-#: templates/vpn_portal/portal/profile.html:123
+#: templates/vpn_portal/portal/profile.html:124
 msgid "Remove"
 msgstr "Retirer"
 
@@ -5362,62 +5363,62 @@ msgstr "Renvoyer le code"
 msgid "Use another account"
 msgstr "Utiliser un autre compte"
 
-#: templates/vpn_portal/portal/profile.html:14
+#: templates/vpn_portal/portal/profile.html:15
 msgid "Sign out"
 msgstr "Se déconnecter"
 
-#: templates/vpn_portal/portal/profile.html:26
+#: templates/vpn_portal/portal/profile.html:27
 msgid "Access is currently unavailable. It will be available again on"
 msgstr ""
 "L'accès est actuellement indisponible. Il sera de nouveau disponible le"
 
-#: templates/vpn_portal/portal/profile.html:29
+#: templates/vpn_portal/portal/profile.html:30
 msgid "Access is currently unavailable."
 msgstr "L'accès est actuellement indisponible."
 
-#: templates/vpn_portal/portal/profile.html:35
+#: templates/vpn_portal/portal/profile.html:36
 msgid "Your sign-in has expired."
 msgstr "Votre connexion a expiré."
 
-#: templates/vpn_portal/portal/profile.html:36
+#: templates/vpn_portal/portal/profile.html:37
 msgid "Sign in again"
 msgstr "Se reconnecter"
 
-#: templates/vpn_portal/portal/profile.html:42
+#: templates/vpn_portal/portal/profile.html:43
 msgid "Renew until"
 msgstr "Renouveler jusqu'au"
 
-#: templates/vpn_portal/portal/profile.html:54
+#: templates/vpn_portal/portal/profile.html:55
 msgid "Waiting for approval"
 msgstr "En attente d'approbation"
 
-#: templates/vpn_portal/portal/profile.html:56
+#: templates/vpn_portal/portal/profile.html:57
 #: templates/wireguard/peer_list/peer_data.html:31
 #: templates/wireguard/wireguard_manage_peer.html:30
 msgid "Suspended"
 msgstr "Suspendu"
 
-#: templates/vpn_portal/portal/profile.html:58
+#: templates/vpn_portal/portal/profile.html:59
 msgid "Access active"
 msgstr "Accès actif"
 
-#: templates/vpn_portal/portal/profile.html:60
+#: templates/vpn_portal/portal/profile.html:61
 msgid "No access"
 msgstr "Aucun accès"
 
-#: templates/vpn_portal/portal/profile.html:67
+#: templates/vpn_portal/portal/profile.html:68
 msgid "Renew"
 msgstr "Renouveler"
 
-#: templates/vpn_portal/portal/profile.html:76
+#: templates/vpn_portal/portal/profile.html:77
 msgid "Activate access"
 msgstr "Activer l'accès"
 
-#: templates/vpn_portal/portal/profile.html:80
+#: templates/vpn_portal/portal/profile.html:81
 msgid "A new configuration is generated each time you activate access."
 msgstr "Une nouvelle configuration est générée à chaque activation de l'accès."
 
-#: templates/vpn_portal/portal/profile.html:85
+#: templates/vpn_portal/portal/profile.html:86
 msgid ""
 "The configuration will be shown only once. Save the file or scan the QR code "
 "before you leave this page. Continue?"
@@ -5425,22 +5426,22 @@ msgstr ""
 "La configuration ne sera affichée qu'une seule fois. Enregistrez le fichier "
 "ou scannez le QR code avant de quitter cette page. Continuer ?"
 
-#: templates/vpn_portal/portal/profile.html:93
+#: templates/vpn_portal/portal/profile.html:94
 msgid "QR Code and configuration file"
 msgstr "QR code et fichier de configuration"
 
-#: templates/vpn_portal/portal/profile.html:101
+#: templates/vpn_portal/portal/profile.html:102
 msgid ""
 "The configuration was already shown. Generate a new one if you need it again."
 msgstr ""
 "La configuration a déjà été affichée. Générez-en une nouvelle si vous en "
 "avez de nouveau besoin."
 
-#: templates/vpn_portal/portal/profile.html:109
+#: templates/vpn_portal/portal/profile.html:110
 msgid "End access"
 msgstr "Mettre fin à l'accès"
 
-#: templates/vpn_portal/portal/profile.html:114
+#: templates/vpn_portal/portal/profile.html:115
 msgid ""
 "This device will stop connecting until you install the new configuration. "
 "Continue?"
@@ -5448,47 +5449,54 @@ msgstr ""
 "Cet appareil ne pourra plus se connecter tant que vous n'aurez pas installé "
 "la nouvelle configuration. Continuer ?"
 
-#: templates/vpn_portal/portal/profile.html:116
+#: templates/vpn_portal/portal/profile.html:117
 msgid "Generate new configuration"
 msgstr "Générer une nouvelle configuration"
 
-#: templates/vpn_portal/portal/profile.html:121
+#: templates/vpn_portal/portal/profile.html:122
 msgid "Remove this device?"
 msgstr "Retirer cet appareil ?"
 
-#: templates/vpn_portal/portal/profile.html:123
+#: templates/vpn_portal/portal/profile.html:124
 msgid "Cancel request"
 msgstr "Annuler la demande"
 
-#: templates/vpn_portal/portal/profile.html:133
+#: templates/vpn_portal/portal/profile.html:132
+#: templates/wireguard/traffic_history.html:7
+#, fuzzy
+#| msgid "Peer Traffic"
+msgid "Traffic"
+msgstr "Trafic du peer"
+
+#: templates/vpn_portal/portal/profile.html:142
 msgid "Add another device"
 msgstr "Ajouter un autre appareil"
 
-#: templates/vpn_portal/portal/profile.html:133
+#: templates/vpn_portal/portal/profile.html:142
 msgid "Add your device"
 msgstr "Ajoutez votre appareil"
 
-#: templates/vpn_portal/portal/profile.html:134 wireguard_tools/icons.py:7
+#: templates/vpn_portal/portal/profile.html:143 wireguard_tools/icons.py:7
 msgid "Laptop"
 msgstr "Ordinateur portable"
 
-#: templates/vpn_portal/portal/profile.html:136
+#: templates/vpn_portal/portal/profile.html:145
 msgid "An administrator must approve this device."
 msgstr "Un administrateur doit approuver cet appareil."
 
-#: templates/vpn_portal/portal/profile.html:139
+#: templates/vpn_portal/portal/profile.html:148
 msgid "Request device"
 msgstr "Demander l'ajout de l'appareil"
 
-#: templates/vpn_portal/portal/profile.html:139
+#: templates/vpn_portal/portal/profile.html:148
 msgid "Add device"
 msgstr "Ajouter l'appareil"
 
-#: templates/vpn_portal/portal/profile.html:143 vpn_portal/functions.py:218
+#: templates/vpn_portal/portal/profile.html:152 vpn_portal/functions.py:218
 msgid "You have reached the device limit."
 msgstr "Vous avez atteint la limite d'appareils."
 
-#: templates/vpn_portal/portal/profile.html:154
+#: templates/vpn_portal/portal/profile.html:163
 msgid ""
 "If the VPN stops working when your access expires, turn off the tunnel, sign "
 "in here again and turn it back on."
@@ -5496,7 +5504,7 @@ msgstr ""
 "Si le VPN cesse de fonctionner à l'expiration de votre accès, désactivez le "
 "tunnel, reconnectez-vous ici, puis réactivez-le."
 
-#: templates/vpn_portal/portal/profile.html:155
+#: templates/vpn_portal/portal/profile.html:164
 msgid "Changes can take up to a minute to reach all servers."
 msgstr ""
 "Les modifications peuvent mettre jusqu'à une minute pour atteindre tous les "
@@ -5510,12 +5518,12 @@ msgstr "Ajouter un profil VPN"
 msgid "Page"
 msgstr "Page"
 
-#: templates/vpn_portal/profiles.html:22 vpn_portal/forms.py:51
+#: templates/vpn_portal/profiles.html:22 vpn_portal/forms.py:58
 msgid "Reserved network"
 msgstr "Réseau réservé"
 
 #: templates/vpn_portal/profiles.html:23
-#: templates/vpn_portal/vpn_portal_list.html:15 vpn_portal/forms.py:123
+#: templates/vpn_portal/vpn_portal_list.html:15 vpn_portal/forms.py:156
 #: wireguard_tools/icons.py:5
 msgid "Devices"
 msgstr "Appareils"
@@ -5657,7 +5665,7 @@ msgid "Copy Text"
 msgstr "Copier le texte"
 
 #: templates/wireguard/peer_list/peer_preview_modal.html:84
-#: vpn_invite/forms.py:143
+#: vpn_invite/forms.py:140
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
@@ -5829,28 +5837,28 @@ msgstr "Reçu"
 msgid "Peer Traffic"
 msgstr "Trafic du peer"
 
-#: templates/wireguard/traffic_history.html:14
+#: templates/wireguard/traffic_history.html:15
 msgid "No traffic history, please wait a few minutes"
 msgstr "Aucun historique de trafic ; veuillez patienter quelques minutes"
 
-#: templates/wireguard/traffic_history.html:15 wgrrd/views.py:62
+#: templates/wireguard/traffic_history.html:16 wgrrd/views.py:55
 msgid "Traffic history unavailable"
 msgstr "Historique du trafic indisponible"
 
-#: templates/wireguard/traffic_history.html:17
-#: templates/wireguard/traffic_history.html:48
+#: templates/wireguard/traffic_history.html:18
+#: templates/wireguard/traffic_history.html:55
 msgid "No data"
 msgstr "Aucune donnée"
 
-#: templates/wireguard/traffic_history.html:21
+#: templates/wireguard/traffic_history.html:23
 msgid "Chart type"
 msgstr "Type de graphique"
 
-#: templates/wireguard/traffic_history.html:26
+#: templates/wireguard/traffic_history.html:29
 msgid "Graph interval"
 msgstr "Intervalle du graphique"
 
-#: templates/wireguard/traffic_history.html:49
+#: templates/wireguard/traffic_history.html:56
 msgid ""
 "Handshake in the last 5 minutes at each sample. Consolidated intervals show "
 "the average."
@@ -5989,7 +5997,7 @@ msgstr "Appliquer le modèle"
 msgid "Add Client route"
 msgstr "Ajouter une route client"
 
-#: templates/wireguard/wireguard_manage_peer.html:246 vpn_portal/forms.py:22
+#: templates/wireguard/wireguard_manage_peer.html:246 vpn_portal/forms.py:26
 msgid "Routing Template"
 msgstr "Modèle de Routage"
 
@@ -6443,33 +6451,33 @@ msgstr ""
 "\n"
 "        "
 
-#: vpn_invite/forms.py:60
+#: vpn_invite/forms.py:57
 msgid "Invite URL"
 msgstr "URL d’invitation"
 
-#: vpn_invite/forms.py:61
+#: vpn_invite/forms.py:58
 msgid "Public address that opens the invites. It must end with /invite/."
 msgstr ""
 "Adresse publique qui ouvre les invitations. Elle doit se terminer par /"
 "invite/."
 
-#: vpn_invite/forms.py:62
+#: vpn_invite/forms.py:59
 msgid "Required User Level"
 msgstr "Niveau utilisateur requis"
 
-#: vpn_invite/forms.py:63
+#: vpn_invite/forms.py:60
 msgid "Lowest user level that can create invites."
 msgstr "Niveau d'utilisateur minimal pour créer des invitations."
 
-#: vpn_invite/forms.py:64
+#: vpn_invite/forms.py:61
 msgid "Expiration (minutes)"
 msgstr "Expiration (minutes)"
 
-#: vpn_invite/forms.py:66
+#: vpn_invite/forms.py:63
 msgid "Random Password"
 msgstr "Mot de passe aléatoire"
 
-#: vpn_invite/forms.py:68
+#: vpn_invite/forms.py:65
 msgid ""
 "Create a different password for each invite. When disabled, every invite "
 "uses the default password."
@@ -6477,75 +6485,75 @@ msgstr ""
 "Crée un mot de passe différent pour chaque invitation. Si cette option est "
 "désactivée, toutes les invitations utilisent le mot de passe par défaut."
 
-#: vpn_invite/forms.py:70
+#: vpn_invite/forms.py:67
 msgid "Default Password"
 msgstr "Mot de passe par défaut"
 
-#: vpn_invite/forms.py:71
+#: vpn_invite/forms.py:68
 msgid "At least 6 characters."
 msgstr "Au moins 6 caractères."
 
-#: vpn_invite/forms.py:72
+#: vpn_invite/forms.py:69
 msgid "Random Password Length"
 msgstr "Longueur du mot de passe aléatoire"
 
-#: vpn_invite/forms.py:73
+#: vpn_invite/forms.py:70
 msgid "Random Password Complexity"
 msgstr "Complexité du mot de passe aléatoire"
 
-#: vpn_invite/forms.py:74
+#: vpn_invite/forms.py:71
 msgid "Web Page Instructions"
 msgstr "Instructions de la page Web"
 
-#: vpn_invite/forms.py:75
+#: vpn_invite/forms.py:72
 msgid "Email Enabled"
 msgstr "E‑mail activé"
 
-#: vpn_invite/forms.py:76
+#: vpn_invite/forms.py:73
 msgid "Email Subject"
 msgstr "Objet de l’e‑mail"
 
-#: vpn_invite/forms.py:77
+#: vpn_invite/forms.py:74
 msgid "Email Message"
 msgstr "Message e‑mail"
 
-#: vpn_invite/forms.py:78
+#: vpn_invite/forms.py:75
 msgid "WhatsApp Enabled"
 msgstr "WhatsApp activé"
 
-#: vpn_invite/forms.py:79
+#: vpn_invite/forms.py:76
 msgid "WhatsApp Message"
 msgstr "Message WhatsApp"
 
-#: vpn_invite/forms.py:80
+#: vpn_invite/forms.py:77
 msgid "Text Message"
 msgstr "Message texte"
 
-#: vpn_invite/forms.py:88 vpn_invite/forms.py:146
+#: vpn_invite/forms.py:85 vpn_invite/forms.py:143
 msgid "Text"
 msgstr "Texte"
 
-#: vpn_invite/forms.py:88
+#: vpn_invite/forms.py:85
 msgid "URL"
 msgstr "URL"
 
-#: vpn_invite/forms.py:104
+#: vpn_invite/forms.py:101
 msgid "General Settings"
 msgstr "Paramètres généraux"
 
-#: vpn_invite/forms.py:125
+#: vpn_invite/forms.py:122
 msgid "Invite page"
 msgstr "Page d'invitation"
 
-#: vpn_invite/forms.py:127
+#: vpn_invite/forms.py:124
 msgid "Download Buttons"
 msgstr "Boutons de téléchargement"
 
-#: vpn_invite/forms.py:132
+#: vpn_invite/forms.py:129
 msgid "Message templates"
 msgstr "Modèles de message"
 
-#: vpn_invite/forms.py:134
+#: vpn_invite/forms.py:131
 #, python-brace-format
 msgid ""
 "Use {} where the invite link goes. It is required. Use {} for the number of "
@@ -6554,54 +6562,54 @@ msgstr ""
 "Utilisez {} à l'endroit où le lien d'invitation doit apparaître. Il est "
 "obligatoire. Utilisez {} pour le nombre de minutes avant son expiration."
 
-#: vpn_invite/forms.py:164
+#: vpn_invite/forms.py:161
 #, python-format
 msgid "Invite URL must start with %(prefix)s."
 msgstr "L’URL d’invitation doit commencer par %(prefix)s."
 
-#: vpn_invite/forms.py:166
+#: vpn_invite/forms.py:163
 msgid "Invite URL must end with '/invite/'."
 msgstr "L’URL d’invitation doit se terminer par « /invite/ »."
 
-#: vpn_invite/forms.py:172
+#: vpn_invite/forms.py:169
 msgid "Expiration (minutes) must be between 1 and 1440."
 msgstr "L’expiration (en minutes) doit être comprise entre 1 et 1440."
 
-#: vpn_invite/forms.py:182
+#: vpn_invite/forms.py:179
 msgid "Random password length must be at least 6 characters."
 msgstr ""
 "La longueur du mot de passe aléatoire doit être d’au moins 6 caractères."
 
-#: vpn_invite/forms.py:187
+#: vpn_invite/forms.py:184
 msgid "Default password must be provided when random password is disabled."
 msgstr ""
 "Un mot de passe par défaut doit être fourni lorsque le mot de passe "
 "aléatoire est désactivé."
 
-#: vpn_invite/forms.py:189
+#: vpn_invite/forms.py:186
 msgid "Default password must be at least 6 characters long."
 msgstr "Le mot de passe par défaut doit comporter au moins 6 caractères."
 
-#: vpn_invite/forms.py:199
+#: vpn_invite/forms.py:196
 msgid "Text field must not be empty when download button is enabled."
 msgstr ""
 "Le champ texte ne doit pas être vide lorsque le bouton de téléchargement est "
 "activé."
 
-#: vpn_invite/forms.py:201
+#: vpn_invite/forms.py:198
 msgid "URL field must not be empty when download button is enabled."
 msgstr ""
 "Le champ URL ne doit pas être vide lorsque le bouton de téléchargement est "
 "activé."
 
-#: vpn_invite/forms.py:210
+#: vpn_invite/forms.py:207
 msgid ""
 "Default password must not be contained in any message template. Found at: "
 msgstr ""
 "Le mot de passe par défaut ne doit figurer dans aucun modèle de message. "
 "Trouvé dans: "
 
-#: vpn_invite/forms.py:217
+#: vpn_invite/forms.py:214
 #, python-brace-format
 msgid "The template must include the placeholder '{invite_url}'."
 msgstr "Le modèle doit contenir l’espace réservé « {invite_url} »."
@@ -6689,76 +6697,80 @@ msgstr "Paramètres de l’invitation VPN"
 msgid "Invalid password. Please try again."
 msgstr "Mot de passe invalide. Veuillez réessayer."
 
-#: vpn_portal/forms.py:27
+#: vpn_portal/forms.py:31
 msgid "Leave empty to use the default template of the instance."
 msgstr "Laissez vide pour utiliser le modèle par défaut de l'instance."
 
-#: vpn_portal/forms.py:29
+#: vpn_portal/forms.py:33
 msgid "Peer icon"
 msgstr "Icône du peer"
 
-#: vpn_portal/forms.py:29
+#: vpn_portal/forms.py:33
 msgid "Used for all peers of this profile, including existing ones."
 msgstr ""
 "Utilisée pour tous les peers de ce profil, y compris ceux qui existent déjà."
 
-#: vpn_portal/forms.py:41
+#: vpn_portal/forms.py:48
 msgid "Page address"
 msgstr "Adresse de la page"
 
-#: vpn_portal/forms.py:46
+#: vpn_portal/forms.py:53
 msgid "Session duration (hours)"
 msgstr "Durée de la session (heures)"
 
-#: vpn_portal/forms.py:47
+#: vpn_portal/forms.py:54
 msgid "Schedule Profile"
 msgstr "Profil de Planification"
 
-#: vpn_portal/forms.py:48
+#: vpn_portal/forms.py:55
 msgid "Valid from"
 msgstr "Valable à partir du"
 
-#: vpn_portal/forms.py:49
+#: vpn_portal/forms.py:56
 msgid "Valid to"
 msgstr "Valable jusqu'au"
 
-#: vpn_portal/forms.py:50
+#: vpn_portal/forms.py:57
 msgid "When the session ends"
 msgstr "À la fin de la session"
 
-#: vpn_portal/forms.py:52
+#: vpn_portal/forms.py:59
 msgid "Speed Profile"
 msgstr "Profil de Vitesse"
 
-#: vpn_portal/forms.py:53
+#: vpn_portal/forms.py:60
 msgid "Peer Group"
 msgstr "Groupe de peers"
 
-#: vpn_portal/forms.py:54
+#: vpn_portal/forms.py:61
 msgid "Devices per account"
 msgstr "Appareils par compte"
 
-#: vpn_portal/forms.py:55
+#: vpn_portal/forms.py:62
 msgid "Require approval for the first device"
 msgstr "Exiger une approbation pour le premier appareil"
 
-#: vpn_portal/forms.py:56
+#: vpn_portal/forms.py:63
 msgid "Allow requests for more devices"
 msgstr "Autoriser les demandes d'appareils supplémentaires"
 
-#: vpn_portal/forms.py:57
+#: vpn_portal/forms.py:64
 msgid "Show the configuration only once"
 msgstr "Afficher la configuration une seule fois"
 
-#: vpn_portal/forms.py:58
+#: vpn_portal/forms.py:65
+msgid "Prevent users from removing their devices"
+msgstr ""
+
+#: vpn_portal/forms.py:66
 msgid "Remove unused devices after (days)"
 msgstr "Retirer les appareils inutilisés après (jours)"
 
-#: vpn_portal/forms.py:59
+#: vpn_portal/forms.py:67
 msgid "Instructions"
 msgstr "Instructions"
 
-#: vpn_portal/forms.py:62
+#: vpn_portal/forms.py:70
 msgid ""
 "Users open this profile at /portal/&lt;address&gt;/ on the same host as this "
 "panel."
@@ -6766,20 +6778,33 @@ msgstr ""
 "Les utilisateurs ouvrent ce profil à l'adresse /portal/&lt;adresse&gt;/, sur "
 "le même hôte que ce panneau."
 
-#: vpn_portal/forms.py:63
+#: vpn_portal/forms.py:71
 msgid "Required for Local Password. Not used by the other methods."
 msgstr ""
 "Obligatoire pour Mot de passe local. Non utilisé par les autres méthodes."
 
-#: vpn_portal/forms.py:64
+#: vpn_portal/forms.py:72
 msgid "Disabling the profile ends its active sessions."
 msgstr "La désactivation du profil met fin à ses sessions actives."
 
-#: vpn_portal/forms.py:65
+#: vpn_portal/forms.py:73
 msgid "Counted from the time the user signs in."
 msgstr "Comptée à partir du moment où l'utilisateur se connecte."
 
-#: vpn_portal/forms.py:67
+#: vpn_portal/forms.py:75
+msgid ""
+"Deleting the peer also deletes its traffic history. Suspend it to keep the "
+"history between sessions."
+msgstr ""
+
+#: vpn_portal/forms.py:78
+msgid ""
+"Removing a device deletes its traffic history. Administrators can still "
+"remove devices, and unused devices are still removed after the time set "
+"above."
+msgstr ""
+
+#: vpn_portal/forms.py:82
 msgid ""
 "Range within the instance network, such as 10.0.0.128/26. Leave empty to use "
 "any available address."
@@ -6787,67 +6812,67 @@ msgstr ""
 "Plage incluse dans le réseau de l'instance, par exemple 10.0.0.128/26. "
 "Laissez vide pour utiliser n'importe quelle adresse disponible."
 
-#: vpn_portal/forms.py:69
+#: vpn_portal/forms.py:84
 msgid "Leave empty to use the default profile of the instance."
 msgstr "Laissez vide pour utiliser le profil par défaut de l'instance."
 
-#: vpn_portal/forms.py:70
+#: vpn_portal/forms.py:85
 msgid "Use 0 for no limit."
 msgstr "Utilisez 0 pour ne fixer aucune limite."
 
-#: vpn_portal/forms.py:71
+#: vpn_portal/forms.py:86
 msgid ""
 "Counted from the end of the last session. Leave empty to never remove them."
 msgstr ""
 "Compté à partir de la fin de la dernière session. Laissez vide pour ne "
 "jamais les retirer."
 
-#: vpn_portal/forms.py:72
+#: vpn_portal/forms.py:87
 msgid "Shown to users after they sign in."
 msgstr "Affichées aux utilisateurs après leur connexion."
 
-#: vpn_portal/forms.py:87
+#: vpn_portal/forms.py:105
 msgid "The instance cannot be changed while the profile has devices."
 msgstr ""
 "L'instance ne peut pas être modifiée tant que le profil comporte des "
 "appareils."
 
-#: vpn_portal/forms.py:152
+#: vpn_portal/forms.py:184
 msgid "Select Local Password, OpenID Connect (OIDC) or Email Code."
 msgstr ""
 "Sélectionnez Mot de passe local, OpenID Connect (OIDC) ou Code par e‑mail."
 
-#: vpn_portal/forms.py:154
+#: vpn_portal/forms.py:186
 msgid "The routing template belongs to another instance."
 msgstr "Le modèle de routage appartient à une autre instance."
 
-#: vpn_portal/forms.py:163
+#: vpn_portal/forms.py:195
 msgid "Enter a network address in CIDR notation, such as 10.0.0.128/26."
 msgstr ""
 "Saisissez une adresse réseau en notation CIDR, par exemple 10.0.0.128/26."
 
-#: vpn_portal/forms.py:168
+#: vpn_portal/forms.py:200
 #, python-format
 msgid "The network must be inside the instance network (%(network)s)."
 msgstr "Le réseau doit être inclus dans celui de l'instance (%(network)s)."
 
-#: vpn_portal/forms.py:178
+#: vpn_portal/forms.py:210
 #, python-format
 msgid "The network overlaps the reserved network of the profile \"%(name)s\"."
 msgstr "Le réseau chevauche le réseau réservé du profil \"%(name)s\"."
 
-#: vpn_portal/forms.py:186
+#: vpn_portal/forms.py:218
 msgid "Device name"
 msgstr "Nom de l'appareil"
 
-#: vpn_portal/forms.py:187
+#: vpn_portal/forms.py:219
 msgid "Use only letters, numbers, spaces, dots, hyphens and parentheses."
 msgstr ""
 "Utilisez uniquement des lettres, des chiffres, des espaces, des points, des "
 "tirets et des parenthèses."
 
 #: vpn_portal/functions.py:80 vpn_portal/functions.py:115
-#: vpn_portal/views_portal.py:187 vpn_portal/views_portal.py:207
+#: vpn_portal/views_portal.py:192 vpn_portal/views_portal.py:224
 msgid "This device is not approved."
 msgstr "Cet appareil n'est pas approuvé."
 
@@ -6888,31 +6913,31 @@ msgstr "Suspendre le peer (conserve la configuration)"
 msgid "Delete the peer (new configuration each time)"
 msgstr "Supprimer le peer (nouvelle configuration à chaque fois)"
 
-#: vpn_portal/models.py:80
+#: vpn_portal/models.py:82
 msgid "Approved"
 msgstr "Approuvé"
 
-#: vpn_portal/models.py:81
+#: vpn_portal/models.py:83
 msgid "Denied"
 msgstr "Refusé"
 
-#: vpn_portal/models.py:82
+#: vpn_portal/models.py:84
 msgid "Blocked"
 msgstr "Bloqué"
 
-#: vpn_portal/models.py:123
+#: vpn_portal/models.py:130
 msgid "Ended by the user"
 msgstr "Terminée par l'utilisateur"
 
-#: vpn_portal/models.py:124
+#: vpn_portal/models.py:131
 msgid "Ended by an administrator"
 msgstr "Terminée par un administrateur"
 
-#: vpn_portal/models.py:125
+#: vpn_portal/models.py:132
 msgid "Access removed"
 msgstr "Accès retiré"
 
-#: vpn_portal/models.py:126
+#: vpn_portal/models.py:133
 msgid "Device removed"
 msgstr "Appareil retiré"
 
@@ -7132,7 +7157,7 @@ msgstr "La connexion a été annulée."
 msgid "Sign-in could not be completed. Try again."
 msgstr "La connexion n'a pas pu aboutir. Réessayez."
 
-#: vpn_portal/views_portal.py:84
+#: vpn_portal/views_portal.py:87
 msgid ""
 "The change was saved, but the server could not apply it yet. Contact the "
 "administrator if the problem continues."
@@ -7140,11 +7165,11 @@ msgstr ""
 "La modification a été enregistrée, mais le serveur n'a pas encore pu "
 "l'appliquer. Contactez l'administrateur si le problème persiste."
 
-#: vpn_portal/views_portal.py:140
+#: vpn_portal/views_portal.py:145
 msgid "Session renewed."
 msgstr "Session renouvelée."
 
-#: vpn_portal/views_portal.py:156
+#: vpn_portal/views_portal.py:161
 msgid ""
 "Request sent. Return to this page once an administrator has approved the "
 "device."
@@ -7152,39 +7177,45 @@ msgstr ""
 "Demande envoyée. Revenez sur cette page lorsqu'un administrateur aura "
 "approuvé l'appareil."
 
-#: vpn_portal/views_portal.py:158
+#: vpn_portal/views_portal.py:163
 msgid "Device added."
 msgstr "Appareil ajouté."
 
-#: vpn_portal/views_portal.py:168
+#: vpn_portal/views_portal.py:173
 msgid "Access granted. Turn on the VPN tunnel on your device."
 msgstr "Accès accordé. Activez le tunnel VPN sur votre appareil."
 
-#: vpn_portal/views_portal.py:177
+#: vpn_portal/views_portal.py:182
 msgid "Access ended."
 msgstr "Accès terminé."
 
-#: vpn_portal/views_portal.py:188
+#: vpn_portal/views_portal.py:193
 msgid "New configuration generated. The previous one no longer works."
 msgstr "Nouvelle configuration générée. La précédente ne fonctionne plus."
 
-#: vpn_portal/views_portal.py:196
+#: vpn_portal/views_portal.py:201
 msgid "Device removed."
 msgstr "Appareil retiré."
 
-#: vpn_portal/views_portal.py:198
+#: vpn_portal/views_portal.py:203
 msgid "This device was blocked by an administrator."
 msgstr "Cet appareil a été bloqué par un administrateur."
 
-#: vpn_portal/views_portal.py:213
+#: vpn_portal/views_portal.py:205
+#, fuzzy
+#| msgid "An administrator must approve this device."
+msgid "Only an administrator can remove this device."
+msgstr "Un administrateur doit approuver cet appareil."
+
+#: vpn_portal/views_portal.py:230
 msgid "Activate access to get a new configuration."
 msgstr "Activez l'accès pour obtenir une nouvelle configuration."
 
-#: vpn_portal/views_portal.py:217
+#: vpn_portal/views_portal.py:234
 msgid "The configuration is no longer available. Generate a new one."
 msgstr "La configuration n'est plus disponible. Générez-en une nouvelle."
 
-#: wgrrd/views.py:55
+#: wgrrd/views.py:48
 msgid "Invalid period"
 msgstr "Période invalide"
 
