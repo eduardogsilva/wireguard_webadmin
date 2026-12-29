@@ -16,7 +16,7 @@ FORM_DATA = {
     'idle_timeout_value': 0, 'idle_timeout_unit': 'minutes',
     'attempts_per_minute': 5, 'failures_per_hour': 20,
     'challenge_difficulty': 'normal', 'challenge_progressive': 'on',
-    'scanner_block_minutes': 60, 'bait_paths': '/.env', 'exempt_networks': '10.0.0.0/8',
+    'scanner_block_value': 1, 'scanner_block_unit': 'hours', 'bait_paths': '/.env', 'exempt_networks': '10.0.0.0/8',
 }
 
 
@@ -91,6 +91,40 @@ class HoneypotPathFormTests(TestCase):
         for bait_path in ('*', '.env', 'wp-admin/*', '/*/login', '/*.php', '/wp-admin/**', '/a b', '/a?b=1'):
             with self.subTest(bait_path=bait_path):
                 self.assertIn('bait_paths', self.submit(bait_path).errors)
+
+
+class BlockDurationFormTests(TestCase):
+    def submit(self, value, unit, enabled=True):
+        form_data = {**FORM_DATA, 'scanner_block_value': value, 'scanner_block_unit': unit}
+        if enabled:
+            form_data['scanner_block_enabled'] = 'on'
+        return SecurityPolicyForm(form_data, instance=get_security_policy())
+
+    def test_saved_minutes_are_shown_in_the_largest_exact_unit(self):
+        for minutes, value, unit in (
+            (1, 1, 'minutes'), (90, 90, 'minutes'), (60, 1, 'hours'), (1500, 25, 'hours'), (1440, 1, 'days'),
+            (10080, 7, 'days'),
+        ):
+            with self.subTest(minutes=minutes):
+                initial = SecurityPolicyForm(instance=SecurityPolicy(scanner_block_minutes=minutes)).initial
+                self.assertEqual((initial['scanner_block_value'], initial['scanner_block_unit']), (value, unit))
+
+    def test_duration_is_saved_in_minutes(self):
+        for value, unit, minutes in ((45, 'minutes', 45), (2, 'hours', 120), (3, 'days', 4320)):
+            with self.subTest(unit=unit):
+                form = self.submit(value, unit)
+                self.assertTrue(form.is_valid(), form.errors)
+                form.save()
+                self.assertEqual(get_security_policy().scanner_block_minutes, minutes)
+        self.assertIn('scanner_block_value', self.submit(0, 'days').errors)
+
+    def test_disabled_blocking_keeps_the_saved_duration(self):
+        for value, unit in (('', ''), (5, 'days')):
+            with self.subTest(value=value):
+                form = self.submit(value, unit, enabled=False)
+                self.assertTrue(form.is_valid(), form.errors)
+                form.save()
+                self.assertEqual(get_security_policy().scanner_block_minutes, 60)
 
 
 class ScannerBlockCaddyfileTests(TestCase):

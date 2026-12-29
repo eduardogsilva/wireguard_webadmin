@@ -15,6 +15,7 @@ from app_gateway.models import (
 )
 from app_gateway.setup_defaults import is_ip_address
 from cluster.models import ClusterSettings, Worker
+from gatekeeper.forms import add_auth_method_errors
 
 DOMAIN_PATTERN = re.compile(r'^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$')
 
@@ -282,57 +283,7 @@ class AccessPolicyForm(forms.ModelForm):
         methods = cleaned_data.get('methods')
 
         if policy_type == 'protected':
-            has_local_password = False
-            local_password_count = 0
-            oidc_count = 0
-            totp_count = 0
-            email_code_count = 0
-            has_groups = groups and len(groups) > 0
-
-            # Count authentication methods
-            if methods:
-                for method in methods:
-                    if method.auth_type == 'local_password':
-                        has_local_password = True
-                        local_password_count += 1
-                    elif method.auth_type == 'oidc':
-                        oidc_count += 1
-                    elif method.auth_type == 'totp':
-                        totp_count += 1
-                    elif method.auth_type == 'email_code':
-                        email_code_count += 1
-
-            # Rule: Cannot select more than one local password method
-            if local_password_count > 1:
-                self.add_error('methods', _("Cannot select more than one Local Password authentication method."))
-
-            # Rule: Cannot select more than one oidc method
-            if oidc_count > 1:
-                self.add_error('methods', _("Cannot select more than one OpenID Connect (OIDC) authentication method."))
-
-            # Rule: Cannot select more than one TOTP method
-            if totp_count > 1:
-                self.add_error('methods', _("Cannot select more than one TOTP authentication method."))
-
-            # Rule: Cannot select more than one email code method
-            if email_code_count > 1:
-                self.add_error('methods', _("Cannot select more than one Email Code authentication method."))
-
-            # Rule: Cannot mix email code with another method that identifies the user
-            if email_code_count > 0 and (local_password_count > 0 or oidc_count > 0):
-                self.add_error('methods', _("Email Code cannot be combined with Local Password or OpenID Connect (OIDC)."))
-
-            # Rule: Cannot mix local password and oidc
-            if local_password_count > 0 and oidc_count > 0:
-                self.add_error('methods', _("Cannot select both Local Password and OpenID Connect (OIDC) authentication methods."))
-
-            # Rule: If local password is selected, at least one user group must be selected
-            if has_local_password and not has_groups:
-                self.add_error('groups', _("At least one user group must be selected when using Local Password authentication."))
-
-            # Rule: If local password is NOT selected, user groups cannot be selected
-            if not has_local_password and has_groups:
-                self.add_error('groups', _("User groups can only be used with Local Password authentication."))
+            add_auth_method_errors(self, methods, groups)
 
         return cleaned_data
 
@@ -368,7 +319,7 @@ class ApplicationPolicyForm(forms.ModelForm):
 
 class SecurityPolicyForm(forms.ModelForm):
     UNIT_MINUTES = {'minutes': 1, 'hours': 60, 'days': 1440}
-    SCANNER_BLOCK_FIELDS = ('scanner_block_minutes', 'bait_paths')
+    SCANNER_BLOCK_FIELDS = ('bait_paths',)
     MINIMUM_IDLE_TIMEOUT = 10
 
     session_duration_value = forms.IntegerField(
@@ -385,6 +336,10 @@ class SecurityPolicyForm(forms.ModelForm):
     idle_timeout_unit = forms.ChoiceField(
         label=_('Unit'), choices=[('minutes', _('Minute(s)')), ('hours', _('Hour(s)'))]
     )
+    scanner_block_value = forms.IntegerField(label=_('Block duration'), min_value=1, max_value=999999)
+    scanner_block_unit = forms.ChoiceField(
+        label=_('Unit'), choices=[('minutes', _('Minute(s)')), ('hours', _('Hour(s)')), ('days', _('Day(s)'))]
+    )
 
     class Meta:
         model = SecurityPolicy
@@ -392,7 +347,7 @@ class SecurityPolicyForm(forms.ModelForm):
             'persistent_session',
             'attempts_per_minute', 'failures_per_hour',
             'challenge_difficulty', 'challenge_progressive',
-            'scanner_block_enabled', 'bait_paths', 'scanner_block_minutes', 'exempt_networks',
+            'scanner_block_enabled', 'bait_paths', 'exempt_networks',
         ]
         labels = {
             'persistent_session': _('Persistent session cookie'),
@@ -401,7 +356,6 @@ class SecurityPolicyForm(forms.ModelForm):
             'challenge_difficulty': _('Proof of work difficulty'),
             'challenge_progressive': _('Double the difficulty after each failed attempt'),
             'scanner_block_enabled': _('Block IPs that request a honeypot path'),
-            'scanner_block_minutes': _('Block duration (minutes)'),
             'bait_paths': _('Honeypot paths'),
             'exempt_networks': _('Scanner blocking exempt networks'),
         }
@@ -425,6 +379,7 @@ class SecurityPolicyForm(forms.ModelForm):
 
         self.set_initial_time('session_duration', 'days', 'hours')
         self.set_initial_time('idle_timeout', 'hours', 'minutes')
+        self.set_initial_time('scanner_block', 'days', 'hours', 'minutes')
 
         self.scanner_block_fields = list(self.SCANNER_BLOCK_FIELDS)
         exempt_networks_rows = []
@@ -486,7 +441,8 @@ class SecurityPolicyForm(forms.ModelForm):
             ),
             Div(
                 Div('bait_paths', css_class='col-xl-12'),
-                Div('scanner_block_minutes', css_class='col-xl-6'),
+                Div('scanner_block_value', css_class='col-xl-8'),
+                Div('scanner_block_unit', css_class='col-xl-4'),
                 css_class='row scanner-block-group'
             ),
             *exempt_networks_rows,
@@ -500,9 +456,10 @@ class SecurityPolicyForm(forms.ModelForm):
             )
         )
 
-    def set_initial_time(self, prefix, larger_unit, smaller_unit):
+    def set_initial_time(self, prefix, *units):
+        """Show the time in the largest unit that divides it exactly. The units go from the largest to the smallest."""
         minutes = getattr(self.instance, f'{prefix}_minutes')
-        unit = larger_unit if minutes and minutes % self.UNIT_MINUTES[larger_unit] == 0 else smaller_unit
+        unit = next((unit for unit in units if minutes and minutes % self.UNIT_MINUTES[unit] == 0), units[-1])
         self.initial[f'{prefix}_value'] = minutes // self.UNIT_MINUTES[unit]
         self.initial[f'{prefix}_unit'] = unit
 
@@ -540,6 +497,9 @@ class SecurityPolicyForm(forms.ModelForm):
                 self.add_error('idle_timeout_value', _('The idle timeout must be shorter than the session duration.'))
 
         if cleaned_data.get('scanner_block_enabled'):
+            scanner_block = self.cleaned_minutes('scanner_block')
+            if scanner_block:
+                self.instance.scanner_block_minutes = scanner_block
             bait_paths = []
             for bait_path in (cleaned_data.get('bait_paths') or '').splitlines():
                 bait_path = bait_path.strip()
@@ -554,6 +514,8 @@ class SecurityPolicyForm(forms.ModelForm):
                 cleaned_data['bait_paths'] = '\n'.join(bait_paths)
         else:
             self.keep_saved_values(self.scanner_block_fields)
+            for field_name in ('scanner_block_value', 'scanner_block_unit'):
+                self.errors.pop(field_name, None)
 
         if 'exempt_networks' in self.fields:
             exempt_networks = []

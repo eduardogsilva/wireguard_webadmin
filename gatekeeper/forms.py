@@ -26,6 +26,33 @@ MICROSOFT_LOGIN_HOST = 'login.microsoftonline.com'
 MICROSOFT_SHARED_TENANTS = ('common', 'organizations', 'consumers')
 
 
+def add_auth_method_errors(form, methods, groups):
+    """Refuse methods and groups that cannot work together, in an access policy or in a VPN profile."""
+    auth_types = [method.auth_type for method in methods or []]
+    has_local_password = 'local_password' in auth_types
+    for auth_type, message in (
+        ('local_password', _("Cannot select more than one Local Password authentication method.")),
+        ('oidc', _("Cannot select more than one OpenID Connect (OIDC) authentication method.")),
+        ('totp', _("Cannot select more than one TOTP authentication method.")),
+        ('email_code', _("Cannot select more than one Email Code authentication method.")),
+    ):
+        if auth_types.count(auth_type) > 1:
+            form.add_error('methods', message)
+
+    if 'email_code' in auth_types and (has_local_password or 'oidc' in auth_types):
+        form.add_error('methods', _("Email Code cannot be combined with Local Password or OpenID Connect (OIDC)."))
+    if has_local_password and 'oidc' in auth_types:
+        form.add_error('methods', _(
+            "Cannot select both Local Password and OpenID Connect (OIDC) authentication methods."
+        ))
+    if has_local_password and not groups:
+        form.add_error('groups', _(
+            "At least one user group must be selected when using Local Password authentication."
+        ))
+    if groups and not has_local_password:
+        form.add_error('groups', _("User groups can only be used with Local Password authentication."))
+
+
 def totp_secret_length_bits(totp_secret):
     padding = '=' * (-len(totp_secret) % 8)
     return len(base64.b32decode(totp_secret + padding, casefold=True)) * 8
