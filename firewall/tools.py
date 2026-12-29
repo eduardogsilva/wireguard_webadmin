@@ -1,3 +1,5 @@
+import subprocess
+
 from django.conf import settings
 from django.db.models import Q, Prefetch
 from django.utils import timezone
@@ -217,6 +219,26 @@ def generate_route_policy_rules():
     return route_policy_rules
 
 
+def apply_route_policy_rules() -> str:
+    """
+    Replace the route policy rules of the running firewall in a single step, without touching the other chains or
+    leaving the peers without restrictions meanwhile. Returns an error message, or an empty string.
+    """
+    chain = 'WGWADM_ROUTE_POLICY'
+    chain_check = subprocess.run(['iptables', '-t', 'filter', '-S', chain], capture_output=True, text=True)
+    if chain_check.returncode != 0:
+        # The firewall is not running: its script loads the rules together with the interfaces
+        return ''
+    command_prefix = 'iptables -t filter '
+    rules = [
+        line.removeprefix(command_prefix)
+        for line in generate_route_policy_rules().splitlines() if line.startswith(command_prefix)
+    ]
+    restore_input = '\n'.join(['*filter', f':{chain} - [0:0]', *rules, 'COMMIT', ''])
+    restore = subprocess.run(['iptables-restore', '--noflush'], input=restore_input, capture_output=True, text=True)
+    return restore.stderr.strip() or 'iptables-restore failed' if restore.returncode != 0 else ''
+
+
 def generate_firewall_header(cluster_node=False):
     header = '''#!/bin/bash
 # Description: Firewall rules for WireGuard WebAdmin
@@ -252,7 +274,12 @@ iptables -t nat    -I POSTROUTING -j WGWADM_POSTROUTING
 iptables -t nat    -I PREROUTING  -j WGWADM_PREROUTING
 
 iptables -t filter -A FORWARD -m state --state RELATED,ESTABLISHED -j ACCEPT
-iptables -t filter -A FORWARD -i wg+ -j WGWADM_ROUTE_POLICY
+'''
+    if not cluster_node:
+        # DNS queries reach this chain with the address of the DNS container, which is not in the routes of the peers
+        for protocol in ('udp', 'tcp'):
+            header += f'iptables -t filter -A FORWARD -i wg+ -d $DNS_IP -p {protocol} --dport 53 -j ACCEPT\n'
+    header += '''iptables -t filter -A FORWARD -i wg+ -j WGWADM_ROUTE_POLICY
 iptables -t filter -A FORWARD        -j WGWADM_FORWARD
 '''
     if not cluster_node and not settings.VPN_CLIENTS_CAN_ACCESS_DJANGO:
