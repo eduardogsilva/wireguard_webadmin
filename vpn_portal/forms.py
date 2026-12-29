@@ -41,7 +41,7 @@ class VpnProfileForm(forms.ModelForm):
             'name', 'slug', 'active', 'wireguard_instance', 'methods', 'groups', 'session_duration',
             'schedule_profile', 'valid_from', 'valid_to', 'suspend_mode', 'address_pool', 'routing_template',
             'speed_profile', 'peer_group', 'device_limit', 'approve_first_device', 'allow_device_requests',
-            'show_config_once', 'remove_unused_after', 'icon', 'instructions',
+            'show_config_once', 'prevent_device_removal', 'remove_unused_after', 'icon', 'instructions',
         ]
         labels = {
             'name': _('Name'),
@@ -62,6 +62,7 @@ class VpnProfileForm(forms.ModelForm):
             'approve_first_device': _('Require approval for the first device'),
             'allow_device_requests': _('Allow requests for more devices'),
             'show_config_once': _('Show the configuration only once'),
+            'prevent_device_removal': _('Prevent users from removing their devices'),
             'remove_unused_after': _('Remove unused devices after (days)'),
             'instructions': _('Instructions'),
         }
@@ -70,6 +71,13 @@ class VpnProfileForm(forms.ModelForm):
             'groups': _('Required for Local Password. Not used by the other methods.'),
             'active': _('Disabling the profile ends its active sessions.'),
             'session_duration': _('Counted from the time the user signs in.'),
+            'suspend_mode': _(
+                'Deleting the peer also deletes its traffic history. Suspend it to keep the history between sessions.'
+            ),
+            'prevent_device_removal': _(
+                'Removing a device deletes its traffic history. Administrators can still remove devices, and unused '
+                'devices are still removed after the time set above.'
+            ),
             'address_pool': _(
                 'Range within the instance network, such as 10.0.0.128/26. Leave empty to use any available address.'
             ),
@@ -151,6 +159,7 @@ class VpnProfileForm(forms.ModelForm):
                     Switch('approve_first_device'),
                     Switch('allow_device_requests'),
                     Switch('show_config_once'),
+                    Switch('prevent_device_removal'),
                     IconPicker('icon'),
                     css_id='vpn-profile-devices',
                 ),

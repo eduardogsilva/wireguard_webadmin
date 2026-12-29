@@ -17,6 +17,10 @@ RRD_DATA_PATH = "/rrd_data"
 RRD_PEERS_PATH = os.path.join(RRD_DATA_PATH, "peers")
 RRD_WGINSTANCES_PATH = os.path.join(RRD_DATA_PATH, "wginstances")
 
+# Files of peers that no longer exist are deleted after this time without updates
+DELETED_PEER_MAX_AGE = 30 * 86400
+CLEANUP_INTERVAL = 86400
+
 
 def debug_log(message):
     """
@@ -96,21 +100,96 @@ def create_instance_rrd(rrd_file):
         debug_log(f"Error creating instance RRD file: {rrd_file} {e}")
 
 
-def process_peer(peer_key, peer_data):
+def fetch_peers(api_key):
+    """
+    Retrieves the UUID of every peer, indexed by interface and public key, because the RRD files are named after it.
+    Returns None if the list is not available.
+    """
+    try:
+        response = requests.get(f"{API_ADDRESS}/api/rrd_peers/", params={"rrdkey": api_key}, timeout=10)
+        response.raise_for_status()
+        peers = {}
+        for peer in response.json()["peers"]:
+            peers.setdefault((peer["interface"], peer["public_key"]), str(uuid.UUID(peer["uuid"])))
+        return peers
+    except requests.HTTPError as e:
+        debug_log(f"Error fetching the peer list: status {e.response.status_code}")
+    except Exception as e:
+        # The message of a connection error contains the API key
+        debug_log(f"Error fetching the peer list: {type(e).__name__}")
+    return None
+
+
+def prepare_peer_file(peer_uuid, public_key):
+    """
+    Returns the path of the RRD file of a peer, which may not exist yet. A file from the versions that used the public
+    key as its name is renamed. Returns None if that fails: a new file in its place would hide the history.
+    """
+    rrd_file = os.path.join(RRD_PEERS_PATH, f"{peer_uuid}.rrd")
+    if os.path.exists(rrd_file):
+        return rrd_file
+    old_name = base64.urlsafe_b64encode(public_key.encode()).decode().replace("=", "")
+    old_file = os.path.join(RRD_PEERS_PATH, f"{old_name}.rrd")
+    if os.path.exists(old_file):
+        try:
+            os.rename(old_file, rrd_file)
+            debug_log(f"Renamed {old_file} to {rrd_file}")
+        except OSError as e:
+            debug_log(f"Error renaming {old_file} to {rrd_file}: {e}")
+            return None
+    return rrd_file
+
+
+def prepare_peer_files(peers):
+    """Peers without traffic are included, so the history of a suspended peer is renamed too."""
+    for (interface, public_key), peer_uuid in peers.items():
+        prepare_peer_file(peer_uuid, public_key)
+
+
+def needs_peer_list(data, peers):
+    """
+    A new list is needed for an unknown public key, and before creating a file: it is also missing when the peer was
+    deleted and the traffic data is older than that.
+    """
+    for interface, interface_peers in data.items():
+        if not interface.startswith("wg"):
+            continue
+        for public_key in interface_peers:
+            peer_uuid = peers.get((interface, public_key))
+            if not peer_uuid or not os.path.exists(os.path.join(RRD_PEERS_PATH, f"{peer_uuid}.rrd")):
+                return True
+    return False
+
+
+def delete_old_files(peers):
+    """Deletes the files named after a UUID that is not in the list. It must have just been retrieved."""
+    if not peers:
+        return
+    known_uuids = set(peers.values())
+    for filename in os.listdir(RRD_PEERS_PATH):
+        name, extension = os.path.splitext(filename)
+        try:
+            if extension != ".rrd" or str(uuid.UUID(name)) != name or name in known_uuids:
+                continue
+        except ValueError:
+            continue
+        rrd_file = os.path.join(RRD_PEERS_PATH, filename)
+        try:
+            if time.time() - os.path.getmtime(rrd_file) > DELETED_PEER_MAX_AGE:
+                os.remove(rrd_file)
+                debug_log(f"Deleted the RRD file of a peer that no longer exists: {rrd_file}")
+        except OSError as e:
+            debug_log(f"Error deleting {rrd_file}: {e}")
+
+
+def process_peer(rrd_file, peer_data):
     """
     Processes a single peer:
-      - Converts the peer key to a URL-safe base64 string (removing any '=' characters)
-      - Constructs the RRD file path for the peer (stored in RRD_PEERS_PATH)
       - Extracts the transfer data (tx and rx) from the peer data
       - Determines host status (1 for online, 0 for offline) based on the latest-handshakes value
       - Creates the RRD file if it does not exist
       - Executes the rrdtool command to update the RRD database with tx, rx, and status
     """
-    # Convert peer_key to URL-safe base64 and remove '=' characters
-    b64_peer = base64.urlsafe_b64encode(peer_key.encode()).decode().replace("=", "")
-    # Define the peer RRD file path
-    rrd_file = os.path.join(RRD_PEERS_PATH, f"{b64_peer}.rrd")
-
     # Create the RRD file if it doesn't exist
     if not os.path.exists(rrd_file):
         create_peer_rrd(rrd_file)
@@ -139,7 +218,7 @@ def process_peer(peer_key, peer_data):
     try:
         subprocess.run(cmd, check=True)
     except subprocess.CalledProcessError as e:
-        debug_log(f"Error updating RRD for peer {peer_key} (file {rrd_file}): {e}")
+        debug_log(f"Error updating peer RRD (file {rrd_file}): {e}")
 
 
 def update_instance(interface, total_tx, total_rx):
@@ -171,10 +250,13 @@ def main_loop():
     Main loop that:
       - Ensures the necessary directories exist
       - Retrieves the API key (terminating the script if invalid)
+      - Waits for the list of peers, which is needed to name the files, and renames the files of older versions
       - Waits 30 seconds before the first query
       - Queries the wireguard status API every 5 minutes
+      - Retrieves the list of peers again only when it is needed
       - Processes each peer using process_peer()
       - Aggregates total tx and rx per interface and updates the corresponding instance RRD
+      - Deletes once a day the files of peers that no longer exist
       - Waits until 5 minutes have passed since the beginning of the loop before restarting
     """
     # Ensure directories exist
@@ -186,6 +268,14 @@ def main_loop():
     if not api_key:
         print("API key not found or invalid. Exiting.")
         sys.exit(1)
+
+    peers = fetch_peers(api_key)
+    while peers is None:
+        debug_log("Waiting for the peer list...")
+        time.sleep(10)
+        peers = fetch_peers(get_api_key())
+    prepare_peer_files(peers)
+    last_cleanup = 0
 
     debug_log("Waiting 30 seconds before first query...")
     time.sleep(30)
@@ -210,8 +300,16 @@ def main_loop():
             time.sleep(30)
             continue
 
+        cleanup_due = loop_start - last_cleanup > CLEANUP_INTERVAL
+        new_peers = fetch_peers(api_key) if cleanup_due or needs_peer_list(data, peers) else None
+        if new_peers is not None:
+            peers = new_peers
+            if cleanup_due:
+                delete_old_files(peers)
+                last_cleanup = loop_start
+
         # Process each interface and its peers, aggregate tx and rx for the interface
-        for interface, peers in data.items():
+        for interface, interface_peers in data.items():
             if not isinstance(interface, str) or not interface.startswith("wg"):
                 if interface not in ['cache_information', 'status', 'message']:
                     debug_log(f"Skipping non-wg root key: {interface}")
@@ -219,8 +317,15 @@ def main_loop():
             debug_log(f"Processing interface: {interface}")
             total_tx = 0
             total_rx = 0
-            for peer_key, peer_info in peers.items():
-                process_peer(peer_key, peer_info)
+            for peer_key, peer_info in interface_peers.items():
+                peer_uuid = peers.get((interface, peer_key))
+                rrd_file = prepare_peer_file(peer_uuid, peer_key) if peer_uuid else None
+                if not rrd_file:
+                    debug_log(f"Peer {peer_key} of {interface} was not recorded")
+                elif new_peers is None and not os.path.exists(rrd_file):
+                    debug_log(f"{rrd_file} was not created without an updated peer list")
+                else:
+                    process_peer(rrd_file, peer_info)
                 # Sum the tx and rx values for this interface
                 tx = peer_info.get("transfer", {}).get("tx", 0)
                 rx = peer_info.get("transfer", {}).get("rx", 0)

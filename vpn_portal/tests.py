@@ -388,6 +388,20 @@ class DeviceRegistrationTests(PortalPageTestCase):
         self.assertTrue(VpnDevice.objects.filter(pk=device.pk).exists())
         self.assertEqual(self.add('phone', profile=profile).status, 'pending')
 
+    def test_removal_can_be_left_to_the_administrators(self):
+        profile = self.create_profile('kept', device_limit=1, allow_device_requests=True, prevent_device_removal=True)
+        device = self.add(profile=profile)
+        request = self.add('phone', profile=profile)
+        self.assertEqual(request.status, 'pending')
+        self.act_on(device, 'remove')
+        self.act_on(request, 'remove')
+        self.assertEqual(list(profile.devices.all()), [device])
+        self.assertNotContains(self.open_page(profile), f'devices/{device.uuid}/remove/')
+        VpnProfile.objects.filter(pk=profile.pk).update(prevent_device_removal=False)
+        self.assertContains(self.open_page(profile), f'devices/{device.uuid}/remove/')
+        self.act_on(device, 'remove')
+        self.assertFalse(Peer.objects.exists())
+
     def test_name_cannot_add_lines_to_the_configuration(self):
         for name in ('laptop\nPostUp = id', 'laptop\n', '[Peer]', ''):
             with self.subTest(name=name):

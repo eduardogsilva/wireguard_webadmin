@@ -1,7 +1,9 @@
-import base64
+import logging
 import math
 import os
 import subprocess
+
+logger = logging.getLogger(__name__)
 
 RRD_PEERS_PATH = '/rrd_data/peers'
 # The RRD files keep 5 minute samples for a few days and coarser averages for older periods
@@ -13,9 +15,23 @@ class TrafficHistoryError(Exception):
     pass
 
 
+def peer_rrd_filename(peer_uuid):
+    """Named after the UUID, which stays the same when the keys of the peer are replaced."""
+    return f'{peer_uuid}.rrd'
+
+
 def peer_rrd_path(peer):
-    filename = base64.urlsafe_b64encode(peer.public_key.encode()).decode().replace('=', '')
-    return os.path.join(RRD_PEERS_PATH, f'{filename}.rrd')
+    return os.path.join(RRD_PEERS_PATH, peer_rrd_filename(peer.uuid))
+
+
+def delete_peer_rrd(peer_uuid):
+    """Never raises: a history that could not be deleted is removed later by the cleanup of the rrdtool container."""
+    try:
+        os.remove(os.path.join(RRD_PEERS_PATH, peer_rrd_filename(peer_uuid)))
+    except FileNotFoundError:
+        pass
+    except OSError as error:
+        logger.error('The traffic history of the peer %s was not deleted: %s', peer_uuid, error)
 
 
 def _run_rrdtool(arguments):

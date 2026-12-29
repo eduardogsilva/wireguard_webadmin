@@ -1,4 +1,3 @@
-import base64
 import datetime
 import os
 import subprocess
@@ -27,6 +26,7 @@ from scheduler.models import PeerScheduling, ScheduleProfile
 from user_manager.models import AuthenticationToken, UserAcl
 from vpn_invite.models import InviteSettings, PeerInvite
 from vpn_portal.functions import process_sessions
+from wgrrd.functions import peer_rrd_filename
 from wgwadmlibrary.tools import create_peer_invite, get_peer_invite_data, send_email, user_allowed_peers, \
     user_has_access_to_peer
 from wireguard.models import Peer, PeerStatus, WebadminSettings, WireGuardInstance
@@ -182,11 +182,24 @@ def api_peer_list(request):
             'name': str(peer),
             'public_key': str(peer.public_key),
             'uuid': str(peer.uuid),
-            'rrd_filename' : base64.urlsafe_b64encode(peer.public_key.encode()).decode().replace('=', '') + '.rrd',
+            'rrd_filename': peer_rrd_filename(peer.uuid),
             'last_handshake': peer.peerstatus.last_handshake.isoformat() if hasattr(peer, 'peerstatus') and peer.peerstatus.last_handshake else '',
             'allowed_ips': peer_allowed_ips,
         })
     return JsonResponse(data)
+
+
+@require_http_methods(["GET"])
+def api_rrd_peers(request):
+    """Peers of the traffic collector, which only receives public keys but names the RRD files after the UUID."""
+    api_key = get_api_key('rrdkey')
+    if not api_key or api_key != request.GET.get('rrdkey'):
+        return HttpResponseForbidden()
+    peers = Peer.objects.order_by('created').values_list('uuid', 'public_key', 'wireguard_instance__instance_id')
+    return JsonResponse({'status': 'success', 'peers': [
+        {'uuid': str(peer_uuid), 'public_key': public_key, 'interface': f'wg{instance_id}'}
+        for peer_uuid, public_key, instance_id in peers
+    ]})
 
 
 @require_http_methods(["GET"])

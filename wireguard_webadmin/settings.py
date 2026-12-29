@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     'gatekeeper',
     'app_gateway',
     'vpn_portal',
+    'wgrrd',
 ]
 
 MIDDLEWARE = [

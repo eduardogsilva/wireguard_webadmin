@@ -1,11 +1,16 @@
+import tempfile
+import uuid
+from pathlib import Path
 from unittest.mock import patch
 
 from django.contrib.auth.models import User
+from django.db import transaction
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
+from cluster.tests import create_instance
 from user_manager.models import UserAcl
-from wgrrd.functions import TrafficHistoryError, traffic_history
+from wgrrd.functions import TrafficHistoryError, peer_rrd_path, traffic_history
 from wireguard.models import Peer, PeerGroup, WireGuardInstance
 
 
@@ -102,3 +107,68 @@ class TrafficHistoryViewTests(TestCase):
         self.assertIn('no-store', response['Cache-Control'])
         read.side_effect = TrafficHistoryError('RRD read failed')
         self.assertEqual(self.client.get(self.url).status_code, 503)
+
+
+class PeerHistoryFileTests(TestCase):
+    def setUp(self):
+        rrd_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(rrd_dir.cleanup)
+        self.rrd_dir = Path(rrd_dir.name)
+        patcher = patch('wgrrd.functions.RRD_PEERS_PATH', rrd_dir.name)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.instance = create_instance(0)
+        self.peers = [
+            Peer.objects.create(wireguard_instance=self.instance, public_key=f'peer-{number}') for number in range(3)
+        ]
+        for peer in self.peers:
+            (self.rrd_dir / f'{peer.uuid}.rrd').write_bytes(b'history')
+
+    def files(self):
+        return {path.stem for path in self.rrd_dir.iterdir()}
+
+    def test_history_is_deleted_with_the_peer(self):
+        with self.captureOnCommitCallbacks(execute=True):
+            self.peers[0].delete()
+        self.assertEqual(self.files(), {str(peer.uuid) for peer in self.peers[1:]})
+        with self.captureOnCommitCallbacks(execute=True):
+            Peer.objects.filter(pk=self.peers[1].pk).delete()
+        self.assertEqual(self.files(), {str(self.peers[2].uuid)})
+        with self.captureOnCommitCallbacks(execute=True):
+            self.instance.delete()
+        self.assertEqual(self.files(), set())
+
+    def test_history_is_kept_when_the_deletion_is_undone(self):
+        with self.captureOnCommitCallbacks(execute=True):
+            with self.assertRaises(ValueError), transaction.atomic():
+                self.peers[0].delete()
+                raise ValueError
+        self.assertEqual(len(self.files()), 3)
+
+    def test_peer_is_deleted_even_if_the_history_is_not(self):
+        with patch('wgrrd.functions.os.remove', side_effect=PermissionError), self.assertLogs('wgrrd.functions'):
+            with self.captureOnCommitCallbacks(execute=True):
+                self.peers[0].delete()
+        self.assertEqual(Peer.objects.count(), 2)
+
+    def test_new_keys_keep_the_same_file(self):
+        path = peer_rrd_path(self.peers[0])
+        self.peers[0].public_key = 'replaced'
+        self.peers[0].save()
+        self.assertEqual(peer_rrd_path(self.peers[0]), path)
+        self.assertEqual(self.files(), {str(peer.uuid) for peer in self.peers})
+
+    def test_apis_of_the_collector_and_of_the_peer_list(self):
+        key = str(uuid.uuid4())
+        with patch('api.views.get_api_key', side_effect=lambda name: key if name == 'rrdkey' else None):
+            response = self.client.get('/api/rrd_peers/', {'rrdkey': key})
+            for query in ({}, {'rrdkey': ''}, {'rrdkey': 'wrong'}, {'key': key}):
+                self.assertEqual(self.client.get('/api/rrd_peers/', query).status_code, 403)
+        self.assertEqual(response.json()['peers'], [
+            {'uuid': str(peer.uuid), 'public_key': peer.public_key, 'interface': 'wg0'} for peer in self.peers
+        ])
+        with patch('api.views.get_api_key', return_value=None):
+            self.assertEqual(self.client.get('/api/rrd_peers/').status_code, 403)
+        with patch('api.views.get_api_key', return_value=key):
+            peers = self.client.get('/api/peer_list/', {'key': key}).json()['wg0']['peers']
+        self.assertEqual({peer['rrd_filename'] for peer in peers}, {f'{peer.uuid}.rrd' for peer in self.peers})

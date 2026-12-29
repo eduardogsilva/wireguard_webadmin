@@ -194,8 +194,10 @@ def view_portal_remove_device(request, vpn_profile, device_uuid):
     device = _get_device(request, vpn_profile, device_uuid)
     if device.can_be_removed_by_owner:
         _show_result(request, '', remove_device(device), _('Device removed.'))
-    else:
+    elif device.status == 'blocked':
         _show_result(request, _('This device was blocked by an administrator.'), [])
+    else:
+        _show_result(request, _('Only an administrator can remove this device.'), [])
     return redirect(vpn_profile.portal_path)
 
 

@@ -51,6 +51,8 @@ class VpnProfile(models.Model):
     approve_first_device = models.BooleanField(default=False)
     allow_device_requests = models.BooleanField(default=False)
     show_config_once = models.BooleanField(default=False)
+    # Removing a device also deletes the traffic history of its peer
+    prevent_device_removal = models.BooleanField(default=False)
     # Days, counted from the end of the last session
     remove_unused_after = models.PositiveIntegerField(blank=True, null=True, validators=[MinValueValidator(1)])
     instructions = models.TextField(blank=True, default='')
@@ -109,8 +111,13 @@ class VpnDevice(models.Model):
 
     @property
     def can_be_removed_by_owner(self):
-        """A blocked device stays: removing it would let the user add another one in its place."""
-        return self.status != 'blocked'
+        """
+        A blocked device stays: removing it would let the user add another one in its place. A request can always be
+        canceled.
+        """
+        if self.status == 'pending':
+            return True
+        return self.status != 'blocked' and not self.profile.prevent_device_removal
 
     @property
     def active_session(self):
