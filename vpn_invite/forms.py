@@ -1,10 +1,19 @@
+from crispy_bootstrap5.bootstrap5 import Switch
+from crispy_forms.bootstrap import Tab, TabHolder
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Column, HTML, Layout, Row, Submit
+from crispy_forms.layout import Div, HTML, Layout, Submit
 from django import forms
+from django.urls import reverse_lazy
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
-from wireguard_tools.models import EmailSettings
 from .models import InviteSettings
+
+DOWNLOAD_BUTTON_COUNT = 5
+
+
+def _section_title(title):
+    return HTML(format_html('<h2 class="h6 border-bottom pb-2 mt-4 mb-3">{}</h2>', title))
 
 
 class InviteSettingsForm(forms.ModelForm):
@@ -42,145 +51,107 @@ class InviteSettingsForm(forms.ModelForm):
             'invite_whatsapp_enabled',
         ]
 
+    class Media:
+        js = ('invite-settings.js',)
+
     def __init__(self, *args, **kwargs):
-        super(InviteSettingsForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
-        # Define boolean dropdown choices
-        bool_choices = [(True, _('Enabled')), (False, _('Disabled'))]
-        bool_coerce = lambda x: True if x == 'True' else False
-
-        for field_name in [
-            'download_1_enabled',
-            'download_2_enabled',
-            'download_3_enabled',
-            'download_4_enabled',
-            'download_5_enabled',
-            'enforce_random_password',
-        ]:
-            self.fields[field_name] = forms.TypedChoiceField(
-                choices=bool_choices,
-                coerce=bool_coerce,
-                widget=forms.Select(),
-                required=False,
-                initial=self.instance.__dict__.get(field_name, True) if self.instance and self.instance.pk else True,
-            )
-
-        self.fields['download_1_url'].label = _('URL')
-        self.fields['download_2_url'].label = _('URL')
-        self.fields['download_3_url'].label = _('URL')
-        self.fields['download_4_url'].label = _('URL')
-        self.fields['download_5_url'].label = _('URL')
-        self.fields['download_1_label'].label = _('Text')
-        self.fields['download_2_label'].label = _('Text')
-        self.fields['download_3_label'].label = _('Text')
-        self.fields['download_4_label'].label = _('Text')
-        self.fields['download_5_label'].label = _('Text')
-        self.fields['download_1_enabled'].label = _('Status')
-        self.fields['download_2_enabled'].label = _('Status')
-        self.fields['download_3_enabled'].label = _('Status')
-        self.fields['download_4_enabled'].label = _('Status')
-        self.fields['download_5_enabled'].label = _('Status')
-        self.fields['download_instructions'].label = _('Web Page Instructions')
-        self.fields['invite_email_subject'].label = _('Email Subject')
-        self.fields['invite_email_body'].label = _('Email Message')
-        self.fields['invite_email_enabled'].label = _('Email Enabled')
-        self.fields['invite_whatsapp_body'].label = _('WhatsApp Message')
-        self.fields['invite_whatsapp_enabled'].label = _('WhatsApp Enabled')
-        self.fields['invite_text_body'].label = _('Text Message')
-        self.fields['invite_expiration'].label = _('Expiration (minutes)')
-        self.fields['enforce_random_password'].label = _('Random Password')
         self.fields['invite_url'].label = _('Invite URL')
+        self.fields['invite_url'].help_text = _('Public address that opens the invites. It must end with /invite/.')
         self.fields['required_user_level'].label = _('Required User Level')
+        self.fields['required_user_level'].help_text = _('Lowest user level that can create invites.')
+        self.fields['invite_expiration'].label = _('Expiration (minutes)')
+        self.fields['invite_expiration'].widget.attrs.update({'min': 1, 'max': 1440})
+        self.fields['enforce_random_password'].label = _('Random Password')
+        self.fields['enforce_random_password'].help_text = _(
+            'Create a different password for each invite. When disabled, every invite uses the default password.'
+        )
         self.fields['default_password'].label = _('Default Password')
+        self.fields['default_password'].help_text = _('At least 6 characters.')
         self.fields['random_password_length'].label = _('Random Password Length')
         self.fields['random_password_complexity'].label = _('Random Password Complexity')
+        self.fields['download_instructions'].label = _('Web Page Instructions')
+        self.fields['invite_email_enabled'].label = _('Email Enabled')
+        self.fields['invite_email_subject'].label = _('Email Subject')
+        self.fields['invite_email_body'].label = _('Email Message')
+        self.fields['invite_whatsapp_enabled'].label = _('WhatsApp Enabled')
+        self.fields['invite_whatsapp_body'].label = _('WhatsApp Message')
+        self.fields['invite_text_body'].label = _('Text Message')
+        self.fields['download_instructions'].widget.attrs['rows'] = 5
+        for field_name in ('invite_email_body', 'invite_whatsapp_body', 'invite_text_body'):
+            self.fields.get(field_name).widget.attrs['rows'] = 9
+
+        # The labels are shown once, above the list of buttons
+        download_rows = []
+        for number in range(1, DOWNLOAD_BUTTON_COUNT + 1):
+            for field_suffix, label in (('label', _('Text')), ('url', _('URL')), ('enabled', _('Enabled'))):
+                field = self.fields.get(f'download_{number}_{field_suffix}')
+                field.label = ''
+                field.widget.attrs.update({'aria-label': f'{label} {number}', 'placeholder': label})
+            download_rows.append(Div(
+                Div(Switch(f'download_{number}_enabled'), css_class='col-auto'),
+                Div(f'download_{number}_label', css_class='col-9 col-md-3'),
+                Div(f'download_{number}_url', css_class='col-12 col-md'),
+                css_class='row g-2 align-items-start invite-download',
+            ))
+
         self.helper = FormHelper()
         self.helper.form_method = 'post'
-
         self.helper.layout = Layout(
-            Row(
-                Column(
-                    HTML("<h3>" + _("General Settings") + "</h3>"),
-                    Row(
-                        Column('invite_url', css_class='col-md-12 mb-0'),
+            TabHolder(
+                Tab(
+                    _('General Settings'),
+                    Div(
+                        Div('invite_url', css_class='col-12'),
+                        Div('required_user_level', css_class='col-md-6'),
+                        Div('invite_expiration', css_class='col-md-6'),
+                        css_class='row',
                     ),
-                    Row(
-                        Column('required_user_level', css_class='col-md-6 mb-0'),
-                        Column('invite_expiration', css_class='col-md-6 mb-0'),
+                    _section_title(_('Password')),
+                    Switch('enforce_random_password'),
+                    Div(
+                        Div('random_password_length', css_class='col-md-6'),
+                        Div('random_password_complexity', css_class='col-md-6'),
+                        css_class='row', data_random_password='true',
                     ),
-                    HTML('<hr>'),
-                    Row(
-                        Column(HTML("<h5>User Authentication</h5>"), css_class='col-md-12 mb-0'),
-                        Column('enforce_random_password', css_class='col-md-6 mb-0'),
-                        Column('default_password', css_class='col-md-6 mb-0'),
+                    Div(
+                        Div('default_password', css_class='col-md-6'),
+                        css_class='row', data_random_password='false',
                     ),
-                    Row(
-                        Column('random_password_length', css_class='col-md-6 mb-0'),
-                        Column('random_password_complexity', css_class='col-md-6 mb-0'),
-                    ),
-                    HTML("<hr>"),
-                    Row(
-                        Column(HTML("<h5>" + _("Download Buttons") + "</h5>"), css_class='col-md-12 mb-0'),
-                        Column('download_1_label', css_class='col-md-3 mb-0'),
-                        Column('download_1_url', css_class='col-md-6 mb-0'),
-                        Column('download_1_enabled', css_class='col-md-3 mb-0'),
-                    ),
-                    Row(
-                        Column('download_2_label', css_class='col-md-3 mb-0'),
-                        Column('download_2_url', css_class='col-md-6 mb-0'),
-                        Column('download_2_enabled', css_class='col-md-3 mb-0'),
-                    ),
-                    Row(
-                        Column('download_3_label', css_class='col-md-3 mb-0'),
-                        Column('download_3_url', css_class='col-md-6 mb-0'),
-                        Column('download_3_enabled', css_class='col-md-3 mb-0'),
-                    ),
-                    Row(
-                        Column('download_4_label', css_class='col-md-3 mb-0'),
-                        Column('download_4_url', css_class='col-md-6 mb-0'),
-                        Column('download_4_enabled', css_class='col-md-3 mb-0'),
-                    ),
-                    Row(
-                        Column('download_5_label', css_class='col-md-3 mb-0'),
-                        Column('download_5_url', css_class='col-md-6 mb-0'),
-                        Column('download_5_enabled', css_class='col-md-3 mb-0'),
-                    ),
-
-                    css_class='col-xl-12'),
-                Column(
-                    HTML("<h3>" + _('Message templates') + "</h3>"),
-                    Row(
-                        Column('download_instructions', css_class='col-md-12 mb-0'),
-                    ),
-                    HTML("<hr>"),
-                    Row(
-                        Column(HTML("<h5>" + _("Email Message Template") + "</h5>"), css_class='col-md-12 mb-0'),
-                        Column('invite_email_subject', css_class='col-md-12 mb-0'),
-                        Column('invite_email_body', css_class='col-md-12 mb-0'),
-                    ),
-                    Row(
-                        Column('invite_email_enabled', css_class='col-md-6 mb-0'),
-                    ),
-                    HTML("<hr>"),
-                    Row(
-                        Column(HTML("<h5>" + _("WhatsApp Message Template") + "</h5>"), css_class='col-md-12 mb-0'),
-                        Column('invite_whatsapp_body', css_class='col-md-12 mb-0'),
-                        Column('invite_whatsapp_enabled', css_class='col-md-12 mb-0'),
-                    ),
-                    HTML("<hr>"),
-                    Row(
-                        Column(HTML("<h5>" + _("Text Message Template") + "</h5>"), css_class='col-md-12 mb-0'),
-                        Column('invite_text_body', css_class='col-md-12 mb-0'),
-                    ),
-                    css_class='col-xl-12'),
-            ),
-            Row(
-                Column(
-                    Submit('submit', _('Save')),
-                    HTML(' <a class="btn btn-outline-secondary" href="/vpn_invite/">' + _('Back') + '</a> '),
-                    css_class='col-md-12'
+                    css_id='invite-general',
+                ),
+                Tab(
+                    _('Invite page'),
+                    'download_instructions',
+                    _section_title(_('Download Buttons')),
+                    *download_rows,
+                    css_id='invite-page',
+                ),
+                Tab(
+                    _('Message templates'),
+                    HTML(format_html('<p class="text-body-secondary">{}</p>', format_html(
+                        _('Use {} where the invite link goes. It is required. Use {} for the number of minutes until it '
+                          'expires.'),
+                        format_html('<code>{}</code>', '{invite_url}'),
+                        format_html('<code>{}</code>', '{expire_minutes}'),
+                    ))),
+                    _section_title(_('Email')),
+                    Switch('invite_email_enabled'),
+                    'invite_email_subject',
+                    'invite_email_body',
+                    _section_title(_('WhatsApp')),
+                    Switch('invite_whatsapp_enabled'),
+                    'invite_whatsapp_body',
+                    _section_title(_('Text')),
+                    'invite_text_body',
+                    css_id='invite-messages',
                 ),
             ),
+            Submit('submit', _('Save')),
+            HTML(format_html(
+                ' <a class="btn btn-outline-secondary" href="{}">{}</a>', reverse_lazy('vpn_invite_list'), _('Back')
+            )),
         )
 
     def clean(self):
@@ -201,14 +172,13 @@ class InviteSettingsForm(forms.ModelForm):
                 self.add_error('invite_expiration', _("Expiration (minutes) must be between 1 and 1440."))
 
         # Validate default_password based on enforce_random_password flag
-        default_password = cleaned_data.get('default_password', '')
+        default_password = cleaned_data.get('default_password') or ''
         enforce_random_password = cleaned_data.get('enforce_random_password')
         random_password_length = cleaned_data.get('random_password_length')
         if enforce_random_password is True:
-            if default_password:
-                self.add_error('default_password',
-                               _("Default password must not be provided when random password is enabled."))
-            if random_password_length < 6:
+            # Not used, and hidden in the form
+            default_password = cleaned_data['default_password'] = ''
+            if random_password_length is not None and random_password_length < 6:
                 self.add_error('random_password_length', _("Random password length must be at least 6 characters."))
         else:
             # When random password is disabled, default password must be provided and have at least 6 characters.
@@ -219,7 +189,7 @@ class InviteSettingsForm(forms.ModelForm):
                 self.add_error('default_password', _("Default password must be at least 6 characters long."))
 
         # Validate download buttons: if enabled, the respective text and url fields must not be blank.
-        for i in range(1, 6):
+        for i in range(1, DOWNLOAD_BUTTON_COUNT + 1):
             enabled = cleaned_data.get(f'download_{i}_enabled')
             label = (cleaned_data.get(f'download_{i}_label') or '').strip()
             url = (cleaned_data.get(f'download_{i}_url') or '').strip()
@@ -234,7 +204,7 @@ class InviteSettingsForm(forms.ModelForm):
         message_fields = ['invite_text_body', 'invite_email_subject', 'invite_email_body', 'invite_whatsapp_body']
         if default_password:
             for field in message_fields:
-                content = cleaned_data.get(field, '')
+                content = cleaned_data.get(field) or ''
                 if default_password in content:
                     self.add_error('default_password',
                                    _("Default password must not be contained in any message template. Found at: ") + f"{field.replace('_', ' ')}.")
@@ -242,82 +212,8 @@ class InviteSettingsForm(forms.ModelForm):
         # Validate that all message templates include the placeholder '{invite_url}'
         for field in message_fields:
             if field != 'invite_email_subject':
-                content = cleaned_data.get(field, '')
+                content = cleaned_data.get(field) or ''
                 if '{invite_url}' not in content:
                     self.add_error(field, _("The template must include the placeholder '{invite_url}'."))
 
         return cleaned_data
-
-
-class EmailSettingsForm(forms.ModelForm):
-    class Meta:
-        model = EmailSettings
-        fields = [
-            'smtp_username',
-            'smtp_password',
-            'smtp_host',
-            'smtp_port',
-            'smtp_encryption',
-            'smtp_from_address',
-            'enabled',
-        ]
-
-    def __init__(self, *args, **kwargs):
-        super(EmailSettingsForm, self).__init__(*args, **kwargs)
-
-        # Set custom labels for form fields
-        self.fields['smtp_username'].label = _('Username')
-        self.fields['smtp_password'].label = _('Password')
-        self.fields['smtp_host'].label = _('Host')
-        self.fields['smtp_port'].label = _('Port')
-        self.fields['smtp_encryption'].label = _('Encryption')
-        self.fields['smtp_from_address'].label = _('From Address')
-
-        self.fields['smtp_password'].required = True
-        self.fields['smtp_host'].required = True
-        self.fields['smtp_port'].required = True
-        self.fields['smtp_encryption'].required = True
-        self.fields['smtp_from_address'].required = True
-        self.fields['smtp_username'].required = True
-        self.fields['enabled'].label = _('Enabled')
-
-        # Use PasswordInput widget to hide the password
-        self.fields['smtp_password'].widget = forms.PasswordInput(render_value=False)
-
-        # Ensure that during edit the saved password is not displayed
-        if self.instance and self.instance.pk:
-            self.fields['smtp_password'].initial = ''
-
-        self.helper = FormHelper()
-        self.helper.form_method = 'post'
-        self.helper.layout = Layout(
-            Row(
-                Column('smtp_username', css_class='col-md-4 mb-0'),
-                Column('smtp_password', css_class='col-md-4 mb-0'),
-                Column('smtp_from_address', css_class='col-md-4 mb-0'),
-            ),
-            Row(
-                Column('smtp_host', css_class='col-md-4 mb-0'),
-                Column('smtp_port', css_class='col-md-4 mb-0'),
-                Column('smtp_encryption', css_class='col-md-4 mb-0'),
-            ),
-            Row(
-                Column('enabled', css_class='col-md-4 mb-0'),
-            ),
-            Row(
-                Column(
-                    Submit('submit', _('Save')),
-                    HTML(' <a class="btn btn-outline-secondary" href="/vpn_invite/">' + _('Back') + '</a> '),
-                    css_class='col-md-12'
-                ),
-            )
-        )
-
-    def clean(self):
-        cleaned_data = super().clean()
-        smtp_port = cleaned_data.get('smtp_port')
-        if smtp_port is not None and smtp_port <= 0:
-            self.add_error('smtp_port', _("SMTP port must be between 1 and 65535."))
-
-        return cleaned_data
-

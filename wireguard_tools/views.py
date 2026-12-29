@@ -16,17 +16,21 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from app_gateway.caddy_config_export import auto_apply_caddy_config
 from cluster.models import ClusterSettings, Worker
 from firewall.models import RedirectRule, FirewallSettings
 from firewall.tools import apply_route_policy_rules, generate_firewall_script
+from gatekeeper.models import AuthMethod
 from user_manager.models import UserAcl
 from vpn_invite.models import PeerInvite
 from wgwadmlibrary.tools import user_has_access_to_peer
 from wireguard.models import Peer, PeerAllowedIP, WireGuardInstance
+from wireguard_tools.forms import EmailSettingsForm
 from wireguard_tools.functions import (
     CLUSTER_WIREGUARD_CONFIG_DIR, WIREGUARD_CONFIG_DIR, get_instance_config_dir,
     peer_config_lines, process_lock, stop_primary_interfaces, sync_interface_routes,
 )
+from wireguard_tools.models import EmailSettings
 from wireguard_tools.speed_limits import apply_speed_limits
 
 logger = logging.getLogger(__name__)
@@ -453,3 +457,25 @@ def restart_wireguard_interfaces(request):
             wireguard_instancee.save()
     return redirect("/status/")
 
+
+@login_required
+def view_email_settings(request):
+    if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=50).exists():
+        return render(request, 'access_denied.html', {'page_title': 'Access Denied'})
+    email_settings, email_settings_created = EmailSettings.objects.get_or_create(name='email_settings')
+
+    form = EmailSettingsForm(request.POST or None, instance=email_settings)
+    if form.is_valid():
+        form.save()
+        messages.success(request, _('Email Settings|Settings saved successfully.'))
+        # The App Gateway sends the login codes with these settings
+        if AuthMethod.objects.filter(auth_type='email_code').exists():
+            auto_apply_caddy_config(request)
+        return redirect('email_settings')
+    data = {
+        'email_settings': email_settings,
+        'page_title': _('Email Settings'),
+        'form': form,
+        'form_size': 'col-lg-12'
+    }
+    return render(request, 'generic_form.html', context=data)

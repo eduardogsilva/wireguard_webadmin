@@ -213,7 +213,7 @@ class PageRenderTests(TestCase):
             f'/cluster/worker/view/?uuid={self.worker.uuid}',
             '/vpn_invite/',
             '/vpn_invite/settings/',
-            '/vpn_invite/smtp_settings/',
+            '/tools/smtp_settings/',
             '/manage_api/v2/list/',
             '/manage_api/v2/manage/',
             f'/manage_api/v2/manage/?uuid={self.api_key.uuid}',

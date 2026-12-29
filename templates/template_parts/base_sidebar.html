@@ -37,6 +37,9 @@
         <a href="{% url 'wireguard_server_list' %}" class="nav-link {% if '/server/' in request.path %}active{% endif %}" title="WireGuard">
             <i class="ti ti-settings"></i><span>WireGuard</span>
         </a>
+        <a href="{% url 'email_settings' %}" class="nav-link {% if '/smtp_settings/' in request.path %}active{% endif %}" title="{% trans 'Email' %}">
+            <i class="ti ti-mail"></i><span>{% trans 'Email' %}</span>
+        </a>
         <a href="/vpn_invite/" class="nav-link {% if '/vpn_invite/' in request.path %}active{% endif %}" title="{% trans 'VPN Invite' %}">
             <i class="ti ti-share"></i><span>{% trans 'VPN Invite' %}</span>
         </a>
