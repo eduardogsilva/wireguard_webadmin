@@ -19,6 +19,8 @@ from vpn_invite.models import InviteSettings, PeerInvite
 from wireguard.models import Peer, WireGuardInstance
 from wireguard_tools.models import EmailSettings
 
+SMTP_TIMEOUT_SECONDS = 15
+
 
 def user_has_access_to_instance(user_acl: UserAcl, instance: WireGuardInstance):
     if user_acl.peer_groups.all():
@@ -208,11 +210,11 @@ def send_email(destination, subject, body):
         msg['Message-ID'] = make_msgid(domain=email_settings.smtp_from_address.split('@')[-1])
 
         if email_settings.smtp_encryption.lower() == 'ssl':
-            server = smtplib.SMTP_SSL(email_settings.smtp_host, email_settings.smtp_port)
+            server = smtplib.SMTP_SSL(email_settings.smtp_host, email_settings.smtp_port, timeout=SMTP_TIMEOUT_SECONDS)
         elif email_settings.smtp_encryption.lower() in ['none', 'noauth']:
-            server = smtplib.SMTP(email_settings.smtp_host, email_settings.smtp_port)
+            server = smtplib.SMTP(email_settings.smtp_host, email_settings.smtp_port, timeout=SMTP_TIMEOUT_SECONDS)
         else:
-            server = smtplib.SMTP(email_settings.smtp_host, email_settings.smtp_port)
+            server = smtplib.SMTP(email_settings.smtp_host, email_settings.smtp_port, timeout=SMTP_TIMEOUT_SECONDS)
             server.starttls()
 
         if email_settings.smtp_username and email_settings.smtp_password and email_settings.smtp_encryption.lower() != 'noauth':

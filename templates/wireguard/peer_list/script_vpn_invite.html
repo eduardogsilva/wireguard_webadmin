@@ -116,6 +116,8 @@
                 return;
             }
             if(inviteData && inviteData.uuid) {
+                var button = $(this).prop("disabled", true);
+                $("#inviteMessage").html("<div class='alert alert-info' role='status'><span class='spinner-border spinner-border-sm me-1' aria-hidden='true'></span> {% trans 'Sending email...' %}</div>");
                 // Send invite email via API call
                 $.ajax({
                     url: '/api/peer_invite/',
@@ -146,6 +148,9 @@
                             message = xhr.statusText;
                         }
                         $("#inviteMessage").html("<div class='alert alert-danger'>" + message + "</div>");
+                    },
+                    complete: function() {
+                        button.prop("disabled", false);
                     }
                 });
             } else {
