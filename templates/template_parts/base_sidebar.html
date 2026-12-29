@@ -5,53 +5,58 @@
         <a href="/status/" class="nav-link {% if '/status/' in request.path %}active{% endif %}" title="{% trans 'Status' %}">
             <i class="ti ti-dashboard"></i><span>{% trans 'Status' %}</span>
         </a>
+        <div class="nav-title"><span>VPN</span></div>
         <a href="/peer/list/" class="nav-link {% if '/peer/' in request.path %}active{% endif %}" title="Peers">
             <i class="ti ti-users"></i><span>Peers</span>
-        </a>
-        <a href="{% url 'scheduler_profile_list' %}" class="nav-link {% if '/scheduler/' in request.path %}active{% endif %}" title="{% trans 'Scheduler' %}">
-            <i class="ti ti-calendar"></i><span>{% trans 'Scheduler' %}</span>
         </a>
         <a href="/routing-templates/list/" class="nav-link {% if '/routing-templates/' in request.path %}active{% endif %}" title="{% trans 'Routing Templates' %}">
             <i class="ti ti-route"></i><span>{% trans 'Routing Templates' %}</span>
         </a>
-        <hr>
-        <a href="/dns/" class="nav-link {% if '/dns/' in request.path %}active{% endif %}" title="DNS">
-            <i class="ti ti-address-book"></i><span>DNS</span>
+        <a href="{% url 'scheduler_profile_list' %}" class="nav-link {% if '/scheduler/' in request.path %}active{% endif %}" title="{% trans 'Scheduler' %}">
+            <i class="ti ti-calendar"></i><span>{% trans 'Scheduler' %}</span>
         </a>
-        <a href="/firewall/rule_list/" class="nav-link {% if '/firewall/' in request.path %}active{% endif %}" title="Firewall">
-            <i class="ti ti-shield-check"></i><span>Firewall</span>
+        <a href="{% url 'speed_profile_list' %}" class="nav-link {% if '/speed_profiles/' in request.path %}active{% endif %}" title="{% trans 'Speed Profiles' %}">
+            <i class="ti ti-gauge"></i><span>{% trans 'Speed Profiles' %}</span>
         </a>
+        <a href="{% url 'wireguard_server_list' %}" class="nav-link {% if '/server/' in request.path %}active{% endif %}" title="WireGuard">
+            <i class="ti ti-settings"></i><span>WireGuard</span>
+        </a>
+        <div class="nav-title"><span>{% trans 'Access' %}</span></div>
         <a href="/gatekeeper/" class="nav-link {% if '/gatekeeper/' in request.path %}active{% endif %}" title="Gatekeeper">
             <i class="ti ti-building-castle"></i><span>Gatekeeper</span>
         </a>
         <a href="/app_gateway/" class="nav-link {% if '/app_gateway/' in request.path %}active{% endif %}" title="App Gateway">
             <i class="ti ti-topology-star"></i><span>App Gateway</span>
         </a>
-        <a href="/console/" class="nav-link {% if '/console/' in request.path %}active{% endif %}" title="Console">
-            <i class="ti ti-terminal"></i><span>Console</span>
-        </a>
-        <hr>
-        <a href="/user/list/" class="nav-link {% if '/user/' in request.path and 'gatekeeper' not in request.path %}active{% endif %}" title="{% trans 'User Manager' %}">
-            <i class="ti ti-users"></i><span>{% trans 'User Manager' %}</span>
-        </a>
-        <a href="{% url 'wireguard_server_list' %}" class="nav-link {% if '/server/' in request.path %}active{% endif %}" title="WireGuard">
-            <i class="ti ti-settings"></i><span>WireGuard</span>
-        </a>
-        <a href="{% url 'email_settings' %}" class="nav-link {% if '/smtp_settings/' in request.path %}active{% endif %}" title="{% trans 'Email' %}">
-            <i class="ti ti-mail"></i><span>{% trans 'Email' %}</span>
+        <a href="{% url 'vpn_portal_list' %}{% if pending_vpn_devices %}?tab=requests{% endif %}" class="nav-link {% if '/vpn_portal/' in request.path %}active{% endif %}" title="{% trans 'VPN Portal' %}">
+            <i class="ti ti-door-enter"></i><span>{% trans 'VPN Portal' %}</span>
+            {% if pending_vpn_devices %}<span class="badge text-bg-warning ms-auto" title="{% trans 'Device requests' %}">{{ pending_vpn_devices }}</span>{% endif %}
         </a>
         <a href="/vpn_invite/" class="nav-link {% if '/vpn_invite/' in request.path %}active{% endif %}" title="{% trans 'VPN Invite' %}">
             <i class="ti ti-share"></i><span>{% trans 'VPN Invite' %}</span>
         </a>
-        <a href="{% url 'vpn_portal_list' %}{% if pending_vpn_devices %}?tab=requests{% endif %}" class="nav-link {% if '/vpn_portal/' in request.path %}active{% endif %}" title="{% trans 'VPN Portal' %}">
-            <i class="ti ti-door-enter"></i><span>{% trans 'VPN Portal' %}</span>
-            {% if pending_vpn_devices %}<span class="badge text-bg-warning ms-auto" title="{% trans 'Device requests' %}">{{ pending_vpn_devices }}</span>{% endif %}
+        <div class="nav-title"><span>{% trans 'Network' %}</span></div>
+        <a href="/dns/" class="nav-link {% if '/dns/' in request.path %}active{% endif %}" title="DNS">
+            <i class="ti ti-address-book"></i><span>DNS</span>
+        </a>
+        <a href="/firewall/rule_list/" class="nav-link {% if '/firewall/' in request.path %}active{% endif %}" title="Firewall">
+            <i class="ti ti-shield-check"></i><span>Firewall</span>
+        </a>
+        <div class="nav-title"><span>{% trans 'System' %}</span></div>
+        <a href="/user/list/" class="nav-link {% if '/user/' in request.path and 'gatekeeper' not in request.path %}active{% endif %}" title="{% trans 'User Manager' %}">
+            <i class="ti ti-users"></i><span>{% trans 'User Manager' %}</span>
+        </a>
+        <a href="{% url 'email_settings' %}" class="nav-link {% if '/smtp_settings/' in request.path %}active{% endif %}" title="{% trans 'Email' %}">
+            <i class="ti ti-mail"></i><span>{% trans 'Email' %}</span>
         </a>
         <a href="/manage_api/v2/list/" class="nav-link {% if '/manage_api/' in request.path %}active{% endif %}" title="{% trans 'API Keys' %}">
             <i class="ti ti-key"></i><span>{% trans 'API Keys' %}</span>
         </a>
         <a href="/cluster/" class="nav-link {% if '/cluster/' in request.path %}active{% endif %}" title="{% trans 'Cluster' %}">
             <i class="ti ti-server"></i><span>{% trans 'Cluster' %}</span>
+        </a>
+        <a href="/console/" class="nav-link {% if '/console/' in request.path %}active{% endif %}" title="Console">
+            <i class="ti ti-terminal"></i><span>Console</span>
         </a>
     </nav>
 </aside>

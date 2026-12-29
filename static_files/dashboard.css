@@ -62,7 +62,14 @@ a { text-decoration: none; }
     padding: 7px;
 }
 #navigation .nav { gap: 3px; }
-#navigation hr { margin: 10px 12px; opacity: .13; }
+#navigation .nav-title {
+    margin: 14px 12px 4px;
+    color: #7f96b5;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
 #navigation .nav-link {
     display: flex;
     align-items: center;
@@ -205,6 +212,10 @@ h1 {
     .workspace { margin-left: var(--rail); }
     .compact { --rail: 76px; }
     .compact #navigation span { display: none; }
+    .compact #navigation .nav-title {
+        margin: 8px 12px;
+        border-top: 1px solid rgba(255, 255, 255, .13);
+    }
     .compact #navigation .nav-link, .compact .brand { justify-content: center; padding-inline: 0; }
 }
 @media (max-width: 575px) {
