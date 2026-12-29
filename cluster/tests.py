@@ -470,17 +470,36 @@ class DistributedModeTests(ClusterTestMixin, TestCase):
         self.set_mode(cluster_mode='mirror')
         self.assertEqual(len(get_config_servers(self.worker_instance)), 3)
 
-    def test_worker_with_instances_cannot_be_deleted(self):
-        user = User.objects.create_user(username='cluster-admin', password='unused-test-password')
-        UserAcl.objects.create(user=user, user_level=50)
+    def delete_worker(self, worker, confirmation='delete'):
+        user, created = User.objects.get_or_create(username='cluster-admin')
+        UserAcl.objects.get_or_create(user=user, defaults={'user_level': 50})
         self.client.force_login(user)
+        return self.client.get(
+            f'/cluster/worker/manage/?uuid={worker.uuid}&action=delete&confirmation={confirmation}'
+        )
 
-        response = self.client.get(f'/cluster/worker/manage/?uuid={self.worker.uuid}&action=delete&confirmation=delete')
+    def test_worker_with_instances_cannot_be_deleted(self):
+        response = self.delete_worker(self.worker)
         self.assertRedirects(response, f'/cluster/worker/view/?uuid={self.worker.uuid}', fetch_redirect_response=False)
         self.assertTrue(Worker.objects.filter(pk=self.worker.pk).exists())
 
-        self.client.get(f'/cluster/worker/manage/?uuid={self.worker_b.uuid}&action=delete&confirmation=delete')
+        self.delete_worker(self.worker_b)
         self.assertFalse(Worker.objects.filter(pk=self.worker_b.pk).exists())
+
+    @override_settings(AUTO_APPLY=False)
+    def test_deleting_a_worker_removes_its_exported_files(self):
+        export_caddy_config(self.export_dir)
+        workers_export_dir = os.path.join(self.export_dir, 'cluster')
+        both_workers = {str(self.worker.uuid), str(self.worker_b.uuid)}
+        self.assertEqual(set(os.listdir(workers_export_dir)), both_workers)
+
+        # Refused: this worker has instances, and the other one is not confirmed
+        self.delete_worker(self.worker)
+        self.delete_worker(self.worker_b, confirmation='wrong')
+        self.assertEqual(set(os.listdir(workers_export_dir)), both_workers)
+
+        self.delete_worker(self.worker_b)
+        self.assertEqual(os.listdir(workers_export_dir), [str(self.worker.uuid)])
 
 
 class AgentGatewaySessionsTests(TestCase):

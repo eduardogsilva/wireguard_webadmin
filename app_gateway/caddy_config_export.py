@@ -361,11 +361,22 @@ def caddy_export_pending():
     return settings.CADDY_ENABLED and has_pending_export(CADDY_EXPORT_DIR)
 
 
+def _get_export_dirs():
+    if settings.DEBUG:
+        return [CADDY_EXPORT_DIR, os.path.join(settings.BASE_DIR, 'containers', 'caddy', 'config_files')]
+    return [CADDY_EXPORT_DIR]
+
+
 def apply_caddy_config():
     """Export the configuration read by Caddy, the auth-gateway and the cluster workers."""
-    export_caddy_config(CADDY_EXPORT_DIR)
-    if settings.DEBUG:
-        export_caddy_config(os.path.join(settings.BASE_DIR, 'containers', 'caddy', 'config_files'))
+    for export_dir in _get_export_dirs():
+        export_caddy_config(export_dir)
+
+
+def delete_worker_export(worker):
+    """The files have passwords and client secrets, so they must not wait for the next export to be removed."""
+    for export_dir in _get_export_dirs():
+        shutil.rmtree(get_worker_export_dir(export_dir, worker), ignore_errors=True)
 
 
 def auto_apply_caddy_config(request):

@@ -8,7 +8,7 @@ from django.utils.dateparse import parse_datetime
 from django.utils.translation import gettext_lazy as _
 
 from api.models import WireguardStatusCache
-from app_gateway.caddy_config_export import auto_apply_caddy_config
+from app_gateway.caddy_config_export import auto_apply_caddy_config, delete_worker_export
 from app_gateway.setup_defaults import get_webadmin_hostnames
 from user_manager.models import UserAcl
 from wireguard.models import WireGuardInstance
@@ -159,6 +159,7 @@ def worker_manage(request):
             if request.GET.get('confirmation') == 'delete':
                 try:
                     worker.delete()
+                    delete_worker_export(worker)
                     messages.success(request, _('Worker deleted|Worker deleted: ') + worker_name)
                 except ProtectedError:
                     messages.warning(request, _(
