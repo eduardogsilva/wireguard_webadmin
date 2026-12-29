@@ -5371,10 +5371,8 @@ msgstr "Zrušiť žiadosť"
 
 #: templates/vpn_portal/portal/profile.html:132
 #: templates/wireguard/traffic_history.html:7
-#, fuzzy
-#| msgid "Peer Traffic"
 msgid "Traffic"
-msgstr "Komunikácia peer"
+msgstr "Prenos dát"
 
 #: templates/vpn_portal/portal/profile.html:142
 msgid "Add another device"
@@ -6657,7 +6655,7 @@ msgstr "Zobraziť konfiguráciu iba raz"
 
 #: vpn_portal/forms.py:65
 msgid "Prevent users from removing their devices"
-msgstr ""
+msgstr "Zabrániť používateľom odoberať svoje zariadenia"
 
 #: vpn_portal/forms.py:66
 msgid "Remove unused devices after (days)"
@@ -6692,6 +6690,8 @@ msgid ""
 "Deleting the peer also deletes its traffic history. Suspend it to keep the "
 "history between sessions."
 msgstr ""
+"Odstránením peera sa odstráni aj jeho história prenosu. Ak chcete zachovať "
+"históriu medzi reláciami, peer pozastavte."
 
 #: vpn_portal/forms.py:78
 msgid ""
@@ -6699,6 +6699,9 @@ msgid ""
 "remove devices, and unused devices are still removed after the time set "
 "above."
 msgstr ""
+"Odobratím zariadenia sa odstráni jeho história prenosu. Správcovia môžu "
+"zariadenia naďalej odoberať a nepoužívané zariadenia sa naďalej odoberajú po "
+"uplynutí času nastaveného vyššie."
 
 #: vpn_portal/forms.py:82
 msgid ""
@@ -7079,10 +7082,8 @@ msgid "This device was blocked by an administrator."
 msgstr "Toto zariadenie zablokoval správca."
 
 #: vpn_portal/views_portal.py:205
-#, fuzzy
-#| msgid "An administrator must approve this device."
 msgid "Only an administrator can remove this device."
-msgstr "Toto zariadenie musí schváliť správca."
+msgstr "Toto zariadenie môže odobrať iba správca."
 
 #: vpn_portal/views_portal.py:230
 msgid "Activate access to get a new configuration."

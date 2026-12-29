@@ -5463,10 +5463,8 @@ msgstr "Annuler la demande"
 
 #: templates/vpn_portal/portal/profile.html:132
 #: templates/wireguard/traffic_history.html:7
-#, fuzzy
-#| msgid "Peer Traffic"
 msgid "Traffic"
-msgstr "Trafic du peer"
+msgstr "Trafic"
 
 #: templates/vpn_portal/portal/profile.html:142
 msgid "Add another device"
@@ -6760,7 +6758,7 @@ msgstr "Afficher la configuration une seule fois"
 
 #: vpn_portal/forms.py:65
 msgid "Prevent users from removing their devices"
-msgstr ""
+msgstr "Empêcher les utilisateurs de retirer leurs appareils"
 
 #: vpn_portal/forms.py:66
 msgid "Remove unused devices after (days)"
@@ -6796,6 +6794,8 @@ msgid ""
 "Deleting the peer also deletes its traffic history. Suspend it to keep the "
 "history between sessions."
 msgstr ""
+"La suppression du peer efface aussi son historique de trafic. Suspendez-le "
+"pour conserver l'historique entre les sessions."
 
 #: vpn_portal/forms.py:78
 msgid ""
@@ -6803,6 +6803,9 @@ msgid ""
 "remove devices, and unused devices are still removed after the time set "
 "above."
 msgstr ""
+"Le retrait d'un appareil efface son historique de trafic. Les "
+"administrateurs peuvent toujours retirer des appareils, et les appareils "
+"inutilisés sont toujours retirés après le délai défini ci-dessus."
 
 #: vpn_portal/forms.py:82
 msgid ""
@@ -7202,10 +7205,8 @@ msgid "This device was blocked by an administrator."
 msgstr "Cet appareil a été bloqué par un administrateur."
 
 #: vpn_portal/views_portal.py:205
-#, fuzzy
-#| msgid "An administrator must approve this device."
 msgid "Only an administrator can remove this device."
-msgstr "Un administrateur doit approuver cet appareil."
+msgstr "Seul un administrateur peut retirer cet appareil."
 
 #: vpn_portal/views_portal.py:230
 msgid "Activate access to get a new configuration."
