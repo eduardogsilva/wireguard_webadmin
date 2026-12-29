@@ -7,13 +7,10 @@ from django.urls import reverse_lazy
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
+from wireguard_tools.form_layout import section_title
 from .models import InviteSettings
 
 DOWNLOAD_BUTTON_COUNT = 5
-
-
-def _section_title(title):
-    return HTML(format_html('<h2 class="h6 border-bottom pb-2 mt-4 mb-3">{}</h2>', title))
 
 
 class InviteSettingsForm(forms.ModelForm):
@@ -52,7 +49,7 @@ class InviteSettingsForm(forms.ModelForm):
         ]
 
     class Media:
-        js = ('invite-settings.js',)
+        js = ('form-tabs.js', 'invite-settings.js')
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -108,7 +105,7 @@ class InviteSettingsForm(forms.ModelForm):
                         Div('invite_expiration', css_class='col-md-6'),
                         css_class='row',
                     ),
-                    _section_title(_('Password')),
+                    section_title(_('Password')),
                     Switch('enforce_random_password'),
                     Div(
                         Div('random_password_length', css_class='col-md-6'),
@@ -124,7 +121,7 @@ class InviteSettingsForm(forms.ModelForm):
                 Tab(
                     _('Invite page'),
                     'download_instructions',
-                    _section_title(_('Download Buttons')),
+                    section_title(_('Download Buttons')),
                     *download_rows,
                     css_id='invite-page',
                 ),
@@ -136,14 +133,14 @@ class InviteSettingsForm(forms.ModelForm):
                         format_html('<code>{}</code>', '{invite_url}'),
                         format_html('<code>{}</code>', '{expire_minutes}'),
                     ))),
-                    _section_title(_('Email')),
+                    section_title(_('Email')),
                     Switch('invite_email_enabled'),
                     'invite_email_subject',
                     'invite_email_body',
-                    _section_title(_('WhatsApp')),
+                    section_title(_('WhatsApp')),
                     Switch('invite_whatsapp_enabled'),
                     'invite_whatsapp_body',
-                    _section_title(_('Text')),
+                    section_title(_('Text')),
                     'invite_text_body',
                     css_id='invite-messages',
                 ),

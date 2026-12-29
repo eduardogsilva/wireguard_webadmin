@@ -1,14 +1,18 @@
 import ipaddress
 
+from crispy_bootstrap5.bootstrap5 import Switch
+from crispy_forms.bootstrap import PrependedText, Tab, TabHolder
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Div, HTML, Layout, Submit
 from django import forms
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from gatekeeper.forms import add_auth_method_errors
 from gatekeeper.models import AuthMethod, IDENTITY_AUTH_TYPES
 from routing_templates.models import RoutingTemplate
 from vpn_portal.models import VpnProfile
+from wireguard_tools.form_layout import section_title
 from wireguard_tools.icon_picker import IconField, IconPicker
 
 
@@ -27,6 +31,9 @@ class VpnProfileForm(forms.ModelForm):
         help_text=_('Leave empty to use the default template of the instance.'),
     )
     icon = IconField(label=_('Peer icon'), help_text=_('Used for all peers of this profile, including existing ones.'))
+
+    class Media:
+        js = ('form-tabs.js', 'vpn-profile-form.js')
 
     class Meta:
         model = VpnProfile
@@ -72,6 +79,9 @@ class VpnProfileForm(forms.ModelForm):
             'instructions': _('Shown to users after they sign in.'),
         }
         widgets = {
+            'methods': forms.CheckboxSelectMultiple(),
+            'groups': forms.CheckboxSelectMultiple(),
+            'suspend_mode': forms.RadioSelect(),
             'valid_from': forms.DateTimeInput(attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'),
             'valid_to': forms.DateTimeInput(attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'),
             'instructions': forms.Textarea(attrs={'rows': 4}),
@@ -87,54 +97,67 @@ class VpnProfileForm(forms.ModelForm):
                 'The instance cannot be changed while the profile has devices.'
             )
 
+        local_password_methods = self.fields['methods'].queryset.filter(auth_type='local_password')
+
         self.helper = FormHelper()
         self.helper.form_method = 'post'
         self.helper.layout = Layout(
-            Div(
-                Div('name', css_class='col-md-6'),
-                Div('slug', css_class='col-md-6'),
-                Div('wireguard_instance', css_class='col-md-6'),
-                Div('active', css_class='col-md-6'),
-                css_class='row',
+            TabHolder(
+                Tab(
+                    _('Profile'),
+                    Switch('active'),
+                    Div(
+                        Div('name', css_class='col-md-6'),
+                        Div('wireguard_instance', css_class='col-md-6'),
+                        Div(PrependedText('slug', '/portal/'), css_class='col-12'),
+                        css_class='row',
+                    ),
+                    section_title(_('Authentication')),
+                    'methods',
+                    Div(
+                        'groups',
+                        data_local_password_methods=' '.join(str(method.pk) for method in local_password_methods),
+                    ),
+                    'instructions',
+                    css_id='vpn-profile-general',
+                ),
+                Tab(
+                    _('Session'),
+                    Div(
+                        Div('session_duration', css_class='col-md-6'),
+                        Div('schedule_profile', css_class='col-md-6'),
+                        Div('valid_from', css_class='col-md-6'),
+                        Div('valid_to', css_class='col-md-6'),
+                        css_class='row',
+                    ),
+                    'suspend_mode',
+                    css_id='vpn-profile-session',
+                ),
+                Tab(
+                    _('Network'),
+                    Div(
+                        Div('address_pool', css_class='col-12'),
+                        Div('routing_template', css_class='col-md-6'),
+                        Div('speed_profile', css_class='col-md-6'),
+                        Div('peer_group', css_class='col-md-6'),
+                        css_class='row',
+                    ),
+                    css_id='vpn-profile-network',
+                ),
+                Tab(
+                    _('Devices'),
+                    'device_limit',
+                    'remove_unused_after',
+                    Switch('approve_first_device'),
+                    Switch('allow_device_requests'),
+                    Switch('show_config_once'),
+                    IconPicker('icon'),
+                    css_id='vpn-profile-devices',
+                ),
             ),
-            HTML(f'<h2 class="h6 border-bottom pb-2 mt-3">{_("Authentication")}</h2>'),
             Div(
-                Div('methods', css_class='col-md-12'),
-                Div('groups', css_class='col-md-12'),
-                css_class='row',
-            ),
-            HTML(f'<h2 class="h6 border-bottom pb-2 mt-3">{_("Session")}</h2>'),
-            Div(
-                Div('session_duration', css_class='col-md-6'),
-                Div('schedule_profile', css_class='col-md-6'),
-                Div('valid_from', css_class='col-md-6'),
-                Div('valid_to', css_class='col-md-6'),
-                Div('suspend_mode', css_class='col-md-12'),
-                css_class='row',
-            ),
-            HTML(f'<h2 class="h6 border-bottom pb-2 mt-3">{_("Network")}</h2>'),
-            Div(
-                Div('address_pool', css_class='col-md-6'),
-                Div('routing_template', css_class='col-md-6'),
-                Div('speed_profile', css_class='col-md-6'),
-                Div('peer_group', css_class='col-md-6'),
-                css_class='row',
-            ),
-            HTML(f'<h2 class="h6 border-bottom pb-2 mt-3">{_("Devices")}</h2>'),
-            Div(
-                Div('device_limit', css_class='col-md-6'),
-                Div('remove_unused_after', css_class='col-md-6'),
-                Div('approve_first_device', css_class='col-md-12'),
-                Div('allow_device_requests', css_class='col-md-12'),
-                Div('show_config_once', css_class='col-md-12'),
-                Div(IconPicker('icon'), css_class='col-md-12'),
-                Div('instructions', css_class='col-md-12'),
-                css_class='row',
-            ),
-            Div(
-                Submit('submit', _('Save'), css_class='btn btn-primary'),
-                HTML(f'<a href="{cancel_url}" class="btn btn-outline-secondary">{_("Back")}</a>'),
-                css_class='col-md-12',
+                Submit('submit', _('Save')),
+                HTML(format_html('<a href="{}" class="btn btn-outline-secondary">{}</a>', cancel_url, _('Back'))),
             ),
         )
 

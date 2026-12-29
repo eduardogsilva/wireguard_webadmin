@@ -40,6 +40,9 @@ main > .form-panel,
     height: 1.1rem;
     margin-top: .13rem;
 }
+.form-panel .form-check-input:not(:checked, .is-invalid) {
+    border-color: color-mix(in srgb, var(--bs-secondary-color) 65%, transparent);
+}
 .form-panel .form-check-label { cursor: pointer; }
 .form-panel .form-switch { padding-left: 2.85rem; }
 .form-panel .form-switch .form-check-input {
@@ -92,6 +95,7 @@ main > .form-panel,
 @media (max-width: 575px) {
     .form-layout { --bs-gutter-y: 1rem; }
     .form-panel .btn { white-space: normal; }
+    .form-panel .nav-tabs .nav-link { padding-inline: .5rem; }
     .form-panel form div:has(> input[type="submit"]) > .btn { flex: 1 1 auto; }
     .form-panel .btn-outline-danger { margin-inline-start: 0; }
 }
