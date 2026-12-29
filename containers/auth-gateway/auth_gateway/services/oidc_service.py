@@ -1,12 +1,16 @@
 import hashlib
 import logging
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 from authlib.integrations.starlette_client import OAuth, OAuthError
 
 from auth_gateway.models.auth import OIDCMethodModel
 
 logger = logging.getLogger("uvicorn.error")
+
+# Google refuses prompt=login: asking for the account is the closest it has
+GOOGLE_PROVIDER_HOST = "accounts.google.com"
 
 
 class OIDCLoginError(Exception):
@@ -47,8 +51,12 @@ class OIDCService:
         return client
 
     async def build_authorization_redirect(self, request, method_name: str, method: OIDCMethodModel, redirect_uri: str, state: str, nonce: str):
+        # Otherwise the provider answers with its own session, and the user is logged in again right after a logout
+        prompt = "select_account" if urlsplit(method.provider).hostname == GOOGLE_PROVIDER_HOST else "login"
         try:
-            return await self._client(method).authorize_redirect(request, redirect_uri, state=state, nonce=nonce)
+            return await self._client(method).authorize_redirect(
+                request, redirect_uri, state=state, nonce=nonce, prompt=prompt
+            )
         except Exception as error:
             # Any answer of the provider can be wrong: unreachable, not JSON or without the expected fields
             logger.warning("OIDC provider of method '%s' is unavailable: %s: %s", method_name, type(error).__name__, error)

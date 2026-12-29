@@ -6,8 +6,10 @@ import time
 import unittest
 from base64 import b64decode
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
+from authlib.integrations.starlette_client import StarletteOAuth2App
 from fastapi.testclient import TestClient
 from joserfc import jwt
 from joserfc.jwk import RSAKey
@@ -140,6 +142,17 @@ class OIDCLoginTests(OIDCGatewayTestCase):
         self.assertEqual(self.finish(self.state(response)).status_code, 200)
         access = self.access()
         self.assertEqual((access.status_code, access.headers["x-auth-email"], access.headers["x-auth-factors"]), (200, "alice@example.test", "oidc"))
+
+    def test_provider_asks_for_the_account_after_a_logout(self):
+        def requested_prompt():
+            return parse_qs(urlsplit(self.start().headers["location"]).query).get("prompt")
+
+        self.assertEqual(requested_prompt(), ["login"])
+
+        self.write_method(provider="https://accounts.google.com")
+        metadata = {"authorization_endpoint": "https://accounts.google.com/o/oauth2/v2/auth"}
+        with patch.object(StarletteOAuth2App, "load_server_metadata", return_value=metadata):
+            self.assertEqual(requested_prompt(), ["select_account"])
 
     def test_wrong_nonce_and_state_of_another_browser_or_repeated_are_refused(self):
         response = self.start()
