@@ -3,7 +3,7 @@
 {% url 'delete_gatekeeper_auth_method' as delete_url %}
 <div class="table-toolbar">
     {% if auth_methods %}
-        {% include 'gatekeeper/table_controls.html' %}
+        {% include 'template_parts/table_controls.html' %}
     {% endif %}
     <a href="{{ edit_url }}" class="btn btn-primary ms-auto">
         <i class="ti ti-plus"></i> {% trans 'Add Auth Method' %}
@@ -11,7 +11,7 @@
 </div>
 
 {% if auth_methods %}
-    <table class="table table-striped table-hover w-100 gatekeeper-table" id="gatekeeper-{{ active_tab }}-table">
+    <table class="table table-striped table-hover w-100 data-table" id="gatekeeper-{{ active_tab }}-table">
         <thead>
             <tr>
                 <th>{% trans 'Name' %}</th>
@@ -32,7 +32,7 @@
                         {% endif %}
                     </td>
                     <td>{{ method.get_auth_type_display }}</td>
-                    {% include 'gatekeeper/row_actions.html' with uuid=method.uuid edit_url=edit_url delete_url=delete_url only %}
+                    {% include 'template_parts/table_row_actions.html' with uuid=method.uuid edit_url=edit_url delete_url=delete_url only %}
                 </tr>
             {% endfor %}
         </tbody>

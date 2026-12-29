@@ -29,6 +29,22 @@ def _warn_apply_errors(request, errors):
         messages.warning(request, _('Configuration not fully applied') + '|' + '; '.join(errors))
 
 
+def _get_table_filters(tab, profiles):
+    """Filters shown above the table of a tab. The name of each one is the data attribute of the rows it compares."""
+    if tab == 'profiles':
+        return []
+    table_filters = [{
+        'name': 'filter', 'label': _('Profile'), 'options': [(profile.uuid, profile.name) for profile in profiles],
+    }]
+    if tab == 'devices':
+        statuses = [(value, label) for value, label in VpnDevice.STATUS_CHOICES if value != 'pending']
+        table_filters.append({'name': 'status', 'label': _('Status'), 'options': statuses})
+    elif tab == 'sessions':
+        statuses = [('active', _('Active')), ('ended', _('Ended'))]
+        table_filters.append({'name': 'status', 'label': _('Status'), 'options': statuses})
+    return table_filters
+
+
 @login_required
 def view_vpn_portal_list(request):
     user_acl = get_object_or_404(UserAcl, user=request.user)
@@ -45,6 +61,8 @@ def view_vpn_portal_list(request):
         'page_title': _('VPN Portal'),
         'active_tab': tab,
         'user_acl': user_acl,
+        'table_filters': _get_table_filters(tab, profiles),
+        'column_picker': tab == 'sessions',
         'request_count': devices.filter(status='pending').count(),
     }
     if tab == 'profiles':

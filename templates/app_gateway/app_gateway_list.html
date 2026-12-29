@@ -1,274 +1,65 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n %}
 
 {% block content %}
 {% include 'app_gateway/caddy_disabled_alert.html' %}
 {% include 'app_gateway/pending_export_alert.html' %}
 <div class="card">
     <div class="card-body">
-
         <ul class="nav nav-tabs" role="tablist">
             <li class="nav-item">
-                <a class="nav-link {% if active_tab == 'applications' or active_tab == 'hosts' %}active{% endif %}"
-                   href="{% url 'app_gateway_list' %}?tab=applications" role="tab">
+                <a class="nav-link {% if active_tab == 'applications' %}active{% endif %}" href="{% url 'app_gateway_list' %}?tab=applications" role="tab">
                     {% trans 'Applications' %}
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {% if active_tab == 'policies' %}active{% endif %}"
-                   href="{% url 'app_gateway_list' %}?tab=policies" role="tab">
+                <a class="nav-link {% if active_tab == 'hosts' %}active{% endif %}" href="{% url 'app_gateway_list' %}?tab=hosts" role="tab">
+                    {% trans 'Hosts' %}
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_tab == 'policies' %}active{% endif %}" href="{% url 'app_gateway_list' %}?tab=policies" role="tab">
                     {% trans 'Access Policies' %}
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {% if active_tab == 'dns_credentials' %}active{% endif %}"
-                   href="{% url 'app_gateway_list' %}?tab=dns_credentials" role="tab">
+                <a class="nav-link {% if active_tab == 'dns_credentials' %}active{% endif %}" href="{% url 'app_gateway_list' %}?tab=dns_credentials" role="tab">
                     {% trans 'DNS Credentials' %}
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {% if active_tab == 'sessions' %}active{% endif %}"
-                   href="{% url 'app_gateway_list' %}?tab=sessions" role="tab">
+                <a class="nav-link {% if active_tab == 'sessions' %}active{% endif %}" href="{% url 'app_gateway_list' %}?tab=sessions" role="tab">
                     {% trans 'Sessions' %}
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link {% if active_tab == 'restrictions' %}active{% endif %}"
-                   href="{% url 'app_gateway_list' %}?tab=restrictions" role="tab">
+                <a class="nav-link {% if active_tab == 'restrictions' %}active{% endif %}" href="{% url 'app_gateway_list' %}?tab=restrictions" role="tab">
                     {% trans 'Restricted IPs' %}
                 </a>
             </li>
         </ul>
 
-        <div class="tab-content mt-4">
-
-            {% if active_tab == 'applications' or active_tab == 'hosts' %}
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="btn-group">
-                        <a href="{% url 'app_gateway_list' %}?tab=applications"
-                           class="btn {% if active_tab == 'applications' %}btn-primary{% else %}btn-outline-primary{% endif %}">
-                            {% trans 'Applications' %}
-                        </a>
-                        <a href="{% url 'app_gateway_list' %}?tab=hosts"
-                           class="btn {% if active_tab == 'hosts' %}btn-primary{% else %}btn-outline-primary{% endif %}">
-                            {% trans 'Hosts' %}
-                        </a>
-                    </div>
-                    {% if active_tab == 'applications' %}
-                    <div>
-                        {% if caddy_enabled %}
-                        <form method="post" action="{% url 'export_caddy_config' %}" class="d-inline">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-outline-secondary">
-                                <i class="ti ti-file-export"></i> {% trans 'Export Configuration' %}
-                            </button>
-                        </form>
-                        {% else %}
-                        <button type="button" class="btn btn-outline-secondary" disabled
-                                title="{% trans 'Export is not available because Caddy is not enabled.' %}">
-                            <i class="ti ti-file-export"></i> {% trans 'Export Configuration' %}
-                        </button>
-                        {% endif %}
-                        <a href="{% url 'manage_security_policy' %}" class="btn btn-outline-secondary">
-                            <i class="ti ti-shield-lock"></i> {% trans 'Security Settings' %}
-                        </a>
-                        <a href="{% url 'manage_application' %}" class="btn btn-outline-primary">
-                            <i class="ti ti-plus"></i> {% trans 'Add Application' %}
-                        </a>
-                    </div>
-                    {% endif %}
-                </div>
-
-                {% if active_tab == 'applications' %}
-                    {% if applications %}
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead>
-                                    <tr>
-                                        <th>{% trans 'Name' %}</th>
-                                        <th>{% trans 'Upstream' %}</th>
-                                        <th>{% trans 'Hosts' %}</th>
-                                        <th>{% trans 'Routes' %}</th>
-                                        <th>{% trans 'Default Policy' %}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for app in applications %}
-                                        <tr>
-                                            <td>
-                                                <a href="{% url 'view_application' %}?uuid={{ app.uuid }}">
-                                                    <strong>{{ app }}</strong>
-                                                </a>
-                                            </td>
-                                            <td><code>{{ app.upstream }}</code></td>
-                                            <td>{{ app.hosts.count }}</td>
-                                            <td>{{ app.routes.count }}</td>
-                                            <td>
-                                                {% if app.default_policy_config %}
-                                                    {{ app.default_policy_config.default_policy }}
-                                                {% else %}
-                                                    {% trans 'Default (Deny)' %}
-                                                {% endif %}
-                                            </td>
-                                        </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    {% else %}
-                        <div class="alert alert-info">
-                            {% trans 'No Applications found.' %}
-                        </div>
-                    {% endif %}
-
-                {% elif active_tab == 'hosts' %}
-
-                    {% if hosts %}
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead>
-                                    <tr>
-                                        <th>{% trans 'Hostname' %}</th>
-                                        <th>{% trans 'Application' %}</th>
-                                        <th>{% trans 'Certificate' %}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for host in hosts %}
-                                        <tr>
-                                            <td>{{ host.hostname }}</td>
-                                            <td>
-                                                <a href="{% url 'view_application' %}?uuid={{ host.application.uuid }}">
-                                                    {{ host.application }}
-                                                </a>
-                                            </td>
-                                            <td>
-                                                {% include 'app_gateway/host_certificate.html' %}
-                                            </td>
-                                        </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    {% else %}
-                        <div class="alert alert-info">
-                            {% trans 'No Hosts found.' %}
-                        </div>
-                    {% endif %}
-                {% endif %}
-
+        <div class="tab-content mt-3">
+            {% if active_tab == 'applications' %}
+                {% include 'app_gateway/applications.html' %}
+            {% elif active_tab == 'hosts' %}
+                {% include 'app_gateway/hosts.html' %}
             {% elif active_tab == 'policies' %}
-                <div class="mb-3">
-                    <a href="{% url 'select_policy_type' %}" class="btn btn-outline-primary btn-sm">
-                        <i class="ti ti-plus"></i> {% trans 'Add Access Policy' %}
-                    </a>
-                </div>
-
-                {% if access_policies %}
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover">
-                            <thead>
-                                <tr>
-                                    <th>{% trans 'Name' %}</th>
-                                    <th>{% trans 'Policy Type' %}</th>
-                                    <th>{% trans 'Groups' %}</th>
-                                    <th>{% trans 'Auth Methods' %}</th>
-                                    <th class="min-width">{% trans 'Actions' %}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for policy in access_policies %}
-                                    <tr>
-                                        <td>{{ policy.display_name|default:policy.name }}</td>
-                                        <td>{{ policy.get_policy_type_display }}</td>
-                                        <td>{{ policy.groups.count }}</td>
-                                        <td>{{ policy.methods.count }}</td>
-                                        <td class="min-width">
-                                            <a href="{% url 'manage_access_policy' %}?uuid={{ policy.uuid }}"
-                                               class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="ti ti-edit"></i>
-                                            </a>
-                                            <a href="{% url 'delete_access_policy' %}?uuid={{ policy.uuid }}"
-                                               class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="ti ti-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <div class="alert alert-info">
-                        {% trans 'No Access Policies found.' %}
-                    </div>
-                {% endif %}
-
+                {% include 'app_gateway/access_policies.html' %}
             {% elif active_tab == 'dns_credentials' %}
-                <div class="mb-3">
-                    <a href="{% url 'manage_dns_credential' %}" class="btn btn-outline-primary btn-sm">
-                        <i class="ti ti-plus"></i> {% trans 'Add DNS Credential' %}
-                    </a>
-                </div>
-
-                {% if dns_credentials %}
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover">
-                            <thead>
-                                <tr>
-                                    <th>{% trans 'Name' %}</th>
-                                    <th>{% trans 'Provider' %}</th>
-                                    <th>{% trans 'Delegation domain' %}</th>
-                                    <th>{% trans 'Hosts' %}</th>
-                                    <th class="min-width">{% trans 'Actions' %}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for dns_credential in dns_credentials %}
-                                    <tr>
-                                        <td>{{ dns_credential.display_name|default:dns_credential.name }}</td>
-                                        <td>{{ dns_credential.get_provider_display }}</td>
-                                        <td>{{ dns_credential.delegation_domain|default:'-' }}</td>
-                                        <td>{{ dns_credential.hosts.count }}</td>
-                                        <td class="min-width">
-                                            <a href="{% url 'manage_dns_credential' %}?uuid={{ dns_credential.uuid }}"
-                                               class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                                <i class="ti ti-edit"></i>
-                                            </a>
-                                            <a href="{% url 'delete_dns_credential' %}?uuid={{ dns_credential.uuid }}"
-                                               class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                                <i class="ti ti-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <div class="alert alert-info">
-                        {% trans 'No DNS Credentials found.' %}
-                    </div>
-                {% endif %}
-
+                {% include 'app_gateway/dns_credentials.html' %}
             {% elif active_tab == 'sessions' %}
                 {% include 'app_gateway/sessions.html' %}
-
             {% elif active_tab == 'restrictions' %}
                 {% include 'app_gateway/restricted_ips.html' %}
-
             {% endif %}
         </div>
-
     </div>
 </div>
 {% endblock %}
 
 {% block page_custom_head %}
-{% if gateway_sessions or gateway_restrictions %}
-    <link rel="stylesheet" href="{% static 'vendor/datatables.net-bs5/dataTables.bootstrap5.min.css' %}">
-    <link rel="stylesheet" href="{% static 'vendor/datatables.net-buttons-bs5/buttons.bootstrap5.min.css' %}">
-{% endif %}
+{% include 'template_parts/data_table_styles.html' %}
 <style>
     .tooltip-inner.host-certificate-tooltip {
         max-width: 420px;
@@ -282,54 +73,5 @@
         $('[data-bs-toggle="tooltip"]').tooltip();
     });
 </script>
-{% if gateway_sessions or gateway_restrictions %}
-    <script src="{% static 'vendor/datatables.net/dataTables.min.js' %}"></script>
-    <script src="{% static 'vendor/datatables.net-bs5/dataTables.bootstrap5.min.js' %}"></script>
-    <script src="{% static 'vendor/datatables.net-buttons/dataTables.buttons.min.js' %}"></script>
-    <script src="{% static 'vendor/datatables.net-buttons-bs5/buttons.bootstrap5.min.js' %}"></script>
-    <script src="{% static 'vendor/datatables.net-buttons/buttons.colVis.min.js' %}"></script>
-    <script>
-        $(function () {
-            const tableOptions = {
-                // Visible columns and sorting chosen by the user are kept in this browser
-                stateSave: true,
-                stateDuration: 0,
-                stateSaveParams: function (settings, data) {
-                    data.search.search = '';
-                    data.start = 0;
-                },
-                pageLength: 25,
-                autoWidth: false,
-                dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-6'f>>" +
-                     "<'row'<'col-sm-12 table-responsive'tr>>" +
-                     "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
-                buttons: [
-                    {extend: 'colvis', text: '<i class="ti ti-columns"></i> {% trans "Columns"|escapejs %}', columns: ':not(.no-colvis)'},
-                ],
-                language: {
-                    search: '{% trans "Search:"|escapejs %}',
-                    info: '{% trans "Showing _START_ to _END_ of _TOTAL_ entries"|escapejs %}',
-                    infoEmpty: '{% trans "No entries to show"|escapejs %}',
-                    infoFiltered: '{% trans "(filtered from _MAX_ entries)"|escapejs %}',
-                    zeroRecords: '{% trans "No matching entries"|escapejs %}',
-                    paginate: {previous: '{% trans "Previous"|escapejs %}', next: '{% trans "Next"|escapejs %}'},
-                },
-            };
-            $('#gateway-sessions-table').DataTable($.extend({}, tableOptions, {
-                order: [[3, 'desc'], [0, 'asc']],
-                columnDefs: [
-                    {targets: [4, 5, 6, 7, 8], visible: false},
-                    {targets: 9, orderable: false, searchable: false},
-                ],
-            }));
-            $('#gateway-restrictions-table').DataTable($.extend({}, tableOptions, {
-                order: [[5, 'desc']],
-                columnDefs: [
-                    {targets: 5, visible: false},
-                    {targets: 7, orderable: false, searchable: false},
-                ],
-            }));
-        });
-    </script>
-{% endif %}
+{% include 'template_parts/data_table_scripts.html' %}
 {% endblock %}

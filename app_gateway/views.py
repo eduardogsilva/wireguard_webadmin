@@ -36,6 +36,28 @@ from gatekeeper.sessions import get_active_sessions, revoke_session
 from user_manager.models import UserAcl
 
 
+def _get_table_filters(tab, context):
+    """Filter shown above the table of a tab. Its name is the data attribute of the rows it compares."""
+    if tab == 'hosts':
+        label = _('Application')
+        options = [(application.uuid, application) for application in context['applications']]
+    elif tab == 'policies':
+        label = _('Policy Type')
+        options = AccessPolicy._meta.get_field('policy_type').choices
+    elif tab == 'sessions':
+        label = _('Host')
+        hosts = sorted({session['host'] for session in context['gateway_sessions'] if session.get('host')})
+        options = [(host, host) for host in hosts]
+    elif tab == 'restrictions':
+        label = _('Restriction')
+        options = [
+            ('honeypot', _('Honeypot')), ('brute_force', _('Brute force')), ('proof_of_work', _('Proof of work')),
+        ]
+    else:
+        return []
+    return [{'name': 'filter', 'label': label, 'options': options}]
+
+
 @login_required
 def view_app_gateway_list(request):
     if not UserAcl.objects.filter(user=request.user).filter(user_level__gte=20).exists():
@@ -51,6 +73,7 @@ def view_app_gateway_list(request):
     tab = request.GET.get('tab', 'applications')
 
     context = {
+        'page_title': 'App Gateway',
         'applications': applications,
         'hosts': hosts,
         'access_policies': access_policies,
@@ -61,7 +84,9 @@ def view_app_gateway_list(request):
         'pending_export': caddy_export_pending(),
         'gateway_sessions': get_active_sessions() if tab == 'sessions' else [],
         'gateway_restrictions': get_active_restrictions() if tab == 'restrictions' else [],
+        'column_picker': tab in ('sessions', 'restrictions'),
     }
+    context['table_filters'] = _get_table_filters(tab, context)
     return render(request, 'app_gateway/app_gateway_list.html', context)
 
 

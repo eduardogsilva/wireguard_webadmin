@@ -156,7 +156,16 @@ h1 {
     max-width: min(100%, 19rem);
 }
 .table-toolbar > select:not(:has(option[value=""]:checked)) { border-color: var(--accent); }
-.gatekeeper-table { min-width: 42rem; }
+.data-table { min-width: 42rem; }
+.data-table.dataTable :is(th, td):is(.dt-type-numeric, .dt-type-date) { text-align: start; }
+.data-table.dataTable th:is(.dt-type-numeric, .dt-type-date) :is(.dt-column-header, .dt-column-footer) { flex-direction: row; }
+.table-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-left: auto;
+}
+.table-note { margin: 1rem 0 0; color: var(--bs-secondary-color); font-size: .87rem; }
 .table-footer {
     display: flex;
     flex-wrap: wrap;

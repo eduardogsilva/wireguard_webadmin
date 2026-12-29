@@ -3,7 +3,7 @@
 {% url 'delete_gatekeeper_group' as delete_url %}
 <div class="table-toolbar">
     {% if groups %}
-        {% include 'gatekeeper/table_controls.html' %}
+        {% include 'template_parts/table_controls.html' %}
     {% endif %}
     <a href="{{ edit_url }}" class="btn btn-primary ms-auto">
         <i class="ti ti-plus"></i> {% trans 'Add Group' %}
@@ -11,7 +11,7 @@
 </div>
 
 {% if groups %}
-    <table class="table table-striped table-hover w-100 gatekeeper-table" id="gatekeeper-{{ active_tab }}-table">
+    <table class="table table-striped table-hover w-100 data-table" id="gatekeeper-{{ active_tab }}-table">
         <thead>
             <tr>
                 <th>{% trans 'Group Name' %}</th>
@@ -24,7 +24,7 @@
                 <tr>
                     <td>{{ group }}</td>
                     <td>{{ group.users.count }}</td>
-                    {% include 'gatekeeper/row_actions.html' with uuid=group.uuid edit_url=edit_url delete_url=delete_url only %}
+                    {% include 'template_parts/table_row_actions.html' with uuid=group.uuid edit_url=edit_url delete_url=delete_url only %}
                 </tr>
             {% endfor %}
         </tbody>

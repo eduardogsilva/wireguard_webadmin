@@ -1,6 +1,9 @@
 {% load i18n %}
 {% if devices %}
-    <table class="table table-striped table-hover text-nowrap w-100 vpn-portal-table">
+    <div class="table-toolbar">
+        {% include 'template_parts/table_controls.html' %}
+    </div>
+    <table class="table table-striped table-hover text-nowrap w-100 data-table" id="vpn-portal-devices-table">
         <thead>
             <tr>
                 <th>{% trans 'User' %}</th>
@@ -9,12 +12,12 @@
                 <th>{% trans 'Status' %}</th>
                 <th>{% trans 'Session expires' %}</th>
                 <th>{% trans 'Last used' %}</th>
-                {% if user_acl.user_level >= 30 %}<th class="no-sort">{% trans 'Actions' %}</th>{% endif %}
+                {% if user_acl.user_level >= 30 %}<th class="no-sort table-actions">{% trans 'Actions' %}</th>{% endif %}
             </tr>
         </thead>
         <tbody>
             {% for device in devices %}
-                <tr>
+                <tr data-filter="{{ device.profile.uuid }}" data-status="{{ device.status }}">
                     <td>{{ device.owner }}</td>
                     <td>
                         {% if device.peer %}
@@ -31,7 +34,7 @@
                     <td data-order="{{ device.current_session.expires_at|date:'c' }}">{{ device.current_session.expires_at|date:'SHORT_DATETIME_FORMAT'|default:'-' }}</td>
                     <td data-order="{{ device.last_used_at|date:'c' }}">{{ device.last_used_at|date:'SHORT_DATETIME_FORMAT'|default:'-' }}</td>
                     {% if user_acl.user_level >= 30 %}
-                        <td class="text-nowrap">
+                        <td class="table-actions">
                             <form method="post" action="{% url 'update_vpn_device' %}?uuid={{ device.uuid }}" class="d-inline">
                                 {% csrf_token %}
                                 {% if device.status == 'approved' %}
@@ -58,5 +61,5 @@
         </tbody>
     </table>
 {% else %}
-    <div class="alert alert-info">{% trans 'No devices found.' %}</div>
+    <p class="text-center text-body-secondary py-5 mb-0">{% trans 'No devices found.' %}</p>
 {% endif %}

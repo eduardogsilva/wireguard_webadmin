@@ -1,9 +1,10 @@
 {% load i18n %}
-<p class="text-body-secondary">
-    {% trans 'IPs restricted by the security policy of each application, updated every 30 seconds. Releasing an IP removes its restrictions in that application on every server. Restarting the authentication gateway releases every IP of that server.' %}
-</p>
 {% if gateway_restrictions %}
-    <table id="gateway-restrictions-table" class="table table-striped table-hover w-100">
+    <div class="table-toolbar">
+        {% include 'template_parts/table_controls.html' %}
+        <div class="table-columns ms-auto"></div>
+    </div>
+    <table id="gateway-restrictions-table" class="table table-striped table-hover w-100 data-table" data-order='[[5, "desc"]]'>
         <thead>
             <tr>
                 <th>{% trans 'IP Address' %}</th>
@@ -11,14 +12,14 @@
                 <th>{% trans 'Restriction' %}</th>
                 <th>{% trans 'Details' %}</th>
                 <th>{% trans 'Server' %}</th>
-                <th>{% trans 'Started' %}</th>
+                <th data-visible="false">{% trans 'Started' %}</th>
                 <th>{% trans 'Expires in' %}</th>
-                <th class="no-colvis">{% trans 'Manage' %}</th>
+                <th class="no-colvis no-sort table-actions">{% trans 'Manage' %}</th>
             </tr>
         </thead>
         <tbody>
             {% for restriction in gateway_restrictions %}
-                <tr>
+                <tr data-filter="{{ restriction.reason }}">
                     <td data-order="{{ restriction.client_order }}">{{ restriction.client }}</td>
                     <td>{{ restriction.application_name }}</td>
                     <td>
@@ -45,7 +46,7 @@
                     </td>
                     <td data-order="{{ restriction.started_at }}">{{ restriction.started|date:'SHORT_DATETIME_FORMAT' }}</td>
                     <td data-order="{{ restriction.expires_at }}" title="{{ restriction.expires|date:'SHORT_DATETIME_FORMAT' }}">{{ restriction.expires|timeuntil }}</td>
-                    <td class="text-nowrap">
+                    <td class="table-actions">
                         {% if restriction.releasing %}
                             <span class="badge text-bg-warning">{% trans 'Releasing' %}</span>
                         {% else %}
@@ -64,7 +65,8 @@
         </tbody>
     </table>
 {% else %}
-    <div class="alert alert-info">
-        {% trans 'No restricted IPs.' %}
-    </div>
+    <p class="text-center text-body-secondary py-5 mb-0">{% trans 'No restricted IPs.' %}</p>
 {% endif %}
+<p class="table-note">
+    {% trans 'IPs restricted by the security policy of each application, updated every 30 seconds. Releasing an IP removes its restrictions in that application on every server. Restarting the authentication gateway releases every IP of that server.' %}
+</p>

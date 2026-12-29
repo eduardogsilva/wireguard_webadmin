@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n %}
 
 {% block content %}
 {% include 'app_gateway/caddy_disabled_alert.html' %}
@@ -51,61 +51,10 @@
 </div>
 {% endblock %}
 
+{% block page_custom_head %}
+    {% include 'template_parts/data_table_styles.html' %}
+{% endblock %}
+
 {% block custom_page_scripts %}
-    <script src="{% static 'vendor/datatables.net/dataTables.min.js' %}"></script>
-    <script src="{% static 'vendor/datatables.net-bs5/dataTables.bootstrap5.min.js' %}"></script>
-    <script>
-        $(function () {
-            const filterSelects = $('.table-toolbar select');
-            const searchInput = $('.table-toolbar input[type="search"]');
-            // Two entries may have the same name, so the rows are compared by identifier
-            $.fn.dataTable.ext.search.push(function (settings, searchData, rowIndex) {
-                const rowData = settings.aoData[rowIndex].nTr.dataset;
-                return filterSelects.toArray().every(select => {
-                    return !select.value || (rowData[select.dataset.name] || '').split(' ').includes(select.value);
-                });
-            });
-            const table = $('.gatekeeper-table').DataTable({
-                // The filters and the sorting of each tab are kept in this browser
-                stateSave: true,
-                stateDuration: 0,
-                stateSaveParams: function (settings, data) {
-                    data.search.search = '';
-                    data.start = 0;
-                    filterSelects.each((index, select) => {
-                        data[select.dataset.name] = select.value;
-                    });
-                },
-                stateLoadParams: function (settings, data) {
-                    filterSelects.each((index, select) => {
-                        // The method or group may have been deleted since the last visit
-                        const savedOption = Array.from(select.options).find(option => option.value === data[select.dataset.name]);
-                        if (savedOption) {
-                            savedOption.selected = true;
-                        }
-                    });
-                },
-                order: [],
-                pageLength: 25,
-                autoWidth: false,
-                dom: "<'table-responsive't><'table-footer'ip>",
-                columnDefs: [
-                    {targets: 'no-sort', orderable: false, searchable: false},
-                ],
-                language: {
-                    info: '{% trans "Showing _START_ to _END_ of _TOTAL_ entries"|escapejs %}',
-                    infoEmpty: '{% trans "No entries to show"|escapejs %}',
-                    infoFiltered: '{% trans "(filtered from _MAX_ entries)"|escapejs %}',
-                    zeroRecords: '{% trans "No matching entries"|escapejs %}',
-                    paginate: {previous: '{% trans "Previous"|escapejs %}', next: '{% trans "Next"|escapejs %}'},
-                },
-                drawCallback: function () {
-                    const hasPages = this.api().page.info().pages > 1;
-                    $(this.api().table().container()).find('.dt-paging, .dataTables_paginate').toggle(hasPages);
-                },
-            });
-            filterSelects.on('change', () => table.draw());
-            searchInput.on('input', () => table.search(searchInput.val()).draw());
-        });
-    </script>
+    {% include 'template_parts/data_table_scripts.html' %}
 {% endblock %}

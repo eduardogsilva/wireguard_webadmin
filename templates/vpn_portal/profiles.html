@@ -1,54 +1,50 @@
 {% load i18n %}
-{% if user_acl.user_level >= 50 %}
-    <div class="mb-3">
-        <a href="{% url 'manage_vpn_profile' %}" class="btn btn-outline-primary btn-sm">
+{% url 'manage_vpn_profile' as edit_url %}
+{% url 'delete_vpn_profile' as delete_url %}
+<div class="table-toolbar">
+    {% if profiles %}
+        {% include 'template_parts/table_controls.html' %}
+    {% endif %}
+    {% if user_acl.user_level >= 50 %}
+        <a href="{% url 'manage_vpn_profile' %}" class="btn btn-primary ms-auto">
             <i class="ti ti-plus"></i> {% trans 'Add VPN Profile' %}
         </a>
-    </div>
-{% endif %}
+    {% endif %}
+</div>
 {% if profiles %}
-    <div class="table-responsive">
-        <table class="table table-striped table-hover text-nowrap">
-            <thead>
+    <table class="table table-striped table-hover text-nowrap w-100 data-table" id="vpn-portal-profiles-table">
+        <thead>
+            <tr>
+                <th>{% trans 'Name' %}</th>
+                <th>{% trans 'Page' %}</th>
+                <th>{% trans 'Instance' %}</th>
+                <th>{% trans 'Authentication Methods' %}</th>
+                <th>{% trans 'Reserved network' %}</th>
+                <th>{% trans 'Devices' %}</th>
+                <th>{% trans 'Active sessions' %}</th>
+                {% if user_acl.user_level >= 50 %}<th class="no-sort table-actions">{% trans 'Actions' %}</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for profile in profiles %}
                 <tr>
-                    <th>{% trans 'Name' %}</th>
-                    <th>{% trans 'Page' %}</th>
-                    <th>{% trans 'Instance' %}</th>
-                    <th>{% trans 'Authentication Methods' %}</th>
-                    <th>{% trans 'Reserved network' %}</th>
-                    <th>{% trans 'Devices' %}</th>
-                    <th>{% trans 'Active sessions' %}</th>
-                    {% if user_acl.user_level >= 50 %}<th class="min-width">{% trans 'Actions' %}</th>{% endif %}
+                    <td>
+                        {{ profile.name }}
+                        {% if not profile.active %}<span class="badge text-bg-secondary">{% trans 'Inactive' %}</span>{% endif %}
+                    </td>
+                    <td><code>{{ profile.portal_path }}</code></td>
+                    <td>{{ profile.wireguard_instance }}</td>
+                    <td>{% for method in profile.methods.all %}{{ method.display_name|default:method.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                    <td>{{ profile.address_pool|default:'-' }}</td>
+                    <td>{{ profile.device_count }}</td>
+                    <td>{{ profile.active_session_count }}</td>
+                    {% if user_acl.user_level >= 50 %}
+                        {% include 'template_parts/table_row_actions.html' with uuid=profile.uuid edit_url=edit_url delete_url=delete_url only %}
+                    {% endif %}
                 </tr>
-            </thead>
-            <tbody>
-                {% for profile in profiles %}
-                    <tr>
-                        <td>
-                            {{ profile.name }}
-                            {% if not profile.active %}<span class="badge text-bg-secondary">{% trans 'Inactive' %}</span>{% endif %}
-                        </td>
-                        <td><code>{{ profile.portal_path }}</code></td>
-                        <td>{{ profile.wireguard_instance }}</td>
-                        <td>{% for method in profile.methods.all %}{{ method.display_name|default:method.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
-                        <td>{{ profile.address_pool|default:'-' }}</td>
-                        <td>{{ profile.device_count }}</td>
-                        <td>{{ profile.active_session_count }}</td>
-                        {% if user_acl.user_level >= 50 %}
-                            <td class="text-nowrap">
-                                <a href="{% url 'manage_vpn_profile' %}?uuid={{ profile.uuid }}" class="btn btn-sm btn-info" title="{% trans 'Edit' %}">
-                                    <i class="ti ti-edit"></i>
-                                </a>
-                                <a href="{% url 'delete_vpn_profile' %}?uuid={{ profile.uuid }}" class="btn btn-sm btn-danger" title="{% trans 'Delete' %}">
-                                    <i class="ti ti-trash"></i>
-                                </a>
-                            </td>
-                        {% endif %}
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+            {% endfor %}
+        </tbody>
+    </table>
 {% else %}
-    <div class="alert alert-info">{% trans 'No VPN profiles found.' %}</div>
+    <p class="text-center text-body-secondary py-5 mb-0">{% trans 'No VPN profiles found.' %}</p>
 {% endif %}
