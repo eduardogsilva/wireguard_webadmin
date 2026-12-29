@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 18:19-0300\n"
+"POT-Creation-Date: 2026-12-29 18:27-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -464,10 +464,8 @@ msgid "Minute(s)"
 msgstr "Minute(s)"
 
 #: app_gateway/forms.py:339
-#, fuzzy
-#| msgid "Block duration (minutes)"
 msgid "Block duration"
-msgstr "Durée du blocage (minutes)"
+msgstr "Durée du blocage"
 
 #: app_gateway/forms.py:353
 msgid "Persistent session cookie"
@@ -2095,23 +2093,17 @@ msgid "Cannot select more than one TOTP authentication method."
 msgstr "Impossible de sélectionner plus d'une méthode d'authentification TOTP."
 
 #: gatekeeper/forms.py:39
-#, fuzzy
-#| msgid "Cannot select more than one Local Password authentication method."
 msgid "Cannot select more than one Email Code authentication method."
 msgstr ""
-"Impossible de sélectionner plus d'une méthode d'authentification par mot de "
-"passe local."
+"Impossible de sélectionner plusieurs méthodes d'authentification Code par "
+"e‑mail."
 
 #: gatekeeper/forms.py:45
-#, fuzzy
-#| msgid ""
-#| "Cannot select both Local Password and OpenID Connect (OIDC) "
-#| "authentication methods."
 msgid ""
 "Email Code cannot be combined with Local Password or OpenID Connect (OIDC)."
 msgstr ""
-"Impossible de sélectionner à la fois les méthodes d'authentification par mot "
-"de passe local et OpenID Connect (OIDC)."
+"Le Code par e‑mail ne peut pas être combiné avec Mot de passe local ou "
+"OpenID Connect (OIDC)."
 
 #: gatekeeper/forms.py:48
 msgid ""
@@ -2137,25 +2129,23 @@ msgstr ""
 
 #: gatekeeper/forms.py:71
 msgid "Valid From"
-msgstr ""
+msgstr "Valable à partir du"
 
 #: gatekeeper/forms.py:71
 msgid "Leave empty to start immediately."
-msgstr ""
+msgstr "Laissez vide pour commencer immédiatement."
 
 #: gatekeeper/forms.py:72
 msgid "Valid Until"
-msgstr ""
+msgstr "Valable jusqu'au"
 
 #: gatekeeper/forms.py:72
 msgid "Leave empty to never expire."
-msgstr ""
+msgstr "Laissez vide pour ne jamais expirer."
 
 #: gatekeeper/forms.py:92 vpn_portal/forms.py:156
-#, fuzzy
-#| msgid "The idle timeout must be shorter than the session duration."
 msgid "The end date must be after the start date."
-msgstr "Le délai d'inactivité doit être inférieur à la durée de la session."
+msgstr "La date de fin doit être postérieure à la date de début."
 
 #: gatekeeper/forms.py:98 templates/accounts/login.html:19
 #: templates/vpn_invite/invite_settings.html:17
@@ -2281,37 +2271,42 @@ msgstr "Secret client OIDC"
 
 #: gatekeeper/forms.py:267
 msgid "Allow any account of the provider"
-msgstr ""
+msgstr "Autoriser tous les comptes du fournisseur"
 
 #: gatekeeper/forms.py:273
 #, python-brace-format
 msgid "Issuer URL, for example {url}"
-msgstr ""
+msgstr "URL de l'émetteur, par exemple {url}"
 
 #: gatekeeper/forms.py:275
 msgid ""
 "When disabled, only the allowed emails and domains can log in. Do not enable "
 "it for public providers such as Google, where anyone can create an account."
 msgstr ""
+"Si cette option est désactivée, seuls les e‑mails et domaines autorisés "
+"peuvent se connecter. Ne l'activez pas pour les fournisseurs publics comme "
+"Google, où n'importe qui peut créer un compte."
 
 #: gatekeeper/forms.py:288
-#, fuzzy
-#| msgid "Leave blank to keep the current value (ending in %(suffix)s)."
 msgid "Leave blank to keep the current secret."
-msgstr ""
-"Laissez vide pour conserver la valeur actuelle (se terminant par %(suffix)s)."
+msgstr "Laissez vide pour conserver le secret actuel."
 
 #: gatekeeper/forms.py:310
 msgid ""
 "Register this redirect URI at the provider, once for each host that uses "
 "this method:"
 msgstr ""
+"Enregistrez cette URI de redirection auprès du fournisseur, une fois pour "
+"chaque hôte qui utilise cette méthode :"
 
 #: gatekeeper/forms.py:329
 msgid ""
 "The user enters an email address and receives a 6-digit code. Only the "
 "allowed emails and domains receive it: add them after saving this method."
 msgstr ""
+"L'utilisateur saisit une adresse e‑mail et reçoit un code à 6 chiffres. "
+"Seuls les e‑mails et domaines autorisés le reçoivent : ajoutez-les après "
+"avoir enregistré cette méthode."
 
 #: gatekeeper/forms.py:331
 msgid ""
@@ -2319,22 +2314,26 @@ msgid ""
 "the email settings, also on the cluster workers. Use an account that is only "
 "used to send emails."
 msgstr ""
+"L'App Gateway envoie lui-même les e‑mails ; il reçoit donc le mot de passe "
+"SMTP des paramètres e‑mail, y compris sur les workers du cluster. Utilisez "
+"un compte réservé à l'envoi d'e‑mails."
 
 #: gatekeeper/forms.py:356 gatekeeper/forms.py:360
 msgid "Enter a valid provider URL."
-msgstr ""
+msgstr "Saisissez une URL de fournisseur valide."
 
 #: gatekeeper/forms.py:358
-#, fuzzy, python-format
-#| msgid "Invite URL must start with %(prefix)s."
+#, python-format
 msgid "The provider URL must start with %(prefix)s."
-msgstr "L’URL d’invitation doit commencer par %(prefix)s."
+msgstr "L'URL du fournisseur doit commencer par %(prefix)s."
 
 #: gatekeeper/forms.py:363
 msgid ""
 "Use the URL of your own Microsoft tenant: this one accepts accounts of any "
 "organization."
 msgstr ""
+"Utilisez l'URL de votre propre tenant Microsoft : celle-ci accepte les "
+"comptes de n'importe quelle organisation."
 
 #: gatekeeper/forms.py:379
 msgid "TOTP secret must be empty for Local Password authentication."
@@ -2368,22 +2367,16 @@ msgid "TOTP secret is required for TOTP authentication."
 msgstr "Le secret TOTP est requis pour l'authentification TOTP."
 
 #: gatekeeper/forms.py:418
-#, fuzzy
-#| msgid "TOTP secret is required for TOTP authentication."
 msgid "The provider URL is required for OIDC authentication."
-msgstr "Le secret TOTP est requis pour l'authentification TOTP."
+msgstr "L'URL du fournisseur est obligatoire pour l'authentification OIDC."
 
 #: gatekeeper/forms.py:420
-#, fuzzy
-#| msgid "TOTP secret is required for TOTP authentication."
 msgid "The client ID is required for OIDC authentication."
-msgstr "Le secret TOTP est requis pour l'authentification TOTP."
+msgstr "L'ID client est obligatoire pour l'authentification OIDC."
 
 #: gatekeeper/forms.py:425
-#, fuzzy
-#| msgid "TOTP secret is required for TOTP authentication."
 msgid "The client secret is required for OIDC authentication."
-msgstr "Le secret TOTP est requis pour l'authentification TOTP."
+msgstr "Le secret client est obligatoire pour l'authentification OIDC."
 
 #: gatekeeper/forms.py:427
 msgid "TOTP secret must be empty for OIDC authentication."
@@ -2395,24 +2388,20 @@ msgstr ""
 "Le code de validation TOTP doit être vide pour l'authentification OIDC."
 
 #: gatekeeper/forms.py:432
-#, fuzzy
-#| msgid "OIDC fields must be empty for Local Password authentication."
 msgid "TOTP fields must be empty for Email Code authentication."
 msgstr ""
-"Les champs OIDC doivent être vides pour l'authentification par mot de passe "
-"local."
+"Les champs TOTP doivent être vides pour l'authentification par Code par "
+"e‑mail."
 
 #: gatekeeper/forms.py:434
-#, fuzzy
-#| msgid "OIDC fields must be empty for Local Password authentication."
 msgid "OIDC fields must be empty for Email Code authentication."
 msgstr ""
-"Les champs OIDC doivent être vides pour l'authentification par mot de passe "
-"local."
+"Les champs OIDC doivent être vides pour l'authentification par Code par "
+"e‑mail."
 
 #: gatekeeper/forms.py:436
-msgid "Configure and enable the email settings of the VPN Invite first."
-msgstr ""
+msgid "Configure and enable the email settings first."
+msgstr "Renseignez et activez d'abord les paramètres e‑mail."
 
 #: gatekeeper/forms.py:446 gatekeeper/forms.py:515 gatekeeper/forms.py:563
 msgid "Authentication Method"
@@ -2431,6 +2420,7 @@ msgstr "Action"
 #: gatekeeper/forms.py:453
 msgid "When rules overlap, the most specific network applies."
 msgstr ""
+"Lorsque des règles se chevauchent, le réseau le plus précis s'applique."
 
 #: gatekeeper/forms.py:467
 #, python-format
@@ -2444,6 +2434,8 @@ msgid ""
 "Rules that are disabled or outside their dates are ignored, including Deny "
 "rules."
 msgstr ""
+"Les règles désactivées ou en dehors de leurs dates sont ignorées, y compris "
+"les règles Refuser."
 
 #: gatekeeper/forms.py:516 templates/gatekeeper/allowed_identities.html:45
 msgid "Domain"
@@ -2451,19 +2443,19 @@ msgstr "Domaine"
 
 #: gatekeeper/forms.py:519
 msgid "Example: example.com. Subdomains are not included."
-msgstr ""
+msgstr "Exemple : example.com. Les sous-domaines ne sont pas inclus."
 
 #: gatekeeper/forms.py:530
-#, fuzzy
-#| msgid "Enter a valid domain, e.g. acme.example.net"
 msgid "Enter a valid domain, such as example.com."
-msgstr "Saisissez un domaine valide, par ex. acme.example.net"
+msgstr "Saisissez un domaine valide, par exemple example.com."
 
 #: gatekeeper/forms.py:579
 msgid ""
 "These settings take precedence over the domain. Disable an email to block it "
 "even if its domain is allowed."
 msgstr ""
+"Ces paramètres sont prioritaires sur ceux du domaine. Désactivez un e‑mail "
+"pour le bloquer même si son domaine est autorisé."
 
 #: gatekeeper/models.py:31 templates/scheduler/scheduleprofile_form.html:68
 #: templates/vpn_portal/sessions.html:36
@@ -2475,16 +2467,12 @@ msgid "Active"
 msgstr "Actif"
 
 #: gatekeeper/models.py:32
-#, fuzzy
-#| msgid "Schedule"
 msgid "Scheduled"
-msgstr "Programmer"
+msgstr "Planifié"
 
 #: gatekeeper/models.py:33 vpn_portal/models.py:122
-#, fuzzy
-#| msgid "Expires"
 msgid "Expired"
-msgstr "Expire"
+msgstr "Expiré"
 
 #: gatekeeper/models.py:70 templates/vpn_portal/sessions.html:27
 msgid "Local Password"
@@ -2499,10 +2487,8 @@ msgid "OpenID Connect (OIDC)"
 msgstr "OpenID Connect (OIDC)"
 
 #: gatekeeper/models.py:73 templates/vpn_portal/sessions.html:27
-#, fuzzy
-#| msgid "Email"
 msgid "Email Code"
-msgstr "E‑mail"
+msgstr "Code par e‑mail"
 
 #: gatekeeper/models.py:74
 msgid "IP Address List"
@@ -2641,16 +2627,13 @@ msgid "Gatekeeper Group saved successfully."
 msgstr "Groupe Gatekeeper enregistré avec succès."
 
 #: gatekeeper/views.py:203
-#, fuzzy, python-format
-#| msgid ""
-#| "Cannot delete authentication method \"%(method)s\" because it is used by "
-#| "the following policies: %(policies)s."
+#, python-format
 msgid ""
 "Cannot delete group \"%(group)s\" because it is used by the following "
 "policies: %(policies)s."
 msgstr ""
-"Impossible de supprimer la méthode d'authentification \"%(method)s\" car "
-"elle est utilisée par les politiques suivantes : %(policies)s."
+"Impossible de supprimer le groupe \"%(group)s\", car il est utilisé par les "
+"politiques suivantes : %(policies)s."
 
 #: gatekeeper/views.py:209
 msgid "Gatekeeper Group deleted successfully."
@@ -2678,26 +2661,6 @@ msgid "Authentication Method saved successfully."
 msgstr "Méthode d'authentification enregistrée avec succès."
 
 #: gatekeeper/views.py:247
-#, fuzzy
-#| msgid ""
-#| "\n"
-#| "        <h4>Authentication Types</h4>\n"
-#| "        <p>Select how users will authenticate through this method.</p>\n"
-#| "        \n"
-#| "        <h5>Local Password</h5>\n"
-#| "        <p>Users will authenticate using a standard username and password "
-#| "stored locally. Only one of this type can be created.</p>\n"
-#| "        \n"
-#| "        <h5>OIDC (OpenID Connect)</h5>\n"
-#| "        <p>Users will authenticate via an external identity provider "
-#| "(like Keycloak or Google). Requires Provider URL, Client ID, and Client "
-#| "Secret.</p>\n"
-#| "        \n"
-#| "        <h5>TOTP (Time-Based One-Time Password)</h5>\n"
-#| "        <p>Users will need to enter a rotating token from an "
-#| "authenticator app. If a user does not have a personal TOTP configured, "
-#| "the <strong>Global TOTP Secret</strong> will be used instead. </p>\n"
-#| "        "
 msgid ""
 "\n"
 "        <h4>Authentication Types</h4>\n"
@@ -2713,8 +2676,8 @@ msgid ""
 "p>\n"
 "        \n"
 "        <h5>Email Code</h5>\n"
-"        <p>Users will receive a 6-digit code by email. Requires the email "
-"settings of the VPN Invite.</p>\n"
+"        <p>Users will receive a 6-digit code by email. The email settings "
+"must be enabled.</p>\n"
 "        \n"
 "        <h5>TOTP (Time-Based One-Time Password)</h5>\n"
 "        <p>Users will need to enter a rotating token from an authenticator "
@@ -2736,6 +2699,10 @@ msgstr ""
 "        <p>Les utilisateurs s'authentifieront via un fournisseur d'identité "
 "externe (comme Keycloak ou Google). Nécessite l'URL du fournisseur, l'ID "
 "client et le secret client.</p>\n"
+"\n"
+"        <h5>Code par e‑mail</h5>\n"
+"        <p>Les utilisateurs recevront un code à 6 chiffres par e‑mail. Les "
+"paramètres e‑mail doivent être activés.</p>\n"
 "\n"
 "        <h5>TOTP (Mot de passe à usage unique basé sur le temps)</h5>\n"
 "        <p>Les utilisateurs devront saisir un jeton rotatif à partir d'une "
@@ -3012,10 +2979,9 @@ msgid "Routing Template deleted|Routing Template deleted: "
 msgstr "Modèle de Routage supprimé|Modèle de Routage supprimé: "
 
 #: routing_templates/views.py:44
-#, fuzzy
-#| msgid "Routing Template not deleted|Invalid confirmation."
 msgid "Routing Template not deleted|It is used by a VPN Portal profile."
-msgstr "Modèle de Routage non supprimé|Confirmation invalide."
+msgstr ""
+"Modèle de Routage non supprimé|Il est utilisé par un profil du VPN Portal."
 
 #: routing_templates/views.py:47
 msgid "Routing Template not deleted|Invalid confirmation."
@@ -3192,10 +3158,10 @@ msgid "Schedule Profile deleted successfully."
 msgstr "Profil de planification supprimé avec succès."
 
 #: scheduler/views.py:79
-#, fuzzy
-#| msgid "Schedule Profile deleted successfully."
 msgid "Schedule Profile not deleted|It is used by a VPN Portal profile."
-msgstr "Profil de planification supprimé avec succès."
+msgstr ""
+"Profil de Planification non supprimé|Il est utilisé par un profil du VPN "
+"Portal."
 
 #: scheduler/views.py:84
 msgid "Delete Schedule Profile"
@@ -3375,7 +3341,7 @@ msgstr "Vous avez été déconnecté avec succès."
 msgid "Login again"
 msgstr "Se reconnecter"
 
-#: templates/api_v2/api_documentation.html:33
+#: templates/api_v2/api_documentation.html:33 vpn_portal/forms.py:100
 msgid "Authentication"
 msgstr "Authentification"
 
@@ -4721,11 +4687,11 @@ msgstr "Créer une règle de redirection de port"
 
 #: templates/gatekeeper/access_status.html:4
 msgid "From"
-msgstr ""
+msgstr "Du"
 
 #: templates/gatekeeper/access_status.html:7
 msgid "Until"
-msgstr ""
+msgstr "Jusqu'au"
 
 #: templates/gatekeeper/allowed_identities.html:25
 msgid "Identity"
@@ -4742,6 +4708,7 @@ msgstr "Ajouter une méthode d'authentification"
 #: templates/gatekeeper/auth_methods.html:30
 msgid "Nobody can log in: add an allowed email or domain."
 msgstr ""
+"Personne ne peut se connecter : ajoutez un e‑mail ou un domaine autorisé."
 
 #: templates/gatekeeper/auth_methods.html:41
 msgid "No Authentication Methods found."
@@ -4915,10 +4882,8 @@ msgid "Default profile of the instances"
 msgstr "Profil par défaut des instances"
 
 #: templates/speed_profiles/speed_profile_delete.html:28
-#, fuzzy
-#| msgid "Peers using this profile"
 msgid "VPN Portal profiles using this profile"
-msgstr "Peers utilisant ce profil"
+msgstr "Profils du VPN Portal utilisant ce profil"
 
 #: templates/speed_profiles/speed_profile_delete.html:36
 msgid ""
@@ -5026,26 +4991,20 @@ msgid "Scheduler"
 msgstr "Planificateur"
 
 #: templates/template_parts/base_sidebar.html:24
-#, fuzzy
-#| msgid "Success"
 msgid "Access"
-msgstr "Succès"
+msgstr "Accès"
 
 #: templates/template_parts/base_sidebar.html:31
 #: templates/template_parts/base_sidebar.html:32
 #: templates/vpn_portal/portal/base.html:10
 #: templates/vpn_portal/portal/base.html:26
 #: templates/wireguard/wireguard_manage_peer.html:53 vpn_portal/views.py:61
-#, fuzzy
-#| msgid "VPN only"
 msgid "VPN Portal"
-msgstr "VPN uniquement"
+msgstr "VPN Portal"
 
 #: templates/template_parts/base_sidebar.html:33
-#, fuzzy
-#| msgid "Devices"
 msgid "Device requests"
-msgstr "Appareils"
+msgstr "Demandes d'appareils"
 
 #: templates/template_parts/base_sidebar.html:35
 #: templates/template_parts/base_sidebar.html:36
@@ -5063,7 +5022,7 @@ msgstr "Réseau"
 
 #: templates/template_parts/base_sidebar.html:45
 msgid "System"
-msgstr ""
+msgstr "Système"
 
 #: templates/template_parts/base_sidebar.html:46
 #: templates/template_parts/base_sidebar.html:47 user_manager/views.py:74
@@ -5167,10 +5126,8 @@ msgid "No icons found"
 msgstr "Aucune icône trouvée"
 
 #: templates/template_parts/table_controls.html:2
-#, fuzzy
-#| msgid "Search:"
 msgid "Search"
-msgstr "Rechercher :"
+msgstr "Rechercher"
 
 #: templates/template_parts/update_modal.html:20
 #: templates/vpn_invite/public_vpn_invite.html:63
@@ -5300,93 +5257,81 @@ msgstr "Expire le"
 
 #: templates/vpn_portal/devices.html:10 templates/vpn_portal/requests.html:10
 #: templates/vpn_portal/sessions.html:11
-#, fuzzy
-#| msgid "Devices"
 msgid "Device"
-msgstr "Appareils"
+msgstr "Appareil"
 
 #: templates/vpn_portal/devices.html:11 templates/vpn_portal/requests.html:11
 #: templates/vpn_portal/sessions.html:12
 #: templates/wireguard/wireguard_manage_peer.html:56 vpn_portal/views.py:37
-#, fuzzy
-#| msgid "Add Profile"
 msgid "Profile"
-msgstr "Ajouter un Profil"
+msgstr "Profil"
 
 #: templates/vpn_portal/devices.html:13
 #: templates/wireguard/wireguard_manage_peer.html:59
-#, fuzzy
-#| msgid "Sessions"
 msgid "Session expires"
-msgstr "Sessions"
+msgstr "Fin de la session"
 
 #: templates/vpn_portal/devices.html:14
-#, fuzzy
-#| msgid "Last update"
 msgid "Last used"
-msgstr "Dernière mise à jour"
+msgstr "Dernière utilisation"
 
 #: templates/vpn_portal/devices.html:32
-#, fuzzy
-#| msgid "Suspended"
 msgid "Peer suspended"
-msgstr "Suspendu"
+msgstr "Peer suspendu"
 
 #: templates/vpn_portal/devices.html:41
 msgid "Block"
-msgstr ""
+msgstr "Bloquer"
 
 #: templates/vpn_portal/devices.html:45
 msgid "Unblock"
-msgstr ""
+msgstr "Débloquer"
 
 #: templates/vpn_portal/devices.html:49 templates/vpn_portal/requests.html:28
 msgid "Approve"
-msgstr ""
+msgstr "Approuver"
 
 #: templates/vpn_portal/devices.html:54
 #: templates/vpn_portal/portal/profile.html:123
 msgid "Remove"
-msgstr ""
+msgstr "Retirer"
 
 #: templates/vpn_portal/devices.html:64
-#, fuzzy
-#| msgid "No icons found"
 msgid "No devices found."
-msgstr "Aucune icône trouvée"
+msgstr "Aucun appareil trouvé."
 
 #: templates/vpn_portal/portal/denied.html:3
 msgid "Sign-in expired"
-msgstr ""
+msgstr "Connexion expirée"
 
 #: templates/vpn_portal/portal/denied.html:3
-#, fuzzy
-#| msgid "Access Denied"
 msgid "Access denied"
 msgstr "Accès refusé"
 
 #: templates/vpn_portal/portal/denied.html:5
 msgid "Go back to the VPN Portal address you were given and sign in again."
 msgstr ""
+"Retournez à l'adresse du VPN Portal qui vous a été communiquée et "
+"reconnectez-vous."
 
 #: templates/vpn_portal/portal/denied.html:5
 msgid ""
 "This page is not available. Check the address or contact your administrator."
 msgstr ""
+"Cette page n'est pas disponible. Vérifiez l'adresse ou contactez votre "
+"administrateur."
 
-#: templates/vpn_portal/portal/login.html:15 vpn_portal/forms.py:100
+#: templates/vpn_portal/portal/login.html:15
 msgid "Sign in"
-msgstr ""
+msgstr "Se connecter"
 
 #: templates/vpn_portal/portal/login.html:19
-#, fuzzy
-#| msgid "Suspend now"
 msgid "Send code"
-msgstr "Suspendre maintenant"
+msgstr "Envoyer le code"
 
 #: templates/vpn_portal/portal/login.html:21
 msgid "Sign in with your account"
-msgstr ""
+msgstr "Se connecter avec votre compte"
 
 #: templates/vpn_portal/portal/login.html:24
 #, python-format
@@ -5394,67 +5339,57 @@ msgid ""
 "If %(email)s is allowed to sign in, we sent it a 6-digit code. Check your "
 "spam folder if it does not arrive."
 msgstr ""
+"Si %(email)s est autorisé à se connecter, nous lui avons envoyé un code à 6 "
+"chiffres. S'il n'arrive pas, vérifiez le dossier des courriers indésirables."
 
 #: templates/vpn_portal/portal/login.html:26
 msgid "Enter the code from your authenticator app."
-msgstr ""
+msgstr "Saisissez le code de votre application d'authentification."
 
 #: templates/vpn_portal/portal/login.html:28
-#, fuzzy
-#| msgid "QR Code"
 msgid "Code"
-msgstr "QR Code"
+msgstr "Code"
 
 #: templates/vpn_portal/portal/login.html:30
-#, fuzzy
-#| msgid "Container"
 msgid "Continue"
-msgstr "Conteneur"
+msgstr "Continuer"
 
 #: templates/vpn_portal/portal/login.html:40
 msgid "Resend code"
-msgstr ""
+msgstr "Renvoyer le code"
 
 #: templates/vpn_portal/portal/login.html:46
 msgid "Use another account"
-msgstr ""
+msgstr "Utiliser un autre compte"
 
 #: templates/vpn_portal/portal/profile.html:14
 msgid "Sign out"
-msgstr ""
+msgstr "Se déconnecter"
 
 #: templates/vpn_portal/portal/profile.html:26
-#, fuzzy
-#| msgid ""
-#| "OIDC authentication is temporarily unavailable and will be available soon."
 msgid "Access is currently unavailable. It will be available again on"
 msgstr ""
-"L'authentification OIDC est temporairement indisponible et sera bientôt "
-"disponible."
+"L'accès est actuellement indisponible. Il sera de nouveau disponible le"
 
 #: templates/vpn_portal/portal/profile.html:29
-#, fuzzy
-#| msgid "Traffic history unavailable"
 msgid "Access is currently unavailable."
-msgstr "Historique du trafic indisponible"
+msgstr "L'accès est actuellement indisponible."
 
 #: templates/vpn_portal/portal/profile.html:35
 msgid "Your sign-in has expired."
-msgstr ""
+msgstr "Votre connexion a expiré."
 
 #: templates/vpn_portal/portal/profile.html:36
-#, fuzzy
-#| msgid "Login again"
 msgid "Sign in again"
 msgstr "Se reconnecter"
 
 #: templates/vpn_portal/portal/profile.html:42
 msgid "Renew until"
-msgstr ""
+msgstr "Renouveler jusqu'au"
 
 #: templates/vpn_portal/portal/profile.html:54
 msgid "Waiting for approval"
-msgstr ""
+msgstr "En attente d'approbation"
 
 #: templates/vpn_portal/portal/profile.html:56
 #: templates/wireguard/peer_list/peer_data.html:31
@@ -5463,85 +5398,75 @@ msgid "Suspended"
 msgstr "Suspendu"
 
 #: templates/vpn_portal/portal/profile.html:58
-#, fuzzy
-#| msgid "Access Policies"
 msgid "Access active"
-msgstr "Politiques d'accès"
+msgstr "Accès actif"
 
 #: templates/vpn_portal/portal/profile.html:60
-#, fuzzy
-#| msgid "Last access"
 msgid "No access"
-msgstr "Dernier accès"
+msgstr "Aucun accès"
 
 #: templates/vpn_portal/portal/profile.html:67
 msgid "Renew"
-msgstr ""
+msgstr "Renouveler"
 
 #: templates/vpn_portal/portal/profile.html:76
-#, fuzzy
-#| msgid "Last access"
 msgid "Activate access"
-msgstr "Dernier accès"
+msgstr "Activer l'accès"
 
 #: templates/vpn_portal/portal/profile.html:80
 msgid "A new configuration is generated each time you activate access."
-msgstr ""
+msgstr "Une nouvelle configuration est générée à chaque activation de l'accès."
 
 #: templates/vpn_portal/portal/profile.html:85
 msgid ""
 "The configuration will be shown only once. Save the file or scan the QR code "
 "before you leave this page. Continue?"
 msgstr ""
+"La configuration ne sera affichée qu'une seule fois. Enregistrez le fichier "
+"ou scannez le QR code avant de quitter cette page. Continuer ?"
 
 #: templates/vpn_portal/portal/profile.html:93
-#, fuzzy
-#| msgid "AllowedIPs at client configuration file"
 msgid "QR Code and configuration file"
-msgstr "AllowedIPs dans le fichier de configuration client"
+msgstr "QR code et fichier de configuration"
 
 #: templates/vpn_portal/portal/profile.html:101
 msgid ""
 "The configuration was already shown. Generate a new one if you need it again."
 msgstr ""
+"La configuration a déjà été affichée. Générez-en une nouvelle si vous en "
+"avez de nouveau besoin."
 
 #: templates/vpn_portal/portal/profile.html:109
-#, fuzzy
-#| msgid "Last access"
 msgid "End access"
-msgstr "Dernier accès"
+msgstr "Mettre fin à l'accès"
 
 #: templates/vpn_portal/portal/profile.html:114
 msgid ""
 "This device will stop connecting until you install the new configuration. "
 "Continue?"
 msgstr ""
+"Cet appareil ne pourra plus se connecter tant que vous n'aurez pas installé "
+"la nouvelle configuration. Continuer ?"
 
 #: templates/vpn_portal/portal/profile.html:116
-#, fuzzy
-#| msgid "Update Configuration"
 msgid "Generate new configuration"
-msgstr "Mettre à jour la configuration"
+msgstr "Générer une nouvelle configuration"
 
 #: templates/vpn_portal/portal/profile.html:121
 msgid "Remove this device?"
-msgstr ""
+msgstr "Retirer cet appareil ?"
 
 #: templates/vpn_portal/portal/profile.html:123
-#, fuzzy
-#| msgid "Cancel"
 msgid "Cancel request"
-msgstr "Annuler"
+msgstr "Annuler la demande"
 
 #: templates/vpn_portal/portal/profile.html:133
-#, fuzzy
-#| msgid "Add Interval"
 msgid "Add another device"
-msgstr "Ajouter um Intervalle"
+msgstr "Ajouter un autre appareil"
 
 #: templates/vpn_portal/portal/profile.html:133
 msgid "Add your device"
-msgstr ""
+msgstr "Ajoutez votre appareil"
 
 #: templates/vpn_portal/portal/profile.html:134 wireguard_tools/icons.py:7
 msgid "Laptop"
@@ -5549,47 +5474,45 @@ msgstr "Ordinateur portable"
 
 #: templates/vpn_portal/portal/profile.html:136
 msgid "An administrator must approve this device."
-msgstr ""
+msgstr "Un administrateur doit approuver cet appareil."
 
 #: templates/vpn_portal/portal/profile.html:139
-#, fuzzy
-#| msgid "Required User Level"
 msgid "Request device"
-msgstr "Niveau utilisateur requis"
+msgstr "Demander l'ajout de l'appareil"
 
 #: templates/vpn_portal/portal/profile.html:139
 msgid "Add device"
-msgstr ""
+msgstr "Ajouter l'appareil"
 
 #: templates/vpn_portal/portal/profile.html:143 vpn_portal/functions.py:218
 msgid "You have reached the device limit."
-msgstr ""
+msgstr "Vous avez atteint la limite d'appareils."
 
 #: templates/vpn_portal/portal/profile.html:154
 msgid ""
 "If the VPN stops working when your access expires, turn off the tunnel, sign "
 "in here again and turn it back on."
 msgstr ""
+"Si le VPN cesse de fonctionner à l'expiration de votre accès, désactivez le "
+"tunnel, reconnectez-vous ici, puis réactivez-le."
 
 #: templates/vpn_portal/portal/profile.html:155
 msgid "Changes can take up to a minute to reach all servers."
 msgstr ""
+"Les modifications peuvent mettre jusqu'à une minute pour atteindre tous les "
+"serveurs."
 
 #: templates/vpn_portal/profiles.html:10 vpn_portal/views.py:113
-#, fuzzy
-#| msgid "Add Profile"
 msgid "Add VPN Profile"
-msgstr "Ajouter un Profil"
+msgstr "Ajouter un profil VPN"
 
 #: templates/vpn_portal/profiles.html:19
 msgid "Page"
-msgstr ""
+msgstr "Page"
 
 #: templates/vpn_portal/profiles.html:22 vpn_portal/forms.py:51
-#, fuzzy
-#| msgid "Home network"
 msgid "Reserved network"
-msgstr "Réseau domestique"
+msgstr "Réseau réservé"
 
 #: templates/vpn_portal/profiles.html:23
 #: templates/vpn_portal/vpn_portal_list.html:15 vpn_portal/forms.py:123
@@ -5598,54 +5521,45 @@ msgid "Devices"
 msgstr "Appareils"
 
 #: templates/vpn_portal/profiles.html:24
-#, fuzzy
-#| msgid "No active sessions."
 msgid "Active sessions"
-msgstr "Aucune session active."
+msgstr "Sessions actives"
 
 #: templates/vpn_portal/profiles.html:49
-#, fuzzy
-#| msgid "No speed profiles found."
 msgid "No VPN profiles found."
-msgstr "Aucun profil de vitesse trouvé."
+msgstr "Aucun profil VPN trouvé."
 
 #: templates/vpn_portal/requests.html:12
-#, fuzzy
-#| msgid "Required"
 msgid "Requested"
-msgstr "Obligatoire"
+msgstr "Demandé le"
 
 #: templates/vpn_portal/requests.html:41
 msgid "No pending requests."
-msgstr ""
+msgstr "Aucune demande en attente."
 
 #: templates/vpn_portal/requests.html:44
 msgid ""
 "These devices are waiting for approval. Once a device is approved, its peer "
 "is created the next time the user opens it in the VPN Portal."
 msgstr ""
+"Ces appareils sont en attente d'approbation. Une fois un appareil approuvé, "
+"son peer est créé la prochaine fois que l'utilisateur l'ouvre dans le VPN "
+"Portal."
 
 #: templates/vpn_portal/sessions.html:13
 msgid "Sign-in method"
-msgstr ""
+msgstr "Méthode de connexion"
 
 #: templates/vpn_portal/sessions.html:56
-#, fuzzy
-#| msgid "No icons found"
 msgid "No sessions found."
-msgstr "Aucune icône trouvée"
+msgstr "Aucune session trouvée."
 
 #: templates/vpn_portal/vpn_portal_list.html:10
-#, fuzzy
-#| msgid "Add Profile"
 msgid "Profiles"
-msgstr "Ajouter un Profil"
+msgstr "Profils"
 
 #: templates/vpn_portal/vpn_portal_list.html:20
-#, fuzzy
-#| msgid "Required"
 msgid "Requests"
-msgstr "Obligatoire"
+msgstr "Demandes"
 
 #: templates/wireguard/apply_route_template.html:10
 msgid "Select a routing template to apply to the peer"
@@ -5795,10 +5709,8 @@ msgid "Please enter a valid email address."
 msgstr "Veuillez saisir une adresse e‑mail valide."
 
 #: templates/wireguard/peer_list/script_vpn_invite.html:120
-#, fuzzy
-#| msgid "Error sending email."
 msgid "Sending email..."
-msgstr "Erreur lors de l’envoi de l’e‑mail."
+msgstr "Envoi de l'e‑mail..."
 
 #: templates/wireguard/peer_list/script_vpn_invite.html:139
 msgid "Error sending email."
@@ -5984,7 +5896,7 @@ msgstr "Réactivation agendée"
 
 #: templates/wireguard/wireguard_manage_peer.html:61
 msgid "Disabled until the user signs in to the VPN Portal"
-msgstr ""
+msgstr "Désactivé jusqu'à ce que l'utilisateur se connecte au VPN Portal"
 
 #: templates/wireguard/wireguard_manage_peer.html:69
 msgid "Peer Schedule"
@@ -6538,6 +6450,8 @@ msgstr "URL d’invitation"
 #: vpn_invite/forms.py:61
 msgid "Public address that opens the invites. It must end with /invite/."
 msgstr ""
+"Adresse publique qui ouvre les invitations. Elle doit se terminer par /"
+"invite/."
 
 #: vpn_invite/forms.py:62
 msgid "Required User Level"
@@ -6545,7 +6459,7 @@ msgstr "Niveau utilisateur requis"
 
 #: vpn_invite/forms.py:63
 msgid "Lowest user level that can create invites."
-msgstr ""
+msgstr "Niveau d'utilisateur minimal pour créer des invitations."
 
 #: vpn_invite/forms.py:64
 msgid "Expiration (minutes)"
@@ -6560,16 +6474,16 @@ msgid ""
 "Create a different password for each invite. When disabled, every invite "
 "uses the default password."
 msgstr ""
+"Crée un mot de passe différent pour chaque invitation. Si cette option est "
+"désactivée, toutes les invitations utilisent le mot de passe par défaut."
 
 #: vpn_invite/forms.py:70
 msgid "Default Password"
 msgstr "Mot de passe par défaut"
 
 #: vpn_invite/forms.py:71
-#, fuzzy
-#| msgid "Password must be at least 8 characters long."
 msgid "At least 6 characters."
-msgstr "Le mot de passe doit comporter au moins 8 caractères."
+msgstr "Au moins 6 caractères."
 
 #: vpn_invite/forms.py:72
 msgid "Random Password Length"
@@ -6620,10 +6534,8 @@ msgid "General Settings"
 msgstr "Paramètres généraux"
 
 #: vpn_invite/forms.py:125
-#, fuzzy
-#| msgid "Invite URL"
 msgid "Invite page"
-msgstr "URL d’invitation"
+msgstr "Page d'invitation"
 
 #: vpn_invite/forms.py:127
 msgid "Download Buttons"
@@ -6639,6 +6551,8 @@ msgid ""
 "Use {} where the invite link goes. It is required. Use {} for the number of "
 "minutes until it expires."
 msgstr ""
+"Utilisez {} à l'endroit où le lien d'invitation doit apparaître. Il est "
+"obligatoire. Utilisez {} pour le nombre de minutes avant son expiration."
 
 #: vpn_invite/forms.py:164
 #, python-format
@@ -6777,286 +6691,251 @@ msgstr "Mot de passe invalide. Veuillez réessayer."
 
 #: vpn_portal/forms.py:27
 msgid "Leave empty to use the default template of the instance."
-msgstr ""
+msgstr "Laissez vide pour utiliser le modèle par défaut de l'instance."
 
 #: vpn_portal/forms.py:29
-#, fuzzy
-#| msgid "Search icons"
 msgid "Peer icon"
-msgstr "Rechercher des icônes"
+msgstr "Icône du peer"
 
 #: vpn_portal/forms.py:29
 msgid "Used for all peers of this profile, including existing ones."
 msgstr ""
+"Utilisée pour tous les peers de ce profil, y compris ceux qui existent déjà."
 
 #: vpn_portal/forms.py:41
-#, fuzzy
-#| msgid "IP Address"
 msgid "Page address"
-msgstr "Adresse IP"
+msgstr "Adresse de la page"
 
 #: vpn_portal/forms.py:46
-#, fuzzy
-#| msgid "Session duration"
 msgid "Session duration (hours)"
-msgstr "Durée de la session"
+msgstr "Durée de la session (heures)"
 
 #: vpn_portal/forms.py:47
-#, fuzzy
-#| msgid "Schedule Profiles"
 msgid "Schedule Profile"
-msgstr "Profils de Planification"
+msgstr "Profil de Planification"
 
 #: vpn_portal/forms.py:48
 msgid "Valid from"
-msgstr ""
+msgstr "Valable à partir du"
 
 #: vpn_portal/forms.py:49
-#, fuzzy
-#| msgid "Invalid action."
 msgid "Valid to"
-msgstr "Action invalide."
+msgstr "Valable jusqu'au"
 
 #: vpn_portal/forms.py:50
-#, fuzzy
-#| msgid "No active sessions."
 msgid "When the session ends"
-msgstr "Aucune session active."
+msgstr "À la fin de la session"
 
 #: vpn_portal/forms.py:52
-#, fuzzy
-#| msgid "Speed Profiles"
 msgid "Speed Profile"
-msgstr "Profils de Vitesse"
+msgstr "Profil de Vitesse"
 
 #: vpn_portal/forms.py:53
-#, fuzzy
-#| msgid "Peer Groups"
 msgid "Peer Group"
-msgstr "Groupes de peers"
+msgstr "Groupe de peers"
 
 #: vpn_portal/forms.py:54
 msgid "Devices per account"
-msgstr ""
+msgstr "Appareils par compte"
 
 #: vpn_portal/forms.py:55
 msgid "Require approval for the first device"
-msgstr ""
+msgstr "Exiger une approbation pour le premier appareil"
 
 #: vpn_portal/forms.py:56
 msgid "Allow requests for more devices"
-msgstr ""
+msgstr "Autoriser les demandes d'appareils supplémentaires"
 
 #: vpn_portal/forms.py:57
-#, fuzzy
-#| msgid "AllowedIPs at client configuration file"
 msgid "Show the configuration only once"
-msgstr "AllowedIPs dans le fichier de configuration client"
+msgstr "Afficher la configuration une seule fois"
 
 #: vpn_portal/forms.py:58
 msgid "Remove unused devices after (days)"
-msgstr ""
+msgstr "Retirer les appareils inutilisés après (jours)"
 
 #: vpn_portal/forms.py:59
-#, fuzzy
-#| msgid "Update Instructions"
 msgid "Instructions"
-msgstr "Instructions de mise à jour"
+msgstr "Instructions"
 
 #: vpn_portal/forms.py:62
 msgid ""
 "Users open this profile at /portal/&lt;address&gt;/ on the same host as this "
 "panel."
 msgstr ""
+"Les utilisateurs ouvrent ce profil à l'adresse /portal/&lt;adresse&gt;/, sur "
+"le même hôte que ce panneau."
 
 #: vpn_portal/forms.py:63
 msgid "Required for Local Password. Not used by the other methods."
 msgstr ""
+"Obligatoire pour Mot de passe local. Non utilisé par les autres méthodes."
 
 #: vpn_portal/forms.py:64
 msgid "Disabling the profile ends its active sessions."
-msgstr ""
+msgstr "La désactivation du profil met fin à ses sessions actives."
 
 #: vpn_portal/forms.py:65
 msgid "Counted from the time the user signs in."
-msgstr ""
+msgstr "Comptée à partir du moment où l'utilisateur se connecte."
 
 #: vpn_portal/forms.py:67
 msgid ""
 "Range within the instance network, such as 10.0.0.128/26. Leave empty to use "
 "any available address."
 msgstr ""
+"Plage incluse dans le réseau de l'instance, par exemple 10.0.0.128/26. "
+"Laissez vide pour utiliser n'importe quelle adresse disponible."
 
 #: vpn_portal/forms.py:69
-#, fuzzy
-#| msgid "Default profile of the instances"
 msgid "Leave empty to use the default profile of the instance."
-msgstr "Profil par défaut des instances"
+msgstr "Laissez vide pour utiliser le profil par défaut de l'instance."
 
 #: vpn_portal/forms.py:70
 msgid "Use 0 for no limit."
-msgstr ""
+msgstr "Utilisez 0 pour ne fixer aucune limite."
 
 #: vpn_portal/forms.py:71
 msgid ""
 "Counted from the end of the last session. Leave empty to never remove them."
 msgstr ""
+"Compté à partir de la fin de la dernière session. Laissez vide pour ne "
+"jamais les retirer."
 
 #: vpn_portal/forms.py:72
 msgid "Shown to users after they sign in."
-msgstr ""
+msgstr "Affichées aux utilisateurs après leur connexion."
 
 #: vpn_portal/forms.py:87
 msgid "The instance cannot be changed while the profile has devices."
 msgstr ""
+"L'instance ne peut pas être modifiée tant que le profil comporte des "
+"appareils."
 
 #: vpn_portal/forms.py:152
-#, fuzzy
-#| msgid ""
-#| "Cannot select both Local Password and OpenID Connect (OIDC) "
-#| "authentication methods."
 msgid "Select Local Password, OpenID Connect (OIDC) or Email Code."
 msgstr ""
-"Impossible de sélectionner à la fois les méthodes d'authentification par mot "
-"de passe local et OpenID Connect (OIDC)."
+"Sélectionnez Mot de passe local, OpenID Connect (OIDC) ou Code par e‑mail."
 
 #: vpn_portal/forms.py:154
-#, fuzzy
-#| msgid "No routing templates available for this interface."
 msgid "The routing template belongs to another instance."
-msgstr "Aucun modèle de routage disponible pour cette interface."
+msgstr "Le modèle de routage appartient à une autre instance."
 
 #: vpn_portal/forms.py:163
 msgid "Enter a network address in CIDR notation, such as 10.0.0.128/26."
 msgstr ""
+"Saisissez une adresse réseau en notation CIDR, par exemple 10.0.0.128/26."
 
 #: vpn_portal/forms.py:168
 #, python-format
 msgid "The network must be inside the instance network (%(network)s)."
-msgstr ""
+msgstr "Le réseau doit être inclus dans celui de l'instance (%(network)s)."
 
 #: vpn_portal/forms.py:178
 #, python-format
 msgid "The network overlaps the reserved network of the profile \"%(name)s\"."
-msgstr ""
+msgstr "Le réseau chevauche le réseau réservé du profil \"%(name)s\"."
 
 #: vpn_portal/forms.py:186
-#, fuzzy
-#| msgid "Devices"
 msgid "Device name"
-msgstr "Appareils"
+msgstr "Nom de l'appareil"
 
 #: vpn_portal/forms.py:187
 msgid "Use only letters, numbers, spaces, dots, hyphens and parentheses."
 msgstr ""
+"Utilisez uniquement des lettres, des chiffres, des espaces, des points, des "
+"tirets et des parenthèses."
 
 #: vpn_portal/functions.py:80 vpn_portal/functions.py:115
 #: vpn_portal/views_portal.py:187 vpn_portal/views_portal.py:207
 msgid "This device is not approved."
-msgstr ""
+msgstr "Cet appareil n'est pas approuvé."
 
 #: vpn_portal/functions.py:86
 msgid "No IP addresses are available in this profile's reserved network."
 msgstr ""
+"Aucune adresse IP n'est disponible dans le réseau réservé de ce profil."
 
 #: vpn_portal/functions.py:101
 msgid "The firewall rules for this device could not be applied."
-msgstr ""
+msgstr "Les règles de pare-feu de cet appareil n'ont pas pu être appliquées."
 
 #: vpn_portal/functions.py:120
 msgid "Access is currently unavailable, or you need to sign in again."
-msgstr ""
+msgstr "L'accès est actuellement indisponible ou vous devez vous reconnecter."
 
 #: vpn_portal/functions.py:125
 msgid "Your access was ended. Sign in again to reactivate it."
-msgstr ""
+msgstr "Votre accès a pris fin. Reconnectez-vous pour le réactiver."
 
 #: vpn_portal/functions.py:127
 msgid "This device was suspended by an administrator."
-msgstr ""
+msgstr "Cet appareil a été suspendu par un administrateur."
 
 #: vpn_portal/functions.py:184
 msgid "This device does not have a configuration yet."
-msgstr ""
+msgstr "Cet appareil n'a pas encore de configuration."
 
 #: vpn_portal/functions.py:214
 msgid "You already have a device waiting for approval."
-msgstr ""
+msgstr "Vous avez déjà un appareil en attente d'approbation."
 
 #: vpn_portal/models.py:12
-#, fuzzy
-#| msgid "Please type delete wg%(id)s to remove the configuration."
 msgid "Suspend the peer (keeps the configuration)"
-msgstr "Saisissez delete wg%(id)s pour supprimer la configuration."
+msgstr "Suspendre le peer (conserve la configuration)"
 
 #: vpn_portal/models.py:13
 msgid "Delete the peer (new configuration each time)"
-msgstr ""
+msgstr "Supprimer le peer (nouvelle configuration à chaque fois)"
 
 #: vpn_portal/models.py:80
 msgid "Approved"
-msgstr ""
+msgstr "Approuvé"
 
 #: vpn_portal/models.py:81
-#, fuzzy
-#| msgid "Access Denied"
 msgid "Denied"
-msgstr "Accès refusé"
+msgstr "Refusé"
 
 #: vpn_portal/models.py:82
-#, fuzzy
-#| msgid "Docker"
 msgid "Blocked"
-msgstr "Docker"
+msgstr "Bloqué"
 
 #: vpn_portal/models.py:123
-#, fuzzy
-#| msgid "Enabled by schedule"
 msgid "Ended by the user"
-msgstr "Activé par le calendrier"
+msgstr "Terminée par l'utilisateur"
 
 #: vpn_portal/models.py:124
-#, fuzzy
-#| msgid "Administrator"
 msgid "Ended by an administrator"
-msgstr "Administrateur"
+msgstr "Terminée par un administrateur"
 
 #: vpn_portal/models.py:125
-#, fuzzy
-#| msgid "Access Denied"
 msgid "Access removed"
-msgstr "Accès refusé"
+msgstr "Accès retiré"
 
 #: vpn_portal/models.py:126
 msgid "Device removed"
-msgstr ""
+msgstr "Appareil retiré"
 
 #: vpn_portal/views.py:29
-#, fuzzy
-#| msgid "Configuration exported successfully."
 msgid "Configuration not fully applied"
-msgstr "Configuration exportée avec succès."
+msgstr "Configuration non entièrement appliquée"
 
 #: vpn_portal/views.py:43
 msgid "Ended"
-msgstr ""
+msgstr "Terminée"
 
 #: vpn_portal/views.py:105
-#, fuzzy
-#| msgid "Speed profile saved|Speed profile saved successfully."
 msgid "VPN profile saved|VPN profile saved successfully."
-msgstr "Profil de vitesse enregistré|Profil de vitesse enregistré avec succès."
+msgstr "Profil VPN enregistré|Le profil VPN a été enregistré avec succès."
 
 #: vpn_portal/views.py:109
 #, python-format
 msgid "Sessions ended: %(count)s"
-msgstr ""
+msgstr "Sessions terminées : %(count)s"
 
 #: vpn_portal/views.py:113
-#, fuzzy
-#| msgid "Edit Speed Profile"
 msgid "Edit VPN Profile"
-msgstr "Modifier le Profil de Vitesse"
+msgstr "Modifier le profil VPN"
 
 #: vpn_portal/views.py:116
 #, python-format
@@ -7099,179 +6978,211 @@ msgid ""
 "erased and it cannot be downloaded again.</p>\n"
 "        "
 msgstr ""
+"\n"
+"        <h5>Fonctionnement</h5>\n"
+"        <p>Les utilisateurs ouvrent la page du profil, se connectent, "
+"ajoutent leur appareil et obtiennent sa configuration WireGuard. Lorsque la "
+"session expire, l'appareil perd l'accès jusqu'à ce que l'utilisateur se "
+"reconnecte.</p>\n"
+"\n"
+"        <h5>Connexion</h5>\n"
+"        <p>Mot de passe local accepte les utilisateurs des groupes "
+"autorisés. OpenID Connect (OIDC) et Code par e‑mail acceptent les e‑mails et "
+"domaines autorisés par la méthode. TOTP peut être combiné avec chacune "
+"d'elles. Les méthodes, les utilisateurs et les groupes sont gérés dans le "
+"Gatekeeper. La modification des méthodes met fin à toutes les sessions "
+"actives.</p>\n"
+"        <p>Pour utiliser OpenID Connect (OIDC), enregistrez cette URI de "
+"redirection auprès du fournisseur, en remplaçant l'hôte par l'adresse de ce "
+"panneau :\n"
+"        <code>%(redirect_uri)s</code></p>\n"
+"\n"
+"        <h5>Session</h5>\n"
+"        <p>Une session prend fin lorsque sa durée est écoulée, que la "
+"planification ferme l'accès ou que le profil n'est plus valable, selon la "
+"première éventualité. Un peer suspendu conserve sa configuration pour la "
+"session suivante. Un peer supprimé reçoit une nouvelle configuration à "
+"chaque session.</p>\n"
+"\n"
+"        <h5>Réseau</h5>\n"
+"        <p>Utilisez le réseau réservé comme source d'une règle de pare-feu "
+"pour couvrir tous les appareils actuels et futurs du profil. Les "
+"modifications des options réseau ne concernent que les nouveaux peers. Les "
+"peers existants conservent leurs paramètres.</p>\n"
+"\n"
+"        <h5>Appareils</h5>\n"
+"        <p>Les appareils au-delà de la limite sont refusés ou, si les "
+"demandes sont autorisées, attendent l'approbation d'un administrateur. Si la "
+"configuration n'est affichée qu'une seule fois, sa clé privée est ensuite "
+"effacée et elle ne peut plus être téléchargée.</p>\n"
+"        "
 
 #: vpn_portal/views.py:157
 msgid "VPN profile not deleted|Remove its devices first."
-msgstr ""
+msgstr "Profil VPN non supprimé|Retirez d'abord ses appareils."
 
 #: vpn_portal/views.py:162
-#, fuzzy
-#| msgid "Speed profile deleted|Speed profile deleted successfully."
 msgid "VPN profile deleted|VPN profile deleted successfully."
-msgstr "Profil de vitesse supprimé|Profil de vitesse supprimé avec succès."
+msgstr "Profil VPN supprimé|Le profil VPN a été supprimé avec succès."
 
 #: vpn_portal/views.py:166
-#, fuzzy
-#| msgid "Delete Speed Profile"
 msgid "Delete VPN Profile"
-msgstr "Supprimer le Profil de Vitesse"
+msgstr "Supprimer le profil VPN"
 
 #: vpn_portal/views.py:168
-#, fuzzy, python-format
-#| msgid "Are you sure you want to delete the profile \"%(name)s\"?"
+#, python-format
 msgid ""
 "Are you sure you want to delete the profile \"%(name)s\" and its session "
 "history?"
-msgstr "Êtes-vous sûr de vouloir supprimer le profil \"%(name)s\" ?"
+msgstr ""
+"Êtes-vous sûr de vouloir supprimer le profil \"%(name)s\" et son historique "
+"de sessions ?"
 
 #: vpn_portal/views.py:188
 msgid "Device approved|The user can now activate it in the VPN Portal."
 msgstr ""
+"Appareil approuvé|L'utilisateur peut maintenant l'activer dans le VPN Portal."
 
 #: vpn_portal/views.py:190
 msgid "Device denied|The request was denied."
-msgstr ""
+msgstr "Appareil refusé|La demande a été refusée."
 
 #: vpn_portal/views.py:191
 msgid "Device blocked|The device cannot start new sessions."
 msgstr ""
+"Appareil bloqué|L'appareil ne peut plus démarrer de nouvelles sessions."
 
 #: vpn_portal/views.py:192
 msgid "Device unblocked|The device can start new sessions."
-msgstr ""
+msgstr "Appareil débloqué|L'appareil peut démarrer de nouvelles sessions."
 
 #: vpn_portal/views.py:204
 msgid "Device not changed|Another user has already updated this device."
 msgstr ""
+"Appareil non modifié|Un autre utilisateur a déjà mis à jour cet appareil."
 
 #: vpn_portal/views.py:225
 msgid "Device removed|The device and its peer were removed."
-msgstr ""
+msgstr "Appareil retiré|L'appareil et son peer ont été retirés."
 
 #: vpn_portal/views.py:230
-#, fuzzy
-#| msgid "Devices"
 msgid "Remove Device"
-msgstr "Appareils"
+msgstr "Retirer l'appareil"
 
 #: vpn_portal/views.py:232
-#, fuzzy, python-format
-#| msgid "Are you sure you want to remove the default policy for \"%(name)s\"?"
+#, python-format
 msgid "Are you sure you want to remove the device \"%(device)s\" and its peer?"
 msgstr ""
-"Êtes-vous sûr de vouloir supprimer la politique par défaut pour "
-"\"%(name)s\" ?"
+"Êtes-vous sûr de vouloir retirer l'appareil \"%(device)s\" et son peer ?"
 
 #: vpn_portal/views.py:247
 #, python-format
 msgid ""
 "Session ended|%(owner)s can sign in again. Block the device to prevent it."
 msgstr ""
+"Session terminée|%(owner)s peut se reconnecter. Pour l'empêcher, bloquez "
+"l'appareil."
 
 #: vpn_portal/views_login.py:70
 msgid "Too many attempts. Wait a moment and try again."
-msgstr ""
+msgstr "Trop de tentatives. Patientez un instant, puis réessayez."
 
 #: vpn_portal/views_login.py:75
 msgid "Incorrect username or password."
-msgstr ""
+msgstr "Nom d'utilisateur ou mot de passe incorrect."
 
 #: vpn_portal/views_login.py:88 vpn_portal/views_login.py:242
-#, fuzzy
-#| msgid "Sorry, you do not have permission to access this page."
 msgid "Your account is not allowed to access this page."
-msgstr "Désolé, vous n’avez pas l’autorisation d’accéder à cette page."
+msgstr "Votre compte n'est pas autorisé à accéder à cette page."
 
 #: vpn_portal/views_login.py:98
-#, fuzzy
-#| msgid "Please enter a valid email address."
 msgid "Enter a valid email address."
-msgstr "Veuillez saisir une adresse e‑mail valide."
+msgstr "Saisissez une adresse e‑mail valide."
 
 #: vpn_portal/views_login.py:102
 msgid "The server cannot send emails right now. Contact your administrator."
 msgstr ""
+"Le serveur ne peut pas envoyer d'e‑mails pour le moment. Contactez votre "
+"administrateur."
 
 #: vpn_portal/views_login.py:112 vpn_portal/views_login.py:135
 msgid "Incorrect code."
-msgstr ""
+msgstr "Code incorrect."
 
 #: vpn_portal/views_login.py:126
 msgid "This code is no longer valid. Request a new one."
-msgstr ""
+msgstr "Ce code n'est plus valable. Demandez-en un nouveau."
 
 #: vpn_portal/views_login.py:164
 msgid ""
 "The sign-in provider is unavailable. Try again or contact your administrator."
 msgstr ""
+"Le fournisseur de connexion est indisponible. Réessayez ou contactez votre "
+"administrateur."
 
 #: vpn_portal/views_login.py:202
 msgid "Your sign-in has expired. Try again."
-msgstr ""
+msgstr "Votre connexion a expiré. Réessayez."
 
 #: vpn_portal/views_login.py:226
 msgid "Sign-in was canceled."
-msgstr ""
+msgstr "La connexion a été annulée."
 
 #: vpn_portal/views_login.py:235
 msgid "Sign-in could not be completed. Try again."
-msgstr ""
+msgstr "La connexion n'a pas pu aboutir. Réessayez."
 
 #: vpn_portal/views_portal.py:84
 msgid ""
 "The change was saved, but the server could not apply it yet. Contact the "
 "administrator if the problem continues."
 msgstr ""
+"La modification a été enregistrée, mais le serveur n'a pas encore pu "
+"l'appliquer. Contactez l'administrateur si le problème persiste."
 
 #: vpn_portal/views_portal.py:140
-#, fuzzy
-#| msgid "Session duration"
 msgid "Session renewed."
-msgstr "Durée de la session"
+msgstr "Session renouvelée."
 
 #: vpn_portal/views_portal.py:156
 msgid ""
 "Request sent. Return to this page once an administrator has approved the "
 "device."
 msgstr ""
+"Demande envoyée. Revenez sur cette page lorsqu'un administrateur aura "
+"approuvé l'appareil."
 
 #: vpn_portal/views_portal.py:158
-#, fuzzy
-#| msgid "Devices"
 msgid "Device added."
-msgstr "Appareils"
+msgstr "Appareil ajouté."
 
 #: vpn_portal/views_portal.py:168
 msgid "Access granted. Turn on the VPN tunnel on your device."
-msgstr ""
+msgstr "Accès accordé. Activez le tunnel VPN sur votre appareil."
 
 #: vpn_portal/views_portal.py:177
-#, fuzzy
-#| msgid "Access Denied"
 msgid "Access ended."
-msgstr "Accès refusé"
+msgstr "Accès terminé."
 
 #: vpn_portal/views_portal.py:188
 msgid "New configuration generated. The previous one no longer works."
-msgstr ""
+msgstr "Nouvelle configuration générée. La précédente ne fonctionne plus."
 
 #: vpn_portal/views_portal.py:196
 msgid "Device removed."
-msgstr ""
+msgstr "Appareil retiré."
 
 #: vpn_portal/views_portal.py:198
 msgid "This device was blocked by an administrator."
-msgstr ""
+msgstr "Cet appareil a été bloqué par un administrateur."
 
 #: vpn_portal/views_portal.py:213
 msgid "Activate access to get a new configuration."
-msgstr ""
+msgstr "Activez l'accès pour obtenir une nouvelle configuration."
 
 #: vpn_portal/views_portal.py:217
-#, fuzzy
-#| msgid "This action is not available because Caddy is not enabled."
 msgid "The configuration is no longer available. Generate a new one."
-msgstr "Cette action n'est pas disponible car Caddy n'est pas activé."
+msgstr "La configuration n'est plus disponible. Générez-en une nouvelle."
 
 #: wgrrd/views.py:55
 msgid "Invalid period"
@@ -7360,16 +7271,12 @@ msgstr ""
 "encore associés."
 
 #: wireguard/views.py:142
-#, fuzzy
-#| msgid ""
-#| "|Cannot delete the requested WireGuard instance. There are still peers "
-#| "associated with this instance."
 msgid ""
 "|Cannot delete the requested WireGuard instance. There are still VPN Portal "
 "profiles associated with this instance."
 msgstr ""
-"|Impossible de supprimer l’instance WireGuard demandée ; des peers y sont "
-"encore associés."
+"|Impossible de supprimer l'instance WireGuard demandée. Des profils du VPN "
+"Portal sont encore associés à cette instance."
 
 #: wireguard/views.py:145
 msgid "|WireGuard instance deleted: wg"
@@ -8393,7 +8300,7 @@ msgstr "Diamant"
 
 #: wireguard_tools/views.py:137
 msgid "Firewall not updated|"
-msgstr ""
+msgstr "Pare-feu non mis à jour|"
 
 #: wireguard_tools/views.py:162
 msgid "Speed limits not fully applied"

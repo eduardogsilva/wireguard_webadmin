@@ -433,7 +433,7 @@ class AuthMethodForm(forms.ModelForm):
             if oidc_provider or oidc_client_id or oidc_client_secret:
                 self.add_error(None, _('OIDC fields must be empty for Email Code authentication.'))
             if not self.instance.pk and not EmailSettings.get_active():
-                self.add_error('auth_type', _('Configure and enable the email settings of the VPN Invite first.'))
+                self.add_error('auth_type', _('Configure and enable the email settings first.'))
 
         return cleaned_data
 

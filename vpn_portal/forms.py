@@ -97,7 +97,7 @@ class VpnProfileForm(forms.ModelForm):
                 Div('active', css_class='col-md-6'),
                 css_class='row',
             ),
-            HTML(f'<h2 class="h6 border-bottom pb-2 mt-3">{_("Sign in")}</h2>'),
+            HTML(f'<h2 class="h6 border-bottom pb-2 mt-3">{_("Authentication")}</h2>'),
             Div(
                 Div('methods', css_class='col-md-12'),
                 Div('groups', css_class='col-md-12'),
