@@ -1,6 +1,7 @@
 {% extends 'vpn_portal/portal/base.html' %}
 {% load static i18n %}
 {% block title %}{{ vpn_profile.name }}{% endblock %}
+{% block styles %}{% if has_traffic %}<link rel="stylesheet" href="{% static 'traffic-history.css' %}">{% endif %}{% endblock %}
 {% block heading %}{{ vpn_profile.name }}{% endblock %}
 {% block content %}
     {% for message in messages %}
@@ -124,6 +125,14 @@
                     </form>
                 {% endif %}
             </div>
+
+            {% if device.has_traffic %}
+                {% url 'vpn_portal_traffic' vpn_profile.slug device.uuid as traffic_url %}
+                <details class="portal-traffic">
+                    <summary><i class="ti ti-chart-area"></i> {% trans 'Traffic' %} <i class="ti ti-chevron-down"></i></summary>
+                    {% include 'wireguard/traffic_history.html' with history_url=traffic_url only %}
+                </details>
+            {% endif %}
         </section>
     {% endfor %}
 
@@ -157,4 +166,5 @@
 {% endblock %}
 {% block scripts %}
     <script src="{% static 'portal.js' %}"></script>
+    {% if has_traffic %}{% include 'wireguard/traffic_history_scripts.html' %}{% endif %}
 {% endblock %}

@@ -41,16 +41,9 @@ def _instance_rrd_path(wireguard_instance):
     return f'/rrd_data/wginstances/wg{wireguard_instance.instance_id}.rrd'
 
 
-@login_required
-@require_GET
-@never_cache
-def view_traffic_history(request, uuid=None, instance_uuid=None):
-    user_acl = get_object_or_404(UserAcl, user=request.user)
-    if instance_uuid:
-        rrd_path = _instance_rrd_path(_get_instance(user_acl, instance_uuid))
-    else:
-        rrd_path = peer_rrd_path(_get_peer(user_acl, uuid))
-    seconds = HISTORY_PERIODS.get(request.GET.get('period', '6h'))
+def traffic_history_response(rrd_path, period):
+    """The caller must check the access to the peer or instance first."""
+    seconds = HISTORY_PERIODS.get(period)
     if not seconds:
         return JsonResponse({'error': _('Invalid period')}, status=400)
     if not os.path.isfile(rrd_path):
@@ -60,6 +53,18 @@ def view_traffic_history(request, uuid=None, instance_uuid=None):
         return JsonResponse(traffic_history(rrd_path, end - seconds, end))
     except (TrafficHistoryError, ValueError, KeyError):
         return JsonResponse({'error': _('Traffic history unavailable')}, status=503)
+
+
+@login_required
+@require_GET
+@never_cache
+def view_traffic_history(request, uuid=None, instance_uuid=None):
+    user_acl = get_object_or_404(UserAcl, user=request.user)
+    if instance_uuid:
+        rrd_path = _instance_rrd_path(_get_instance(user_acl, instance_uuid))
+    else:
+        rrd_path = peer_rrd_path(_get_peer(user_acl, uuid))
+    return traffic_history_response(rrd_path, request.GET.get('period', '6h'))
 
 
 @login_required

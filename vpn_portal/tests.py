@@ -7,6 +7,7 @@ from datetime import datetime, time, timedelta, timezone as dt_timezone
 from unittest.mock import patch
 
 from django.contrib.auth.models import User
+from django.http import JsonResponse
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -678,6 +679,56 @@ class DeviceOwnerTests(PortalPageTestCase):
         response = self.client.get(f'{self.profile.portal_path}devices/{device.uuid}/remove/')
         self.assertEqual(response.status_code, 302)
         self.assertTrue(VpnDevice.objects.exists())
+
+
+class DeviceTrafficTests(PortalPageTestCase):
+    def setUp(self):
+        super().setUp()
+        self.device = self.add()
+        # Answers with the file that would be read
+        self.start_patch(patch(
+            'vpn_portal.views_portal.traffic_history_response',
+            side_effect=lambda rrd_path, period: JsonResponse({'file': os.path.basename(rrd_path), 'period': period}),
+        ))
+
+    def get_traffic(self, device_uuid=None, profile=None, **fields):
+        self.sign_in(profile, **fields)
+        return self.client.get(self.traffic_path(device_uuid, profile))
+
+    def traffic_path(self, device_uuid=None, profile=None):
+        return f'{(profile or self.profile).portal_path}devices/{device_uuid or self.device.uuid}/traffic/?period=7d'
+
+    def test_owner_reads_the_history_of_the_device(self):
+        self.assertContains(self.open_page(), f'{self.profile.portal_path}devices/{self.device.uuid}/traffic/')
+        self.assertEqual(self.get_traffic().json(), {'file': f'{self.device.peer.uuid}.rrd', 'period': '7d'})
+
+    def test_other_accounts_and_profiles_have_no_access(self):
+        self.assertEqual(self.get_traffic(owner='bob@example.test').status_code, 404)
+        self.assertEqual(self.get_traffic(profile=self.create_profile('other')).status_code, 404)
+
+    def test_peers_are_not_reached_by_their_uuid(self):
+        other_peer = create_peer(self.instance, 'other', '10.188.0.200')
+        for peer in (self.device.peer, other_peer):
+            with self.subTest(peer=peer.name):
+                self.assertEqual(self.get_traffic(peer.uuid).status_code, 404)
+
+    def test_finished_login_of_the_portal_is_required(self):
+        user = User.objects.create_user('admin')
+        UserAcl.objects.create(user=user, user_level=50)
+        self.client.force_login(user)
+        self.client.cookies.pop(f'vpn_portal_{self.profile.slug}', None)
+        login_path = f'{self.profile.portal_path}login/'
+        self.assertRedirects(self.client.get(self.traffic_path()), login_path)
+        portal_login = self.sign_in()
+        PortalLogin.objects.filter(pk=portal_login.pk).update(login_at=None)
+        self.assertRedirects(self.client.get(self.traffic_path()), login_path)
+
+    def test_only_approved_devices_with_a_peer_have_traffic(self):
+        for changes in ({'status': 'blocked'}, {'status': 'pending'}, {'status': 'approved', 'peer': None}):
+            with self.subTest(changes=changes):
+                VpnDevice.objects.filter(pk=self.device.pk).update(**changes)
+                self.assertEqual(self.get_traffic().status_code, 404)
+                self.assertNotContains(self.open_page(), 'portal-traffic')
 
 
 class PeriodicTaskTests(PortalPageTestCase):

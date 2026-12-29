@@ -1,5 +1,6 @@
 document.querySelectorAll('.traffic-history').forEach(root => {
     const modal = root.closest('.modal');
+    const details = root.closest('details');
     const kind = root.dataset.kind;
     const periods = root.querySelectorAll('[data-period]');
     const requestedPeriod = new URLSearchParams(location.search).get('period');
@@ -12,7 +13,8 @@ document.querySelectorAll('.traffic-history').forEach(root => {
     const locale = document.documentElement.lang;
     const amount = new Intl.NumberFormat(locale, {maximumFractionDigits: 2});
     const dateTime = new Intl.DateTimeFormat(locale, {dateStyle: 'short', timeStyle: 'short'});
-    let mode = document.cookie.split('; ').includes('peerGraph=rrd') ? 'rrd' : 'chart';
+    // Pages with their own address only have the interactive chart
+    let mode = !labels.url && document.cookie.split('; ').includes('peerGraph=rrd') ? 'rrd' : 'chart';
     let period = Array.from(periods).find(button => button.dataset.period === requestedPeriod)?.dataset.period || '6h';
     let controller;
     let history;
@@ -183,7 +185,12 @@ document.querySelectorAll('.traffic-history').forEach(root => {
         }
         try {
             const path = kind === 'instance' ? 'instance/' + uuid : uuid;
-            const response = await fetch('/rrd/history/' + path + '/?period=' + period, {signal});
+            const response = await fetch((labels.url || '/rrd/history/' + path + '/') + '?period=' + period, {signal});
+            if (response.redirected) {
+                // The login expired: the page asks for it again
+                location.reload();
+                return;
+            }
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const data = await response.json();
             if (signal.aborted) return;
@@ -194,7 +201,7 @@ document.querySelectorAll('.traffic-history').forEach(root => {
             message.textContent = '';
             history = data;
             renderChart();
-        } catch {
+        } catch (error) {
             if (signal.aborted) return;
             interactive.hidden = true;
             message.textContent = labels.error;
@@ -233,6 +240,8 @@ document.querySelectorAll('.traffic-history').forEach(root => {
             loadHistory();
         });
         modal.addEventListener('hidden.bs.modal', clearHistory);
+    } else if (details) {
+        details.addEventListener('toggle', () => details.open ? loadHistory() : clearHistory());
     } else {
         loadHistory();
     }

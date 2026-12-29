@@ -4,6 +4,7 @@ from vpn_portal.views_login import view_portal_login, view_portal_logout, view_p
 from vpn_portal.views_portal import (
     view_portal_add_device, view_portal_configuration, view_portal_connect, view_portal_disconnect,
     view_portal_profile, view_portal_remove_device, view_portal_renew, view_portal_replace_configuration,
+    view_portal_traffic,
 )
 
 urlpatterns = [
@@ -23,5 +24,6 @@ urlpatterns = [
         '<slug:slug>/devices/<uuid:device_uuid>/replace/', view_portal_replace_configuration,
         name='vpn_portal_replace_configuration'
     ),
+    path('<slug:slug>/devices/<uuid:device_uuid>/traffic/', view_portal_traffic, name='vpn_portal_traffic'),
     path('<slug:slug>/devices/<uuid:device_uuid>/remove/', view_portal_remove_device, name='vpn_portal_remove_device'),
 ]

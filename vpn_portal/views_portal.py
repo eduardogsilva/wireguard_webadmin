@@ -3,12 +3,13 @@ from datetime import timedelta
 from functools import wraps
 
 from django.contrib import messages
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET
 
 from cluster.models import ClusterSettings
 from vpn_invite.models import InviteSettings
@@ -20,6 +21,8 @@ from vpn_portal.functions import (
 )
 from vpn_portal.login import get_identity, get_portal_profiles
 from vpn_portal.models import VpnDevice
+from wgrrd.functions import peer_rrd_path
+from wgrrd.views import traffic_history_response
 from wireguard_tools.functions import get_config_servers
 from wireguard_tools.views import generate_qrcode_image, get_worker_server_address
 
@@ -108,6 +111,7 @@ def view_portal_profile(request, vpn_profile):
         device.can_replace = device.status == 'approved' and bool(
             device.peer and (keeps_peer or device.current_session)
         )
+        device.has_traffic = device.status == 'approved' and bool(device.peer)
         if device.current_session and new_expiry:
             can_renew = can_renew or new_expiry - device.current_session.expires_at > renewal_margin
 
@@ -119,6 +123,7 @@ def view_portal_profile(request, vpn_profile):
         'vpn_profile': vpn_profile,
         'identity': identity,
         'devices': devices,
+        'has_traffic': any(device.has_traffic for device in devices),
         'access_window': get_access_window(vpn_profile, now),
         'new_expiry': new_expiry,
         'can_renew': can_renew,
@@ -199,6 +204,16 @@ def view_portal_remove_device(request, vpn_profile, device_uuid):
     else:
         _show_result(request, _('Only an administrator can remove this device.'), [])
     return redirect(vpn_profile.portal_path)
+
+
+@require_GET
+@portal_login_required
+def view_portal_traffic(request, vpn_profile, device_uuid):
+    """The peer is found through the device of the account, and never comes from the address."""
+    device = _get_device(request, vpn_profile, device_uuid)
+    if device.status != 'approved' or not device.peer:
+        raise Http404
+    return traffic_history_response(peer_rrd_path(device.peer), request.GET.get('period', '6h'))
 
 
 @portal_action

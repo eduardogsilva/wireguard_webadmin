@@ -56,6 +56,33 @@
     gap: .25rem 1.25rem;
     margin-top: .75rem;
 }
+.portal-traffic {
+    margin-top: .75rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--line);
+}
+.portal-traffic summary {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--bs-secondary-color);
+    font-size: .85rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+.portal-traffic summary::-webkit-details-marker {
+    display: none;
+}
+.portal-traffic summary:hover {
+    color: var(--accent);
+}
+.portal-traffic .ti-chevron-down {
+    margin-inline-start: auto;
+}
+.portal-traffic[open] .ti-chevron-down {
+    transform: rotate(180deg);
+}
 .portal-account form,
 .portal-links form,
 .portal-links form + form {
