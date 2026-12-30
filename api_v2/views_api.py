@@ -74,7 +74,7 @@ def validate_api_key(request, wireguard_instance: WireGuardInstance | None = Non
 
     try:
         api_key = ApiKey.objects.get(token=token, enabled=True)
-    except ApiKey.DoesNotExist:
+    except (ApiKey.DoesNotExist, ValidationError):
         return None, "Invalid API key."
 
     if wireguard_instance is not None:

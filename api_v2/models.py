@@ -17,6 +17,10 @@ class ApiKey(models.Model):
         default=False, verbose_name=_("Manage Cluster"),
         help_text=_("Allows enabling and disabling cluster workers and WireGuard on the primary server."),
     )
+    manage_gatekeeper = models.BooleanField(
+        default=False, verbose_name=_("Manage Gatekeeper"),
+        help_text=_("Allows listing and changing the users, emails, domains and IP addresses of the Gatekeeper."),
+    )
     enabled = models.BooleanField(default=True, verbose_name=_("Enabled"))
 
     uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)

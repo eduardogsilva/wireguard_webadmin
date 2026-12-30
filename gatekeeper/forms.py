@@ -60,6 +60,10 @@ def totp_secret_length_bits(totp_secret):
     return len(base64.b32decode(totp_secret + padding, casefold=True)) * 8
 
 
+def normalize_domain(domain):
+    return domain.strip().lower().removeprefix('*').removeprefix('@')
+
+
 class AccessPeriodForm(forms.ModelForm):
     """Base of the forms of entries that can be disabled and that are only used between two optional dates."""
     period_fields = ['enabled', 'valid_from', 'valid_to']
@@ -123,6 +127,8 @@ class GatekeeperUserForm(AccessPeriodForm):
 
     def __init__(self, *args, **kwargs):
         cancel_url = kwargs.pop('cancel_url', '#')
+        # The API receives the secret from another system, which has no PIN to inform
+        self.totp_pin_required = kwargs.pop('totp_pin_required', True)
         super().__init__(*args, **kwargs)
 
         is_edit = bool(self.instance and self.instance.pk)
@@ -182,13 +188,13 @@ class GatekeeperUserForm(AccessPeriodForm):
         # The PIN proves that a new secret works. The current one was already validated
         if totp_secret and 'totp_secret' in self.changed_data:
             totp_pin = cleaned_data.get('totp_pin')
-            if not totp_pin:
+            if self.totp_pin_required and not totp_pin:
                 self.add_error('totp_pin', _('Please provide a PIN to validate the TOTP secret.'))
             else:
                 try:
                     if totp_secret_length_bits(totp_secret) < TOTP_MIN_SECRET_BITS:
                         self.add_error('totp_secret', _('TOTP secret is too short. It must be at least 26 characters long.'))
-                    else:
+                    elif self.totp_pin_required:
                         totp = pyotp.TOTP(totp_secret)
                         if not totp.verify(totp_pin):
                             self.add_error('totp_pin', _('Invalid TOTP PIN.'))
@@ -523,7 +529,7 @@ class AuthMethodAllowedDomainForm(AccessPeriodForm):
         cleaned_data = super().clean()
         domain = cleaned_data.get('domain')
         if domain:
-            domain = domain.strip().lower().removeprefix('*').removeprefix('@')
+            domain = normalize_domain(domain)
             try:
                 validate_domain_name(domain)
             except ValidationError:

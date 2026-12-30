@@ -14,6 +14,7 @@ class ApiKeyForm(forms.ModelForm):
             'name',
             'allowed_instances',
             'manage_cluster',
+            'manage_gatekeeper',
             #'allow_restart',
             #'allow_reload',
             #'allow_export',
@@ -55,6 +56,9 @@ class ApiKeyForm(forms.ModelForm):
             #),
             Row(
                 Column('manage_cluster', css_class='col-md-12 mb-0'),
+            ),
+            Row(
+                Column('manage_gatekeeper', css_class='col-md-12 mb-0'),
             ),
              Row(
                 Column('enabled', css_class='col-md-12 mb-0'),

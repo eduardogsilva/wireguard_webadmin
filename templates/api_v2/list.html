@@ -14,6 +14,7 @@
             <th class="text-center"><i class="ti ti-refresh" title="{% trans 'Allow Reload' %}"></i></th>
             <th class="text-center"><i class="ti ti-download" title="{% trans 'Allow Export' %}"></i></th>
             <th class="text-center"><i class="ti ti-server" title="{% trans 'Manage Cluster' %}"></i></th>
+            <th class="text-center"><i class="ti ti-shield-lock" title="{% trans 'Manage Gatekeeper' %}"></i></th>
             <th class="text-center"><i class="ti ti-edit"></i></th>
         </tr>
     </thead>
@@ -68,6 +69,13 @@
             </td>
             <td class="text-center">
                 {% if key.manage_cluster %}
+                <i class="ti ti-check text-success"></i>
+                {% else %}
+                <i class="ti ti-x text-danger"></i>
+                {% endif %}
+            </td>
+            <td class="text-center">
+                {% if key.manage_gatekeeper %}
                 <i class="ti ti-check text-success"></i>
                 {% else %}
                 <i class="ti ti-x text-danger"></i>
