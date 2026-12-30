@@ -21,10 +21,8 @@ msgstr ""
 
 #: accounts/views.py:40 vpn_invite_public/views.py:31
 #: vpn_portal/views_login.py:208
-#, fuzzy
-#| msgid "Sign-in could not be completed. Try again."
 msgid "We could not verify your browser. Try again."
-msgstr "Не удалось завершить вход. Попробуйте снова."
+msgstr "Не удалось проверить браузер. Попробуйте снова."
 
 #: api_v2/forms.py:31 cluster/forms.py:28 cluster/forms.py:100 dns/forms.py:25
 #: dns/forms.py:62 dns/forms.py:116 routing_templates/forms.py:36
@@ -145,16 +143,16 @@ msgstr ""
 "сервере."
 
 #: api_v2/models.py:21 templates/api_v2/list.html:17
-#, fuzzy
-#| msgid "Create Gatekeeper User"
 msgid "Manage Gatekeeper"
-msgstr "Создать пользователя Gatekeeper"
+msgstr "Управление Gatekeeper"
 
 #: api_v2/models.py:22
 msgid ""
 "Allows listing and changing the users, emails, domains and IP addresses of "
 "the Gatekeeper."
 msgstr ""
+"Позволяет просматривать и изменять пользователей, адреса эл. почты, домены и "
+"IP-адреса Gatekeeper."
 
 #: api_v2/models.py:24 cluster/forms.py:20 gatekeeper/forms.py:73
 #: templates/api_v2/list.html:12 templates/api_v2/list.html:44
@@ -5087,140 +5085,132 @@ msgid ""
 "Browser verification is temporarily disabled. If you manage this server, "
 "review its settings."
 msgstr ""
+"Проверка браузера временно отключена. Если вы управляете этим сервером, "
+"проверьте его настройки."
 
 #: templates/template_parts/login_challenge.html:10
 msgid "JavaScript is required to sign in."
-msgstr ""
+msgstr "Для входа требуется JavaScript."
 
 #: templates/template_parts/login_challenge.html:14
-#, fuzzy
-#| msgid "Proof of work (Browser verification)"
 msgid "Browser verification"
-msgstr "Proof of work (Проверка браузера)"
+msgstr "Проверка браузера"
 
 #: templates/template_parts/login_challenge.html:15
 #: templates/template_parts/login_challenge.html:19
 msgid "Verifying your browser..."
-msgstr ""
+msgstr "Проверка браузера..."
 
 #: templates/template_parts/login_challenge.html:16
-#, fuzzy
-#| msgid "Browser"
 msgid "Browser verified"
-msgstr "Браузер"
+msgstr "Браузер проверен"
 
 #: templates/template_parts/login_challenge.html:17
 msgid "We could not verify your browser"
-msgstr ""
+msgstr "Не удалось проверить браузер"
 
 #: templates/template_parts/login_challenge.html:18
 msgid "Copied"
-msgstr ""
+msgstr "Скопировано"
 
 #: templates/template_parts/login_challenge.html:20
 msgid ""
 "This quick check makes it harder for bots to guess passwords. If you cannot "
 "sign in, copy these details and send them to your administrator."
 msgstr ""
+"Эта быстрая проверка мешает ботам подбирать пароли. Если не удаётся войти, "
+"скопируйте эти сведения и отправьте их администратору."
 
 #: templates/template_parts/login_challenge.html:24
-#, fuzzy
-#| msgid "Last report"
 msgid "Last attempt"
-msgstr "Последний отчёт"
+msgstr "Последняя попытка"
 
 #: templates/template_parts/login_challenge.html:27
 msgid "The form was sent without the verification."
-msgstr ""
+msgstr "Форма была отправлена без проверки."
 
 #: templates/template_parts/login_challenge.html:29
 msgid "The verification had expired."
-msgstr ""
+msgstr "Срок действия проверки истёк."
 
 #: templates/template_parts/login_challenge.html:31
 msgid "The verification had already been used."
-msgstr ""
+msgstr "Проверка уже была использована."
 
 #: templates/template_parts/login_challenge.html:33
 msgid "The server did not accept the verification."
-msgstr ""
+msgstr "Сервер не принял проверку."
 
 #: templates/template_parts/login_challenge.html:38
-#, fuzzy
-#| msgid "Loading"
 msgid "Loaded"
-msgstr "Загрузка"
+msgstr "Загружены"
 
 #: templates/template_parts/login_challenge.html:39
 msgid ""
 "Some files could not be loaded. Turn off ad blockers and extensions for this "
 "page and reload it."
 msgstr ""
+"Не удалось загрузить некоторые файлы. Отключите блокировщики рекламы и "
+"расширения для этой страницы и обновите её."
 
 #: templates/template_parts/login_challenge.html:40
-#, fuzzy
-#| msgid "Profiles"
 msgid "Page files"
-msgstr "Профили"
+msgstr "Файлы страницы"
 
 #: templates/template_parts/login_challenge.html:42
-#, fuzzy
-#| msgid "Waiting for approval"
 msgid "Waiting for the server"
-msgstr "Ожидает одобрения"
+msgstr "Ожидание сервера"
 
 #: templates/template_parts/login_challenge.html:43
 #, python-brace-format
 msgid "Received in {time} ms"
-msgstr ""
+msgstr "Получено за {time} мс"
 
 #: templates/template_parts/login_challenge.html:44
-#, fuzzy
-#| msgid "Could not load the release notes."
 msgid "Could not reach the server."
-msgstr "Не удалось загрузить примечания к выпуску."
+msgstr "Не удалось связаться с сервером."
 
 #: templates/template_parts/login_challenge.html:45
 #, python-brace-format
 msgid "The server answered with error {status}."
-msgstr ""
+msgstr "Сервер ответил ошибкой {status}."
 
 #: templates/template_parts/login_challenge.html:46
 msgid "The server sent an unexpected answer."
-msgstr ""
+msgstr "Сервер прислал неожиданный ответ."
 
 #: templates/template_parts/login_challenge.html:47
-#, fuzzy
-#| msgid "No recent report from this server."
 msgid "Challenge from the server"
-msgstr "Нет недавнего отчёта от этого сервера."
+msgstr "Задание от сервера"
 
 #: templates/template_parts/login_challenge.html:49
 msgid "In progress"
-msgstr ""
+msgstr "Выполняется"
 
 #: templates/template_parts/login_challenge.html:50
 #, python-brace-format
 msgid "Finished in {time} s"
-msgstr ""
+msgstr "Завершено за {time} с"
 
 #: templates/template_parts/login_challenge.html:51
 msgid ""
 "The browser could not finish the calculation. Turn off ad blockers and "
 "extensions for this page and try again."
 msgstr ""
+"Браузеру не удалось завершить вычисление. Отключите блокировщики рекламы и "
+"расширения для этой страницы и попробуйте снова."
 
 #: templates/template_parts/login_challenge.html:52
 msgid "Calculation in the browser"
-msgstr ""
+msgstr "Вычисление в браузере"
 
 #: templates/template_parts/login_challenge.html:55
 msgid "Blocked. Allow cookies for this site to sign in."
-msgstr ""
+msgstr "Заблокированы. Чтобы войти, разрешите файлы cookie для этого сайта."
 
 #: templates/template_parts/login_challenge.html:56
 msgid "Cookies"
-msgstr ""
+msgstr "Файлы cookie"
 
 #: templates/template_parts/login_challenge.html:60
 #: templates/template_parts/update_modal.html:24
@@ -5228,10 +5218,8 @@ msgid "Try again"
 msgstr "Повторить"
 
 #: templates/template_parts/login_challenge.html:61
-#, fuzzy
-#| msgid "Copy Text"
 msgid "Copy details"
-msgstr "Копировать текст"
+msgstr "Копировать сведения"
 
 #: templates/template_parts/table_controls.html:2
 msgid "Search"

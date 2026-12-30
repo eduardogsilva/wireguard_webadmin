@@ -19,11 +19,8 @@ msgstr ""
 
 #: accounts/views.py:40 vpn_invite_public/views.py:31
 #: vpn_portal/views_login.py:208
-#, fuzzy
-#| msgid "Sign-in could not be completed. Try again."
 msgid "We could not verify your browser. Try again."
-msgstr ""
-"Die Anmeldung konnte nicht abgeschlossen werden. Versuchen Sie es erneut."
+msgstr "Ihr Browser konnte nicht geprüft werden. Versuchen Sie es erneut."
 
 #: api_v2/forms.py:31 cluster/forms.py:28 cluster/forms.py:100 dns/forms.py:25
 #: dns/forms.py:62 dns/forms.py:116 routing_templates/forms.py:36
@@ -144,16 +141,16 @@ msgstr ""
 "auf dem primären Server."
 
 #: api_v2/models.py:21 templates/api_v2/list.html:17
-#, fuzzy
-#| msgid "Create Gatekeeper User"
 msgid "Manage Gatekeeper"
-msgstr "Gatekeeper-Benutzer erstellen"
+msgstr "Gatekeeper verwalten"
 
 #: api_v2/models.py:22
 msgid ""
 "Allows listing and changing the users, emails, domains and IP addresses of "
 "the Gatekeeper."
 msgstr ""
+"Ermöglicht das Auflisten und Ändern der Benutzer, E‑Mails, Domains und IP-"
+"Adressen des Gatekeepers."
 
 #: api_v2/models.py:24 cluster/forms.py:20 gatekeeper/forms.py:73
 #: templates/api_v2/list.html:12 templates/api_v2/list.html:44
@@ -5175,140 +5172,133 @@ msgid ""
 "Browser verification is temporarily disabled. If you manage this server, "
 "review its settings."
 msgstr ""
+"Die Browserprüfung ist vorübergehend deaktiviert. Wenn Sie diesen Server "
+"verwalten, überprüfen Sie seine Einstellungen."
 
 #: templates/template_parts/login_challenge.html:10
 msgid "JavaScript is required to sign in."
-msgstr ""
+msgstr "Für die Anmeldung ist JavaScript erforderlich."
 
 #: templates/template_parts/login_challenge.html:14
-#, fuzzy
-#| msgid "Proof of work (Browser verification)"
 msgid "Browser verification"
-msgstr "Proof of Work (Browserprüfung)"
+msgstr "Browserprüfung"
 
 #: templates/template_parts/login_challenge.html:15
 #: templates/template_parts/login_challenge.html:19
 msgid "Verifying your browser..."
-msgstr ""
+msgstr "Ihr Browser wird geprüft..."
 
 #: templates/template_parts/login_challenge.html:16
-#, fuzzy
-#| msgid "Browser"
 msgid "Browser verified"
-msgstr "Browser"
+msgstr "Browser geprüft"
 
 #: templates/template_parts/login_challenge.html:17
 msgid "We could not verify your browser"
-msgstr ""
+msgstr "Ihr Browser konnte nicht geprüft werden"
 
 #: templates/template_parts/login_challenge.html:18
 msgid "Copied"
-msgstr ""
+msgstr "Kopiert"
 
 #: templates/template_parts/login_challenge.html:20
 msgid ""
 "This quick check makes it harder for bots to guess passwords. If you cannot "
 "sign in, copy these details and send them to your administrator."
 msgstr ""
+"Diese kurze Prüfung erschwert es Bots, Passwörter zu erraten. Wenn Sie sich "
+"nicht anmelden können, kopieren Sie diese Details und senden Sie sie an "
+"Ihren Administrator."
 
 #: templates/template_parts/login_challenge.html:24
-#, fuzzy
-#| msgid "Last report"
 msgid "Last attempt"
-msgstr "Letzter Bericht"
+msgstr "Letzter Versuch"
 
 #: templates/template_parts/login_challenge.html:27
 msgid "The form was sent without the verification."
-msgstr ""
+msgstr "Das Formular wurde ohne die Prüfung gesendet."
 
 #: templates/template_parts/login_challenge.html:29
 msgid "The verification had expired."
-msgstr ""
+msgstr "Die Prüfung war abgelaufen."
 
 #: templates/template_parts/login_challenge.html:31
 msgid "The verification had already been used."
-msgstr ""
+msgstr "Die Prüfung wurde bereits verwendet."
 
 #: templates/template_parts/login_challenge.html:33
 msgid "The server did not accept the verification."
-msgstr ""
+msgstr "Der Server hat die Prüfung nicht akzeptiert."
 
 #: templates/template_parts/login_challenge.html:38
-#, fuzzy
-#| msgid "Loading"
 msgid "Loaded"
-msgstr "Wird geladen"
+msgstr "Geladen"
 
 #: templates/template_parts/login_challenge.html:39
 msgid ""
 "Some files could not be loaded. Turn off ad blockers and extensions for this "
 "page and reload it."
 msgstr ""
+"Einige Dateien konnten nicht geladen werden. Deaktivieren Sie Werbeblocker "
+"und Erweiterungen für diese Seite und laden Sie sie neu."
 
 #: templates/template_parts/login_challenge.html:40
-#, fuzzy
-#| msgid "Profiles"
 msgid "Page files"
-msgstr "Profile"
+msgstr "Dateien der Seite"
 
 #: templates/template_parts/login_challenge.html:42
-#, fuzzy
-#| msgid "Waiting for approval"
 msgid "Waiting for the server"
-msgstr "Wartet auf Genehmigung"
+msgstr "Warten auf den Server"
 
 #: templates/template_parts/login_challenge.html:43
 #, python-brace-format
 msgid "Received in {time} ms"
-msgstr ""
+msgstr "In {time} ms empfangen"
 
 #: templates/template_parts/login_challenge.html:44
-#, fuzzy
-#| msgid "Could not load the release notes."
 msgid "Could not reach the server."
-msgstr "Die Versionshinweise konnten nicht geladen werden."
+msgstr "Der Server ist nicht erreichbar."
 
 #: templates/template_parts/login_challenge.html:45
 #, python-brace-format
 msgid "The server answered with error {status}."
-msgstr ""
+msgstr "Der Server hat mit dem Fehler {status} geantwortet."
 
 #: templates/template_parts/login_challenge.html:46
 msgid "The server sent an unexpected answer."
-msgstr ""
+msgstr "Der Server hat eine unerwartete Antwort gesendet."
 
 #: templates/template_parts/login_challenge.html:47
-#, fuzzy
-#| msgid "No recent report from this server."
 msgid "Challenge from the server"
-msgstr "Kein aktueller Bericht von diesem Server."
+msgstr "Aufgabe vom Server"
 
 #: templates/template_parts/login_challenge.html:49
 msgid "In progress"
-msgstr ""
+msgstr "Läuft"
 
 #: templates/template_parts/login_challenge.html:50
 #, python-brace-format
 msgid "Finished in {time} s"
-msgstr ""
+msgstr "In {time} s abgeschlossen"
 
 #: templates/template_parts/login_challenge.html:51
 msgid ""
 "The browser could not finish the calculation. Turn off ad blockers and "
 "extensions for this page and try again."
 msgstr ""
+"Der Browser konnte die Berechnung nicht abschließen. Deaktivieren Sie "
+"Werbeblocker und Erweiterungen für diese Seite und versuchen Sie es erneut."
 
 #: templates/template_parts/login_challenge.html:52
 msgid "Calculation in the browser"
-msgstr ""
+msgstr "Berechnung im Browser"
 
 #: templates/template_parts/login_challenge.html:55
 msgid "Blocked. Allow cookies for this site to sign in."
-msgstr ""
+msgstr "Blockiert. Erlauben Sie Cookies für diese Website, um sich anzumelden."
 
 #: templates/template_parts/login_challenge.html:56
 msgid "Cookies"
-msgstr ""
+msgstr "Cookies"
 
 #: templates/template_parts/login_challenge.html:60
 #: templates/template_parts/update_modal.html:24
@@ -5316,10 +5306,8 @@ msgid "Try again"
 msgstr "Erneut versuchen"
 
 #: templates/template_parts/login_challenge.html:61
-#, fuzzy
-#| msgid "Copy Text"
 msgid "Copy details"
-msgstr "Text kopieren"
+msgstr "Details kopieren"
 
 #: templates/template_parts/table_controls.html:2
 msgid "Search"

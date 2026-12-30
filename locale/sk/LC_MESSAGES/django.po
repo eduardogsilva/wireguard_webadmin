@@ -20,10 +20,8 @@ msgstr ""
 
 #: accounts/views.py:40 vpn_invite_public/views.py:31
 #: vpn_portal/views_login.py:208
-#, fuzzy
-#| msgid "Sign-in could not be completed. Try again."
 msgid "We could not verify your browser. Try again."
-msgstr "Prihlásenie sa nepodarilo dokončiť. Skúste to znova."
+msgstr "Váš prehliadač sa nepodarilo overiť. Skúste to znova."
 
 #: api_v2/forms.py:31 cluster/forms.py:28 cluster/forms.py:100 dns/forms.py:25
 #: dns/forms.py:62 dns/forms.py:116 routing_templates/forms.py:36
@@ -142,16 +140,16 @@ msgstr ""
 "Umožňuje zapínať a vypínať workerov clustra a WireGuard na primárnom serveri."
 
 #: api_v2/models.py:21 templates/api_v2/list.html:17
-#, fuzzy
-#| msgid "Create Gatekeeper User"
 msgid "Manage Gatekeeper"
-msgstr "Vytvoriť používateľa Gatekeeper"
+msgstr "Spravovať Gatekeeper"
 
 #: api_v2/models.py:22
 msgid ""
 "Allows listing and changing the users, emails, domains and IP addresses of "
 "the Gatekeeper."
 msgstr ""
+"Umožňuje zobraziť a meniť používateľov, e-maily, domény a IP adresy "
+"Gatekeepera."
 
 #: api_v2/models.py:24 cluster/forms.py:20 gatekeeper/forms.py:73
 #: templates/api_v2/list.html:12 templates/api_v2/list.html:44
@@ -5062,140 +5060,133 @@ msgid ""
 "Browser verification is temporarily disabled. If you manage this server, "
 "review its settings."
 msgstr ""
+"Overenie prehliadača je dočasne zakázané. Ak spravujete tento server, "
+"skontrolujte jeho nastavenia."
 
 #: templates/template_parts/login_challenge.html:10
 msgid "JavaScript is required to sign in."
-msgstr ""
+msgstr "Na prihlásenie je potrebný JavaScript."
 
 #: templates/template_parts/login_challenge.html:14
-#, fuzzy
-#| msgid "Proof of work (Browser verification)"
 msgid "Browser verification"
-msgstr "Proof of work (Overenie prehliadača)"
+msgstr "Overenie prehliadača"
 
 #: templates/template_parts/login_challenge.html:15
 #: templates/template_parts/login_challenge.html:19
 msgid "Verifying your browser..."
-msgstr ""
+msgstr "Overuje sa váš prehliadač..."
 
 #: templates/template_parts/login_challenge.html:16
-#, fuzzy
-#| msgid "Browser"
 msgid "Browser verified"
-msgstr "Prehliadač"
+msgstr "Prehliadač overený"
 
 #: templates/template_parts/login_challenge.html:17
 msgid "We could not verify your browser"
-msgstr ""
+msgstr "Váš prehliadač sa nepodarilo overiť"
 
 #: templates/template_parts/login_challenge.html:18
 msgid "Copied"
-msgstr ""
+msgstr "Skopírované"
 
 #: templates/template_parts/login_challenge.html:20
 msgid ""
 "This quick check makes it harder for bots to guess passwords. If you cannot "
 "sign in, copy these details and send them to your administrator."
 msgstr ""
+"Táto rýchla kontrola sťažuje robotom hádanie hesiel. Ak sa nemôžete "
+"prihlásiť, skopírujte tieto podrobnosti a pošlite ich správcovi."
 
 #: templates/template_parts/login_challenge.html:24
-#, fuzzy
-#| msgid "Last report"
 msgid "Last attempt"
-msgstr "Posledné hlásenie"
+msgstr "Posledný pokus"
 
 #: templates/template_parts/login_challenge.html:27
 msgid "The form was sent without the verification."
-msgstr ""
+msgstr "Formulár bol odoslaný bez overenia."
 
 #: templates/template_parts/login_challenge.html:29
 msgid "The verification had expired."
-msgstr ""
+msgstr "Platnosť overenia vypršala."
 
 #: templates/template_parts/login_challenge.html:31
 msgid "The verification had already been used."
-msgstr ""
+msgstr "Overenie už bolo použité."
 
 #: templates/template_parts/login_challenge.html:33
 msgid "The server did not accept the verification."
-msgstr ""
+msgstr "Server overenie neprijal."
 
 #: templates/template_parts/login_challenge.html:38
-#, fuzzy
-#| msgid "Loading"
 msgid "Loaded"
-msgstr "Načítava sa"
+msgstr "Načítané"
 
 #: templates/template_parts/login_challenge.html:39
 msgid ""
 "Some files could not be loaded. Turn off ad blockers and extensions for this "
 "page and reload it."
 msgstr ""
+"Niektoré súbory sa nepodarilo načítať. Vypnite na tejto stránke blokovanie "
+"reklám a rozšírenia a načítajte ju znova."
 
 #: templates/template_parts/login_challenge.html:40
-#, fuzzy
-#| msgid "Profiles"
 msgid "Page files"
-msgstr "Profily"
+msgstr "Súbory stránky"
 
 #: templates/template_parts/login_challenge.html:42
-#, fuzzy
-#| msgid "Waiting for approval"
 msgid "Waiting for the server"
-msgstr "Čaká na schválenie"
+msgstr "Čaká sa na server"
 
 #: templates/template_parts/login_challenge.html:43
 #, python-brace-format
 msgid "Received in {time} ms"
-msgstr ""
+msgstr "Prijaté za {time} ms"
 
 #: templates/template_parts/login_challenge.html:44
-#, fuzzy
-#| msgid "Could not load the release notes."
 msgid "Could not reach the server."
-msgstr "Poznámky k vydaniu sa nepodarilo načítať."
+msgstr "Server nie je dostupný."
 
 #: templates/template_parts/login_challenge.html:45
 #, python-brace-format
 msgid "The server answered with error {status}."
-msgstr ""
+msgstr "Server odpovedal chybou {status}."
 
 #: templates/template_parts/login_challenge.html:46
 msgid "The server sent an unexpected answer."
-msgstr ""
+msgstr "Server odoslal neočakávanú odpoveď."
 
 #: templates/template_parts/login_challenge.html:47
-#, fuzzy
-#| msgid "No recent report from this server."
 msgid "Challenge from the server"
-msgstr "Žiadne nedávne hlásenie z tohto servera."
+msgstr "Úloha zo servera"
 
 #: templates/template_parts/login_challenge.html:49
 msgid "In progress"
-msgstr ""
+msgstr "Prebieha"
 
 #: templates/template_parts/login_challenge.html:50
 #, python-brace-format
 msgid "Finished in {time} s"
-msgstr ""
+msgstr "Dokončené za {time} s"
 
 #: templates/template_parts/login_challenge.html:51
 msgid ""
 "The browser could not finish the calculation. Turn off ad blockers and "
 "extensions for this page and try again."
 msgstr ""
+"Prehliadač nedokázal dokončiť výpočet. Vypnite na tejto stránke blokovanie "
+"reklám a rozšírenia a skúste to znova."
 
 #: templates/template_parts/login_challenge.html:52
 msgid "Calculation in the browser"
-msgstr ""
+msgstr "Výpočet v prehliadači"
 
 #: templates/template_parts/login_challenge.html:55
 msgid "Blocked. Allow cookies for this site to sign in."
 msgstr ""
+"Zablokované. Ak sa chcete prihlásiť, povoľte pre túto stránku súbory cookie."
 
 #: templates/template_parts/login_challenge.html:56
 msgid "Cookies"
-msgstr ""
+msgstr "Súbory cookie"
 
 #: templates/template_parts/login_challenge.html:60
 #: templates/template_parts/update_modal.html:24
@@ -5203,10 +5194,8 @@ msgid "Try again"
 msgstr "Skúsiť znova"
 
 #: templates/template_parts/login_challenge.html:61
-#, fuzzy
-#| msgid "Copy Text"
 msgid "Copy details"
-msgstr "Kopírovať text"
+msgstr "Kopírovať podrobnosti"
 
 #: templates/template_parts/table_controls.html:2
 msgid "Search"
