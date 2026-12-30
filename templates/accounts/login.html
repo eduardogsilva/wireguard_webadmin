@@ -8,8 +8,9 @@
         </div>
         <div class="card">
             <div class="card-body p-4">
-                <form action="/accounts/login/" method="post">
+                <form action="/accounts/login/" method="post" data-login-challenge="onload">
                     {% csrf_token %}
+                    <input type="hidden" name="altcha">
                     <div class="input-group mb-3">
                         <input type="text" class="form-control" placeholder="{% trans 'Username' %}" name="username">
                         <span class="input-group-text"><i class="ti ti-user"></i></span>
@@ -35,6 +36,8 @@
                         </div>
                     </div>
                 </form>
+                {% url 'login_challenge' as challenge_url %}
+                {% include 'template_parts/login_challenge.html' %}
             </div>
         </div>
     </div>

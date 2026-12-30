@@ -4,8 +4,9 @@
 {% block heading %}{{ vpn_profile.name }}{% endblock %}
 {% block content %}
     {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
-    <form method="post" action="{{ login_url }}" class="portal-login">
+    <form method="post" action="{{ login_url }}" class="portal-login"{% if step == 'password' or step == 'email' %} data-login-challenge="onload"{% endif %}>
         {% csrf_token %}
+        {% if step == 'password' or step == 'email' %}<input type="hidden" name="altcha">{% endif %}
         <input type="hidden" name="step" value="{{ step }}">
         {% if step == 'password' %}
             <label class="form-label" for="username">{% trans 'Username' %}</label>
@@ -33,8 +34,9 @@
     {% if step == 'code' or step == 'totp' %}
         <div class="portal-links">
             {% if step == 'code' %}
-                <form method="post" action="{{ login_url }}">
+                <form method="post" action="{{ login_url }}" data-login-challenge="onsubmit">
                     {% csrf_token %}
+                    <input type="hidden" name="altcha">
                     <input type="hidden" name="step" value="email">
                     <input type="hidden" name="email" value="{{ portal_login.owner }}">
                     <button type="submit" class="btn btn-link">{% trans 'Resend code' %}</button>
@@ -46,5 +48,9 @@
                 <button type="submit" class="btn btn-link">{% trans 'Use another account' %}</button>
             </form>
         </div>
+    {% endif %}
+    {% if step == 'password' or step == 'email' or step == 'code' %}
+        {% url 'vpn_portal_login_challenge' as challenge_url %}
+        {% include 'template_parts/login_challenge.html' %}
     {% endif %}
 {% endblock %}

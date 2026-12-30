@@ -1,5 +1,6 @@
 from django.urls import path
 
+from accounts.challenge import view_login_challenge
 from vpn_portal.views_login import view_portal_login, view_portal_logout, view_portal_oidc_callback
 from vpn_portal.views_portal import (
     view_portal_add_device, view_portal_configuration, view_portal_connect, view_portal_disconnect,
@@ -10,6 +11,7 @@ from vpn_portal.views_portal import (
 urlpatterns = [
     path('<slug:slug>/', view_portal_profile, name='vpn_portal_page'),
     path('oidc/callback/', view_portal_oidc_callback, name='vpn_portal_oidc_callback'),
+    path('login/challenge/', view_login_challenge, {'scope': 'portal'}, name='vpn_portal_login_challenge'),
     path('<slug:slug>/login/', view_portal_login, name='vpn_portal_login'),
     path('<slug:slug>/logout/', view_portal_logout, name='vpn_portal_logout'),
     path('<slug:slug>/renew/', view_portal_renew, name='vpn_portal_renew'),

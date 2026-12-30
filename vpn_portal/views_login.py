@@ -5,6 +5,7 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
+from accounts.challenge import challenge_is_solved
 from vpn_portal.access import account_has_access
 from vpn_portal.forms import PortalCodeForm, PortalEmailForm, PortalPasswordForm
 from vpn_portal.limits import allow_attempt, clear_failures, get_client_ip, reserve_failure
@@ -19,6 +20,8 @@ from wireguard_tools.models import EmailSettings
 
 logger = logging.getLogger(__name__)
 
+# The other steps belong to a login that was already started, which has its own limit of attempts
+CHALLENGE_STEPS = ('password', 'email')
 IDENTITY_STEPS = {
     'local_password': 'password',
     'oidc': 'oidc',
@@ -200,6 +203,10 @@ def view_portal_login(request, slug):
     # The same code can be sent again while the page waits for it
     if submitted_step != step and not (submitted_step == 'email' and step == 'code'):
         return _render_login(request, vpn_profile, portal_login, _('Your sign-in has expired. Try again.'))
+    if submitted_step in CHALLENGE_STEPS and not challenge_is_solved(request, 'portal'):
+        return _render_login(
+            request, vpn_profile, portal_login, _('We could not verify your browser. Try again.'), 400
+        )
     return SUBMIT_STEPS[submitted_step](request, vpn_profile, portal_login)
 
 

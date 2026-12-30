@@ -3,7 +3,9 @@ from django.contrib import messages
 from django.contrib.auth.models import User
 from django.http import Http404
 from django.shortcuts import render, redirect
+from django.utils.translation import gettext as _
 
+from accounts.challenge import challenge_is_solved
 from api.views import get_api_key
 from user_manager.models import UserAcl
 from .forms import CreateUserForm, LoginForm
@@ -34,6 +36,9 @@ def view_login(request):
         return redirect('/accounts/logout/')
 
     if request.method == 'POST':
+        if not challenge_is_solved(request, 'panel'):
+            messages.error(request, _('We could not verify your browser. Try again.'))
+            return render(request, 'accounts/login.html', {'form': LoginForm()}, status=400)
         form = LoginForm(request.POST)
         if form.is_valid():
             username = form.cleaned_data['username']

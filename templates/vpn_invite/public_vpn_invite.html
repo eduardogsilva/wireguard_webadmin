@@ -27,14 +27,17 @@
         </div>
     </header>
     {% if not authenticated %}
-        <form method="post">
+        <form method="post" data-login-challenge="onload">
             {% csrf_token %}
+            <input type="hidden" name="altcha">
             <label for="password" class="form-label">{% trans 'Access Password' %}</label>
             <input class="form-control{% if error %} is-invalid{% endif %}" type="password" name="password" id="password"
                    autocomplete="current-password" required {% if error %}aria-invalid="true" aria-describedby="error"{% endif %}>
             {% if error %}<div id="error" role="alert" class="invalid-feedback">{{ error }}</div>{% endif %}
             <button class="btn btn-primary w-100 mt-3" type="submit">{% trans 'Login' %} <i class="ti ti-arrow-right"></i></button>
         </form>
+        {% url 'public_vpn_invite_challenge' as challenge_url %}
+        {% include 'template_parts/login_challenge.html' %}
     {% else %}
         <div class="instructions">{{ invite_settings.download_instructions|safe }}</div>
         {% if downloads %}
@@ -49,6 +52,7 @@
             {% csrf_token %}
             <input type="hidden" name="token" value="{{ peer_invite.uuid }}">
             <input type="hidden" name="password" value="{{ password }}">
+            <input type="hidden" name="access" value="{{ access }}">
             <input type="hidden" name="worker">
             {% trans 'Download' as config_label %}
             {% trans 'View QR Code' as qr_label %}

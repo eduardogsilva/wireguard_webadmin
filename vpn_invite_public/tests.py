@@ -1,4 +1,5 @@
 from datetime import timedelta
+from unittest.mock import patch
 
 from django.test import Client, TestCase
 from django.utils import timezone
@@ -7,10 +8,14 @@ from cluster.models import ClusterSettings, Worker
 from vpn_invite.models import InviteSettings, PeerInvite
 from wgwadmlibrary.tools import get_peer_invite_data
 from wireguard_peer.tests import create_instance, create_peer
+from wireguard_tools.functions import sign_invite_access
 
 
 class PublicInviteTests(TestCase):
     def setUp(self):
+        challenge_patch = patch('vpn_invite_public.views.challenge_is_solved', return_value=True)
+        challenge_patch.start()
+        self.addCleanup(challenge_patch.stop)
         self.settings = InviteSettings.objects.create(invite_url='https://vpn.example.test/invite/')
         self.peer = create_peer(create_instance(0), 'mobile', '10.188.0.2')
         self.peer.private_key = 'sample-key'
@@ -20,7 +25,10 @@ class PublicInviteTests(TestCase):
         )
         self.url = f'/invite/?token={self.invite.uuid}&'
         self.download = '/invite/download_config/'
-        self.credentials = {'token': str(self.invite.uuid), 'password': self.invite.invite_password}
+        self.credentials = {
+            'token': str(self.invite.uuid), 'password': self.invite.invite_password,
+            'access': sign_invite_access(self.invite),
+        }
 
     def test_invitation_links_open_password_form(self):
         data = get_peer_invite_data(self.invite, self.settings)

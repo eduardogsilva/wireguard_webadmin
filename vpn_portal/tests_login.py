@@ -34,6 +34,7 @@ class LoginTestCase(PortalPageTestCase):
     def setUp(self):
         super().setUp()
         EmailSettings.objects.create(smtp_host='smtp.example.test', smtp_from_address='vpn@example.test')
+        self.start_patch(patch('vpn_portal.views_login.challenge_is_solved', return_value=True))
         self.sent_codes = []
         self.start_patch(patch(
             'vpn_portal.login.send_in_background',

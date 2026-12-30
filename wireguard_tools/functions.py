@@ -9,6 +9,7 @@ import tempfile
 from contextlib import contextmanager
 from typing import Union
 
+from django.utils.crypto import constant_time_compare, salted_hmac
 from django.utils.translation import gettext_lazy as _
 
 from cluster.models import ClusterSettings, Worker
@@ -81,6 +82,19 @@ def remove_endpoint_peers(config_content: str) -> str:
 
 def get_instance_config_dir(instance: WireGuardInstance) -> str:
     return CLUSTER_WIREGUARD_CONFIG_DIR if instance.hosting_worker else WIREGUARD_CONFIG_DIR
+
+
+def sign_invite_access(peer_invite) -> str:
+    """Sent by the invite page to the download, as a proof that the password was accepted there."""
+    return _invite_access_signature(str(peer_invite.uuid))
+
+
+def has_invite_access(token: str, access: str) -> bool:
+    return constant_time_compare(access, _invite_access_signature(token))
+
+
+def _invite_access_signature(token):
+    return salted_hmac('wireguard_tools.invite_access', token, algorithm='sha256').hexdigest()
 
 
 def get_config_servers(instance: WireGuardInstance) -> list:

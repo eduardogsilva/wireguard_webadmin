@@ -27,7 +27,7 @@ from wgwadmlibrary.tools import user_has_access_to_peer
 from wireguard.models import Peer, PeerAllowedIP, WireGuardInstance
 from wireguard_tools.forms import EmailSettingsForm
 from wireguard_tools.functions import (
-    CLUSTER_WIREGUARD_CONFIG_DIR, WIREGUARD_CONFIG_DIR, get_instance_config_dir,
+    CLUSTER_WIREGUARD_CONFIG_DIR, WIREGUARD_CONFIG_DIR, get_instance_config_dir, has_invite_access,
     peer_config_lines, process_lock, stop_primary_interfaces, sync_interface_routes,
 )
 from wireguard_tools.models import EmailSettings
@@ -313,6 +313,9 @@ def download_config_or_qrcode(request):
     params = request.POST if request.method == 'POST' else request.GET
     if request.method == 'POST' or params.get('token'):
         if not params.get('token') or not params.get('password'):
+            raise Http404
+        # Otherwise passwords could be tried here, without the challenge of the invite page
+        if not has_invite_access(params.get('token'), params.get('access', '')):
             raise Http404
         PeerInvite.objects.filter(invite_expiration__lt=timezone.now()).delete()
         try:

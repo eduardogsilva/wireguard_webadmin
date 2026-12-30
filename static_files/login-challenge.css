@@ -1,0 +1,85 @@
+.login-challenge {
+    margin-top: 1rem;
+    color: var(--bs-secondary-color);
+    font-size: .82rem;
+}
+.login-challenge summary {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    list-style: none;
+    cursor: pointer;
+}
+.login-challenge summary::-webkit-details-marker {
+    display: none;
+}
+.login-challenge summary:hover {
+    color: var(--accent);
+}
+.login-challenge summary i {
+    margin-inline-start: auto;
+}
+.login-challenge[open] summary i {
+    transform: rotate(180deg);
+}
+.login-challenge-dot {
+    flex: none;
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: var(--bs-secondary-color);
+}
+.login-challenge[data-state="running"] .login-challenge-dot {
+    background: var(--bs-warning);
+}
+.login-challenge[data-state="ok"] .login-challenge-dot {
+    background: var(--bs-success);
+}
+.login-challenge[data-state="failed"] .login-challenge-dot {
+    background: var(--bs-danger);
+}
+.login-challenge p {
+    margin: .75rem 0;
+}
+.login-challenge dl {
+    margin: 0;
+}
+.login-challenge dl > div {
+    padding: .45rem 0;
+    border-top: 1px solid var(--line);
+}
+.login-challenge dt {
+    font-weight: 600;
+}
+.login-challenge dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.login-challenge [data-state="ok"] dd {
+    color: var(--bs-success-text-emphasis);
+}
+.login-challenge [data-state="failed"] dd {
+    color: var(--bs-danger-text-emphasis);
+}
+.login-challenge-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .5rem;
+}
+.login-challenge-actions .btn {
+    width: auto;
+    padding: .35rem .75rem;
+    font-size: .82rem;
+}
+.login-challenge-disabled {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+}
+.login-challenge-disabled i {
+    flex: none;
+    color: var(--bs-warning);
+    font-size: 1.1rem;
+    line-height: 1.2;
+}
