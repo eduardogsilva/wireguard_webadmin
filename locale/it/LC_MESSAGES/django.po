@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 20:13-0300\n"
+"POT-Creation-Date: 2026-12-30 10:26-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Italian\n"
@@ -17,7 +17,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: api_v2/forms.py:30 cluster/forms.py:28 cluster/forms.py:100 dns/forms.py:25
+#: accounts/views.py:40 vpn_invite_public/views.py:31
+#: vpn_portal/views_login.py:208
+#, fuzzy
+#| msgid "Sign-in could not be completed. Try again."
+msgid "We could not verify your browser. Try again."
+msgstr "Non è stato possibile completare l'accesso. Riprova."
+
+#: api_v2/forms.py:31 cluster/forms.py:28 cluster/forms.py:100 dns/forms.py:25
 #: dns/forms.py:62 dns/forms.py:116 routing_templates/forms.py:36
 #: speed_profiles/forms.py:47
 #: templates/app_gateway/application_host_form.html:21
@@ -33,7 +40,7 @@ msgstr ""
 msgid "Back"
 msgstr "Indietro"
 
-#: api_v2/forms.py:31 cluster/forms.py:29 dns/forms.py:63 dns/forms.py:117
+#: api_v2/forms.py:32 cluster/forms.py:29 dns/forms.py:63 dns/forms.py:117
 #: routing_templates/forms.py:37
 #: templates/app_gateway/application_details.html:130
 #: templates/app_gateway/application_details.html:181
@@ -50,11 +57,11 @@ msgstr "Indietro"
 msgid "Delete"
 msgstr "Elimina"
 
-#: api_v2/forms.py:32
+#: api_v2/forms.py:33
 msgid "Regenerate Token"
 msgstr "Rigenera token"
 
-#: api_v2/forms.py:38
+#: api_v2/forms.py:39
 msgid ""
 "Are you sure you want to regenerate the token? The old token will stop "
 "working immediately."
@@ -62,13 +69,13 @@ msgstr ""
 "Sei sicuro di voler rigenerare il token? Il vecchio token smetterà di "
 "funzionare immediatamente."
 
-#: api_v2/forms.py:64 app_gateway/forms.py:82 app_gateway/forms.py:208
+#: api_v2/forms.py:68 app_gateway/forms.py:82 app_gateway/forms.py:208
 #: app_gateway/forms.py:253 app_gateway/forms.py:271 app_gateway/forms.py:311
 #: app_gateway/forms.py:451 app_gateway/forms.py:569 app_gateway/forms.py:659
 #: cluster/forms.py:66 cluster/forms.py:115 dns/forms.py:31 dns/forms.py:72
-#: dns/forms.py:135 gatekeeper/forms.py:152 gatekeeper/forms.py:237
-#: gatekeeper/forms.py:340 gatekeeper/forms.py:502 gatekeeper/forms.py:549
-#: gatekeeper/forms.py:592 routing_templates/forms.py:67 scheduler/forms.py:102
+#: dns/forms.py:135 gatekeeper/forms.py:158 gatekeeper/forms.py:243
+#: gatekeeper/forms.py:346 gatekeeper/forms.py:508 gatekeeper/forms.py:555
+#: gatekeeper/forms.py:598 routing_templates/forms.py:67 scheduler/forms.py:102
 #: speed_profiles/forms.py:46 templates/firewall/manage_firewall_rule.html:325
 #: templates/firewall/manage_firewall_settings.html:37
 #: templates/firewall/manage_redirect_rule.html:77
@@ -83,7 +90,7 @@ msgstr "Salva"
 
 #: api_v2/models.py:10 app_gateway/forms.py:28 app_gateway/forms.py:222
 #: app_gateway/forms.py:605 cluster/forms.py:19 dns/forms.py:118
-#: gatekeeper/forms.py:261 routing_templates/forms.py:28
+#: gatekeeper/forms.py:267 routing_templates/forms.py:28
 #: speed_profiles/forms.py:14 templates/api_v2/api_documentation.html:47
 #: templates/api_v2/list.html:9 templates/app_gateway/access_policies.html:18
 #: templates/app_gateway/application_details.html:36
@@ -135,15 +142,28 @@ msgstr ""
 "Consente di abilitare e disabilitare i worker del cluster e WireGuard sul "
 "server primario."
 
-#: api_v2/models.py:20 cluster/forms.py:20 gatekeeper/forms.py:69
-#: templates/api_v2/list.html:12 templates/api_v2/list.html:43
+#: api_v2/models.py:21 templates/api_v2/list.html:17
+#, fuzzy
+#| msgid "Create Gatekeeper User"
+msgid "Manage Gatekeeper"
+msgstr "Crea utente Gatekeeper"
+
+#: api_v2/models.py:22
+msgid ""
+"Allows listing and changing the users, emails, domains and IP addresses of "
+"the Gatekeeper."
+msgstr ""
+
+#: api_v2/models.py:24 cluster/forms.py:20 gatekeeper/forms.py:73
+#: templates/api_v2/list.html:12 templates/api_v2/list.html:44
 #: templates/cluster/worker_details.html:62
-#: templates/cluster/workers_list.html:61 vpn_invite/forms.py:85
+#: templates/cluster/workers_list.html:61
+#: templates/template_parts/login_challenge.html:54 vpn_invite/forms.py:85
 #: wireguard_tools/forms.py:39
 msgid "Enabled"
 msgstr "Abilitato"
 
-#: api_v2/views.py:17 api_v2/views.py:27 api_v2/views.py:82 api_v2/views.py:106
+#: api_v2/views.py:18 api_v2/views.py:28 api_v2/views.py:83 api_v2/views.py:107
 #: app_gateway/views.py:64 app_gateway/views.py:97 app_gateway/views.py:113
 #: app_gateway/views.py:128 app_gateway/views.py:184 app_gateway/views.py:244
 #: app_gateway/views.py:295 app_gateway/views.py:323 app_gateway/views.py:397
@@ -162,28 +182,28 @@ msgstr "Abilitato"
 msgid "Access Denied"
 msgstr "Accesso negato"
 
-#: api_v2/views.py:19 templates/template_parts/base_sidebar.html:52
+#: api_v2/views.py:20 templates/template_parts/base_sidebar.html:52
 #: templates/template_parts/base_sidebar.html:53
 msgid "API Keys"
 msgstr "Chiavi API"
 
-#: api_v2/views.py:32
+#: api_v2/views.py:33
 msgid "Edit API Key: "
 msgstr "Modifica chiave API: "
 
-#: api_v2/views.py:35 templates/api_v2/list.html:90
+#: api_v2/views.py:36 templates/api_v2/list.html:98
 msgid "Add API Key"
 msgstr "Aggiungi chiave API"
 
-#: api_v2/views.py:46
+#: api_v2/views.py:47
 msgid "Token regenerated successfully."
 msgstr "Token rigenerato con successo."
 
-#: api_v2/views.py:51
+#: api_v2/views.py:52
 msgid "API Key saved successfully."
 msgstr "Chiave API salvata con successo."
 
-#: api_v2/views.py:61
+#: api_v2/views.py:62
 msgid ""
 "\n"
 "        <h5>API Keys</h5>\n"
@@ -211,20 +231,20 @@ msgstr ""
 "</p>\n"
 "        "
 
-#: api_v2/views.py:88
+#: api_v2/views.py:89
 msgid "API Key deleted successfully."
 msgstr "Chiave API eliminata con successo."
 
-#: api_v2/views.py:93
+#: api_v2/views.py:94
 msgid "Delete API Key"
 msgstr "Elimina chiave API"
 
-#: api_v2/views.py:95
+#: api_v2/views.py:96
 #, python-format
 msgid "Are you sure you want to delete the API Key \"%(name)s\"?"
 msgstr "Sei sicuro di voler eliminare la chiave API \"%(name)s\"?"
 
-#: api_v2/views.py:140 templates/api_v2/list.html:93
+#: api_v2/views.py:145 templates/api_v2/list.html:101
 msgid "API Documentation"
 msgstr "Documentazione API"
 
@@ -288,9 +308,9 @@ msgstr "Server che pubblicano questa applicazione."
 
 #: app_gateway/forms.py:83 app_gateway/forms.py:209 app_gateway/forms.py:254
 #: app_gateway/forms.py:272 app_gateway/forms.py:312 app_gateway/forms.py:452
-#: app_gateway/forms.py:570 app_gateway/forms.py:660 gatekeeper/forms.py:153
-#: gatekeeper/forms.py:238 gatekeeper/forms.py:341 gatekeeper/forms.py:503
-#: gatekeeper/forms.py:550 gatekeeper/forms.py:593 scheduler/forms.py:103
+#: app_gateway/forms.py:570 app_gateway/forms.py:660 gatekeeper/forms.py:159
+#: gatekeeper/forms.py:244 gatekeeper/forms.py:347 gatekeeper/forms.py:509
+#: gatekeeper/forms.py:556 gatekeeper/forms.py:599 scheduler/forms.py:103
 #: templates/app_gateway/access_policy_type_select.html:47
 #: templates/generic_delete_confirmation.html:17
 #: templates/scheduler/scheduleprofile_form.html:201
@@ -708,7 +728,7 @@ msgid "Self-signed certificate"
 msgstr "Certificato autofirmato"
 
 #: app_gateway/models.py:24 gatekeeper/models.py:34
-#: templates/api_v2/list.html:45 templates/cluster/worker_details.html:10
+#: templates/api_v2/list.html:46 templates/cluster/worker_details.html:10
 #: templates/cluster/workers_list.html:61
 #: templates/cluster/workers_list.html:116
 msgid "Disabled"
@@ -887,8 +907,8 @@ msgstr "Per questo hostname non viene servito alcun certificato."
 #: templates/app_gateway/sessions.html:30
 #: templates/wireguard/peer_list/script_wireguard_status_update.html:113
 #: templates/wireguard/wireguard_manage_peer.html:114 wireguard/forms.py:65
-#: wireguard_peer/forms.py:124 wireguard_tools/functions.py:96
-#: wireguard_tools/functions.py:100
+#: wireguard_peer/forms.py:124 wireguard_tools/functions.py:110
+#: wireguard_tools/functions.py:114
 msgid "Primary Server"
 msgstr "Server primario"
 
@@ -1366,7 +1386,7 @@ msgstr "Configurazione esportata con successo."
 msgid "IP Lock"
 msgstr "Blocco IP"
 
-#: cluster/forms.py:22 dns/forms.py:61 gatekeeper/forms.py:447
+#: cluster/forms.py:22 dns/forms.py:61 gatekeeper/forms.py:453
 #: templates/app_gateway/restricted_ips.html:10
 #: templates/app_gateway/sessions.html:14
 #: templates/cluster/worker_details.html:39
@@ -1693,7 +1713,7 @@ msgstr ""
 msgid "Invalid hostname."
 msgstr "Hostname non valido."
 
-#: dns/forms.py:119 firewall/forms.py:112 gatekeeper/forms.py:450
+#: dns/forms.py:119 firewall/forms.py:112 gatekeeper/forms.py:456
 #: templates/api_v2/api_documentation.html:51
 #: templates/dns/static_host_list.html:69
 #: templates/firewall/manage_redirect_rule.html:10
@@ -2117,34 +2137,34 @@ msgstr ""
 "I gruppi di utenti possono essere usati solo con l'autenticazione con "
 "password locale."
 
-#: gatekeeper/forms.py:71
+#: gatekeeper/forms.py:75
 msgid "Valid From"
 msgstr "Valido dal"
 
-#: gatekeeper/forms.py:71
+#: gatekeeper/forms.py:75
 msgid "Leave empty to start immediately."
 msgstr "Lascia vuoto per iniziare subito."
 
-#: gatekeeper/forms.py:72
+#: gatekeeper/forms.py:76
 msgid "Valid Until"
 msgstr "Valido fino al"
 
-#: gatekeeper/forms.py:72
+#: gatekeeper/forms.py:76
 msgid "Leave empty to never expire."
 msgstr "Lascia vuoto per non avere scadenza."
 
-#: gatekeeper/forms.py:92 vpn_portal/forms.py:188
+#: gatekeeper/forms.py:96 vpn_portal/forms.py:188
 msgid "The end date must be after the start date."
 msgstr "La data di fine deve essere successiva alla data di inizio."
 
-#: gatekeeper/forms.py:98 templates/accounts/login.html:19
+#: gatekeeper/forms.py:102 templates/accounts/login.html:20
 #: templates/vpn_invite/invite_settings.html:17
-#: templates/vpn_portal/portal/login.html:13 user_manager/forms.py:14
+#: templates/vpn_portal/portal/login.html:14 user_manager/forms.py:14
 #: vpn_invite/forms.py:108 wireguard_tools/forms.py:27
 msgid "Password"
 msgstr "Password"
 
-#: gatekeeper/forms.py:101
+#: gatekeeper/forms.py:105
 msgid ""
 "Minimum 8 characters, with at least one uppercase letter, one lowercase "
 "letter, and one number."
@@ -2152,15 +2172,15 @@ msgstr ""
 "Minimo 8 caratteri, con almeno una lettera maiuscola, una minuscola e un "
 "numero."
 
-#: gatekeeper/forms.py:104
+#: gatekeeper/forms.py:108
 msgid "Confirm Password"
 msgstr "Conferma password"
 
-#: gatekeeper/forms.py:109 gatekeeper/forms.py:248
+#: gatekeeper/forms.py:113 gatekeeper/forms.py:254
 msgid "TOTP Validation PIN"
 msgstr "PIN di validazione TOTP"
 
-#: gatekeeper/forms.py:112 gatekeeper/forms.py:251
+#: gatekeeper/forms.py:116 gatekeeper/forms.py:257
 msgid ""
 "Enter a 6-digit PIN generated by your authenticator app to validate the "
 "secret."
@@ -2168,107 +2188,107 @@ msgstr ""
 "Inserisci un PIN di 6 cifre generato dalla tua app di autenticazione per "
 "convalidare il segreto."
 
-#: gatekeeper/forms.py:119 templates/accounts/login.html:14
+#: gatekeeper/forms.py:123 templates/accounts/login.html:15
 #: templates/gatekeeper/users.html:17 templates/user_manager/list.html:9
-#: templates/vpn_portal/portal/login.html:11 user_manager/forms.py:13
+#: templates/vpn_portal/portal/login.html:12 user_manager/forms.py:13
 #: vpn_portal/models.py:77 wireguard_tools/forms.py:26
 msgid "Username"
 msgstr "Nome utente"
 
-#: gatekeeper/forms.py:120 gatekeeper/forms.py:564
+#: gatekeeper/forms.py:124 gatekeeper/forms.py:570
 #: templates/gatekeeper/allowed_identities.html:36
 #: templates/gatekeeper/users.html:18
 #: templates/template_parts/base_sidebar.html:49
 #: templates/template_parts/base_sidebar.html:50
-#: templates/vpn_portal/portal/login.html:17
+#: templates/vpn_portal/portal/login.html:18
 #: templates/wireguard/peer_list/peer_preview_modal.html:81
 #: vpn_invite/forms.py:136 vpn_portal/models.py:78
 msgid "Email"
 msgstr "Email"
 
-#: gatekeeper/forms.py:121
+#: gatekeeper/forms.py:125
 msgid "TOTP Secret"
 msgstr "Segreto TOTP"
 
-#: gatekeeper/forms.py:169
+#: gatekeeper/forms.py:175
 msgid "Password is required."
 msgstr "La password è obbligatoria."
 
-#: gatekeeper/forms.py:172 user_manager/forms.py:117
+#: gatekeeper/forms.py:178 user_manager/forms.py:117
 msgid "Password must be at least 8 characters long."
 msgstr "La password deve contenere almeno 8 caratteri."
 
-#: gatekeeper/forms.py:174
+#: gatekeeper/forms.py:180
 msgid "Password must contain at least one lowercase letter."
 msgstr "La password deve contenere almeno una lettera minuscola."
 
-#: gatekeeper/forms.py:176
+#: gatekeeper/forms.py:182
 msgid "Password must contain at least one uppercase letter."
 msgstr "La password deve contenere almeno una lettera maiuscola."
 
-#: gatekeeper/forms.py:178
+#: gatekeeper/forms.py:184
 msgid "Password must contain at least one number."
 msgstr "La password deve contenere almeno un numero."
 
-#: gatekeeper/forms.py:180
+#: gatekeeper/forms.py:186
 msgid "Passwords do not match."
 msgstr "Le password non corrispondono."
 
-#: gatekeeper/forms.py:186 gatekeeper/forms.py:398
+#: gatekeeper/forms.py:192 gatekeeper/forms.py:404
 msgid "Please provide a PIN to validate the TOTP secret."
 msgstr "Inserisci un PIN per convalidare il segreto TOTP."
 
-#: gatekeeper/forms.py:190 gatekeeper/forms.py:402
+#: gatekeeper/forms.py:196 gatekeeper/forms.py:408
 msgid "TOTP secret is too short. It must be at least 26 characters long."
 msgstr "Il segreto TOTP è troppo corto. Deve contenere almeno 26 caratteri."
 
-#: gatekeeper/forms.py:194 gatekeeper/forms.py:406
+#: gatekeeper/forms.py:200 gatekeeper/forms.py:412
 msgid "Invalid TOTP PIN."
 msgstr "PIN TOTP non valido."
 
-#: gatekeeper/forms.py:196 gatekeeper/forms.py:408
+#: gatekeeper/forms.py:202 gatekeeper/forms.py:414
 msgid "Invalid TOTP secret format. Must be a valid Base32 string."
 msgstr ""
 "Formato del segreto TOTP non valido. Deve essere una stringa Base32 valida."
 
-#: gatekeeper/forms.py:216 templates/gatekeeper/groups.html:17
+#: gatekeeper/forms.py:222 templates/gatekeeper/groups.html:17
 msgid "Group Name"
 msgstr "Nome del gruppo"
 
-#: gatekeeper/forms.py:217 templates/gatekeeper/groups.html:18
+#: gatekeeper/forms.py:223 templates/gatekeeper/groups.html:18
 msgid "Members"
 msgstr "Membri"
 
-#: gatekeeper/forms.py:262
+#: gatekeeper/forms.py:268
 msgid "Authentication Type"
 msgstr "Tipo di autenticazione"
 
-#: gatekeeper/forms.py:263
+#: gatekeeper/forms.py:269
 msgid "Global TOTP Secret"
 msgstr "Segreto TOTP globale"
 
-#: gatekeeper/forms.py:264
+#: gatekeeper/forms.py:270
 msgid "OIDC Provider URL"
 msgstr "URL del provider OIDC"
 
-#: gatekeeper/forms.py:265
+#: gatekeeper/forms.py:271
 msgid "OIDC Client ID"
 msgstr "ID client OIDC"
 
-#: gatekeeper/forms.py:266
+#: gatekeeper/forms.py:272
 msgid "OIDC Client Secret"
 msgstr "Segreto client OIDC"
 
-#: gatekeeper/forms.py:267
+#: gatekeeper/forms.py:273
 msgid "Allow any account of the provider"
 msgstr "Consenti qualsiasi account del provider"
 
-#: gatekeeper/forms.py:273
+#: gatekeeper/forms.py:279
 #, python-brace-format
 msgid "Issuer URL, for example {url}"
 msgstr "URL dell'issuer, ad esempio {url}"
 
-#: gatekeeper/forms.py:275
+#: gatekeeper/forms.py:281
 msgid ""
 "When disabled, only the allowed emails and domains can log in. Do not enable "
 "it for public providers such as Google, where anyone can create an account."
@@ -2277,11 +2297,11 @@ msgstr ""
 "abilitarlo per provider pubblici come Google, dove chiunque può creare un "
 "account."
 
-#: gatekeeper/forms.py:288
+#: gatekeeper/forms.py:294
 msgid "Leave blank to keep the current secret."
 msgstr "Lascia vuoto per mantenere il segreto attuale."
 
-#: gatekeeper/forms.py:310
+#: gatekeeper/forms.py:316
 msgid ""
 "Register this redirect URI at the provider, once for each host that uses "
 "this method:"
@@ -2289,7 +2309,7 @@ msgstr ""
 "Registra questo URI di reindirizzamento presso il provider, una volta per "
 "ogni host che usa questo metodo:"
 
-#: gatekeeper/forms.py:329
+#: gatekeeper/forms.py:335
 msgid ""
 "The user enters an email address and receives a 6-digit code. Only the "
 "allowed emails and domains receive it: add them after saving this method."
@@ -2298,7 +2318,7 @@ msgstr ""
 "ricevono solo le email e i domini consentiti: aggiungili dopo aver salvato "
 "questo metodo."
 
-#: gatekeeper/forms.py:331
+#: gatekeeper/forms.py:337
 msgid ""
 "The App Gateway sends the emails itself, so it receives the SMTP password of "
 "the email settings, also on the cluster workers. Use an account that is only "
@@ -2308,16 +2328,16 @@ msgstr ""
 "delle impostazioni email, anche sui worker del cluster. Usa un account "
 "destinato solo all'invio di email."
 
-#: gatekeeper/forms.py:356 gatekeeper/forms.py:360
+#: gatekeeper/forms.py:362 gatekeeper/forms.py:366
 msgid "Enter a valid provider URL."
 msgstr "Inserisci un URL del provider valido."
 
-#: gatekeeper/forms.py:358
+#: gatekeeper/forms.py:364
 #, python-format
 msgid "The provider URL must start with %(prefix)s."
 msgstr "L'URL del provider deve iniziare con %(prefix)s."
 
-#: gatekeeper/forms.py:363
+#: gatekeeper/forms.py:369
 msgid ""
 "Use the URL of your own Microsoft tenant: this one accepts accounts of any "
 "organization."
@@ -2325,96 +2345,96 @@ msgstr ""
 "Usa l'URL del tuo tenant Microsoft: questo accetta account di qualsiasi "
 "organizzazione."
 
-#: gatekeeper/forms.py:379
+#: gatekeeper/forms.py:385
 msgid "TOTP secret must be empty for Local Password authentication."
 msgstr ""
 "Il segreto TOTP deve essere vuoto per l'autenticazione con password locale."
 
-#: gatekeeper/forms.py:381
+#: gatekeeper/forms.py:387
 msgid "TOTP validation PIN must be empty for Local Password authentication."
 msgstr ""
 "Il PIN di validazione TOTP deve essere vuoto per l'autenticazione con "
 "password locale."
 
-#: gatekeeper/forms.py:383
+#: gatekeeper/forms.py:389
 msgid "OIDC fields must be empty for Local Password authentication."
 msgstr ""
 "I campi OIDC devono essere vuoti per l'autenticazione con password locale."
 
-#: gatekeeper/forms.py:389
+#: gatekeeper/forms.py:395
 msgid "Only one Local Password authentication method can be configured."
 msgstr ""
 "È possibile configurare un solo metodo di autenticazione con password locale."
 
-#: gatekeeper/forms.py:392
+#: gatekeeper/forms.py:398
 msgid "OIDC fields must be empty for TOTP authentication."
 msgstr "I campi OIDC devono essere vuoti per l'autenticazione TOTP."
 
-#: gatekeeper/forms.py:394
+#: gatekeeper/forms.py:400
 msgid "TOTP secret is required for TOTP authentication."
 msgstr "Il segreto TOTP è obbligatorio per l'autenticazione TOTP."
 
-#: gatekeeper/forms.py:418
+#: gatekeeper/forms.py:424
 msgid "The provider URL is required for OIDC authentication."
 msgstr "L'URL del provider è obbligatorio per l'autenticazione OIDC."
 
-#: gatekeeper/forms.py:420
+#: gatekeeper/forms.py:426
 msgid "The client ID is required for OIDC authentication."
 msgstr "L'ID client è obbligatorio per l'autenticazione OIDC."
 
-#: gatekeeper/forms.py:425
+#: gatekeeper/forms.py:431
 msgid "The client secret is required for OIDC authentication."
 msgstr "Il segreto client è obbligatorio per l'autenticazione OIDC."
 
-#: gatekeeper/forms.py:427
+#: gatekeeper/forms.py:433
 msgid "TOTP secret must be empty for OIDC authentication."
 msgstr "Il segreto TOTP deve essere vuoto per l'autenticazione OIDC."
 
-#: gatekeeper/forms.py:429
+#: gatekeeper/forms.py:435
 msgid "TOTP validation PIN must be empty for OIDC authentication."
 msgstr ""
 "Il PIN di validazione TOTP deve essere vuoto per l'autenticazione OIDC."
 
-#: gatekeeper/forms.py:432
+#: gatekeeper/forms.py:438
 msgid "TOTP fields must be empty for Email Code authentication."
 msgstr ""
 "I campi TOTP devono essere vuoti per l'autenticazione con Codice via email."
 
-#: gatekeeper/forms.py:434
+#: gatekeeper/forms.py:440
 msgid "OIDC fields must be empty for Email Code authentication."
 msgstr ""
 "I campi OIDC devono essere vuoti per l'autenticazione con Codice via email."
 
-#: gatekeeper/forms.py:436
+#: gatekeeper/forms.py:442
 msgid "Configure and enable the email settings first."
 msgstr "Prima configura e abilita le impostazioni email."
 
-#: gatekeeper/forms.py:446 gatekeeper/forms.py:515 gatekeeper/forms.py:563
+#: gatekeeper/forms.py:452 gatekeeper/forms.py:521 gatekeeper/forms.py:569
 msgid "Authentication Method"
 msgstr "Metodo di autenticazione"
 
-#: gatekeeper/forms.py:448
+#: gatekeeper/forms.py:454
 msgid "Prefix Length"
 msgstr "Lunghezza del prefisso"
 
-#: gatekeeper/forms.py:449 templates/firewall/firewall_rule_list.html:48
+#: gatekeeper/forms.py:455 templates/firewall/firewall_rule_list.html:48
 #: templates/firewall/manage_firewall_rule.html:307
 #: templates/gatekeeper/ip_addresses.html:18
 msgid "Action"
 msgstr "Azione"
 
-#: gatekeeper/forms.py:453
+#: gatekeeper/forms.py:459
 msgid "When rules overlap, the most specific network applies."
 msgstr "Quando le regole si sovrappongono, si applica la rete più specifica."
 
-#: gatekeeper/forms.py:467
+#: gatekeeper/forms.py:473
 #, python-format
 msgid "Prefix length for IPv%(version)d must be between 0 and %(max)d."
 msgstr ""
 "La lunghezza del prefisso per IPv%(version)d deve essere compresa tra 0 e "
 "%(max)d."
 
-#: gatekeeper/forms.py:480
+#: gatekeeper/forms.py:486
 msgid ""
 "Rules that are disabled or outside their dates are ignored, including Deny "
 "rules."
@@ -2422,19 +2442,19 @@ msgstr ""
 "Le regole disabilitate o fuori dalle loro date vengono ignorate, comprese le "
 "regole Nega."
 
-#: gatekeeper/forms.py:516 templates/gatekeeper/allowed_identities.html:45
+#: gatekeeper/forms.py:522 templates/gatekeeper/allowed_identities.html:45
 msgid "Domain"
 msgstr "Dominio"
 
-#: gatekeeper/forms.py:519
+#: gatekeeper/forms.py:525
 msgid "Example: example.com. Subdomains are not included."
 msgstr "Esempio: example.com. I sottodomini non sono inclusi."
 
-#: gatekeeper/forms.py:530
+#: gatekeeper/forms.py:536
 msgid "Enter a valid domain, such as example.com."
 msgstr "Inserisci un dominio valido, ad esempio example.com."
 
-#: gatekeeper/forms.py:579
+#: gatekeeper/forms.py:585
 msgid ""
 "These settings take precedence over the domain. Disable an email to block it "
 "even if its domain is allowed."
@@ -2840,7 +2860,7 @@ msgid "Language"
 msgstr "Lingua"
 
 #: intl_tools/forms.py:20 intl_tools/views.py:24
-#: templates/accounts/login.html:27
+#: templates/accounts/login.html:28
 #: templates/template_parts/base_navbar.html:13
 msgid "Change Language"
 msgstr "Cambia lingua"
@@ -3297,12 +3317,12 @@ msgid ""
 msgstr ""
 "Contatta l'amministratore di sistema se ritieni che si tratti di un errore."
 
-#: templates/accounts/login.html:24
-#: templates/vpn_invite/public_vpn_invite.html:36
+#: templates/accounts/login.html:25
+#: templates/vpn_invite/public_vpn_invite.html:37
 msgid "Login"
 msgstr "Accedi"
 
-#: templates/accounts/login.html:32
+#: templates/accounts/login.html:33
 #: templates/template_parts/base_navbar.html:10
 msgid "Toggle Dark Mode"
 msgstr "Attiva/disattiva modalità scura"
@@ -3370,13 +3390,13 @@ msgstr "Manca un metodo o una funzionalità?"
 msgid "Open an issue on GitHub"
 msgstr "Apri una issue su GitHub"
 
-#: templates/api_v2/list.html:38 templates/template_parts/table_controls.html:5
+#: templates/api_v2/list.html:39 templates/template_parts/table_controls.html:5
 #: templates/user_manager/list.html:27
 #: templates/wireguard/peer_list/toolbar.html:8
 msgid "All"
 msgstr "Tutti"
 
-#: templates/api_v2/list.html:77
+#: templates/api_v2/list.html:85
 #: templates/app_gateway/application_details.html:57
 #: templates/app_gateway/application_details.html:118
 #: templates/app_gateway/application_details.html:126
@@ -4679,7 +4699,7 @@ msgstr "Nessun metodo di autenticazione trovato."
 
 #: templates/gatekeeper/gatekeeper_auth_method_form.html:29
 #: templates/gatekeeper/gatekeeper_user_form.html:8
-#: templates/vpn_invite/public_vpn_invite.html:54
+#: templates/vpn_invite/public_vpn_invite.html:58
 msgid "View QR Code"
 msgstr "Visualizza codice QR"
 
@@ -4861,7 +4881,7 @@ msgid "Unlink and Delete"
 msgstr "Scollega ed Elimina"
 
 #: templates/speed_profiles/speed_profile_list.html:11
-#: templates/vpn_invite/public_vpn_invite.html:53
+#: templates/vpn_invite/public_vpn_invite.html:57
 #: templates/vpn_portal/portal/profile.html:99
 #: templates/wireguard/peer_list/peer_data.html:53
 #: templates/wireguard/traffic_history.html:8
@@ -5086,12 +5106,163 @@ msgstr "Cerca icone"
 msgid "No icons found"
 msgstr "Nessuna icona trovata"
 
+#: templates/template_parts/login_challenge.html:7
+msgid ""
+"Browser verification is temporarily disabled. If you manage this server, "
+"review its settings."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:10
+msgid "JavaScript is required to sign in."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:14
+#, fuzzy
+#| msgid "Proof of work (Browser verification)"
+msgid "Browser verification"
+msgstr "Proof of work (Verifica del browser)"
+
+#: templates/template_parts/login_challenge.html:15
+#: templates/template_parts/login_challenge.html:19
+msgid "Verifying your browser..."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:16
+#, fuzzy
+#| msgid "Browser"
+msgid "Browser verified"
+msgstr "Browser"
+
+#: templates/template_parts/login_challenge.html:17
+msgid "We could not verify your browser"
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:18
+msgid "Copied"
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:20
+msgid ""
+"This quick check makes it harder for bots to guess passwords. If you cannot "
+"sign in, copy these details and send them to your administrator."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:24
+#, fuzzy
+#| msgid "Last report"
+msgid "Last attempt"
+msgstr "Ultimo report"
+
+#: templates/template_parts/login_challenge.html:27
+msgid "The form was sent without the verification."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:29
+msgid "The verification had expired."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:31
+msgid "The verification had already been used."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:33
+msgid "The server did not accept the verification."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:38
+#, fuzzy
+#| msgid "Loading"
+msgid "Loaded"
+msgstr "Caricamento"
+
+#: templates/template_parts/login_challenge.html:39
+msgid ""
+"Some files could not be loaded. Turn off ad blockers and extensions for this "
+"page and reload it."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:40
+#, fuzzy
+#| msgid "Profiles"
+msgid "Page files"
+msgstr "Profili"
+
+#: templates/template_parts/login_challenge.html:42
+#, fuzzy
+#| msgid "Waiting for approval"
+msgid "Waiting for the server"
+msgstr "In attesa di approvazione"
+
+#: templates/template_parts/login_challenge.html:43
+#, python-brace-format
+msgid "Received in {time} ms"
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:44
+#, fuzzy
+#| msgid "Could not load the release notes."
+msgid "Could not reach the server."
+msgstr "Impossibile caricare le note di rilascio."
+
+#: templates/template_parts/login_challenge.html:45
+#, python-brace-format
+msgid "The server answered with error {status}."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:46
+msgid "The server sent an unexpected answer."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:47
+#, fuzzy
+#| msgid "No recent report from this server."
+msgid "Challenge from the server"
+msgstr "Nessun report recente da questo server."
+
+#: templates/template_parts/login_challenge.html:49
+msgid "In progress"
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:50
+#, python-brace-format
+msgid "Finished in {time} s"
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:51
+msgid ""
+"The browser could not finish the calculation. Turn off ad blockers and "
+"extensions for this page and try again."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:52
+msgid "Calculation in the browser"
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:55
+msgid "Blocked. Allow cookies for this site to sign in."
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:56
+msgid "Cookies"
+msgstr ""
+
+#: templates/template_parts/login_challenge.html:60
+#: templates/template_parts/update_modal.html:24
+msgid "Try again"
+msgstr "Riprova"
+
+#: templates/template_parts/login_challenge.html:61
+#, fuzzy
+#| msgid "Copy Text"
+msgid "Copy details"
+msgstr "Copia testo"
+
 #: templates/template_parts/table_controls.html:2
 msgid "Search"
 msgstr "Cerca"
 
 #: templates/template_parts/update_modal.html:20
-#: templates/vpn_invite/public_vpn_invite.html:63
+#: templates/vpn_invite/public_vpn_invite.html:67
 #: templates/wireguard/traffic_history.html:17
 #: templates/wireguard/wireguard_peer_list.html:59
 msgid "Loading"
@@ -5100,10 +5271,6 @@ msgstr "Caricamento"
 #: templates/template_parts/update_modal.html:23
 msgid "Could not load the release notes."
 msgstr "Impossibile caricare le note di rilascio."
-
-#: templates/template_parts/update_modal.html:24
-msgid "Try again"
-msgstr "Riprova"
 
 #: templates/template_parts/update_modal.html:31
 msgid "Security update"
@@ -5179,13 +5346,13 @@ msgstr "Impostazioni degli inviti"
 msgid "Config"
 msgstr "Config"
 
-#: templates/vpn_invite/public_vpn_invite.html:32
+#: templates/vpn_invite/public_vpn_invite.html:33
 #: templates/wireguard/peer_list/script_vpn_invite.html:36
 #: templates/wireguard/peer_list/script_vpn_invite.html:175
 msgid "Access Password"
 msgstr "Password di accesso"
 
-#: templates/vpn_invite/public_vpn_invite.html:48
+#: templates/vpn_invite/public_vpn_invite.html:51
 #: templates/wireguard/peer_list/script_peer_modal.html:30
 msgid ""
 "This configuration does not contain a private key. You must add the private "
@@ -5194,23 +5361,23 @@ msgstr ""
 "Questa configurazione non contiene una chiave privata. Devi aggiungere "
 "manualmente la chiave privata nel tuo client prima di usarla."
 
-#: templates/vpn_invite/public_vpn_invite.html:61
+#: templates/vpn_invite/public_vpn_invite.html:65
 #: templates/wireguard/peer_list/peer_preview_modal.html:47
 msgid "Close QR Code"
 msgstr "Chiudi codice QR"
 
-#: templates/vpn_invite/public_vpn_invite.html:63
+#: templates/vpn_invite/public_vpn_invite.html:67
 msgid "Unable to load the QR code."
 msgstr "Impossibile caricare il codice QR."
 
-#: templates/vpn_invite/public_vpn_invite.html:64
+#: templates/vpn_invite/public_vpn_invite.html:68
 #: templates/vpn_portal/portal/profile.html:98
 #: templates/wireguard/peer_list/peer_preview_modal.html:50
 #: templates/wireguard/peer_list/peer_preview_modal.html:101
 msgid "QR Code"
 msgstr "Codice QR"
 
-#: templates/vpn_invite/public_vpn_invite.html:67
+#: templates/vpn_invite/public_vpn_invite.html:71
 #: templates/vpn_portal/portal/profile.html:66
 #: templates/wireguard/peer_list/peer_preview_modal.html:66
 msgid "Expires on"
@@ -5281,19 +5448,19 @@ msgstr ""
 "Questa pagina non è disponibile. Controlla l'indirizzo o contatta "
 "l'amministratore."
 
-#: templates/vpn_portal/portal/login.html:15
+#: templates/vpn_portal/portal/login.html:16
 msgid "Sign in"
 msgstr "Accedi"
 
-#: templates/vpn_portal/portal/login.html:19
+#: templates/vpn_portal/portal/login.html:20
 msgid "Send code"
 msgstr "Invia codice"
 
-#: templates/vpn_portal/portal/login.html:21
+#: templates/vpn_portal/portal/login.html:22
 msgid "Sign in with your account"
 msgstr "Accedi con il tuo account"
 
-#: templates/vpn_portal/portal/login.html:24
+#: templates/vpn_portal/portal/login.html:25
 #, python-format
 msgid ""
 "If %(email)s is allowed to sign in, we sent it a 6-digit code. Check your "
@@ -5302,23 +5469,23 @@ msgstr ""
 "Se %(email)s è autorizzato ad accedere, abbiamo inviato un codice di 6 cifre "
 "a questo indirizzo. Se non arriva, controlla la cartella dello spam."
 
-#: templates/vpn_portal/portal/login.html:26
+#: templates/vpn_portal/portal/login.html:27
 msgid "Enter the code from your authenticator app."
 msgstr "Inserisci il codice della tua app di autenticazione."
 
-#: templates/vpn_portal/portal/login.html:28
+#: templates/vpn_portal/portal/login.html:29
 msgid "Code"
 msgstr "Codice"
 
-#: templates/vpn_portal/portal/login.html:30
+#: templates/vpn_portal/portal/login.html:31
 msgid "Continue"
 msgstr "Continua"
 
-#: templates/vpn_portal/portal/login.html:40
+#: templates/vpn_portal/portal/login.html:42
 msgid "Resend code"
 msgstr "Invia di nuovo il codice"
 
-#: templates/vpn_portal/portal/login.html:46
+#: templates/vpn_portal/portal/login.html:48
 msgid "Use another account"
 msgstr "Usa un altro account"
 
@@ -6646,7 +6813,7 @@ msgstr "Impostazioni degli inviti|Impostazioni salvate con successo."
 msgid "VPN Invite Settings"
 msgstr "Impostazioni degli inviti VPN"
 
-#: vpn_invite_public/views.py:37
+#: vpn_invite_public/views.py:40
 msgid "Invalid password. Please try again."
 msgstr "Password non valida. Riprova."
 
@@ -7058,51 +7225,51 @@ msgstr ""
 "Sessione terminata|%(owner)s può accedere di nuovo. Per impedirlo, blocca il "
 "dispositivo."
 
-#: vpn_portal/views_login.py:70
+#: vpn_portal/views_login.py:73
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Troppi tentativi. Attendi un momento e riprova."
 
-#: vpn_portal/views_login.py:75
+#: vpn_portal/views_login.py:78
 msgid "Incorrect username or password."
 msgstr "Nome utente o password errati."
 
-#: vpn_portal/views_login.py:88 vpn_portal/views_login.py:242
+#: vpn_portal/views_login.py:91 vpn_portal/views_login.py:249
 msgid "Your account is not allowed to access this page."
 msgstr "Il tuo account non è autorizzato ad accedere a questa pagina."
 
-#: vpn_portal/views_login.py:98
+#: vpn_portal/views_login.py:101
 msgid "Enter a valid email address."
 msgstr "Inserisci un indirizzo email valido."
 
-#: vpn_portal/views_login.py:102
+#: vpn_portal/views_login.py:105
 msgid "The server cannot send emails right now. Contact your administrator."
 msgstr ""
 "Il server non può inviare email in questo momento. Contatta l'amministratore."
 
-#: vpn_portal/views_login.py:112 vpn_portal/views_login.py:135
+#: vpn_portal/views_login.py:115 vpn_portal/views_login.py:138
 msgid "Incorrect code."
 msgstr "Codice errato."
 
-#: vpn_portal/views_login.py:126
+#: vpn_portal/views_login.py:129
 msgid "This code is no longer valid. Request a new one."
 msgstr "Questo codice non è più valido. Richiedine uno nuovo."
 
-#: vpn_portal/views_login.py:164
+#: vpn_portal/views_login.py:167
 msgid ""
 "The sign-in provider is unavailable. Try again or contact your administrator."
 msgstr ""
 "Il provider di accesso non è disponibile. Riprova o contatta "
 "l'amministratore."
 
-#: vpn_portal/views_login.py:202
+#: vpn_portal/views_login.py:205
 msgid "Your sign-in has expired. Try again."
 msgstr "Il tuo accesso è scaduto. Riprova."
 
-#: vpn_portal/views_login.py:226
+#: vpn_portal/views_login.py:233
 msgid "Sign-in was canceled."
 msgstr "L'accesso è stato annullato."
 
-#: vpn_portal/views_login.py:235
+#: vpn_portal/views_login.py:242
 msgid "Sign-in could not be completed. Try again."
 msgstr "Non è stato possibile completare l'accesso. Riprova."
 
@@ -8300,12 +8467,12 @@ msgstr ""
 "Esportazione riuscita!|I file di configurazione di WireGuard sono stati "
 "esportati in /etc/wireguard/. Non dimenticare di riavviare le interfacce."
 
-#: wireguard_tools/views.py:370 wireguard_tools/views.py:380
-#: wireguard_tools/views.py:431
+#: wireguard_tools/views.py:373 wireguard_tools/views.py:383
+#: wireguard_tools/views.py:434
 msgid "Error stopping"
 msgstr "Errore durante l'arresto"
 
-#: wireguard_tools/views.py:382
+#: wireguard_tools/views.py:385
 msgid ""
 "WireGuard disabled on the primary server|The interfaces of this server are "
 "stopped. Cluster workers keep serving the peers."
@@ -8313,15 +8480,15 @@ msgstr ""
 "WireGuard disabilitato sul server primario|Le interfacce di questo server "
 "sono arrestate. I worker del cluster continuano a servire i peer."
 
-#: wireguard_tools/views.py:416
+#: wireguard_tools/views.py:419
 msgid "Error reloading"
 msgstr "Errore durante il ricaricamento"
 
-#: wireguard_tools/views.py:436
+#: wireguard_tools/views.py:439
 msgid "Error starting"
 msgstr "Errore durante l'avvio"
 
-#: wireguard_tools/views.py:444
+#: wireguard_tools/views.py:447
 msgid ""
 "WARNING|Please note that the interface was reloaded, not restarted. Double-"
 "check if the the peers are working as expected. If you find any issues, "
@@ -8330,30 +8497,30 @@ msgstr ""
 "ATTENZIONE|Nota: l'interfaccia è stata ricaricata, non riavviata. Verifica "
 "che i peer funzionino come previsto. Se riscontri problemi, segnalali."
 
-#: wireguard_tools/views.py:445
+#: wireguard_tools/views.py:448
 msgid "WireGuard reloaded|The WireGuard service has been reloaded."
 msgstr "WireGuard ricaricato|Il servizio WireGuard è stato ricaricato."
 
-#: wireguard_tools/views.py:447
+#: wireguard_tools/views.py:450
 msgid "WireGuard restarted|The WireGuard service has been restarted."
 msgstr "WireGuard riavviato|Il servizio WireGuard è stato riavviato."
 
-#: wireguard_tools/views.py:450
+#: wireguard_tools/views.py:453
 msgid "Errors encountered|Error processing one or more interfaces."
 msgstr ""
 "Si sono verificati errori|Errore durante l'elaborazione di una o più "
 "interfacce."
 
-#: wireguard_tools/views.py:453
+#: wireguard_tools/views.py:456
 msgid "No interfaces found|No WireGuard interfaces were found to process."
 msgstr ""
 "Nessuna interfaccia trovata|Non sono state trovate interfacce WireGuard da "
 "elaborare."
 
-#: wireguard_tools/views.py:470
+#: wireguard_tools/views.py:473
 msgid "Email Settings|Settings saved successfully."
 msgstr "Impostazioni email|Impostazioni salvate con successo."
 
-#: wireguard_tools/views.py:477
+#: wireguard_tools/views.py:480
 msgid "Email Settings"
 msgstr "Impostazioni email"
